@@ -282,6 +282,17 @@ humanize 通过行全部打成失败，而它的证据窗口里根本没有 `dif
 什么都没剔时吃掉末尾换行；现已改为没有丢弃任何块时逐字返回原证据，并在真的丢弃时保留末尾换行
 （`tests/test_public_solver_repair.py` 三项回归测试）。
 
+修复之后又用三个只改证据空白的语义中性臂复核了噪声底（`benchmarks/coding/budget_arms.py` 的
+`base_nl_strip` / `base_nl_extra` / `base_nl_lead`，各 16 行，与 `base` 同一实验目录同一会话；
+结果见 `benchmarks/results/prompt-perturbation-arms-1206.json`）：去掉末尾换行让 8/16 行的回答
+改变、4 行 `pass` 翻转；末尾多一个换行让 16/16 行的回答改变、4 行 `pass` 翻转；开头多一个换行
+让 6/16 行的回答改变、0 行 `pass` 翻转。合计 48 行里回答变 30 行（62.5%）、`pass` 翻转 8 行
+（16.7%），而这 8 次翻转全部落在 `base` 的那 4 条 humanize 通过行上（被两个不同扰动各翻一次）。
+也就是说 **base 的 4 条通过在证据块任一侧多一个或少一个换行时就全部消失**：`pass` 不是稳定属性，
+而是特定提示字节序列的确定性函数。因此历史对照臂 `first512` 的 `passed` 0 → 2 与本轮所有臂的
+`pass` 差异都不能解释为改进或退化；能站住的只有有机制解释的两项——首轮预算 256 → 512 把
+`first_complete` 从 12/16 抬到 16/16（截断消失），以及证据被截断的行数可由预算与装包改变。
+
 环境缺陷（`benchmarks/results/ollama-schema-predict-1206.json`）：同一个 9307 字符的补窗 prompt
 在 `format=schema` 且 `num_predict ≥ 384` 时，Ollama 返回只有 `model/created_at/response/done` 的
 残缺载荷（回答停在 758 字符、`done=false`、无 usage 统计）；`num_predict=256` 或去掉 `format`

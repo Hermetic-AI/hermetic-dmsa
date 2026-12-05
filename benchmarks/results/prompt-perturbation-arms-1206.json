@@ -1,0 +1,2067 @@
+{
+  "purpose": "区分装包改动造成的差异与提示微扰造成的差异",
+  "scope": "只读回执与回答缓存；不生成、不判分、不改任何既有结果文件",
+  "experiment": "F:\\Jensen\\code\\agent-memory\\.experiments\\budget-ablation-1206-prune-fixed",
+  "baseline": "base",
+  "arms": [
+    "base_nl_strip",
+    "base_nl_extra",
+    "base_nl_lead"
+  ],
+  "comparisons": [
+    {
+      "baseline": "base",
+      "arm": "base_nl_strip",
+      "paired_keys": 16,
+      "evidence_identical": 8,
+      "evidence_identical_ignoring_trailing_space": 16,
+      "prompt_hash_identical": 8,
+      "reply_identical": 8,
+      "pass_changed": [
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            448
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "d2ba52efe545b097b48069490f7c67d95d5705df1fcdeb81d01063ebc99480e2"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            393
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 130
+          },
+          "pass_changed": true,
+          "test_log_tail": "z9i56k::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.59s\r\n"
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            448
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "d2ba52efe545b097b48069490f7c67d95d5705df1fcdeb81d01063ebc99480e2"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            393
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 130
+          },
+          "pass_changed": true,
+          "test_log_tail": "8c2sd2::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.57s\r\n"
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            448
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "d2ba52efe545b097b48069490f7c67d95d5705df1fcdeb81d01063ebc99480e2"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            393
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 130
+          },
+          "pass_changed": true,
+          "test_log_tail": "recfoa::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.59s\r\n"
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            448
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "d2ba52efe545b097b48069490f7c67d95d5705df1fcdeb81d01063ebc99480e2"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            393
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 130
+          },
+          "pass_changed": true,
+          "test_log_tail": "c9j5e9::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.60s\r\n"
+        }
+      ],
+      "rows": [
+        {
+          "project": "boltons",
+          "task": "673e010",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": true,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            534,
+            534
+          ],
+          "evidence_digest": [
+            "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+            "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c"
+          ],
+          "prompt_hash_identical": true,
+          "reply_identical": true,
+          "reply_chars": [
+            261,
+            261
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 166
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 166
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "boltons",
+          "task": "673e010",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": true,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            534,
+            534
+          ],
+          "evidence_digest": [
+            "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+            "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c"
+          ],
+          "prompt_hash_identical": true,
+          "reply_identical": true,
+          "reply_chars": [
+            261,
+            261
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 166
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 166
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "boltons",
+          "task": "673e010",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": true,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            430,
+            430
+          ],
+          "evidence_digest": [
+            "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+            "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb"
+          ],
+          "prompt_hash_identical": true,
+          "reply_identical": true,
+          "reply_chars": [
+            711,
+            711
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 417
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 417
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "boltons",
+          "task": "673e010",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": true,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            430,
+            430
+          ],
+          "evidence_digest": [
+            "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+            "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb"
+          ],
+          "prompt_hash_identical": true,
+          "reply_identical": true,
+          "reply_chars": [
+            711,
+            711
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 417
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 417
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            448
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "d2ba52efe545b097b48069490f7c67d95d5705df1fcdeb81d01063ebc99480e2"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            393
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 130
+          },
+          "pass_changed": true,
+          "test_log_tail": "z9i56k::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.59s\r\n"
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            448
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "d2ba52efe545b097b48069490f7c67d95d5705df1fcdeb81d01063ebc99480e2"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            393
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 130
+          },
+          "pass_changed": true,
+          "test_log_tail": "8c2sd2::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.57s\r\n"
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            448
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "d2ba52efe545b097b48069490f7c67d95d5705df1fcdeb81d01063ebc99480e2"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            393
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 130
+          },
+          "pass_changed": true,
+          "test_log_tail": "recfoa::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.59s\r\n"
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            448
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "d2ba52efe545b097b48069490f7c67d95d5705df1fcdeb81d01063ebc99480e2"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            393
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 130
+          },
+          "pass_changed": true,
+          "test_log_tail": "c9j5e9::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.60s\r\n"
+        },
+        {
+          "project": "marshmallow",
+          "task": "5761bea",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": true,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            623,
+            623
+          ],
+          "evidence_digest": [
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015"
+          ],
+          "prompt_hash_identical": true,
+          "reply_identical": true,
+          "reply_chars": [
+            1062,
+            1062
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "marshmallow",
+          "task": "5761bea",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": true,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            623,
+            623
+          ],
+          "evidence_digest": [
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015"
+          ],
+          "prompt_hash_identical": true,
+          "reply_identical": true,
+          "reply_chars": [
+            1062,
+            1062
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "marshmallow",
+          "task": "5761bea",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": true,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            623,
+            623
+          ],
+          "evidence_digest": [
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015"
+          ],
+          "prompt_hash_identical": true,
+          "reply_identical": true,
+          "reply_chars": [
+            1062,
+            1062
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "marshmallow",
+          "task": "5761bea",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": true,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            623,
+            623
+          ],
+          "evidence_digest": [
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015"
+          ],
+          "prompt_hash_identical": true,
+          "reply_identical": true,
+          "reply_chars": [
+            1062,
+            1062
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "tenacity",
+          "task": "815c34f",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            617,
+            616
+          ],
+          "evidence_digest": [
+            "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+            "390c30490aff777a80333f58bb37ba9b874ad691f245dfd7bbbee36099d09eab"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            485,
+            440
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 261
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 255
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "tenacity",
+          "task": "815c34f",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            617,
+            616
+          ],
+          "evidence_digest": [
+            "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+            "390c30490aff777a80333f58bb37ba9b874ad691f245dfd7bbbee36099d09eab"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            485,
+            440
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 261
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 255
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "tenacity",
+          "task": "815c34f",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            617,
+            616
+          ],
+          "evidence_digest": [
+            "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+            "390c30490aff777a80333f58bb37ba9b874ad691f245dfd7bbbee36099d09eab"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            485,
+            440
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 261
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 255
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "tenacity",
+          "task": "815c34f",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            617,
+            616
+          ],
+          "evidence_digest": [
+            "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+            "390c30490aff777a80333f58bb37ba9b874ad691f245dfd7bbbee36099d09eab"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            485,
+            440
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 261
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 255
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        }
+      ]
+    },
+    {
+      "baseline": "base",
+      "arm": "base_nl_extra",
+      "paired_keys": 16,
+      "evidence_identical": 0,
+      "evidence_identical_ignoring_trailing_space": 16,
+      "prompt_hash_identical": 0,
+      "reply_identical": 0,
+      "pass_changed": [
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            450
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "79ebf8e23a4a1c63eb3a64ac6c83fc09fca72fcd3cd490066564b001c9362836"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            370
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 118
+          },
+          "pass_changed": true,
+          "test_log_tail": "050_9q::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.59s\r\n"
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            450
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "79ebf8e23a4a1c63eb3a64ac6c83fc09fca72fcd3cd490066564b001c9362836"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            370
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 118
+          },
+          "pass_changed": true,
+          "test_log_tail": "k4qubv::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.56s\r\n"
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            450
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "79ebf8e23a4a1c63eb3a64ac6c83fc09fca72fcd3cd490066564b001c9362836"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            370
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 118
+          },
+          "pass_changed": true,
+          "test_log_tail": "6dcjhu::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.59s\r\n"
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            450
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "79ebf8e23a4a1c63eb3a64ac6c83fc09fca72fcd3cd490066564b001c9362836"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            370
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 118
+          },
+          "pass_changed": true,
+          "test_log_tail": "75a3te::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.58s\r\n"
+        }
+      ],
+      "rows": [
+        {
+          "project": "boltons",
+          "task": "673e010",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            534,
+            535
+          ],
+          "evidence_digest": [
+            "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+            "5c3d21238ecc3d55532970f40d0aef18dc9f863666e61a71d0f069b0963a84d9"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            261,
+            962
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 166
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "boltons",
+          "task": "673e010",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            534,
+            535
+          ],
+          "evidence_digest": [
+            "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+            "5c3d21238ecc3d55532970f40d0aef18dc9f863666e61a71d0f069b0963a84d9"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            261,
+            962
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 166
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "boltons",
+          "task": "673e010",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            430,
+            431
+          ],
+          "evidence_digest": [
+            "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+            "db56120dd4c48bdb5c7a722e51dc8554d1bb1bed980a3086e98735a2f4a745cd"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            711,
+            709
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 417
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 368
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "boltons",
+          "task": "673e010",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            430,
+            431
+          ],
+          "evidence_digest": [
+            "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+            "db56120dd4c48bdb5c7a722e51dc8554d1bb1bed980a3086e98735a2f4a745cd"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            711,
+            709
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 417
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 368
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            450
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "79ebf8e23a4a1c63eb3a64ac6c83fc09fca72fcd3cd490066564b001c9362836"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            370
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 118
+          },
+          "pass_changed": true,
+          "test_log_tail": "050_9q::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.59s\r\n"
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            450
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "79ebf8e23a4a1c63eb3a64ac6c83fc09fca72fcd3cd490066564b001c9362836"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            370
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 118
+          },
+          "pass_changed": true,
+          "test_log_tail": "k4qubv::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.56s\r\n"
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            450
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "79ebf8e23a4a1c63eb3a64ac6c83fc09fca72fcd3cd490066564b001c9362836"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            370
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 118
+          },
+          "pass_changed": true,
+          "test_log_tail": "6dcjhu::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.59s\r\n"
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            449,
+            450
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "79ebf8e23a4a1c63eb3a64ac6c83fc09fca72fcd3cd490066564b001c9362836"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            328,
+            370
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 1,
+            "pass": false,
+            "output_tokens": 118
+          },
+          "pass_changed": true,
+          "test_log_tail": "75a3te::test_intword_rounding_rollover - AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n  \r\n  - 1.0 septillion\r\n  ?       ^\r\n  + 1000.0 sextillion\r\n  ?  +++     ^\r\n1 failed in 1.58s\r\n"
+        },
+        {
+          "project": "marshmallow",
+          "task": "5761bea",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            623,
+            624
+          ],
+          "evidence_digest": [
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+            "79855c5fc3d6ab094a549517b3071836e51ed7be9aa216fef7fcb8fe9e05dc74"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            1062,
+            804
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "marshmallow",
+          "task": "5761bea",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            623,
+            624
+          ],
+          "evidence_digest": [
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+            "79855c5fc3d6ab094a549517b3071836e51ed7be9aa216fef7fcb8fe9e05dc74"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            1062,
+            804
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "marshmallow",
+          "task": "5761bea",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            623,
+            624
+          ],
+          "evidence_digest": [
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+            "79855c5fc3d6ab094a549517b3071836e51ed7be9aa216fef7fcb8fe9e05dc74"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            1062,
+            804
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "marshmallow",
+          "task": "5761bea",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            623,
+            624
+          ],
+          "evidence_digest": [
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+            "79855c5fc3d6ab094a549517b3071836e51ed7be9aa216fef7fcb8fe9e05dc74"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            1062,
+            804
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "tenacity",
+          "task": "815c34f",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            617,
+            618
+          ],
+          "evidence_digest": [
+            "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+            "d3fcae8233d8dcef1cfffca33a1d66effe1559d09042faab5558adaf04ae71c3"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            485,
+            485
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 261
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 264
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "tenacity",
+          "task": "815c34f",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            617,
+            618
+          ],
+          "evidence_digest": [
+            "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+            "d3fcae8233d8dcef1cfffca33a1d66effe1559d09042faab5558adaf04ae71c3"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            485,
+            485
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 261
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 264
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "tenacity",
+          "task": "815c34f",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            617,
+            618
+          ],
+          "evidence_digest": [
+            "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+            "d3fcae8233d8dcef1cfffca33a1d66effe1559d09042faab5558adaf04ae71c3"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            485,
+            485
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 261
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 264
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "tenacity",
+          "task": "815c34f",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": true,
+          "evidence_chars": [
+            617,
+            618
+          ],
+          "evidence_digest": [
+            "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+            "d3fcae8233d8dcef1cfffca33a1d66effe1559d09042faab5558adaf04ae71c3"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            485,
+            485
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 261
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 264
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        }
+      ]
+    },
+    {
+      "baseline": "base",
+      "arm": "base_nl_lead",
+      "paired_keys": 16,
+      "evidence_identical": 0,
+      "evidence_identical_ignoring_trailing_space": 0,
+      "prompt_hash_identical": 0,
+      "reply_identical": 10,
+      "pass_changed": [],
+      "rows": [
+        {
+          "project": "boltons",
+          "task": "673e010",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            534,
+            535
+          ],
+          "evidence_digest": [
+            "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+            "c2a8150e5d9a6b2c59d0ebc8f657af9831895549f7c7dd99af7f62b44416253f"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": true,
+          "reply_chars": [
+            261,
+            261
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 166
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 166
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "boltons",
+          "task": "673e010",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            534,
+            535
+          ],
+          "evidence_digest": [
+            "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+            "c2a8150e5d9a6b2c59d0ebc8f657af9831895549f7c7dd99af7f62b44416253f"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": true,
+          "reply_chars": [
+            261,
+            261
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 166
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 166
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "boltons",
+          "task": "673e010",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            430,
+            431
+          ],
+          "evidence_digest": [
+            "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+            "42ecaccc79facba38dbf86f61391cc155d8c5edc786cc126778ceffae3262d92"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            711,
+            847
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 417
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "boltons",
+          "task": "673e010",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            430,
+            431
+          ],
+          "evidence_digest": [
+            "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+            "42ecaccc79facba38dbf86f61391cc155d8c5edc786cc126778ceffae3262d92"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            711,
+            847
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 417
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            449,
+            450
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "2948958b9e3e5e8ebc2f7ae64f5ab6a43555b4cb38f7d76acfa449e28803bdb2"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": true,
+          "reply_chars": [
+            328,
+            328
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            449,
+            450
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "2948958b9e3e5e8ebc2f7ae64f5ab6a43555b4cb38f7d76acfa449e28803bdb2"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": true,
+          "reply_chars": [
+            328,
+            328
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            449,
+            450
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "2948958b9e3e5e8ebc2f7ae64f5ab6a43555b4cb38f7d76acfa449e28803bdb2"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": true,
+          "reply_chars": [
+            328,
+            328
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "humanize",
+          "task": "ca892b3",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            449,
+            450
+          ],
+          "evidence_digest": [
+            "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+            "2948958b9e3e5e8ebc2f7ae64f5ab6a43555b4cb38f7d76acfa449e28803bdb2"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": true,
+          "reply_chars": [
+            328,
+            328
+          ],
+          "baseline": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "arm": {
+            "edit_status": "edited",
+            "test_exit": 0,
+            "pass": true,
+            "output_tokens": 110
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "marshmallow",
+          "task": "5761bea",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            623,
+            624
+          ],
+          "evidence_digest": [
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+            "44a4f769140d47190c4dc897423ca63b0d54e909d28afcf67c4f50e81de569d0"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            1062,
+            1078
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "marshmallow",
+          "task": "5761bea",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            623,
+            624
+          ],
+          "evidence_digest": [
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+            "44a4f769140d47190c4dc897423ca63b0d54e909d28afcf67c4f50e81de569d0"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            1062,
+            1078
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "marshmallow",
+          "task": "5761bea",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            623,
+            624
+          ],
+          "evidence_digest": [
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+            "44a4f769140d47190c4dc897423ca63b0d54e909d28afcf67c4f50e81de569d0"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            1062,
+            1078
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "marshmallow",
+          "task": "5761bea",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            623,
+            624
+          ],
+          "evidence_digest": [
+            "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+            "44a4f769140d47190c4dc897423ca63b0d54e909d28afcf67c4f50e81de569d0"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": false,
+          "reply_chars": [
+            1062,
+            1078
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 512
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "tenacity",
+          "task": "815c34f",
+          "noise": "noisy",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            617,
+            618
+          ],
+          "evidence_digest": [
+            "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+            "b26ec64f4537d07f718e390489c98fe1bdd9dcb0a3e433c8836c32956d5506df"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": true,
+          "reply_chars": [
+            485,
+            485
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 261
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 262
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "tenacity",
+          "task": "815c34f",
+          "noise": "noisy",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            617,
+            618
+          ],
+          "evidence_digest": [
+            "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+            "b26ec64f4537d07f718e390489c98fe1bdd9dcb0a3e433c8836c32956d5506df"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": true,
+          "reply_chars": [
+            485,
+            485
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 261
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 262
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "tenacity",
+          "task": "815c34f",
+          "noise": "relevant",
+          "repeat": 0,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            617,
+            618
+          ],
+          "evidence_digest": [
+            "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+            "b26ec64f4537d07f718e390489c98fe1bdd9dcb0a3e433c8836c32956d5506df"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": true,
+          "reply_chars": [
+            485,
+            485
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 261
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 262
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        },
+        {
+          "project": "tenacity",
+          "task": "815c34f",
+          "noise": "relevant",
+          "repeat": 1,
+          "evidence_identical": false,
+          "evidence_identical_ignoring_trailing_space": false,
+          "evidence_chars": [
+            617,
+            618
+          ],
+          "evidence_digest": [
+            "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+            "b26ec64f4537d07f718e390489c98fe1bdd9dcb0a3e433c8836c32956d5506df"
+          ],
+          "prompt_hash_identical": false,
+          "reply_identical": true,
+          "reply_chars": [
+            485,
+            485
+          ],
+          "baseline": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 261
+          },
+          "arm": {
+            "edit_status": "invalid_edit",
+            "test_exit": null,
+            "pass": false,
+            "output_tokens": 262
+          },
+          "pass_changed": false,
+          "test_log_tail": ""
+        }
+      ]
+    }
+  ]
+}
