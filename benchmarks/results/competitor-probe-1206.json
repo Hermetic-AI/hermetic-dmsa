@@ -1,0 +1,64 @@
+{
+  "purpose": "竞品对照的可运行性探测（依赖与凭据），不产生对比数字",
+  "scope": "仅探测本项目虚拟环境与当前进程环境变量；未调用任何外部服务",
+  "competitors": {
+    "mem0": {
+      "modules_tried": [
+        "mem0"
+      ],
+      "importable_modules": [],
+      "required_env_present": {
+        "OPENAI_API_KEY": false
+      },
+      "status": "skipped",
+      "reason": "候选模块均不可导入：依赖未安装",
+      "metrics": null
+    },
+    "zep": {
+      "modules_tried": [
+        "zep_python",
+        "zep"
+      ],
+      "importable_modules": [],
+      "required_env_present": {
+        "ZEP_API_KEY": false
+      },
+      "status": "skipped",
+      "reason": "候选模块均不可导入：依赖未安装",
+      "metrics": null
+    },
+    "letta": {
+      "modules_tried": [
+        "letta",
+        "letta_client"
+      ],
+      "importable_modules": [],
+      "required_env_present": {
+        "LETTA_API_KEY": false
+      },
+      "status": "skipped",
+      "reason": "候选模块均不可导入：依赖未安装",
+      "metrics": null
+    },
+    "a_mem": {
+      "modules_tried": [
+        "a_mem",
+        "amem"
+      ],
+      "importable_modules": [],
+      "required_env_present": {
+        "OPENAI_API_KEY": false
+      },
+      "status": "skipped",
+      "reason": "候选模块均不可导入：依赖未安装",
+      "metrics": null
+    }
+  },
+  "skipped": [
+    "a_mem",
+    "letta",
+    "mem0",
+    "zep"
+  ],
+  "note": "metrics 全部为 null：没有运行任何竞品检索，不存在可比数字"
+}
