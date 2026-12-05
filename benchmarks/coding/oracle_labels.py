@@ -97,6 +97,8 @@ def main() -> None:
                 control_ids=[t["request_id"] for t in control],
                 control_subjects=[t["messages"][0]["content"] for t in control],
                 control_reason=label["control_reason"],
+                control_relatedness=label.get("control_relatedness", "strong"),
+                control_relatedness_reason=label.get("control_relatedness_reason", ""),
                 note=label.get("note", ""),
                 n_oracle=len(oracle),
                 n_control=len(control),
@@ -105,6 +107,20 @@ def main() -> None:
                 n_char_matched_alternatives=len(alternatives),
                 char_matched_alternatives=alternatives,
             )
+            semantic = [
+                t
+                for p in label.get("control_semantic_alternative_ids", [])
+                for t in resolve(item, p)
+            ]
+            if semantic:
+                row["control_semantic_alternative_ids"] = [t["request_id"] for t in semantic]
+                row["control_semantic_alternative_subjects"] = [
+                    t["messages"][0]["content"] for t in semantic
+                ]
+                row["control_semantic_alternative_chars"] = chars(semantic)
+                row["control_semantic_alternative_reason"] = label[
+                    "control_semantic_alternative_reason"
+                ]
             if control:
                 row["count_length_diff_ratio"] = (
                     abs(len(oracle) - len(control)) / max(len(oracle), len(control))
@@ -127,9 +143,12 @@ def main() -> None:
         ),
         "length_definition": (
             "两组长度定义为所选证据的条数（oracle_ids 与 control_ids 的元素个数）；"
-            "同时报告两组正文字符总数与差异比例。char_matched_alternatives 是对每个 item "
-            "历史做 2^n-1 全枚举后、字符数与 oracle 相差 ≤5% 的全部对照组合，"
-            "用于证明字符口径下候选池是否真的做不到。"
+            "同时报告两组正文字符总数与差异比例。control_ids 优先取字符口径下与 oracle "
+            "相差 <=5% 的等长组合（第四臂要求等长，否则长度与内容混淆）；"
+            "若该 item 候选池里不存在等长组合，则退回主题最相关的一条并在 "
+            "char_length_within_5pct 里如实标 false。主题更相关但不等长的候选记在 "
+            "control_semantic_alternative_* 里。char_matched_alternatives 是对每个 item "
+            "历史做 2^n-1 全枚举后、字符数与 oracle 相差 <=5% 的全部对照组合。"
         ),
         "n_items": len(cases),
         "n_items_with_oracle": sum(1 for c in cases if c["oracle_ids"]),

@@ -4,12 +4,12 @@
     "f:\\Jensen\\code\\agent-memory\\.experiments\\goal-independent\\cattrs-plan.json"
   ],
   "selection_discipline": "只用 case.query 与该 item 自己的历史正文；未使用 case.nodes、calibration 或任何修复后测试；未运行任何测试。",
-  "length_definition": "两组长度定义为所选证据的条数（oracle_ids 与 control_ids 的元素个数）；同时报告两组正文字符总数与差异比例。char_matched_alternatives 是对每个 item 历史做 2^n-1 全枚举后、字符数与 oracle 相差 ≤5% 的全部对照组合，用于证明字符口径下候选池是否真的做不到。",
+  "length_definition": "两组长度定义为所选证据的条数（oracle_ids 与 control_ids 的元素个数）；同时报告两组正文字符总数与差异比例。control_ids 优先取字符口径下与 oracle 相差 <=5% 的等长组合（第四臂要求等长，否则长度与内容混淆）；若该 item 候选池里不存在等长组合，则退回主题最相关的一条并在 char_length_within_5pct 里如实标 false。主题更相关但不等长的候选记在 control_semantic_alternative_* 里。char_matched_alternatives 是对每个 item 历史做 2^n-1 全枚举后、字符数与 oracle 相差 <=5% 的全部对照组合。",
   "n_items": 16,
   "n_items_with_oracle": 16,
   "n_labelled_with_both_groups": 13,
-  "n_count_length_within_5pct": 13,
-  "n_char_length_within_5pct": 2,
+  "n_count_length_within_5pct": 10,
+  "n_char_length_within_5pct": 5,
   "n_cases_with_char_matched_alternative": 5,
   "cases": [
     {
@@ -37,6 +37,8 @@
       "control_ids": [],
       "control_subjects": [],
       "control_reason": "该 item 的历史只有 1 条，没有可作为对照的同源候选。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 0,
@@ -75,17 +77,21 @@
       "oracle_reason": "历史里唯一触及剥离逻辑的提交：它改的正是 src/markupsafe/__init__.py 里的 _strip_tags_re / _strip_comments_re 两个模块级正则常量，与“剥离标签后折叠空白”是同一处代码。",
       "oracle_confidence": "high",
       "control_ids": [
-        "750e22b453480bced197396b03779d62e9ac209b"
+        "b7cd6523579ea5a08d89799f2a64ec2c2bc45eca",
+        "73e6a4886564a554c4a19983d29c97f9fc95457d"
       ],
       "control_subjects": [
-        "improve striptags performance"
+        "release version 2.1.4",
+        "start version 2.1.5"
       ],
-      "control_reason": "同文件、同样围绕 striptags，但改的是性能实现，不能区分“空白折叠”这一根因。",
-      "note": "字符口径下本 item 存在唯一满足 5% 的组合：b7cd6523(183) + 73e6a488(181) = 364 字符，与 oracle 的 368 差 1.09%。未采用，因为这两条是版本号提交，连“相关”都算不上；宁可用真正相关但不能区分的 750e22b4。",
+      "control_reason": "字符口径下唯一可行的等长组合（364 字符，对 oracle 的 368 差 1.09%）：两条都是 src/markupsafe/__init__.py 的版本号提交，同源等长、区分力为零。",
+      "control_relatedness": "weak",
+      "control_relatedness_reason": "同文件同源，但内容是版本号变更，与“剥离标签后折叠空白”没有主题关联；本 item 的候选池里不存在既等长又相关的组合。",
+      "note": "",
       "n_oracle": 1,
-      "n_control": 1,
+      "n_control": 2,
       "oracle_chars": 368,
-      "control_chars": 1691,
+      "control_chars": 364,
       "n_char_matched_alternatives": 1,
       "char_matched_alternatives": [
         {
@@ -101,9 +107,17 @@
           "char_length_diff_ratio": 0.010869565217391304
         }
       ],
-      "count_length_diff_ratio": 0.0,
-      "char_length_diff_ratio": 0.7823772915434654,
-      "char_length_within_5pct": false
+      "control_semantic_alternative_ids": [
+        "750e22b453480bced197396b03779d62e9ac209b"
+      ],
+      "control_semantic_alternative_subjects": [
+        "improve striptags performance"
+      ],
+      "control_semantic_alternative_chars": 1691,
+      "control_semantic_alternative_reason": "同文件、同样围绕 striptags，但改的是性能实现，主题相关且区分力为零；缺点是 1691 字符，是 oracle 的 4.6 倍，会把长度与内容混淆。",
+      "count_length_diff_ratio": 0.5,
+      "char_length_diff_ratio": 0.010869565217391304,
+      "char_length_within_5pct": true
     },
     {
       "source_plan": "f:\\Jensen\\code\\agent-memory\\.experiments\\goal-independent\\independent-plan.json",
@@ -130,6 +144,8 @@
       "control_ids": [],
       "control_subjects": [],
       "control_reason": "该 item 的历史只有 1 条，没有可作为对照的同源候选。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 0,
@@ -173,6 +189,8 @@
         "start version 2.1.2"
       ],
       "control_reason": "同文件同源的版本号提交，与 format_map 无关，区分力为零。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
@@ -209,6 +227,8 @@
       "control_ids": [],
       "control_subjects": [],
       "control_reason": "该 item 的历史只有 1 条，没有可作为对照的同源候选。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 0,
@@ -252,6 +272,8 @@
         "remove deprecated code"
       ],
       "control_reason": "同包同源的大范围清理性改动（__init__.py 与 _json.py），与“捕获 OSError”无关，不能区分根因。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
@@ -295,6 +317,8 @@
         "Added alg back to the header and added support for loads_unsafe"
       ],
       "control_reason": "同源、同样是签名/序列化相关改动，但改的是 header 与 loads_unsafe，不能区分“fallback signer”这一根因。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
@@ -342,6 +366,8 @@
         "Added alg back to the header and added support for loads_unsafe"
       ],
       "control_reason": "同源、同样是签名/序列化相关改动，但改的是 header 与 loads_unsafe，不能区分“fallback signer”这一根因。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
@@ -384,6 +410,8 @@
         "Converter parameter type hints (#594)"
       ],
       "control_reason": "同文件 converters.py、同样改 Converter，但改的是参数类型注解，不能区分“参数名用错”这一根因。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
@@ -430,6 +458,8 @@
         "Converter parameter type hints (#594)"
       ],
       "control_reason": "同文件 converters.py、同样改 Converter，但改的是参数类型注解，不能区分“参数名用错”这一根因。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
@@ -473,6 +503,8 @@
         "type aliases: support generics (#618)"
       ],
       "control_reason": "同样围绕泛型，但改的是 type aliases 支持，落在 typealiases.py 与 typeddicts.py，不能区分“嵌套泛型结构化”这一根因。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
@@ -514,17 +546,21 @@
       "oracle_reason": "标题与改动范围都直接落在嵌套泛型上（Better nested generics handling）。",
       "oracle_confidence": "high",
       "control_ids": [
-        "527291fc0c8885e4eac415223bab03e90c9f403e"
+        "75bfffac24957a7f034ab455513b37359e3e41c2",
+        "f0c0a5383e78a92dc858326dc0c298d1647356b7"
       ],
       "control_subjects": [
-        "type aliases: support generics (#618)"
+        "Improve Hypothesis test robustness (#684)",
+        "Structure abstract sets to frozensets (#686)"
       ],
-      "control_reason": "同样围绕泛型，但改的是 type aliases 支持，落在 typealiases.py 与 typeddicts.py，不能区分“嵌套泛型结构化”这一根因。",
+      "control_reason": "字符口径下最相关的等长组合（1756 字符，对 oracle 的 1681 差 4.27%）：前者改 converters.py 的测试稳健性，后者改 converters.py 与 cols.py 的抽象集合结构化。",
+      "control_relatedness": "weak",
+      "control_relatedness_reason": "都触及目标模块 converters.py，但都不涉及嵌套泛型，区分力为零。",
       "note": "",
       "n_oracle": 1,
-      "n_control": 1,
+      "n_control": 2,
       "oracle_chars": 1681,
-      "control_chars": 1817,
+      "control_chars": 1756,
       "n_char_matched_alternatives": 2,
       "char_matched_alternatives": [
         {
@@ -554,9 +590,17 @@
           "char_length_diff_ratio": 0.042710706150341685
         }
       ],
-      "count_length_diff_ratio": 0.0,
-      "char_length_diff_ratio": 0.0748486516235553,
-      "char_length_within_5pct": false
+      "control_semantic_alternative_ids": [
+        "527291fc0c8885e4eac415223bab03e90c9f403e"
+      ],
+      "control_semantic_alternative_subjects": [
+        "type aliases: support generics (#618)"
+      ],
+      "control_semantic_alternative_chars": 1817,
+      "control_semantic_alternative_reason": "同样围绕泛型，但改的是 type aliases 支持，主题更接近；缺点是 1817 字符，比 oracle 长 8.1%。",
+      "count_length_diff_ratio": 0.5,
+      "char_length_diff_ratio": 0.042710706150341685,
+      "char_length_within_5pct": true
     },
     {
       "source_plan": "f:\\Jensen\\code\\agent-memory\\.experiments\\goal-independent\\cattrs-plan.json",
@@ -590,6 +634,8 @@
         "configure_tagged_union: support type aliases (#649)"
       ],
       "control_reason": "同样是“support type aliases”主题，但落在 strategies/_unions.py 的 configure_tagged_union，不能区分“带注解属性的覆盖”这一根因。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
@@ -631,17 +677,21 @@
       "oracle_reason": "八条历史里唯一改 converters.py 且围绕 hook 注册的提交（register_un/structure_hook: support type aliases）。",
       "oracle_confidence": "medium",
       "control_ids": [
-        "c95a0a596fc2d81024e6551761ebbd79d4a4fa95"
+        "ea4c31139981e75aedcc7f041873acfce0132e2c",
+        "31c19cee405100b084e139e2d955c568dcd1010a"
       ],
       "control_subjects": [
-        "configure_tagged_union: support type aliases (#649)"
+        "Support generic parents in include_subclasses strategy (#650)",
+        "Fix `include_subclasses` + configure_tagged_union when diamond inheritance is used (#713)"
       ],
-      "control_reason": "同样是“support type aliases”主题，但落在 strategies/_unions.py 的 configure_tagged_union，不能区分“带注解属性的覆盖”这一根因。",
+      "control_reason": "字符口径下唯一可行的等长组合（1463 字符，对 oracle 的 1438 差 1.71%）：两条都在 strategies/_subclasses.py 里处理 include_subclasses 与 tagged_union。",
+      "control_relatedness": "weak",
+      "control_relatedness_reason": "同包策略模块，但都在处理子类策略，与“带注解属性的覆盖”机制不同，区分力为零。",
       "note": "",
       "n_oracle": 1,
-      "n_control": 1,
+      "n_control": 2,
       "oracle_chars": 1438,
-      "control_chars": 1220,
+      "control_chars": 1463,
       "n_char_matched_alternatives": 1,
       "char_matched_alternatives": [
         {
@@ -657,9 +707,17 @@
           "char_length_diff_ratio": 0.017088174982911826
         }
       ],
-      "count_length_diff_ratio": 0.0,
-      "char_length_diff_ratio": 0.15159944367176634,
-      "char_length_within_5pct": false
+      "control_semantic_alternative_ids": [
+        "c95a0a596fc2d81024e6551761ebbd79d4a4fa95"
+      ],
+      "control_semantic_alternative_subjects": [
+        "configure_tagged_union: support type aliases (#649)"
+      ],
+      "control_semantic_alternative_chars": 1220,
+      "control_semantic_alternative_reason": "同样是“support type aliases”主题，落在 strategies/_unions.py；缺点是 1220 字符，比 oracle 短 15.2%。",
+      "count_length_diff_ratio": 0.5,
+      "char_length_diff_ratio": 0.017088174982911826,
+      "char_length_within_5pct": true
     },
     {
       "source_plan": "f:\\Jensen\\code\\agent-memory\\.experiments\\goal-independent\\cattrs-plan.json",
@@ -693,6 +751,8 @@
         "Python 3.13 support (#543)"
       ],
       "control_reason": "同样改 dispatch.py 与 gen/__init__.py，但内容是 Python 3.13 版本支持，不能区分 typing.Self 这一根因。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
@@ -751,6 +811,8 @@
         "Python 3.13 support (#543)"
       ],
       "control_reason": "同样改 dispatch.py 与 gen/__init__.py，但内容是 Python 3.13 版本支持，不能区分 typing.Self 这一根因。",
+      "control_relatedness": "strong",
+      "control_relatedness_reason": "",
       "note": "",
       "n_oracle": 1,
       "n_control": 1,

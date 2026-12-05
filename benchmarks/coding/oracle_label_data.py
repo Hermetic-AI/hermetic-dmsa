@@ -24,14 +24,20 @@ LABELS: dict[tuple[str, str, str], dict[str, Any]] = {
             "是同一处代码。"
         ),
         "oracle_confidence": "high",
-        "control_ids": ["750e22b4"],
+        "control_ids": ["b7cd6523", "73e6a488"],
         "control_reason": (
-            "同文件、同样围绕 striptags，但改的是性能实现，不能区分“空白折叠”这一根因。"
+            "字符口径下唯一可行的等长组合（364 字符，对 oracle 的 368 差 1.09%）："
+            "两条都是 src/markupsafe/__init__.py 的版本号提交，同源等长、区分力为零。"
         ),
-        "note": (
-            "字符口径下本 item 存在唯一满足 5% 的组合：b7cd6523(183) + 73e6a488(181) = 364 "
-            "字符，与 oracle 的 368 差 1.09%。未采用，因为这两条是版本号提交，"
-            "连“相关”都算不上；宁可用真正相关但不能区分的 750e22b4。"
+        "control_relatedness": "weak",
+        "control_relatedness_reason": (
+            "同文件同源，但内容是版本号变更，与“剥离标签后折叠空白”没有主题关联；"
+            "本 item 的候选池里不存在既等长又相关的组合。"
+        ),
+        "control_semantic_alternative_ids": ["750e22b4"],
+        "control_semantic_alternative_reason": (
+            "同文件、同样围绕 striptags，但改的是性能实现，主题相关且区分力为零；"
+            "缺点是 1691 字符，是 oracle 的 4.6 倍，会把长度与内容混淆。"
         ),
     },
     ("markupsafe", "391aa07", "noisy"): {
@@ -153,10 +159,19 @@ LABELS: dict[tuple[str, str, str], dict[str, Any]] = {
         "oracle_ids": ["9e162683"],
         "oracle_reason": "标题与改动范围都直接落在嵌套泛型上（Better nested generics handling）。",
         "oracle_confidence": "high",
-        "control_ids": ["527291fc"],
+        "control_ids": ["75bfffac", "f0c0a538"],
         "control_reason": (
-            "同样围绕泛型，但改的是 type aliases 支持，落在 typealiases.py 与 typeddicts.py，"
-            "不能区分“嵌套泛型结构化”这一根因。"
+            "字符口径下最相关的等长组合（1756 字符，对 oracle 的 1681 差 4.27%）："
+            "前者改 converters.py 的测试稳健性，后者改 converters.py 与 cols.py 的抽象集合结构化。"
+        ),
+        "control_relatedness": "weak",
+        "control_relatedness_reason": (
+            "都触及目标模块 converters.py，但都不涉及嵌套泛型，区分力为零。"
+        ),
+        "control_semantic_alternative_ids": ["527291fc"],
+        "control_semantic_alternative_reason": (
+            "同样围绕泛型，但改的是 type aliases 支持，主题更接近；"
+            "缺点是 1817 字符，比 oracle 长 8.1%。"
         ),
     },
     ("cattrs", "6bc4708", "relevant"): {
@@ -180,10 +195,19 @@ LABELS: dict[tuple[str, str, str], dict[str, Any]] = {
             "（register_un/structure_hook: support type aliases）。"
         ),
         "oracle_confidence": "medium",
-        "control_ids": ["c95a0a59"],
+        "control_ids": ["ea4c3113", "31c19cee"],
         "control_reason": (
-            "同样是“support type aliases”主题，但落在 strategies/_unions.py 的 "
-            "configure_tagged_union，不能区分“带注解属性的覆盖”这一根因。"
+            "字符口径下唯一可行的等长组合（1463 字符，对 oracle 的 1438 差 1.71%）："
+            "两条都在 strategies/_subclasses.py 里处理 include_subclasses 与 tagged_union。"
+        ),
+        "control_relatedness": "weak",
+        "control_relatedness_reason": (
+            "同包策略模块，但都在处理子类策略，与“带注解属性的覆盖”机制不同，区分力为零。"
+        ),
+        "control_semantic_alternative_ids": ["c95a0a59"],
+        "control_semantic_alternative_reason": (
+            "同样是“support type aliases”主题，落在 strategies/_unions.py；"
+            "缺点是 1220 字符，比 oracle 短 15.2%。"
         ),
     },
     ("cattrs", "e9069a9", "relevant"): {
