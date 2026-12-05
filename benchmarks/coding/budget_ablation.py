@@ -60,6 +60,13 @@ ARMS: dict[str, tuple[int, int, str]] = {
     # （见 benchmarks/results/ollama-schema-predict-1206.json），因此补窗与保持的配对
     # 对照固定在 256 首轮预算上做。
     "ev512_window": (512, 256, "augment"),
+    # 剔除对照专用：与 ev512_window 同预算，只把装包换成剔除不可执行证据，用来确认
+    # 「证据变长导致 humanize 通过行丢失」是否由不可执行证据引起。
+    "ev512_prune": (512, 256, "prune"),
+    # 原预算装包对照：证据预算保持 256，只改装包。用来确认装包改动能否在不增加预算、
+    # 不丢通过的前提下提高 hunk 可执行率。
+    "base_window": (BUDGET, 256, "augment"),
+    "base_prune": (BUDGET, 256, "prune"),
 }
 
 

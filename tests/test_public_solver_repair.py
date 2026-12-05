@@ -113,6 +113,21 @@ def test_prune_evidence_without_diff_blocks_is_unchanged():
     assert prune_evidence(evidence, {}) == evidence
 
 
+def test_prune_evidence_keeps_the_trailing_newline_when_nothing_is_dropped():
+    """回归：没有可剔的块时必须逐字返回，末尾换行不能被吃掉。"""
+    evidence = "[episode] \n"
+    assert prune_evidence(evidence, {"src/a.py": "1|x\n"}) == evidence
+
+
+def test_prune_evidence_keeps_the_trailing_newline_when_a_block_is_dropped():
+    """回归：真的剔掉块时也要保留原证据的末尾换行。"""
+    sources = {"src/a.py": "5|line5\n"}
+    evidence = "症状: x\n```diff path=src/b.py\n@@ -9,1 +9,1 @@\n-line9\n+new9\n```\n"
+    out = prune_evidence(evidence, sources)
+    assert "path=src/b.py" not in out
+    assert out == "症状: x\n"
+
+
 def test_unknown_evidence_mode_is_rejected(tmp_path):
     """异常路径：未知的证据装包方式必须报错。"""
     with pytest.raises(CodingMemoryValidationError):

@@ -39,21 +39,32 @@ def augment_sources(
 
 
 def prune_evidence(evidence: str, sources: dict[str, str]) -> str:
-    """剔除：整块丢掉没有任何 hunk 落在展示窗口内的 diff 块，其余文本原样保留。"""
+    r"""剔除：整块丢掉没有任何 hunk 落在展示窗口内的 diff 块，其余文本原样保留。
+
+    没有丢弃任何块时必须逐字返回原证据：早期实现无条件走 ``"\n".join(splitlines())``，会把末尾
+    换行吃掉，导致「什么都没剔」的臂与基线只差一个字符，却足以改变模型回答（见
+    ``benchmarks/results/prompt-perturbation-1206.json``）。
+    """
     shown = {
         path: {int(n) for n in re.findall(r"^(\d+)\|", text, re.M)}
         for path, text in sources.items()
     }
     out: list[str] = []
     block: list[str] = []
+    dropped = False
 
     def flush() -> None:
+        nonlocal dropped
+        if not block:
+            return
         text = "\n".join(block)
         if any(
             hunk["path"] in shown and hunk_span(hunk) & shown[hunk["path"]]
             for hunk in parse_hunks(text)
         ):
             out.extend(block)
+        else:
+            dropped = True
 
     for line in evidence.splitlines():
         if line.strip().startswith("```diff"):
@@ -67,7 +78,12 @@ def prune_evidence(evidence: str, sources: dict[str, str]) -> str:
         else:
             out.append(line)
     flush()
-    return "\n".join(out)
+    if not dropped:
+        return evidence
+    text = "\n".join(out)
+    if evidence.endswith("\n") and not text.endswith("\n"):
+        text += "\n"
+    return text
 
 
 def apply_mode(

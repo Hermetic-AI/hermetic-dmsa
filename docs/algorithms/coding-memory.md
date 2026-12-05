@@ -270,6 +270,18 @@ budget-ablation-1206-packaging.json` 与 `budget-ablation-1206-packaging-paired.
 `src/marshmallow/schema.py:655` 语法错误加 6 行 JSON 残缺。**结论仍是默认 `keep`**：补窗买得到
 hunk 可执行率，买不到 passed，还多付 4.3% 的输入 token。
 
+**passed 这个指标对提示微扰极度敏感。** 原预算（证据 256 / 首轮 256）下的 `base_prune` 臂把 4 条
+humanize 通过行全部打成失败，而它的证据窗口里根本没有 `diff` 块，剔除逻辑本应什么都不删；实际
+差异只有证据末尾的一个换行符（449 → 448 字符，`rstrip` 后逐字相同）。逐题核对
+（`benchmarks/coding/prompt_perturbation.py`，`benchmarks/results/prompt-perturbation-1206.json`）：
+16 行里 12 行的回答变了，4 行的 `pass` 翻转，失败原因是
+`assert '1000.0 sextillion' == '1.0 septillion'`。同题同提示的 `base_window` 臂则 16/16 证据、
+提示指纹、回答全部一致，`pass` 零变化，说明跨会话生成是确定的，翻转来自那一个字符。因此**任何
+改动提示的臂（预算、装包、检索）都不能把 `pass` 的变化归因于改动本身的语义**，`pass` 的噪声底
+至少是一行四分之一的翻转率。`prune_evidence` 早期实现无条件走 `"\n".join(splitlines())`，会在
+什么都没剔时吃掉末尾换行；现已改为没有丢弃任何块时逐字返回原证据，并在真的丢弃时保留末尾换行
+（`tests/test_public_solver_repair.py` 三项回归测试）。
+
 环境缺陷（`benchmarks/results/ollama-schema-predict-1206.json`）：同一个 9307 字符的补窗 prompt
 在 `format=schema` 且 `num_predict ≥ 384` 时，Ollama 返回只有 `model/created_at/response/done` 的
 残缺载荷（回答停在 758 字符、`done=false`、无 usage 统计）；`num_predict=256` 或去掉 `format`
