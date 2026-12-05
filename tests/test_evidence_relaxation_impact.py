@@ -142,6 +142,38 @@ def test_run_writes_new_result_file(monkeypatch: pytest.MonkeyPatch, tmp_path: P
     assert payload["rows"][0]["project"] == "pkg"
 
 
+def test_reference_check_compares_only_cached_items(tmp_path: Path) -> None:
+    """正常路径 + 边界：只比对缓存里存在的题，缓存缺失时 compared 为 0。"""
+    cache = tmp_path / "evidence"
+    cache.mkdir()
+    raw = "head\nbody"
+    (cache / "pkg-ca892b3-noisy.json").write_text(
+        json.dumps({"raw": raw, "raw_tokens": 2}, ensure_ascii=False), encoding="utf8"
+    )
+    row = {
+        "project": "pkg",
+        "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+        "noise": "noisy",
+        "sides": {"strict": {"raw_digest": impact.digest(raw), "raw_tokens": 2}},
+    }
+    other = {
+        "project": "pkg",
+        "task": "1111111111111111111111111111111111111111",
+        "noise": "relevant",
+        "sides": {"strict": {"raw_digest": "x", "raw_tokens": 1}},
+    }
+
+    result = impact.reference_check([row, other], tmp_path)
+
+    assert result["compared"] == 1
+    assert result["identical"] == 1
+    assert result["rows"][0]["cached_raw_tokens"] == 2
+
+    missing = impact.reference_check([row], tmp_path / "nothing")
+    assert missing["compared"] == 0
+    assert missing["identical"] == 0
+
+
 def test_missing_history_file_raises(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """异常路径：历史结果文件缺失时必须抛出 DMSAError，而不是给出空对照。"""
 

@@ -1098,5 +1098,76 @@
         }
       }
     }
-  ]
+  ],
+  "reference_check": {
+    "reference": "F:\\Jensen\\code\\agent-memory\\.experiments\\budget-ablation-1206",
+    "compared": 8,
+    "identical": 8,
+    "rows": [
+      {
+        "project": "boltons",
+        "task": "673e010",
+        "noise": "relevant",
+        "identical": true,
+        "strict_raw_tokens": 1583,
+        "cached_raw_tokens": 1583
+      },
+      {
+        "project": "boltons",
+        "task": "673e010",
+        "noise": "noisy",
+        "identical": true,
+        "strict_raw_tokens": 2003,
+        "cached_raw_tokens": 2003
+      },
+      {
+        "project": "humanize",
+        "task": "ca892b3",
+        "noise": "relevant",
+        "identical": true,
+        "strict_raw_tokens": 2036,
+        "cached_raw_tokens": 2036
+      },
+      {
+        "project": "humanize",
+        "task": "ca892b3",
+        "noise": "noisy",
+        "identical": true,
+        "strict_raw_tokens": 2036,
+        "cached_raw_tokens": 2036
+      },
+      {
+        "project": "marshmallow",
+        "task": "5761bea",
+        "noise": "relevant",
+        "identical": true,
+        "strict_raw_tokens": 1393,
+        "cached_raw_tokens": 1393
+      },
+      {
+        "project": "marshmallow",
+        "task": "5761bea",
+        "noise": "noisy",
+        "identical": true,
+        "strict_raw_tokens": 1393,
+        "cached_raw_tokens": 1393
+      },
+      {
+        "project": "tenacity",
+        "task": "815c34f",
+        "noise": "relevant",
+        "identical": true,
+        "strict_raw_tokens": 1853,
+        "cached_raw_tokens": 1853
+      },
+      {
+        "project": "tenacity",
+        "task": "815c34f",
+        "noise": "noisy",
+        "identical": true,
+        "strict_raw_tokens": 1121,
+        "cached_raw_tokens": 1121
+      }
+    ]
+  }
 }

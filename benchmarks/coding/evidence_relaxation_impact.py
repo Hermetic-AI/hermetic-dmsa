@@ -131,7 +131,45 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def run(output: Path, pilot: Path, confirmation: Path) -> dict[str, Any]:
+def reference_check(rows: list[dict[str, Any]], reference: Path) -> dict[str, Any]:
+    """把严格档原始证据与某个实验目录缓存的原始证据逐题比对。
+
+    用来确认两件事：检索本身是确定的（同一代码重复重放逐字一致），以及严格档补丁确实等价于
+    放宽档落地之前的写入路径。缓存里没有的题不参与比对，如实记为未比对。
+    """
+    cache = reference / "evidence"
+    details = []
+    for row in rows:
+        path = cache / f"{row['project']}-{row['task'][:7]}-{row['noise']}.json"
+        if not path.exists():
+            continue
+        cached = json.loads(path.read_text("utf8"))
+        strict = row["sides"]["strict"]
+        identical = strict["raw_digest"] == digest(cached["raw"])
+        details.append(
+            {
+                "project": row["project"],
+                "task": row["task"][:7],
+                "noise": row["noise"],
+                "identical": identical,
+                "strict_raw_tokens": strict["raw_tokens"],
+                "cached_raw_tokens": cached["raw_tokens"],
+            }
+        )
+    return {
+        "reference": str(reference),
+        "compared": len(details),
+        "identical": sum(int(detail["identical"]) for detail in details),
+        "rows": details,
+    }
+
+
+def run(
+    output: Path,
+    pilot: Path,
+    confirmation: Path,
+    reference: Path | None = None,
+) -> dict[str, Any]:
     """跑完整计划的两档对照并写入新的结果文件。"""
     labs = [pilot.resolve(), confirmation.resolve()]
     history = load(HISTORY)
@@ -148,6 +186,8 @@ def run(output: Path, pilot: Path, confirmation: Path) -> dict[str, Any]:
         "summary": summarize(rows),
         "rows": rows,
     }
+    if reference is not None:
+        payload["reference_check"] = reference_check(rows, reference.resolve())
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     LOG.info("evidence relaxation impact written", output=str(output), items=len(rows))
@@ -159,5 +199,11 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--pilot", type=Path, required=True)
     parser.add_argument("--confirmation", type=Path, required=True)
+    parser.add_argument(
+        "--reference-evidence",
+        type=Path,
+        default=None,
+        help="某个实验目录；用它缓存的原始证据核对严格档是否逐字一致",
+    )
     args = parser.parse_args()
-    run(args.output.resolve(), args.pilot, args.confirmation)
+    run(args.output.resolve(), args.pilot, args.confirmation, args.reference_evidence)

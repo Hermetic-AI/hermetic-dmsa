@@ -1,0 +1,4667 @@
+{
+  "source_results": "benchmarks\\results\\public-code-cycle2.json",
+  "lab": "F:\\Jensen\\code\\agent-memory\\.experiments\\code-cycle2",
+  "reader_snapshot": "272be11e2099c01e15a6f0b34ff3cbd1b9f23cec4baadd95fc10d3582d6a4cf5",
+  "reader_root": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa",
+  "writer_root": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa",
+  "n_triggered_cases": 24,
+  "n_distinct_configurations": 8,
+  "fidelity_note": "history_hash 逐字节一致只可能发生在重建代码与当时运行代码相同的情况下;本次 5/8 配置不一致, 因此额外用 recorded_returned_ids 与重建命中做块级比对。",
+  "history_fidelity": [
+    {
+      "repo": "click",
+      "task": "c53d373",
+      "noise": "noisy",
+      "arm": "exact",
+      "rebuilt_history_hash": "684dbfd66ec9b6a6f1f7c649ce0d72a97ae17adb31b2e2acd9d1051c3286f65e",
+      "recorded_history_hash": "311187e0ee32a5e9b4aaedd4371c2b9ef6909b906faccb54e34feb56cb7f278d",
+      "match": false
+    },
+    {
+      "repo": "click",
+      "task": "c53d373",
+      "noise": "noisy",
+      "arm": "observed",
+      "rebuilt_history_hash": "684dbfd66ec9b6a6f1f7c649ce0d72a97ae17adb31b2e2acd9d1051c3286f65e",
+      "recorded_history_hash": "311187e0ee32a5e9b4aaedd4371c2b9ef6909b906faccb54e34feb56cb7f278d",
+      "match": false
+    },
+    {
+      "repo": "click",
+      "task": "c53d373",
+      "noise": "noisy",
+      "arm": "slots",
+      "rebuilt_history_hash": "684dbfd66ec9b6a6f1f7c649ce0d72a97ae17adb31b2e2acd9d1051c3286f65e",
+      "recorded_history_hash": "311187e0ee32a5e9b4aaedd4371c2b9ef6909b906faccb54e34feb56cb7f278d",
+      "match": false
+    },
+    {
+      "repo": "click",
+      "task": "c53d373",
+      "noise": "relevant",
+      "arm": "exact",
+      "rebuilt_history_hash": "1a5c17ae65de97bb7bf5b0a90835cce56b81626f567d39860297670c02dab5a2",
+      "recorded_history_hash": "1a5c17ae65de97bb7bf5b0a90835cce56b81626f567d39860297670c02dab5a2",
+      "match": true
+    },
+    {
+      "repo": "click",
+      "task": "c53d373",
+      "noise": "relevant",
+      "arm": "observed",
+      "rebuilt_history_hash": "1a5c17ae65de97bb7bf5b0a90835cce56b81626f567d39860297670c02dab5a2",
+      "recorded_history_hash": "1a5c17ae65de97bb7bf5b0a90835cce56b81626f567d39860297670c02dab5a2",
+      "match": true
+    },
+    {
+      "repo": "click",
+      "task": "c53d373",
+      "noise": "relevant",
+      "arm": "slots",
+      "rebuilt_history_hash": "1a5c17ae65de97bb7bf5b0a90835cce56b81626f567d39860297670c02dab5a2",
+      "recorded_history_hash": "1a5c17ae65de97bb7bf5b0a90835cce56b81626f567d39860297670c02dab5a2",
+      "match": true
+    },
+    {
+      "repo": "click",
+      "task": "f67c2bb",
+      "noise": "noisy",
+      "arm": "exact",
+      "rebuilt_history_hash": "a13822ec1baabd51ab3846ac650151e6da6b3b4c2e618dd3f4e1052433e5b585",
+      "recorded_history_hash": "814d2df490883e7a6f00500ad2dccc4d301e5f980a0ec5aa09938d889c4dddee",
+      "match": false
+    },
+    {
+      "repo": "click",
+      "task": "f67c2bb",
+      "noise": "noisy",
+      "arm": "observed",
+      "rebuilt_history_hash": "a13822ec1baabd51ab3846ac650151e6da6b3b4c2e618dd3f4e1052433e5b585",
+      "recorded_history_hash": "814d2df490883e7a6f00500ad2dccc4d301e5f980a0ec5aa09938d889c4dddee",
+      "match": false
+    },
+    {
+      "repo": "click",
+      "task": "f67c2bb",
+      "noise": "noisy",
+      "arm": "slots",
+      "rebuilt_history_hash": "a13822ec1baabd51ab3846ac650151e6da6b3b4c2e618dd3f4e1052433e5b585",
+      "recorded_history_hash": "814d2df490883e7a6f00500ad2dccc4d301e5f980a0ec5aa09938d889c4dddee",
+      "match": false
+    },
+    {
+      "repo": "click",
+      "task": "f67c2bb",
+      "noise": "relevant",
+      "arm": "exact",
+      "rebuilt_history_hash": "0e198515fff743d1bcb5a50d6a8e88aa07588374f78787217d690d98acdb2385",
+      "recorded_history_hash": "3190475f3aa14bdd27021bac75dc9f4d041040ea71c37beb81f81880877c39c0",
+      "match": false
+    },
+    {
+      "repo": "click",
+      "task": "f67c2bb",
+      "noise": "relevant",
+      "arm": "observed",
+      "rebuilt_history_hash": "0e198515fff743d1bcb5a50d6a8e88aa07588374f78787217d690d98acdb2385",
+      "recorded_history_hash": "3190475f3aa14bdd27021bac75dc9f4d041040ea71c37beb81f81880877c39c0",
+      "match": false
+    },
+    {
+      "repo": "click",
+      "task": "f67c2bb",
+      "noise": "relevant",
+      "arm": "slots",
+      "rebuilt_history_hash": "0e198515fff743d1bcb5a50d6a8e88aa07588374f78787217d690d98acdb2385",
+      "recorded_history_hash": "3190475f3aa14bdd27021bac75dc9f4d041040ea71c37beb81f81880877c39c0",
+      "match": false
+    },
+    {
+      "repo": "more-itertools",
+      "task": "c629214",
+      "noise": "noisy",
+      "arm": "exact",
+      "rebuilt_history_hash": "b26be792d7579296537517effa6bae43e5dd29cbf518f6b193f262a785158eb2",
+      "recorded_history_hash": "855ac8c1f8d9d184916fd65ee250c596586227a649b1c0cc8a46b4d30f405117",
+      "match": false
+    },
+    {
+      "repo": "more-itertools",
+      "task": "c629214",
+      "noise": "noisy",
+      "arm": "observed",
+      "rebuilt_history_hash": "b26be792d7579296537517effa6bae43e5dd29cbf518f6b193f262a785158eb2",
+      "recorded_history_hash": "855ac8c1f8d9d184916fd65ee250c596586227a649b1c0cc8a46b4d30f405117",
+      "match": false
+    },
+    {
+      "repo": "more-itertools",
+      "task": "c629214",
+      "noise": "noisy",
+      "arm": "slots",
+      "rebuilt_history_hash": "b26be792d7579296537517effa6bae43e5dd29cbf518f6b193f262a785158eb2",
+      "recorded_history_hash": "855ac8c1f8d9d184916fd65ee250c596586227a649b1c0cc8a46b4d30f405117",
+      "match": false
+    },
+    {
+      "repo": "more-itertools",
+      "task": "c629214",
+      "noise": "relevant",
+      "arm": "exact",
+      "rebuilt_history_hash": "1274180fa7dd3616e57c07a24c3cdfcacbb8649d07b4c0faf8a1fbf4bd8c0c49",
+      "recorded_history_hash": "74919973d61ad1391462fdd30d8b1c5b7e2bb7ee7333f35a224e9f1842232ab2",
+      "match": false
+    },
+    {
+      "repo": "more-itertools",
+      "task": "c629214",
+      "noise": "relevant",
+      "arm": "observed",
+      "rebuilt_history_hash": "1274180fa7dd3616e57c07a24c3cdfcacbb8649d07b4c0faf8a1fbf4bd8c0c49",
+      "recorded_history_hash": "74919973d61ad1391462fdd30d8b1c5b7e2bb7ee7333f35a224e9f1842232ab2",
+      "match": false
+    },
+    {
+      "repo": "more-itertools",
+      "task": "c629214",
+      "noise": "relevant",
+      "arm": "slots",
+      "rebuilt_history_hash": "1274180fa7dd3616e57c07a24c3cdfcacbb8649d07b4c0faf8a1fbf4bd8c0c49",
+      "recorded_history_hash": "74919973d61ad1391462fdd30d8b1c5b7e2bb7ee7333f35a224e9f1842232ab2",
+      "match": false
+    },
+    {
+      "repo": "more-itertools",
+      "task": "fbd5513",
+      "noise": "noisy",
+      "arm": "exact",
+      "rebuilt_history_hash": "bcf99c4964b0ccb17abe2c30948bed1b3680c5833e5edae23e597c438239c03a",
+      "recorded_history_hash": "bcf99c4964b0ccb17abe2c30948bed1b3680c5833e5edae23e597c438239c03a",
+      "match": true
+    },
+    {
+      "repo": "more-itertools",
+      "task": "fbd5513",
+      "noise": "noisy",
+      "arm": "observed",
+      "rebuilt_history_hash": "bcf99c4964b0ccb17abe2c30948bed1b3680c5833e5edae23e597c438239c03a",
+      "recorded_history_hash": "bcf99c4964b0ccb17abe2c30948bed1b3680c5833e5edae23e597c438239c03a",
+      "match": true
+    },
+    {
+      "repo": "more-itertools",
+      "task": "fbd5513",
+      "noise": "noisy",
+      "arm": "slots",
+      "rebuilt_history_hash": "bcf99c4964b0ccb17abe2c30948bed1b3680c5833e5edae23e597c438239c03a",
+      "recorded_history_hash": "bcf99c4964b0ccb17abe2c30948bed1b3680c5833e5edae23e597c438239c03a",
+      "match": true
+    },
+    {
+      "repo": "more-itertools",
+      "task": "fbd5513",
+      "noise": "relevant",
+      "arm": "exact",
+      "rebuilt_history_hash": "ab682a03dac9f21f799a8b1ba542d1b6efa77f5de5f76633a1b05a982bf5b9ec",
+      "recorded_history_hash": "ab682a03dac9f21f799a8b1ba542d1b6efa77f5de5f76633a1b05a982bf5b9ec",
+      "match": true
+    },
+    {
+      "repo": "more-itertools",
+      "task": "fbd5513",
+      "noise": "relevant",
+      "arm": "observed",
+      "rebuilt_history_hash": "ab682a03dac9f21f799a8b1ba542d1b6efa77f5de5f76633a1b05a982bf5b9ec",
+      "recorded_history_hash": "ab682a03dac9f21f799a8b1ba542d1b6efa77f5de5f76633a1b05a982bf5b9ec",
+      "match": true
+    },
+    {
+      "repo": "more-itertools",
+      "task": "fbd5513",
+      "noise": "relevant",
+      "arm": "slots",
+      "rebuilt_history_hash": "ab682a03dac9f21f799a8b1ba542d1b6efa77f5de5f76633a1b05a982bf5b9ec",
+      "recorded_history_hash": "ab682a03dac9f21f799a8b1ba542d1b6efa77f5de5f76633a1b05a982bf5b9ec",
+      "match": true
+    }
+  ],
+  "n_history_hash_match": 9,
+  "n_returned_ids_identical": 6,
+  "selector_gate_distribution": {
+    "no_accepted_pair": 24
+  },
+  "conditions_gate_distribution": {
+    "not_called": 8,
+    "not_replicated": 16
+  },
+  "cases": [
+    {
+      "repo": "click",
+      "task": "c53d373",
+      "split": "dev",
+      "noise": "noisy",
+      "kind": "bug",
+      "arm": "exact",
+      "policy": {
+        "diagnostic_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "a09cc3d83e042e2660b632bdc6139b4e38b62012bc069535e1862d2817a542e8"
+      ],
+      "rebuilt_returned_ids": [
+        "347e08522c51f167d7b58eb1edaff21e847605400fe052877b844287803db485"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 7,
+        "scope_evidence_rows": 39,
+        "scope_distinct_cards": 7,
+        "seed_roles": {
+          "assistant": 2,
+          "episode": 7,
+          "tool": 3
+        },
+        "n_card_rows": 7,
+        "card_outcomes": {
+          "reported_success": 7
+        },
+        "n_visible": 7,
+        "n_entries": 17,
+        "entry_fields": {
+          "patch": 7,
+          "validation": 7,
+          "before_test": 3
+        },
+        "n_source_chunks": 17,
+        "n_source_rows": 17,
+        "n_evicted": 0,
+        "n_lines_scanned": 10,
+        "n_lines_matched": 10,
+        "line_shape": {
+          "checks=1,states=1": 10
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 7,
+        "cards_without_patch": [],
+        "n_distinct_patches": 7,
+        "n_observation_keys": 10,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 10,
+        "n_groups_single_card": 10,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_options.py::test_show_default_with_empty_string",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "347e08522c51",
+                "state": "PASSED",
+                "patch_chunk": "c6001dbb852c"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_info_dict.py::test_param_to_info_dict_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3b4a33d9c344",
+                "state": "PASSED",
+                "patch_chunk": "ee68862c20e2"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_termui.py::test_echo_via_pager_streams_each_write",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "634357ddcf24",
+                "state": "FAILED",
+                "patch_chunk": "6338fc3299b5"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_termui.py::test_echo_via_pager_streams_each_write",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "634357ddcf24",
+                "state": "PASSED",
+                "patch_chunk": "6338fc3299b5"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "63cf98eac684",
+                "state": "PASSED",
+                "patch_chunk": "26c9dcb4026b"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "a09cc3d83e04",
+                "state": "FAILED",
+                "patch_chunk": "d09e81b6df37"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "a09cc3d83e04",
+                "state": "PASSED",
+                "patch_chunk": "d09e81b6df37"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_utils.py::test_echo_custom_file",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "c0a99f87095d",
+                "state": "FAILED",
+                "patch_chunk": "94967cc76bb8"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_utils.py::test_echo_custom_file",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "c0a99f87095d",
+                "state": "PASSED",
+                "patch_chunk": "94967cc76bb8"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_arguments.py::test_argument_get_help_record_never_none",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "eba70edd5a49",
+                "state": "PASSED",
+                "patch_chunk": "0e53d7743122"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": null,
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_called"
+    },
+    {
+      "repo": "click",
+      "task": "c53d373",
+      "split": "dev",
+      "noise": "noisy",
+      "kind": "bug",
+      "arm": "observed",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "a09cc3d83e042e2660b632bdc6139b4e38b62012bc069535e1862d2817a542e8"
+      ],
+      "rebuilt_returned_ids": [
+        "347e08522c51f167d7b58eb1edaff21e847605400fe052877b844287803db485"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 7,
+        "scope_evidence_rows": 39,
+        "scope_distinct_cards": 7,
+        "seed_roles": {
+          "assistant": 2,
+          "episode": 7,
+          "tool": 3
+        },
+        "n_card_rows": 7,
+        "card_outcomes": {
+          "reported_success": 7
+        },
+        "n_visible": 7,
+        "n_entries": 17,
+        "entry_fields": {
+          "patch": 7,
+          "validation": 7,
+          "before_test": 3
+        },
+        "n_source_chunks": 17,
+        "n_source_rows": 17,
+        "n_evicted": 0,
+        "n_lines_scanned": 10,
+        "n_lines_matched": 10,
+        "line_shape": {
+          "checks=1,states=1": 10
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 7,
+        "cards_without_patch": [],
+        "n_distinct_patches": 7,
+        "n_observation_keys": 10,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 10,
+        "n_groups_single_card": 10,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_options.py::test_show_default_with_empty_string",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "347e08522c51",
+                "state": "PASSED",
+                "patch_chunk": "c6001dbb852c"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_info_dict.py::test_param_to_info_dict_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3b4a33d9c344",
+                "state": "PASSED",
+                "patch_chunk": "ee68862c20e2"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_termui.py::test_echo_via_pager_streams_each_write",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "634357ddcf24",
+                "state": "FAILED",
+                "patch_chunk": "6338fc3299b5"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_termui.py::test_echo_via_pager_streams_each_write",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "634357ddcf24",
+                "state": "PASSED",
+                "patch_chunk": "6338fc3299b5"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "63cf98eac684",
+                "state": "PASSED",
+                "patch_chunk": "26c9dcb4026b"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "a09cc3d83e04",
+                "state": "FAILED",
+                "patch_chunk": "d09e81b6df37"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "a09cc3d83e04",
+                "state": "PASSED",
+                "patch_chunk": "d09e81b6df37"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_utils.py::test_echo_custom_file",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "c0a99f87095d",
+                "state": "FAILED",
+                "patch_chunk": "94967cc76bb8"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_utils.py::test_echo_custom_file",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "c0a99f87095d",
+                "state": "PASSED",
+                "patch_chunk": "94967cc76bb8"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_arguments.py::test_argument_get_help_record_never_none",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "eba70edd5a49",
+                "state": "PASSED",
+                "patch_chunk": "0e53d7743122"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "click",
+      "task": "c53d373",
+      "split": "dev",
+      "noise": "noisy",
+      "kind": "bug",
+      "arm": "slots",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0,
+        "slot_packing": 1
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "a09cc3d83e042e2660b632bdc6139b4e38b62012bc069535e1862d2817a542e8"
+      ],
+      "rebuilt_returned_ids": [
+        "347e08522c51f167d7b58eb1edaff21e847605400fe052877b844287803db485"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 7,
+        "scope_evidence_rows": 39,
+        "scope_distinct_cards": 7,
+        "seed_roles": {
+          "assistant": 2,
+          "episode": 7,
+          "tool": 3
+        },
+        "n_card_rows": 7,
+        "card_outcomes": {
+          "reported_success": 7
+        },
+        "n_visible": 7,
+        "n_entries": 17,
+        "entry_fields": {
+          "patch": 7,
+          "validation": 7,
+          "before_test": 3
+        },
+        "n_source_chunks": 17,
+        "n_source_rows": 17,
+        "n_evicted": 0,
+        "n_lines_scanned": 10,
+        "n_lines_matched": 10,
+        "line_shape": {
+          "checks=1,states=1": 10
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 7,
+        "cards_without_patch": [],
+        "n_distinct_patches": 7,
+        "n_observation_keys": 10,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 10,
+        "n_groups_single_card": 10,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_options.py::test_show_default_with_empty_string",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "347e08522c51",
+                "state": "PASSED",
+                "patch_chunk": "c6001dbb852c"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_info_dict.py::test_param_to_info_dict_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3b4a33d9c344",
+                "state": "PASSED",
+                "patch_chunk": "ee68862c20e2"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_termui.py::test_echo_via_pager_streams_each_write",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "634357ddcf24",
+                "state": "FAILED",
+                "patch_chunk": "6338fc3299b5"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_termui.py::test_echo_via_pager_streams_each_write",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "634357ddcf24",
+                "state": "PASSED",
+                "patch_chunk": "6338fc3299b5"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "63cf98eac684",
+                "state": "PASSED",
+                "patch_chunk": "26c9dcb4026b"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "a09cc3d83e04",
+                "state": "FAILED",
+                "patch_chunk": "d09e81b6df37"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "a09cc3d83e04",
+                "state": "PASSED",
+                "patch_chunk": "d09e81b6df37"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_utils.py::test_echo_custom_file",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "c0a99f87095d",
+                "state": "FAILED",
+                "patch_chunk": "94967cc76bb8"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_utils.py::test_echo_custom_file",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "c0a99f87095d",
+                "state": "PASSED",
+                "patch_chunk": "94967cc76bb8"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_arguments.py::test_argument_get_help_record_never_none",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "eba70edd5a49",
+                "state": "PASSED",
+                "patch_chunk": "0e53d7743122"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "click",
+      "task": "c53d373",
+      "split": "dev",
+      "noise": "relevant",
+      "kind": "bug",
+      "arm": "exact",
+      "policy": {
+        "diagnostic_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "a09cc3d83e042e2660b632bdc6139b4e38b62012bc069535e1862d2817a542e8"
+      ],
+      "rebuilt_returned_ids": [
+        "347e08522c51f167d7b58eb1edaff21e847605400fe052877b844287803db485"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 4,
+        "scope_evidence_rows": 26,
+        "scope_distinct_cards": 4,
+        "seed_roles": {
+          "tool": 6,
+          "user": 1,
+          "episode": 4,
+          "assistant": 1
+        },
+        "n_card_rows": 4,
+        "card_outcomes": {
+          "reported_success": 4
+        },
+        "n_visible": 4,
+        "n_entries": 11,
+        "entry_fields": {
+          "patch": 4,
+          "validation": 4,
+          "before_test": 3
+        },
+        "n_source_chunks": 11,
+        "n_source_rows": 11,
+        "n_evicted": 0,
+        "n_lines_scanned": 7,
+        "n_lines_matched": 7,
+        "line_shape": {
+          "checks=1,states=1": 7
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 4,
+        "cards_without_patch": [],
+        "n_distinct_patches": 4,
+        "n_observation_keys": 7,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 7,
+        "n_groups_single_card": 7,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_options.py::test_show_default_with_empty_string",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "347e08522c51",
+                "state": "PASSED",
+                "patch_chunk": "c6001dbb852c"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_termui.py::test_echo_via_pager_streams_each_write",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "634357ddcf24",
+                "state": "FAILED",
+                "patch_chunk": "6338fc3299b5"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_termui.py::test_echo_via_pager_streams_each_write",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "634357ddcf24",
+                "state": "PASSED",
+                "patch_chunk": "6338fc3299b5"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "a09cc3d83e04",
+                "state": "FAILED",
+                "patch_chunk": "d09e81b6df37"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "a09cc3d83e04",
+                "state": "PASSED",
+                "patch_chunk": "d09e81b6df37"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_utils.py::test_echo_custom_file",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "c0a99f87095d",
+                "state": "FAILED",
+                "patch_chunk": "94967cc76bb8"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_utils.py::test_echo_custom_file",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "c0a99f87095d",
+                "state": "PASSED",
+                "patch_chunk": "94967cc76bb8"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": null,
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_called"
+    },
+    {
+      "repo": "click",
+      "task": "c53d373",
+      "split": "dev",
+      "noise": "relevant",
+      "kind": "bug",
+      "arm": "observed",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "a09cc3d83e042e2660b632bdc6139b4e38b62012bc069535e1862d2817a542e8"
+      ],
+      "rebuilt_returned_ids": [
+        "347e08522c51f167d7b58eb1edaff21e847605400fe052877b844287803db485"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 4,
+        "scope_evidence_rows": 26,
+        "scope_distinct_cards": 4,
+        "seed_roles": {
+          "tool": 6,
+          "user": 1,
+          "episode": 4,
+          "assistant": 1
+        },
+        "n_card_rows": 4,
+        "card_outcomes": {
+          "reported_success": 4
+        },
+        "n_visible": 4,
+        "n_entries": 11,
+        "entry_fields": {
+          "patch": 4,
+          "validation": 4,
+          "before_test": 3
+        },
+        "n_source_chunks": 11,
+        "n_source_rows": 11,
+        "n_evicted": 0,
+        "n_lines_scanned": 7,
+        "n_lines_matched": 7,
+        "line_shape": {
+          "checks=1,states=1": 7
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 4,
+        "cards_without_patch": [],
+        "n_distinct_patches": 4,
+        "n_observation_keys": 7,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 7,
+        "n_groups_single_card": 7,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_options.py::test_show_default_with_empty_string",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "347e08522c51",
+                "state": "PASSED",
+                "patch_chunk": "c6001dbb852c"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_termui.py::test_echo_via_pager_streams_each_write",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "634357ddcf24",
+                "state": "FAILED",
+                "patch_chunk": "6338fc3299b5"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_termui.py::test_echo_via_pager_streams_each_write",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "634357ddcf24",
+                "state": "PASSED",
+                "patch_chunk": "6338fc3299b5"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "a09cc3d83e04",
+                "state": "FAILED",
+                "patch_chunk": "d09e81b6df37"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "a09cc3d83e04",
+                "state": "PASSED",
+                "patch_chunk": "d09e81b6df37"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_utils.py::test_echo_custom_file",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "c0a99f87095d",
+                "state": "FAILED",
+                "patch_chunk": "94967cc76bb8"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_utils.py::test_echo_custom_file",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "c0a99f87095d",
+                "state": "PASSED",
+                "patch_chunk": "94967cc76bb8"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "click",
+      "task": "c53d373",
+      "split": "dev",
+      "noise": "relevant",
+      "kind": "bug",
+      "arm": "slots",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0,
+        "slot_packing": 1
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "a09cc3d83e042e2660b632bdc6139b4e38b62012bc069535e1862d2817a542e8"
+      ],
+      "rebuilt_returned_ids": [
+        "347e08522c51f167d7b58eb1edaff21e847605400fe052877b844287803db485"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 4,
+        "scope_evidence_rows": 26,
+        "scope_distinct_cards": 4,
+        "seed_roles": {
+          "tool": 6,
+          "user": 1,
+          "episode": 4,
+          "assistant": 1
+        },
+        "n_card_rows": 4,
+        "card_outcomes": {
+          "reported_success": 4
+        },
+        "n_visible": 4,
+        "n_entries": 11,
+        "entry_fields": {
+          "patch": 4,
+          "validation": 4,
+          "before_test": 3
+        },
+        "n_source_chunks": 11,
+        "n_source_rows": 11,
+        "n_evicted": 0,
+        "n_lines_scanned": 7,
+        "n_lines_matched": 7,
+        "line_shape": {
+          "checks=1,states=1": 7
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 4,
+        "cards_without_patch": [],
+        "n_distinct_patches": 4,
+        "n_observation_keys": 7,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 7,
+        "n_groups_single_card": 7,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_options.py::test_show_default_with_empty_string",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "347e08522c51",
+                "state": "PASSED",
+                "patch_chunk": "c6001dbb852c"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_termui.py::test_echo_via_pager_streams_each_write",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "634357ddcf24",
+                "state": "FAILED",
+                "patch_chunk": "6338fc3299b5"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_termui.py::test_echo_via_pager_streams_each_write",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "634357ddcf24",
+                "state": "PASSED",
+                "patch_chunk": "6338fc3299b5"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "a09cc3d83e04",
+                "state": "FAILED",
+                "patch_chunk": "d09e81b6df37"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "a09cc3d83e04",
+                "state": "PASSED",
+                "patch_chunk": "d09e81b6df37"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_utils.py::test_echo_custom_file",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "c0a99f87095d",
+                "state": "FAILED",
+                "patch_chunk": "94967cc76bb8"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_utils.py::test_echo_custom_file",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "c0a99f87095d",
+                "state": "PASSED",
+                "patch_chunk": "94967cc76bb8"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "click",
+      "task": "f67c2bb",
+      "split": "dev",
+      "noise": "noisy",
+      "kind": "bug",
+      "arm": "exact",
+      "policy": {
+        "diagnostic_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "5ac21404278afd9caf6de2835cb1fface5818941d729da8c124bcc72f8d69087",
+        "98745e6c7bb6c92da638efe0313b4563a511107ca9eef4cec3d32472065be163"
+      ],
+      "rebuilt_returned_ids": [
+        "af830de12e7bec16ad22034fc6fd914758dd100557e94d57cde85fc0a1d1f449"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 5,
+        "scope_evidence_rows": 29,
+        "scope_distinct_cards": 5,
+        "seed_roles": {
+          "episode": 5,
+          "tool": 7
+        },
+        "n_card_rows": 5,
+        "card_outcomes": {
+          "reported_success": 5
+        },
+        "n_visible": 5,
+        "n_entries": 10,
+        "entry_fields": {
+          "patch": 5,
+          "validation": 5
+        },
+        "n_source_chunks": 10,
+        "n_source_rows": 10,
+        "n_evicted": 0,
+        "n_lines_scanned": 5,
+        "n_lines_matched": 5,
+        "line_shape": {
+          "checks=1,states=1": 5
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 5,
+        "cards_without_patch": [],
+        "n_distinct_patches": 5,
+        "n_observation_keys": 5,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 5,
+        "n_groups_single_card": 5,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_info_dict.py::test_param_to_info_dict_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3b4a33d9c344",
+                "state": "PASSED",
+                "patch_chunk": "ee68862c20e2"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_commands.py::test_get_help_option_names",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "6a3f13937118",
+                "state": "PASSED",
+                "patch_chunk": "ca3ff2924cb3"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "75fa27967bdb",
+                "state": "PASSED",
+                "patch_chunk": "50ea36a25639"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_options.py::test_help_spec",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "af830de12e7b",
+                "state": "PASSED",
+                "patch_chunk": "ee974de5beca"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_arguments.py::test_argument_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "c48ca95444ad",
+                "state": "PASSED",
+                "patch_chunk": "ba8c6814028d"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": null,
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_called"
+    },
+    {
+      "repo": "click",
+      "task": "f67c2bb",
+      "split": "dev",
+      "noise": "noisy",
+      "kind": "bug",
+      "arm": "observed",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "5ac21404278afd9caf6de2835cb1fface5818941d729da8c124bcc72f8d69087",
+        "98745e6c7bb6c92da638efe0313b4563a511107ca9eef4cec3d32472065be163"
+      ],
+      "rebuilt_returned_ids": [
+        "af830de12e7bec16ad22034fc6fd914758dd100557e94d57cde85fc0a1d1f449"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 5,
+        "scope_evidence_rows": 29,
+        "scope_distinct_cards": 5,
+        "seed_roles": {
+          "episode": 5,
+          "tool": 7
+        },
+        "n_card_rows": 5,
+        "card_outcomes": {
+          "reported_success": 5
+        },
+        "n_visible": 5,
+        "n_entries": 10,
+        "entry_fields": {
+          "patch": 5,
+          "validation": 5
+        },
+        "n_source_chunks": 10,
+        "n_source_rows": 10,
+        "n_evicted": 0,
+        "n_lines_scanned": 5,
+        "n_lines_matched": 5,
+        "line_shape": {
+          "checks=1,states=1": 5
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 5,
+        "cards_without_patch": [],
+        "n_distinct_patches": 5,
+        "n_observation_keys": 5,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 5,
+        "n_groups_single_card": 5,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_info_dict.py::test_param_to_info_dict_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3b4a33d9c344",
+                "state": "PASSED",
+                "patch_chunk": "ee68862c20e2"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_commands.py::test_get_help_option_names",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "6a3f13937118",
+                "state": "PASSED",
+                "patch_chunk": "ca3ff2924cb3"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "75fa27967bdb",
+                "state": "PASSED",
+                "patch_chunk": "50ea36a25639"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_options.py::test_help_spec",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "af830de12e7b",
+                "state": "PASSED",
+                "patch_chunk": "ee974de5beca"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_arguments.py::test_argument_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "c48ca95444ad",
+                "state": "PASSED",
+                "patch_chunk": "ba8c6814028d"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "click",
+      "task": "f67c2bb",
+      "split": "dev",
+      "noise": "noisy",
+      "kind": "bug",
+      "arm": "slots",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0,
+        "slot_packing": 1
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "5ac21404278afd9caf6de2835cb1fface5818941d729da8c124bcc72f8d69087",
+        "98745e6c7bb6c92da638efe0313b4563a511107ca9eef4cec3d32472065be163"
+      ],
+      "rebuilt_returned_ids": [
+        "af830de12e7bec16ad22034fc6fd914758dd100557e94d57cde85fc0a1d1f449"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 5,
+        "scope_evidence_rows": 29,
+        "scope_distinct_cards": 5,
+        "seed_roles": {
+          "episode": 5,
+          "tool": 7
+        },
+        "n_card_rows": 5,
+        "card_outcomes": {
+          "reported_success": 5
+        },
+        "n_visible": 5,
+        "n_entries": 10,
+        "entry_fields": {
+          "patch": 5,
+          "validation": 5
+        },
+        "n_source_chunks": 10,
+        "n_source_rows": 10,
+        "n_evicted": 0,
+        "n_lines_scanned": 5,
+        "n_lines_matched": 5,
+        "line_shape": {
+          "checks=1,states=1": 5
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 5,
+        "cards_without_patch": [],
+        "n_distinct_patches": 5,
+        "n_observation_keys": 5,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 5,
+        "n_groups_single_card": 5,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_info_dict.py::test_param_to_info_dict_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3b4a33d9c344",
+                "state": "PASSED",
+                "patch_chunk": "ee68862c20e2"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_commands.py::test_get_help_option_names",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "6a3f13937118",
+                "state": "PASSED",
+                "patch_chunk": "ca3ff2924cb3"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "75fa27967bdb",
+                "state": "PASSED",
+                "patch_chunk": "50ea36a25639"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_options.py::test_help_spec",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "af830de12e7b",
+                "state": "PASSED",
+                "patch_chunk": "ee974de5beca"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_arguments.py::test_argument_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "c48ca95444ad",
+                "state": "PASSED",
+                "patch_chunk": "ba8c6814028d"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "click",
+      "task": "f67c2bb",
+      "split": "dev",
+      "noise": "relevant",
+      "kind": "bug",
+      "arm": "exact",
+      "policy": {
+        "diagnostic_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "5ac21404278afd9caf6de2835cb1fface5818941d729da8c124bcc72f8d69087",
+        "98745e6c7bb6c92da638efe0313b4563a511107ca9eef4cec3d32472065be163"
+      ],
+      "rebuilt_returned_ids": [
+        "af830de12e7bec16ad22034fc6fd914758dd100557e94d57cde85fc0a1d1f449"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 4,
+        "scope_evidence_rows": 22,
+        "scope_distinct_cards": 4,
+        "seed_roles": {
+          "episode": 4,
+          "tool": 8
+        },
+        "n_card_rows": 4,
+        "card_outcomes": {
+          "reported_success": 4
+        },
+        "n_visible": 4,
+        "n_entries": 8,
+        "entry_fields": {
+          "patch": 4,
+          "validation": 4
+        },
+        "n_source_chunks": 8,
+        "n_source_rows": 8,
+        "n_evicted": 0,
+        "n_lines_scanned": 4,
+        "n_lines_matched": 4,
+        "line_shape": {
+          "checks=1,states=1": 4
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 4,
+        "cards_without_patch": [],
+        "n_distinct_patches": 4,
+        "n_observation_keys": 4,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 4,
+        "n_groups_single_card": 4,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_info_dict.py::test_param_to_info_dict_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3b4a33d9c344",
+                "state": "PASSED",
+                "patch_chunk": "ee68862c20e2"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_commands.py::test_get_help_option_names",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "6a3f13937118",
+                "state": "PASSED",
+                "patch_chunk": "ca3ff2924cb3"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_options.py::test_help_spec",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "af830de12e7b",
+                "state": "PASSED",
+                "patch_chunk": "ee974de5beca"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_arguments.py::test_argument_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "c48ca95444ad",
+                "state": "PASSED",
+                "patch_chunk": "ba8c6814028d"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": null,
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_called"
+    },
+    {
+      "repo": "click",
+      "task": "f67c2bb",
+      "split": "dev",
+      "noise": "relevant",
+      "kind": "bug",
+      "arm": "observed",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "5ac21404278afd9caf6de2835cb1fface5818941d729da8c124bcc72f8d69087",
+        "98745e6c7bb6c92da638efe0313b4563a511107ca9eef4cec3d32472065be163"
+      ],
+      "rebuilt_returned_ids": [
+        "af830de12e7bec16ad22034fc6fd914758dd100557e94d57cde85fc0a1d1f449"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 4,
+        "scope_evidence_rows": 22,
+        "scope_distinct_cards": 4,
+        "seed_roles": {
+          "episode": 4,
+          "tool": 8
+        },
+        "n_card_rows": 4,
+        "card_outcomes": {
+          "reported_success": 4
+        },
+        "n_visible": 4,
+        "n_entries": 8,
+        "entry_fields": {
+          "patch": 4,
+          "validation": 4
+        },
+        "n_source_chunks": 8,
+        "n_source_rows": 8,
+        "n_evicted": 0,
+        "n_lines_scanned": 4,
+        "n_lines_matched": 4,
+        "line_shape": {
+          "checks=1,states=1": 4
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 4,
+        "cards_without_patch": [],
+        "n_distinct_patches": 4,
+        "n_observation_keys": 4,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 4,
+        "n_groups_single_card": 4,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_info_dict.py::test_param_to_info_dict_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3b4a33d9c344",
+                "state": "PASSED",
+                "patch_chunk": "ee68862c20e2"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_commands.py::test_get_help_option_names",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "6a3f13937118",
+                "state": "PASSED",
+                "patch_chunk": "ca3ff2924cb3"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_options.py::test_help_spec",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "af830de12e7b",
+                "state": "PASSED",
+                "patch_chunk": "ee974de5beca"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_arguments.py::test_argument_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "c48ca95444ad",
+                "state": "PASSED",
+                "patch_chunk": "ba8c6814028d"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "click",
+      "task": "f67c2bb",
+      "split": "dev",
+      "noise": "relevant",
+      "kind": "bug",
+      "arm": "slots",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0,
+        "slot_packing": 1
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "5ac21404278afd9caf6de2835cb1fface5818941d729da8c124bcc72f8d69087",
+        "98745e6c7bb6c92da638efe0313b4563a511107ca9eef4cec3d32472065be163"
+      ],
+      "rebuilt_returned_ids": [
+        "af830de12e7bec16ad22034fc6fd914758dd100557e94d57cde85fc0a1d1f449"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 4,
+        "scope_evidence_rows": 22,
+        "scope_distinct_cards": 4,
+        "seed_roles": {
+          "episode": 4,
+          "tool": 8
+        },
+        "n_card_rows": 4,
+        "card_outcomes": {
+          "reported_success": 4
+        },
+        "n_visible": 4,
+        "n_entries": 8,
+        "entry_fields": {
+          "patch": 4,
+          "validation": 4
+        },
+        "n_source_chunks": 8,
+        "n_source_rows": 8,
+        "n_evicted": 0,
+        "n_lines_scanned": 4,
+        "n_lines_matched": 4,
+        "line_shape": {
+          "checks=1,states=1": 4
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 4,
+        "cards_without_patch": [],
+        "n_distinct_patches": 4,
+        "n_observation_keys": 4,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 4,
+        "n_groups_single_card": 4,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_info_dict.py::test_param_to_info_dict_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3b4a33d9c344",
+                "state": "PASSED",
+                "patch_chunk": "ee68862c20e2"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_commands.py::test_get_help_option_names",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "6a3f13937118",
+                "state": "PASSED",
+                "patch_chunk": "ca3ff2924cb3"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_options.py::test_help_spec",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "af830de12e7b",
+                "state": "PASSED",
+                "patch_chunk": "ee974de5beca"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_arguments.py::test_argument_help",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "c48ca95444ad",
+                "state": "PASSED",
+                "patch_chunk": "ba8c6814028d"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "more-itertools",
+      "task": "c629214",
+      "split": "dev",
+      "noise": "noisy",
+      "kind": "bug",
+      "arm": "exact",
+      "policy": {
+        "diagnostic_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "1dd9599ca5911f8aed4751617f0e1cba6c7ff981b048ae1f1f278dba67e31bdc"
+      ],
+      "rebuilt_returned_ids": [
+        "8f93228c886aa0da626754b8b53376c93b4eef73ecb6db382f754a931014d7dd"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 4,
+        "scope_evidence_rows": 31,
+        "scope_distinct_cards": 4,
+        "seed_roles": {
+          "user": 2,
+          "tool": 4,
+          "episode": 4,
+          "assistant": 2
+        },
+        "n_card_rows": 4,
+        "card_outcomes": {
+          "reported_success": 4
+        },
+        "n_visible": 4,
+        "n_entries": 12,
+        "entry_fields": {
+          "before_test": 4,
+          "patch": 4,
+          "validation": 4
+        },
+        "n_source_chunks": 12,
+        "n_source_rows": 12,
+        "n_evicted": 0,
+        "n_lines_scanned": 8,
+        "n_lines_matched": 8,
+        "line_shape": {
+          "checks=1,states=1": 8
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 4,
+        "cards_without_patch": [],
+        "n_distinct_patches": 4,
+        "n_observation_keys": 8,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 8,
+        "n_groups_single_card": 8,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_more.py::ChunkedEvenTests::test_zero_chunk_size",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "3ae70be74105",
+                "state": "FAILED",
+                "patch_chunk": "37ccdea3f7ad"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::ChunkedEvenTests::test_zero_chunk_size",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3ae70be74105",
+                "state": "PASSED",
+                "patch_chunk": "37ccdea3f7ad"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "8f93228c886a",
+                "state": "FAILED",
+                "patch_chunk": "12f04e469794"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "8f93228c886a",
+                "state": "PASSED",
+                "patch_chunk": "12f04e469794"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::PeekableTests::test_slicing_negative_step_omitted_stop",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "d60dfc755e4a",
+                "state": "FAILED",
+                "patch_chunk": "6fc83e81e04e"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::PeekableTests::test_slicing_negative_step_omitted_stop",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "d60dfc755e4a",
+                "state": "PASSED",
+                "patch_chunk": "6fc83e81e04e"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "dcf6ee98fb76",
+                "state": "FAILED",
+                "patch_chunk": "4a787171f2d6"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "dcf6ee98fb76",
+                "state": "PASSED",
+                "patch_chunk": "4a787171f2d6"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": null,
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_called"
+    },
+    {
+      "repo": "more-itertools",
+      "task": "c629214",
+      "split": "dev",
+      "noise": "noisy",
+      "kind": "bug",
+      "arm": "observed",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "1dd9599ca5911f8aed4751617f0e1cba6c7ff981b048ae1f1f278dba67e31bdc"
+      ],
+      "rebuilt_returned_ids": [
+        "8f93228c886aa0da626754b8b53376c93b4eef73ecb6db382f754a931014d7dd"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 4,
+        "scope_evidence_rows": 31,
+        "scope_distinct_cards": 4,
+        "seed_roles": {
+          "user": 2,
+          "tool": 4,
+          "episode": 4,
+          "assistant": 2
+        },
+        "n_card_rows": 4,
+        "card_outcomes": {
+          "reported_success": 4
+        },
+        "n_visible": 4,
+        "n_entries": 12,
+        "entry_fields": {
+          "before_test": 4,
+          "patch": 4,
+          "validation": 4
+        },
+        "n_source_chunks": 12,
+        "n_source_rows": 12,
+        "n_evicted": 0,
+        "n_lines_scanned": 8,
+        "n_lines_matched": 8,
+        "line_shape": {
+          "checks=1,states=1": 8
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 4,
+        "cards_without_patch": [],
+        "n_distinct_patches": 4,
+        "n_observation_keys": 8,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 8,
+        "n_groups_single_card": 8,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_more.py::ChunkedEvenTests::test_zero_chunk_size",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "3ae70be74105",
+                "state": "FAILED",
+                "patch_chunk": "37ccdea3f7ad"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::ChunkedEvenTests::test_zero_chunk_size",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3ae70be74105",
+                "state": "PASSED",
+                "patch_chunk": "37ccdea3f7ad"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "8f93228c886a",
+                "state": "FAILED",
+                "patch_chunk": "12f04e469794"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "8f93228c886a",
+                "state": "PASSED",
+                "patch_chunk": "12f04e469794"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::PeekableTests::test_slicing_negative_step_omitted_stop",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "d60dfc755e4a",
+                "state": "FAILED",
+                "patch_chunk": "6fc83e81e04e"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::PeekableTests::test_slicing_negative_step_omitted_stop",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "d60dfc755e4a",
+                "state": "PASSED",
+                "patch_chunk": "6fc83e81e04e"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "dcf6ee98fb76",
+                "state": "FAILED",
+                "patch_chunk": "4a787171f2d6"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "dcf6ee98fb76",
+                "state": "PASSED",
+                "patch_chunk": "4a787171f2d6"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "more-itertools",
+      "task": "c629214",
+      "split": "dev",
+      "noise": "noisy",
+      "kind": "bug",
+      "arm": "slots",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0,
+        "slot_packing": 1
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "1dd9599ca5911f8aed4751617f0e1cba6c7ff981b048ae1f1f278dba67e31bdc"
+      ],
+      "rebuilt_returned_ids": [
+        "8f93228c886aa0da626754b8b53376c93b4eef73ecb6db382f754a931014d7dd"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 4,
+        "scope_evidence_rows": 31,
+        "scope_distinct_cards": 4,
+        "seed_roles": {
+          "user": 2,
+          "tool": 4,
+          "episode": 4,
+          "assistant": 2
+        },
+        "n_card_rows": 4,
+        "card_outcomes": {
+          "reported_success": 4
+        },
+        "n_visible": 4,
+        "n_entries": 12,
+        "entry_fields": {
+          "before_test": 4,
+          "patch": 4,
+          "validation": 4
+        },
+        "n_source_chunks": 12,
+        "n_source_rows": 12,
+        "n_evicted": 0,
+        "n_lines_scanned": 8,
+        "n_lines_matched": 8,
+        "line_shape": {
+          "checks=1,states=1": 8
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 4,
+        "cards_without_patch": [],
+        "n_distinct_patches": 4,
+        "n_observation_keys": 8,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 8,
+        "n_groups_single_card": 8,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_more.py::ChunkedEvenTests::test_zero_chunk_size",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "3ae70be74105",
+                "state": "FAILED",
+                "patch_chunk": "37ccdea3f7ad"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::ChunkedEvenTests::test_zero_chunk_size",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3ae70be74105",
+                "state": "PASSED",
+                "patch_chunk": "37ccdea3f7ad"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "8f93228c886a",
+                "state": "FAILED",
+                "patch_chunk": "12f04e469794"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "8f93228c886a",
+                "state": "PASSED",
+                "patch_chunk": "12f04e469794"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::PeekableTests::test_slicing_negative_step_omitted_stop",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "d60dfc755e4a",
+                "state": "FAILED",
+                "patch_chunk": "6fc83e81e04e"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::PeekableTests::test_slicing_negative_step_omitted_stop",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "d60dfc755e4a",
+                "state": "PASSED",
+                "patch_chunk": "6fc83e81e04e"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "dcf6ee98fb76",
+                "state": "FAILED",
+                "patch_chunk": "4a787171f2d6"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "dcf6ee98fb76",
+                "state": "PASSED",
+                "patch_chunk": "4a787171f2d6"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "more-itertools",
+      "task": "c629214",
+      "split": "dev",
+      "noise": "relevant",
+      "kind": "bug",
+      "arm": "exact",
+      "policy": {
+        "diagnostic_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "1dd9599ca5911f8aed4751617f0e1cba6c7ff981b048ae1f1f278dba67e31bdc"
+      ],
+      "rebuilt_returned_ids": [
+        "8f93228c886aa0da626754b8b53376c93b4eef73ecb6db382f754a931014d7dd"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 2,
+        "scope_evidence_rows": 15,
+        "scope_distinct_cards": 2,
+        "seed_roles": {
+          "user": 4,
+          "tool": 4,
+          "assistant": 2,
+          "episode": 2
+        },
+        "n_card_rows": 2,
+        "card_outcomes": {
+          "reported_success": 2
+        },
+        "n_visible": 2,
+        "n_entries": 6,
+        "entry_fields": {
+          "before_test": 2,
+          "patch": 2,
+          "validation": 2
+        },
+        "n_source_chunks": 6,
+        "n_source_rows": 6,
+        "n_evicted": 0,
+        "n_lines_scanned": 4,
+        "n_lines_matched": 4,
+        "line_shape": {
+          "checks=1,states=1": 4
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 2,
+        "cards_without_patch": [],
+        "n_distinct_patches": 2,
+        "n_observation_keys": 4,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 4,
+        "n_groups_single_card": 4,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "8f93228c886a",
+                "state": "FAILED",
+                "patch_chunk": "12f04e469794"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "8f93228c886a",
+                "state": "PASSED",
+                "patch_chunk": "12f04e469794"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "dcf6ee98fb76",
+                "state": "FAILED",
+                "patch_chunk": "4a787171f2d6"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "dcf6ee98fb76",
+                "state": "PASSED",
+                "patch_chunk": "4a787171f2d6"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": null,
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_called"
+    },
+    {
+      "repo": "more-itertools",
+      "task": "c629214",
+      "split": "dev",
+      "noise": "relevant",
+      "kind": "bug",
+      "arm": "observed",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "1dd9599ca5911f8aed4751617f0e1cba6c7ff981b048ae1f1f278dba67e31bdc"
+      ],
+      "rebuilt_returned_ids": [
+        "8f93228c886aa0da626754b8b53376c93b4eef73ecb6db382f754a931014d7dd"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 2,
+        "scope_evidence_rows": 15,
+        "scope_distinct_cards": 2,
+        "seed_roles": {
+          "user": 4,
+          "tool": 4,
+          "assistant": 2,
+          "episode": 2
+        },
+        "n_card_rows": 2,
+        "card_outcomes": {
+          "reported_success": 2
+        },
+        "n_visible": 2,
+        "n_entries": 6,
+        "entry_fields": {
+          "before_test": 2,
+          "patch": 2,
+          "validation": 2
+        },
+        "n_source_chunks": 6,
+        "n_source_rows": 6,
+        "n_evicted": 0,
+        "n_lines_scanned": 4,
+        "n_lines_matched": 4,
+        "line_shape": {
+          "checks=1,states=1": 4
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 2,
+        "cards_without_patch": [],
+        "n_distinct_patches": 2,
+        "n_observation_keys": 4,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 4,
+        "n_groups_single_card": 4,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "8f93228c886a",
+                "state": "FAILED",
+                "patch_chunk": "12f04e469794"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "8f93228c886a",
+                "state": "PASSED",
+                "patch_chunk": "12f04e469794"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "dcf6ee98fb76",
+                "state": "FAILED",
+                "patch_chunk": "4a787171f2d6"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "dcf6ee98fb76",
+                "state": "PASSED",
+                "patch_chunk": "4a787171f2d6"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "more-itertools",
+      "task": "c629214",
+      "split": "dev",
+      "noise": "relevant",
+      "kind": "bug",
+      "arm": "slots",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0,
+        "slot_packing": 1
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "1dd9599ca5911f8aed4751617f0e1cba6c7ff981b048ae1f1f278dba67e31bdc"
+      ],
+      "rebuilt_returned_ids": [
+        "8f93228c886aa0da626754b8b53376c93b4eef73ecb6db382f754a931014d7dd"
+      ],
+      "returned_ids_identical": false,
+      "returned_ids_overlap": 0,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 2,
+        "scope_evidence_rows": 15,
+        "scope_distinct_cards": 2,
+        "seed_roles": {
+          "user": 4,
+          "tool": 4,
+          "assistant": 2,
+          "episode": 2
+        },
+        "n_card_rows": 2,
+        "card_outcomes": {
+          "reported_success": 2
+        },
+        "n_visible": 2,
+        "n_entries": 6,
+        "entry_fields": {
+          "before_test": 2,
+          "patch": 2,
+          "validation": 2
+        },
+        "n_source_chunks": 6,
+        "n_source_rows": 6,
+        "n_evicted": 0,
+        "n_lines_scanned": 4,
+        "n_lines_matched": 4,
+        "line_shape": {
+          "checks=1,states=1": 4
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 2,
+        "cards_without_patch": [],
+        "n_distinct_patches": 2,
+        "n_observation_keys": 4,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 4,
+        "n_groups_single_card": 4,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "8f93228c886a",
+                "state": "FAILED",
+                "patch_chunk": "12f04e469794"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "8f93228c886a",
+                "state": "PASSED",
+                "patch_chunk": "12f04e469794"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "dcf6ee98fb76",
+                "state": "FAILED",
+                "patch_chunk": "4a787171f2d6"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "dcf6ee98fb76",
+                "state": "PASSED",
+                "patch_chunk": "4a787171f2d6"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "more-itertools",
+      "task": "fbd5513",
+      "split": "dev",
+      "noise": "noisy",
+      "kind": "bug",
+      "arm": "exact",
+      "policy": {
+        "diagnostic_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "b4bf09ee1c1c978d2b9c87d65c93ecfb2153c1ab1613e22ee8b52d8d19a30e5b"
+      ],
+      "rebuilt_returned_ids": [
+        "b4bf09ee1c1c978d2b9c87d65c93ecfb2153c1ab1613e22ee8b52d8d19a30e5b"
+      ],
+      "returned_ids_identical": true,
+      "returned_ids_overlap": 1,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 3,
+        "scope_evidence_rows": 19,
+        "scope_distinct_cards": 3,
+        "seed_roles": {
+          "tool": 5,
+          "assistant": 4,
+          "episode": 3
+        },
+        "n_card_rows": 3,
+        "card_outcomes": {
+          "reported_success": 3
+        },
+        "n_visible": 3,
+        "n_entries": 9,
+        "entry_fields": {
+          "before_test": 3,
+          "patch": 3,
+          "validation": 3
+        },
+        "n_source_chunks": 9,
+        "n_source_rows": 9,
+        "n_evicted": 0,
+        "n_lines_scanned": 6,
+        "n_lines_matched": 6,
+        "line_shape": {
+          "checks=1,states=1": 6
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 3,
+        "cards_without_patch": [],
+        "n_distinct_patches": 3,
+        "n_observation_keys": 6,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 6,
+        "n_groups_single_card": 6,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_more.py::WindowedTests::test_basic",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "4e4da5f506d3",
+                "state": "PASSED",
+                "patch_chunk": "867bc470f288"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::WindowedTests::test_basic",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "4e4da5f506d3",
+                "state": "PASSED",
+                "patch_chunk": "867bc470f288"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "8b513bb11f32",
+                "state": "FAILED",
+                "patch_chunk": "2fbfffaf1da4"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "8b513bb11f32",
+                "state": "PASSED",
+                "patch_chunk": "2fbfffaf1da4"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_recipes.py::RunningWindowSizeTests::test_noninteger_window",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "b4bf09ee1c1c",
+                "state": "FAILED",
+                "patch_chunk": "3ae49cca866a"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_recipes.py::RunningWindowSizeTests::test_noninteger_window",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "b4bf09ee1c1c",
+                "state": "PASSED",
+                "patch_chunk": "3ae49cca866a"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": null,
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_called"
+    },
+    {
+      "repo": "more-itertools",
+      "task": "fbd5513",
+      "split": "dev",
+      "noise": "noisy",
+      "kind": "bug",
+      "arm": "observed",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "b4bf09ee1c1c978d2b9c87d65c93ecfb2153c1ab1613e22ee8b52d8d19a30e5b"
+      ],
+      "rebuilt_returned_ids": [
+        "b4bf09ee1c1c978d2b9c87d65c93ecfb2153c1ab1613e22ee8b52d8d19a30e5b"
+      ],
+      "returned_ids_identical": true,
+      "returned_ids_overlap": 1,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 3,
+        "scope_evidence_rows": 19,
+        "scope_distinct_cards": 3,
+        "seed_roles": {
+          "tool": 5,
+          "assistant": 4,
+          "episode": 3
+        },
+        "n_card_rows": 3,
+        "card_outcomes": {
+          "reported_success": 3
+        },
+        "n_visible": 3,
+        "n_entries": 9,
+        "entry_fields": {
+          "before_test": 3,
+          "patch": 3,
+          "validation": 3
+        },
+        "n_source_chunks": 9,
+        "n_source_rows": 9,
+        "n_evicted": 0,
+        "n_lines_scanned": 6,
+        "n_lines_matched": 6,
+        "line_shape": {
+          "checks=1,states=1": 6
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 3,
+        "cards_without_patch": [],
+        "n_distinct_patches": 3,
+        "n_observation_keys": 6,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 6,
+        "n_groups_single_card": 6,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_more.py::WindowedTests::test_basic",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "4e4da5f506d3",
+                "state": "PASSED",
+                "patch_chunk": "867bc470f288"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::WindowedTests::test_basic",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "4e4da5f506d3",
+                "state": "PASSED",
+                "patch_chunk": "867bc470f288"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "8b513bb11f32",
+                "state": "FAILED",
+                "patch_chunk": "2fbfffaf1da4"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "8b513bb11f32",
+                "state": "PASSED",
+                "patch_chunk": "2fbfffaf1da4"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_recipes.py::RunningWindowSizeTests::test_noninteger_window",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "b4bf09ee1c1c",
+                "state": "FAILED",
+                "patch_chunk": "3ae49cca866a"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_recipes.py::RunningWindowSizeTests::test_noninteger_window",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "b4bf09ee1c1c",
+                "state": "PASSED",
+                "patch_chunk": "3ae49cca866a"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "more-itertools",
+      "task": "fbd5513",
+      "split": "dev",
+      "noise": "noisy",
+      "kind": "bug",
+      "arm": "slots",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0,
+        "slot_packing": 1
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "b4bf09ee1c1c978d2b9c87d65c93ecfb2153c1ab1613e22ee8b52d8d19a30e5b"
+      ],
+      "rebuilt_returned_ids": [
+        "b4bf09ee1c1c978d2b9c87d65c93ecfb2153c1ab1613e22ee8b52d8d19a30e5b"
+      ],
+      "returned_ids_identical": true,
+      "returned_ids_overlap": 1,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 3,
+        "scope_evidence_rows": 19,
+        "scope_distinct_cards": 3,
+        "seed_roles": {
+          "tool": 5,
+          "assistant": 4,
+          "episode": 3
+        },
+        "n_card_rows": 3,
+        "card_outcomes": {
+          "reported_success": 3
+        },
+        "n_visible": 3,
+        "n_entries": 9,
+        "entry_fields": {
+          "before_test": 3,
+          "patch": 3,
+          "validation": 3
+        },
+        "n_source_chunks": 9,
+        "n_source_rows": 9,
+        "n_evicted": 0,
+        "n_lines_scanned": 6,
+        "n_lines_matched": 6,
+        "line_shape": {
+          "checks=1,states=1": 6
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 3,
+        "cards_without_patch": [],
+        "n_distinct_patches": 3,
+        "n_observation_keys": 6,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 6,
+        "n_groups_single_card": 6,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_more.py::WindowedTests::test_basic",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "4e4da5f506d3",
+                "state": "PASSED",
+                "patch_chunk": "867bc470f288"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::WindowedTests::test_basic",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "4e4da5f506d3",
+                "state": "PASSED",
+                "patch_chunk": "867bc470f288"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "8b513bb11f32",
+                "state": "FAILED",
+                "patch_chunk": "2fbfffaf1da4"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "8b513bb11f32",
+                "state": "PASSED",
+                "patch_chunk": "2fbfffaf1da4"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_recipes.py::RunningWindowSizeTests::test_noninteger_window",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "b4bf09ee1c1c",
+                "state": "FAILED",
+                "patch_chunk": "3ae49cca866a"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_recipes.py::RunningWindowSizeTests::test_noninteger_window",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "b4bf09ee1c1c",
+                "state": "PASSED",
+                "patch_chunk": "3ae49cca866a"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "more-itertools",
+      "task": "fbd5513",
+      "split": "dev",
+      "noise": "relevant",
+      "kind": "bug",
+      "arm": "exact",
+      "policy": {
+        "diagnostic_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "b4bf09ee1c1c978d2b9c87d65c93ecfb2153c1ab1613e22ee8b52d8d19a30e5b"
+      ],
+      "rebuilt_returned_ids": [
+        "b4bf09ee1c1c978d2b9c87d65c93ecfb2153c1ab1613e22ee8b52d8d19a30e5b"
+      ],
+      "returned_ids_identical": true,
+      "returned_ids_overlap": 1,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 3,
+        "scope_evidence_rows": 19,
+        "scope_distinct_cards": 3,
+        "seed_roles": {
+          "user": 2,
+          "tool": 5,
+          "assistant": 2,
+          "episode": 3
+        },
+        "n_card_rows": 3,
+        "card_outcomes": {
+          "reported_success": 3
+        },
+        "n_visible": 3,
+        "n_entries": 9,
+        "entry_fields": {
+          "before_test": 3,
+          "patch": 3,
+          "validation": 3
+        },
+        "n_source_chunks": 9,
+        "n_source_rows": 9,
+        "n_evicted": 0,
+        "n_lines_scanned": 6,
+        "n_lines_matched": 6,
+        "line_shape": {
+          "checks=1,states=1": 6
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 3,
+        "cards_without_patch": [],
+        "n_distinct_patches": 3,
+        "n_observation_keys": 6,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 6,
+        "n_groups_single_card": 6,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_more.py::WindowedTests::test_basic",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "4e4da5f506d3",
+                "state": "PASSED",
+                "patch_chunk": "867bc470f288"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::WindowedTests::test_basic",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "4e4da5f506d3",
+                "state": "PASSED",
+                "patch_chunk": "867bc470f288"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "8b513bb11f32",
+                "state": "FAILED",
+                "patch_chunk": "2fbfffaf1da4"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "8b513bb11f32",
+                "state": "PASSED",
+                "patch_chunk": "2fbfffaf1da4"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_recipes.py::RunningWindowSizeTests::test_noninteger_window",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "b4bf09ee1c1c",
+                "state": "FAILED",
+                "patch_chunk": "3ae49cca866a"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_recipes.py::RunningWindowSizeTests::test_noninteger_window",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "b4bf09ee1c1c",
+                "state": "PASSED",
+                "patch_chunk": "3ae49cca866a"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": null,
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_called"
+    },
+    {
+      "repo": "more-itertools",
+      "task": "fbd5513",
+      "split": "dev",
+      "noise": "relevant",
+      "kind": "bug",
+      "arm": "observed",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "b4bf09ee1c1c978d2b9c87d65c93ecfb2153c1ab1613e22ee8b52d8d19a30e5b"
+      ],
+      "rebuilt_returned_ids": [
+        "b4bf09ee1c1c978d2b9c87d65c93ecfb2153c1ab1613e22ee8b52d8d19a30e5b"
+      ],
+      "returned_ids_identical": true,
+      "returned_ids_overlap": 1,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 3,
+        "scope_evidence_rows": 19,
+        "scope_distinct_cards": 3,
+        "seed_roles": {
+          "user": 2,
+          "tool": 5,
+          "assistant": 2,
+          "episode": 3
+        },
+        "n_card_rows": 3,
+        "card_outcomes": {
+          "reported_success": 3
+        },
+        "n_visible": 3,
+        "n_entries": 9,
+        "entry_fields": {
+          "before_test": 3,
+          "patch": 3,
+          "validation": 3
+        },
+        "n_source_chunks": 9,
+        "n_source_rows": 9,
+        "n_evicted": 0,
+        "n_lines_scanned": 6,
+        "n_lines_matched": 6,
+        "line_shape": {
+          "checks=1,states=1": 6
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 3,
+        "cards_without_patch": [],
+        "n_distinct_patches": 3,
+        "n_observation_keys": 6,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 6,
+        "n_groups_single_card": 6,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_more.py::WindowedTests::test_basic",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "4e4da5f506d3",
+                "state": "PASSED",
+                "patch_chunk": "867bc470f288"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::WindowedTests::test_basic",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "4e4da5f506d3",
+                "state": "PASSED",
+                "patch_chunk": "867bc470f288"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "8b513bb11f32",
+                "state": "FAILED",
+                "patch_chunk": "2fbfffaf1da4"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "8b513bb11f32",
+                "state": "PASSED",
+                "patch_chunk": "2fbfffaf1da4"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_recipes.py::RunningWindowSizeTests::test_noninteger_window",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "b4bf09ee1c1c",
+                "state": "FAILED",
+                "patch_chunk": "3ae49cca866a"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_recipes.py::RunningWindowSizeTests::test_noninteger_window",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "b4bf09ee1c1c",
+                "state": "PASSED",
+                "patch_chunk": "3ae49cca866a"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    },
+    {
+      "repo": "more-itertools",
+      "task": "fbd5513",
+      "split": "dev",
+      "noise": "relevant",
+      "kind": "bug",
+      "arm": "slots",
+      "policy": {
+        "diagnostic_weight": 1.0,
+        "observation_weight": 1.0,
+        "slot_packing": 1
+      },
+      "recorded_triggered": true,
+      "recorded_notes": 0,
+      "recorded_selector_visible": false,
+      "recorded_returned_ids": [
+        "b4bf09ee1c1c978d2b9c87d65c93ecfb2153c1ab1613e22ee8b52d8d19a30e5b"
+      ],
+      "rebuilt_returned_ids": [
+        "b4bf09ee1c1c978d2b9c87d65c93ecfb2153c1ab1613e22ee8b52d8d19a30e5b"
+      ],
+      "returned_ids_identical": true,
+      "returned_ids_overlap": 1,
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 12,
+        "n_graph": 0,
+        "n_cards": 3,
+        "scope_evidence_rows": 19,
+        "scope_distinct_cards": 3,
+        "seed_roles": {
+          "user": 2,
+          "tool": 5,
+          "assistant": 2,
+          "episode": 3
+        },
+        "n_card_rows": 3,
+        "card_outcomes": {
+          "reported_success": 3
+        },
+        "n_visible": 3,
+        "n_entries": 9,
+        "entry_fields": {
+          "before_test": 3,
+          "patch": 3,
+          "validation": 3
+        },
+        "n_source_chunks": 9,
+        "n_source_rows": 9,
+        "n_evicted": 0,
+        "n_lines_scanned": 6,
+        "n_lines_matched": 6,
+        "line_shape": {
+          "checks=1,states=1": 6
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 3,
+        "cards_without_patch": [],
+        "n_distinct_patches": 3,
+        "n_observation_keys": 6,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 6,
+        "n_groups_single_card": 6,
+        "n_groups_multi_card": 0,
+        "groups": [
+          {
+            "check": "tests/test_more.py::WindowedTests::test_basic",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "4e4da5f506d3",
+                "state": "PASSED",
+                "patch_chunk": "867bc470f288"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::WindowedTests::test_basic",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "4e4da5f506d3",
+                "state": "PASSED",
+                "patch_chunk": "867bc470f288"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "8b513bb11f32",
+                "state": "FAILED",
+                "patch_chunk": "2fbfffaf1da4"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "8b513bb11f32",
+                "state": "PASSED",
+                "patch_chunk": "2fbfffaf1da4"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_recipes.py::RunningWindowSizeTests::test_noninteger_window",
+            "phase": "before_test",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "b4bf09ee1c1c",
+                "state": "FAILED",
+                "patch_chunk": "3ae49cca866a"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_recipes.py::RunningWindowSizeTests::test_noninteger_window",
+            "phase": "validation",
+            "n_members": 1,
+            "n_distinct_cards": 1,
+            "n_distinct_patches": 1,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "b4bf09ee1c1c",
+                "state": "PASSED",
+                "patch_chunk": "3ae49cca866a"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair",
+        "notes_from_original": 0
+      },
+      "conditions": {
+        "variant": "not_snapshot",
+        "first_failed_gate": "not_replicated",
+        "called": true,
+        "weight": 1.0,
+        "notes_from_original": 0
+      },
+      "selector_first_failed_gate": "no_accepted_pair",
+      "conditions_first_failed_gate": "not_replicated"
+    }
+  ]
+}
