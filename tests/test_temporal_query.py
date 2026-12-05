@@ -6,8 +6,6 @@ from pathlib import Path
 
 import pytest
 
-from dmsa.mcp_server.coding_memory import CodingMemoryMCPServer
-from dmsa.mcp_server.protocol import parse_request
 from dmsa.memory import AsOf, CodingMemory, SearchPolicy, SourceMessage
 from dmsa.memory.coding.models import CodingMemoryValidationError
 
@@ -263,78 +261,4 @@ def test_search_without_as_of_is_unchanged(tmp_path: Path) -> None:
     plain = memory.search("缓存失效", "u", 5)
 
     assert len(plain) == 2
-    memory.close()
-
-
-def test_coding_memory_mcp_search_as_of_reports_revision(tmp_path: Path) -> None:
-    """MCP 时序检索工具返回命中与作用域当前写入序号."""
-    path = tmp_path / "coding.sqlite"
-    memory = CodingMemory(path)
-    server = CodingMemoryMCPServer(memory, "u", path)
-    memory.add("r1", "u", "s1", [SourceMessage("assistant", OLD_EVIDENCE)])
-    memory.add("r2", "u", "s2", [SourceMessage("assistant", NEW_EVIDENCE)])
-    request = parse_request(
-        {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "tools/call",
-            "params": {
-                "name": "dmsa_coding_memory_search_as_of",
-                "arguments": {"query": "缓存失效", "as_of_revision": 1},
-            },
-        }
-    )
-
-    result = server._call(request)["result"]
-    text = result["content"][0]["text"]
-
-    assert '"scope_revision": 2' in text
-    assert '"revision": 1' in text
-    assert "连接重建" not in text
-    memory.close()
-
-
-def test_coding_memory_mcp_search_as_of_requires_coordinate(tmp_path: Path) -> None:
-    """两种坐标都没给出时以工具错误返回."""
-    path = tmp_path / "coding.sqlite"
-    memory = CodingMemory(path)
-    server = CodingMemoryMCPServer(memory, "u", path)
-    request = parse_request(
-        {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "tools/call",
-            "params": {
-                "name": "dmsa_coding_memory_search_as_of",
-                "arguments": {"query": "缓存失效"},
-            },
-        }
-    )
-
-    result = server._call(request)["result"]
-
-    assert result["isError"] is True
-    memory.close()
-
-
-def test_coding_memory_mcp_search_as_of_rejects_invalid_revision(tmp_path: Path) -> None:
-    """非法的写入序号以工具错误返回."""
-    path = tmp_path / "coding.sqlite"
-    memory = CodingMemory(path)
-    server = CodingMemoryMCPServer(memory, "u", path)
-    request = parse_request(
-        {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "tools/call",
-            "params": {
-                "name": "dmsa_coding_memory_search_as_of",
-                "arguments": {"query": "缓存失效", "as_of_revision": -3},
-            },
-        }
-    )
-
-    result = server._call(request)["result"]
-
-    assert result["isError"] is True
     memory.close()

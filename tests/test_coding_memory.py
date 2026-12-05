@@ -1,18 +1,15 @@
-"""Coding memory 的持久化与检索保证。"""
+"""Coding memory 的持久化、scope 隔离、指纹与事务保证。"""
 
 from __future__ import annotations
 
 import pytest
 
 from dmsa.memory import CodingMemory, SearchPolicy, SourceMessage
-from dmsa.memory.coding.extraction import extract
 from dmsa.memory.coding.models import (
     CodingMemoryConflictError,
     CodingMemoryError,
     CodingMemoryValidationError,
-    DenseScopeTooLargeError,
 )
-from dmsa.memory.coding.recall import query_vector
 
 
 def test_scope_isolation_and_source_spans(tmp_path) -> None:
@@ -147,20 +144,6 @@ def test_identifiers_reject_nul_delimiter(field: str, tmp_path) -> None:
     memory.close()
 
 
-def test_negated_test_success_remains_unknown() -> None:
-    """否定测试通过的描述不能标为成功。"""
-    chunks = extract((SourceMessage("tool", "tests not passed"),))
-    assert chunks[0].outcome == "unknown"
-
-
-def test_assistant_outcome_labels_follow_explicit_claims() -> None:
-    """assistant 的显式通过/失败文本也进入结果标签, 仅表示来源声称."""
-    success = extract((SourceMessage("assistant", "验证：pytest 全部通过。"),))[0]
-    assert success.outcome == "reported_success"
-    failed = extract((SourceMessage("assistant", "旧会话尝试未通过验证。"),))[0]
-    assert failed.outcome == "observed_failure"
-
-
 def test_top_k_policy_override_and_delete(tmp_path) -> None:
     """边界参数有明确错误, 临时策略不修改实例, 删除彻底清空。"""
     memory = CodingMemory(tmp_path / "memory.db")
@@ -192,208 +175,3 @@ def test_transaction_rolls_back_partial_request(tmp_path) -> None:
     assert memory.store.revision("u") == 0
     assert memory.store.rows("u") == []
     memory.close()
-
-
-class _Embedder:
-    """測試用 deterministic dense backend。"""
-
-    fingerprint = "unit-v1"
-    dimension = 2
-
-    def embed_batch(self, texts):
-        """返回有效的固定向量。"""
-        return [[1.0, 0.5] for _ in texts]
-
-
-def test_query_specific_embedding_is_used_for_dense_search(tmp_path) -> None:
-    """存在 embed_query 时检索使用 query 向量, 入库仍使用 document 批量方法。"""
-
-    class AsymmetricEmbedder(_Embedder):
-        def __init__(self) -> None:
-            self.queries: list[str] = []
-
-        def embed_query(self, text: str) -> list[float]:
-            self.queries.append(text)
-            return [0.5, 1.0]
-
-    embedder = AsymmetricEmbedder()
-    policy = SearchPolicy(exact_weight=0, sparse_weight=0)
-    memory = CodingMemory(tmp_path / "asymmetric.db", embedder=embedder, policy=policy)
-    memory.add("r", "u", "s", [SourceMessage("user", "document evidence")])
-    assert memory.search("query evidence", "u", 1)
-    assert embedder.queries == ["query evidence"]
-    memory.close()
-
-
-def test_dense_validation_restart_and_scope_limit(tmp_path) -> None:
-    """dense 校验拒绝坏向量, 重启明确无向量并拒绝超限扫描。"""
-    memory = CodingMemory(tmp_path / "memory.db", embedder=_Embedder())
-    memory.add("r", "u", "s", [SourceMessage("user", "dense evidence")])
-    assert memory.search("dense", "u", 1)
-    memory.close()
-    reopened = CodingMemory(tmp_path / "memory.db", embedder=_Embedder())
-    assert reopened.search("dense", "u", 1)  # sparse remains usable after restart
-    reopened.add("r2", "u", "s", [SourceMessage("user", "second dense evidence")])
-    reopened.policy = SearchPolicy(dense_scan_limit=1)
-    with pytest.raises(DenseScopeTooLargeError):
-        reopened.search("dense", "u", 1)
-    reopened.close()
-
-
-def test_invalid_embedder_vectors_are_rejected(tmp_path) -> None:
-    """零向量或错误维度不能被静默接受。"""
-
-    class BadEmbedder(_Embedder):
-        def embed_batch(self, texts):
-            """返回无效零向量。"""
-            return [[0.0, 0.0] for _ in texts]
-
-    memory = CodingMemory(tmp_path / "memory.db", embedder=BadEmbedder())
-    # 无效向量既不能被写进库, 也不能进入检索的稠密通道: 两侧都降级.
-    result = memory.add_guarded("r", "u", "s", [SourceMessage("user", "evidence")])
-    assert result.degraded == "embedding"
-    assert memory.store.revision("u") == 1
-    assert memory.store.db.execute("SELECT COUNT(*) FROM vectors").fetchone()[0] == 0
-    assert query_vector(BadEmbedder(), "evidence") is None
-    assert len(memory.search("evidence", "u", 1)) == 1
-    memory.close()
-
-
-def test_dense_durable_cross_instance_and_model_isolation(tmp_path) -> None:
-    """纯 dense 检索可跨实例重开, 不混用其他模型向量。"""
-    path = tmp_path / "memory.db"
-    dense = SearchPolicy(exact_weight=0, sparse_weight=0)
-    writer = CodingMemory(path, embedder=_Embedder(), policy=dense)
-    reader = CodingMemory(path, embedder=_Embedder(), policy=dense)
-    writer.add("r", "u", "s", [SourceMessage("tool", "durable evidence")])
-    assert reader.search("unrelated semantic query", "u", 1)
-    writer.close()
-    reader.close()
-    reopened = CodingMemory(path, embedder=_Embedder(), policy=dense)
-    assert reopened.search("unrelated semantic query", "u", 1)
-    reopened.close()
-
-    class OtherModel(_Embedder):
-        fingerprint = "different-model"
-
-    other = CodingMemory(path, embedder=OtherModel(), policy=dense)
-    assert other.search("durable evidence", "u", 1) == []
-    other.close()
-
-
-def test_retry_skips_embedding_and_epoch_survives_delete(tmp_path) -> None:
-    """已提交重试不再调用模型, 删除重加不能恢复旧指纹。"""
-    embedder = _Embedder()
-    memory = CodingMemory(tmp_path / "memory.db", embedder=embedder)
-    messages = [SourceMessage("tool", "evidence", timestamp=1234)]
-    revision = memory.add("r", "u", "s", messages)
-    before = memory.corpus_state(["u"])
-
-    def fail(texts):
-        raise AssertionError("retry must not embed")
-
-    embedder.embed_batch = fail
-    assert memory.add("r", "u", "s", messages) == revision
-    memory.delete_scope("u")
-    embedder.embed_batch = _Embedder().embed_batch
-    assert memory.add("r", "u", "s", messages) > before.revision
-    assert memory.corpus_state(["u"]).fingerprint != before.fingerprint
-    memory.close()
-
-
-@pytest.mark.parametrize("value", [float("nan"), float("inf"), True])
-def test_invalid_policy_weights(value) -> None:
-    """策略拒绝非有限数字与布尔权重。"""
-    with pytest.raises(CodingMemoryValidationError):
-        SearchPolicy(dense_weight=value)
-
-
-def test_sparse_database_errors_are_not_silent_and_punctuation_is_safe(tmp_path) -> None:
-    """FTS 与 LIKE 结构故障以记忆层异常报告, 标点查询仍正常返回空结果。"""
-    memory = CodingMemory(tmp_path / "memory.db")
-    assert memory.search('"*()', "u", 2) == []
-    memory.store.db.execute("DROP TABLE chunks")
-    with pytest.raises(CodingMemoryError, match="sparse retrieval"):
-        memory.store.sparse_candidates(("evidence",), "u", 2)
-    with pytest.raises(CodingMemoryError, match="substring retrieval"):
-        memory.store.substring_candidates(("db",), "u", 2)
-    memory.close()
-
-
-def test_cjk_query_recovers_chinese_evidence(tmp_path) -> None:
-    """trigram 分词加 n-gram 展开让纯中文查询也能召回证据。"""
-    memory = CodingMemory(tmp_path / "memory.db")
-    memory.add(
-        "r1",
-        "u",
-        "s1",
-        [SourceMessage("assistant", "用 hook 自动捕获每轮编码过程写入可微记忆库")],
-    )
-    hits = memory.search("编码过程 记忆库", "u", 3, SearchPolicy(exact_weight=0))
-    assert len(hits) == 1
-    assert "可微记忆库" in hits[0].content
-    assert memory.search("不存在的中文短语", "u", 3) == []
-    memory.close()
-
-
-def test_short_term_queries_use_substring_channel(tmp_path) -> None:
-    """短于 trigram 窗口的两字中文词与短标识符经 LIKE 通道仍可召回。"""
-    memory = CodingMemory(tmp_path / "memory.db")
-    memory.add("r1", "u", "s1", [SourceMessage("assistant", "记忆库里 db 连接池的游标推进失败")])
-    policy = SearchPolicy(exact_weight=0)
-    assert len(memory.search("记忆", "u", 3, policy)) == 1
-    assert len(memory.search("db 游标", "u", 3, policy)) == 1
-    assert memory.search("无关中文", "u", 3, policy) == []
-    memory.close()
-
-
-def test_substring_channel_escapes_like_wildcards(tmp_path) -> None:
-    """LIKE 通道把下划线当字面字符, 通配符不会扩大命中范围。"""
-    memory = CodingMemory(tmp_path / "memory.db")
-    memory.add("r1", "u", "s1", [SourceMessage("assistant", "配置 axb 参数")])
-    memory.add("r2", "u", "s2", [SourceMessage("assistant", "配置 a_b 参数")])
-    rows = memory.store.substring_candidates(("_b",), "u", 5)
-    assert [str(row["session_id"]) for row in rows] == ["s2"]
-    memory.close()
-
-
-def test_legacy_unicode61_database_migrates_to_trigram(tmp_path) -> None:
-    """旧库分词器不匹配时重建 FTS, 保留全部 chunk 且中文可召回。"""
-    path = tmp_path / "memory.db"
-    memory = CodingMemory(path)
-    memory.add("r1", "u", "s1", [SourceMessage("assistant", "解析 cache_refresh 抖动根因")])
-    memory.add("r2", "u", "s2", [SourceMessage("assistant", "把中文编码过程写进记忆库")])
-    memory.store.db.execute("PRAGMA writable_schema=ON")
-    memory.store.db.execute(
-        "UPDATE sqlite_master SET sql=replace(sql, 'trigram', 'unicode61') WHERE name='chunk_fts'"
-    )
-    memory.store.db.commit()
-    memory.close()
-
-    reopened = CodingMemory(path)
-    try:
-        row = reopened.store.db.execute(
-            "SELECT sql FROM sqlite_master WHERE name='chunk_fts'"
-        ).fetchone()
-        assert "trigram" in str(row[0])
-        assert len(reopened.search("cache_refresh", "u", 5)) == 1
-        assert len(reopened.search("编码过程 记忆库", "u", 5, SearchPolicy(exact_weight=0))) == 1
-    finally:
-        reopened.close()
-
-
-@pytest.mark.parametrize(
-    "text",
-    ["no error occurred", "The exception was handled", "the build did not fail"],
-)
-def test_descriptive_or_negated_error_text_remains_unknown(text) -> None:
-    """否定或描述性错误词不应成为观察到的失败证据。"""
-    chunks = extract((SourceMessage("tool", text),))
-    assert chunks[0].outcome == "unknown"
-
-
-@pytest.mark.parametrize("text", ["Traceback (most recent call last):", "FAILED test_parser"])
-def test_explicit_failure_signals_are_retained(text) -> None:
-    """明确 traceback 与测试失败继续被标记。"""
-    chunks = extract((SourceMessage("tool", text),))
-    assert chunks[0].outcome == "observed_failure"

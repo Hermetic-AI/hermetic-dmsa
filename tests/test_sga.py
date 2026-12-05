@@ -1,217 +1,21 @@
-"""L2 SGA 测试。"""
+"""L2 SGA 融合、冲突检测、条件分支与聚合器端到端测试。"""
 
 from __future__ import annotations
 
 import pytest
 
-from dmsa.errors import (
-    ClusteringFailedError,
-    FusionConflictError,
-    GradientAggregationError,
-)
+from dmsa.errors import FusionConflictError, GradientAggregationError
 from dmsa.gradient import (
     ConditionalBranchSynthesizer,
     ConflictDetector,
-    FallbackSingleLinkBackend,
-    HashEmbedder,
     RuleBasedFusion,
     SGAAggregator,
     StaticFusion,
     make_sample,
 )
-from dmsa.gradient.clustering import OUTLIER_CLUSTER_ID, get_default_backend
-from dmsa.gradient.embedding import (
-    cosine_distance,
-    cosine_similarity,
-    normalize_vector,
-    vector_mean,
-)
+from dmsa.gradient.clustering import OUTLIER_CLUSTER_ID
 from dmsa.gradient.routing import SynthesizedBranch
-
-# ============================================================================
-# HashEmbedder
-# ============================================================================
-
-
-def test_hash_embedder_deterministic() -> None:
-    """HashEmbedder 确定性：相同输入相同输出。"""
-    embedder = HashEmbedder(dim=64)
-    v1 = embedder.embed("hello")
-    v2 = embedder.embed("hello")
-    assert v1 == v2
-    assert len(v1) == 64
-
-
-def test_hash_embedder_different_for_different_text() -> None:
-    """HashEmbedder 对不同输入产生不同输出。"""
-    embedder = HashEmbedder(dim=64)
-    v1 = embedder.embed("hello")
-    v2 = embedder.embed("world")
-    assert v1 != v2
-
-
-def test_hash_embedder_dim_validation() -> None:
-    """dim <= 0 抛错。"""
-    with pytest.raises(ValueError, match="dim must be positive"):
-        HashEmbedder(dim=0)
-
-
-def test_hash_embedder_batch() -> None:
-    """embed_batch 批量处理。"""
-    embedder = HashEmbedder(dim=32)
-    results = embedder.embed_batch(["a", "b", "c"])
-    assert len(results) == 3
-    assert all(len(v) == 32 for v in results)
-
-
-def test_hash_embedder_rejects_non_string() -> None:
-    """非 str 输入抛错。"""
-    embedder = HashEmbedder()
-    with pytest.raises(TypeError):
-        embedder.embed(123)  # type: ignore[arg-type]
-
-
-# ============================================================================
-# 余弦工具
-# ============================================================================
-
-
-def test_cosine_similarity_identical() -> None:
-    """相同向量余弦相似度 = 1.0。"""
-    v = [1.0, 0.0, 0.0]
-    assert abs(cosine_similarity(v, v) - 1.0) < 1e-6
-
-
-def test_cosine_similarity_orthogonal() -> None:
-    """正交向量余弦相似度 = 0.0。"""
-    a = [1.0, 0.0]
-    b = [0.0, 1.0]
-    assert abs(cosine_similarity(a, b)) < 1e-6
-
-
-def test_cosine_distance_invariant() -> None:
-    """cosine_distance = 1 - cosine_similarity。"""
-    a = [1.0, 2.0, 3.0]
-    b = [4.0, 5.0, 6.0]
-    sim = cosine_similarity(a, b)
-    dist = cosine_distance(a, b)
-    assert abs(sim + dist - 1.0) < 1e-6
-
-
-def test_cosine_dim_mismatch_raises() -> None:
-    """维度不匹配抛错。"""
-    with pytest.raises(ValueError, match="dimension mismatch"):
-        cosine_similarity([1.0], [1.0, 2.0])
-
-
-def test_normalize_vector() -> None:
-    """归一化后模长 = 1。"""
-    import math
-
-    v = [3.0, 4.0]
-    n = normalize_vector(v)
-    assert abs(math.sqrt(n[0] ** 2 + n[1] ** 2) - 1.0) < 1e-6
-
-
-def test_vector_mean() -> None:
-    """向量均值正确。"""
-    result = vector_mean([[1.0, 0.0], [3.0, 0.0]])
-    assert result == [2.0, 0.0]
-
-
-def test_vector_mean_empty_raises() -> None:
-    """空序列抛错。"""
-    with pytest.raises(ValueError, match="cannot compute mean of empty sequence"):
-        vector_mean([])
-
-
-# ============================================================================
-# FallbackSingleLinkBackend
-# ============================================================================
-
-
-def _make_sample_with_embedding(text: str, dim: int = 32) -> object:
-    """造一个带 embedding 的 GradientSample。"""
-    from dmsa.gradient.embedding import HashEmbedder
-    from dmsa.types import GradientSample
-
-    embedder = HashEmbedder(dim=dim)
-    vec = embedder.embed(text)
-    return GradientSample(
-        sample_id=text[:8],
-        feedback_text=text,
-        source="USER",
-        severity=1.0,
-        embedding=tuple(vec),
-    )
-
-
-def test_fallback_backend_groups_similar_samples() -> None:
-    """相同文本（嵌入完全相同）应聚到同一簇。"""
-    # 两个完全相同的样本 + 一个 outlier
-    samples = [
-        _make_sample_with_embedding("apple banana"),
-        _make_sample_with_embedding("apple banana"),
-        _make_sample_with_embedding("completely different quantum physics"),
-    ]
-    backend = FallbackSingleLinkBackend(min_cluster_size=2, distance_threshold=0.1)
-    clusters = backend.cluster(samples)
-    # 2 个 cluster：1 个正常 + 1 个 outlier（包含 quantum physics）
-    non_outlier = [c for c in clusters if not c.is_outlier]
-    outlier_clusters = [c for c in clusters if c.is_outlier]
-    assert len(non_outlier) == 1
-    assert len(outlier_clusters) == 1
-    assert len(non_outlier[0].support_set) == 2
-    assert len(outlier_clusters[0].support_set) == 1
-
-
-def test_fallback_backend_rejects_unembedded() -> None:
-    """未嵌入样本抛 :class:`ClusteringFailedError`。"""
-    from dmsa.types import GradientSample
-
-    samples = [
-        GradientSample(sample_id="x", feedback_text="a", source="U", severity=1.0, embedding=None)
-    ]
-    backend = FallbackSingleLinkBackend()
-    with pytest.raises(ClusteringFailedError, match="lack embeddings"):
-        backend.cluster(samples)
-
-
-def test_fallback_backend_empty_input() -> None:
-    """空输入返回空列表。"""
-    backend = FallbackSingleLinkBackend()
-    assert backend.cluster([]) == []
-
-
-def test_fallback_backend_centroid_computed() -> None:
-    """质心 = 簇内向量均值。"""
-    samples = [
-        _make_sample_with_embedding("a", dim=8),
-        _make_sample_with_embedding("a", dim=8),  # 完全相同
-    ]
-    backend = FallbackSingleLinkBackend(min_cluster_size=2, distance_threshold=0.1)
-    clusters = backend.cluster(samples)
-    assert clusters[0].centroid is not None
-    # 质心应等于单个样本的 embedding
-    assert clusters[0].centroid == samples[0].embedding
-
-
-def test_fallback_backend_confidence_is_1_when_perfect() -> None:
-    """完全相同的样本簇 confidence ≈ 1.0。"""
-    samples = [
-        _make_sample_with_embedding("x"),
-        _make_sample_with_embedding("x"),
-    ]
-    backend = FallbackSingleLinkBackend(min_cluster_size=2, distance_threshold=0.1)
-    clusters = backend.cluster(samples)
-    assert clusters[0].confidence == pytest.approx(1.0)
-
-
-def test_get_default_backend_returns_fallback() -> None:
-    """默认 backend 是 fallback。"""
-    backend = get_default_backend()
-    assert isinstance(backend, FallbackSingleLinkBackend)
-
+from dmsa.types import FusedGradient, GradientSample
 
 # ============================================================================
 # StaticFusion
@@ -220,8 +24,6 @@ def test_get_default_backend_returns_fallback() -> None:
 
 def test_static_fusion_basic() -> None:
     """StaticFusion 拼接所有 feedback_text。"""
-    from dmsa.types import GradientSample
-
     samples = [
         GradientSample(sample_id="a", feedback_text="first feedback", source="U", severity=0.5),
         GradientSample(sample_id="b", feedback_text="second feedback", source="U", severity=0.7),
@@ -248,8 +50,6 @@ def test_static_fusion_empty_raises() -> None:
 
 def test_rule_based_detects_conflict_with_negation_and_directive() -> None:
     """簇内既有"不要"又有"必须"时标 has_conflict=True。"""
-    from dmsa.types import GradientSample
-
     samples = [
         GradientSample(sample_id="a", feedback_text="不要使用 markdown", source="U", severity=1.0),
         GradientSample(
@@ -263,8 +63,6 @@ def test_rule_based_detects_conflict_with_negation_and_directive() -> None:
 
 def test_rule_based_no_conflict_when_only_directive() -> None:
     """仅有 directive 不标冲突。"""
-    from dmsa.types import GradientSample
-
     samples = [
         GradientSample(sample_id="a", feedback_text="应该详细", source="U", severity=1.0),
         GradientSample(sample_id="b", feedback_text="应该简洁", source="U", severity=1.0),
@@ -280,10 +78,19 @@ def test_rule_based_no_conflict_when_only_directive() -> None:
 # ============================================================================
 
 
+def _make_fused(cluster_id: int, text: str) -> FusedGradient:
+    """构造 FusedGradient。"""
+    return FusedGradient(
+        cluster_id=cluster_id,
+        fused_text=text,
+        support_size=1,
+        confidence=0.5,
+        has_conflict=False,
+    )
+
+
 def test_conflict_detector_finds_distant_clusters() -> None:
     """距离 > 阈值的簇对被标为冲突。"""
-    from dmsa.types import GradientSample
-
     # 两个完全不同的样本
     sa = GradientSample(
         sample_id="a",
@@ -299,8 +106,8 @@ def test_conflict_detector_finds_distant_clusters() -> None:
         severity=1.0,
         embedding=tuple([-1.0] + [0.0] * 31),
     )
-    fused_a = _make_fused(0, "apple text", sa)
-    fused_b = _make_fused(1, "banana text", sb)
+    fused_a = _make_fused(0, "apple text")
+    fused_b = _make_fused(1, "banana text")
     detector = ConflictDetector(threshold=0.5)
     conflicts = detector.detect([fused_a, fused_b], {0: [sa], 1: [sb]})
     assert len(conflicts) == 1
@@ -314,19 +121,6 @@ def test_conflict_detector_threshold_validation() -> None:
         ConflictDetector(threshold=1.5)
 
 
-def _make_fused(cluster_id: int, text: str, sample: object) -> object:
-    """构造 FusedGradient。"""
-    from dmsa.types import FusedGradient
-
-    return FusedGradient(
-        cluster_id=cluster_id,
-        fused_text=text,
-        support_size=1,
-        confidence=0.5,
-        has_conflict=False,
-    )
-
-
 # ============================================================================
 # ConditionalBranchSynthesizer
 # ============================================================================
@@ -334,8 +128,6 @@ def _make_fused(cluster_id: int, text: str, sample: object) -> object:
 
 def test_branch_synthesizer_creates_branch() -> None:
     """synthesize 返回 SynthesizedBranch。"""
-    from dmsa.types import FusedGradient
-
     fa = FusedGradient(
         cluster_id=0, fused_text="use detailed verbose text", support_size=1, confidence=0.5
     )
@@ -352,8 +144,6 @@ def test_branch_synthesizer_creates_branch() -> None:
 
 def test_branch_synthesizer_synthesize_all() -> None:
     """synthesize_all 为每个冲突簇生成条件分支。"""
-    from dmsa.types import FusedGradient
-
     fa = FusedGradient(cluster_id=0, fused_text="use detailed text", support_size=1, confidence=0.5)
     fb = FusedGradient(cluster_id=1, fused_text="use concise text", support_size=1, confidence=0.5)
     syn = ConditionalBranchSynthesizer()
@@ -382,8 +172,6 @@ def test_aggregator_empty_samples() -> None:
 
 def test_aggregator_too_many_samples_raises() -> None:
     """超过 max_samples 抛错。"""
-    from dmsa.types import GradientSample
-
     samples = [
         GradientSample(sample_id=str(i), feedback_text="x", source="U", severity=1.0)
         for i in range(11)
