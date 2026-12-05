@@ -1,0 +1,824 @@
+{
+  "purpose": "同一 prompt 重复生成是否逐字一致",
+  "historical_cache": "F:\\Jensen\\code\\agent-memory\\.experiments\\code-round4\\frozen-ablation\\fresh-cache",
+  "num_ctx": 4096,
+  "num_predict": 256,
+  "repeats": 5,
+  "prompts": 3,
+  "model": {
+    "model_name": "dmsa-eval-qwen3:4b",
+    "digest": "cf3a8117db16db8f213233d43575a12140b64fda7a9993e338b823dd7feca742",
+    "modified_at": "2026-12-05T23:45:06.8989775+08:00",
+    "size": 2497280521,
+    "quantization": "Q4_K_M",
+    "loaded": true,
+    "size_vram": 4057821696
+  },
+  "variants": [
+    {
+      "name": "baseline",
+      "options": {},
+      "prompts": [
+        {
+          "prompt_hash": "00300706dc9636a9d974b81f0fbe881ea65e78029b4d903acdce16bc170c0f34",
+          "prompt_tokens": 2765,
+          "token_roundtrip": true,
+          "historical_response_digest": "731cd73aa264a5c7c64239fa8b7b8e0257a7c117c57296a74fd2003f4b447ca8",
+          "historical_eval_count": 127,
+          "runs": [
+            {
+              "index": 0,
+              "response_digest": "731cd73aa264a5c7c64239fa8b7b8e0257a7c117c57296a74fd2003f4b447ca8",
+              "response_chars": 419,
+              "prompt_eval_count": 2765,
+              "eval_count": 127,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 212,
+                  "replacement_digest": "4a6ec42efd8bffce77f3bb26a6bc074715701254af280e829084293bcfd4b1b8"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 716,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 212,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 716,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            },
+            {
+              "index": 1,
+              "response_digest": "e179d4d486be1396043d3f8caac362156b4986a25fc707ea1678d9ff622e73d0",
+              "response_chars": 419,
+              "prompt_eval_count": 2765,
+              "eval_count": 127,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 212,
+                  "replacement_digest": "4a6ec42efd8bffce77f3bb26a6bc074715701254af280e829084293bcfd4b1b8"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 715,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 212,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 715,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            },
+            {
+              "index": 2,
+              "response_digest": "e179d4d486be1396043d3f8caac362156b4986a25fc707ea1678d9ff622e73d0",
+              "response_chars": 419,
+              "prompt_eval_count": 2765,
+              "eval_count": 127,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 212,
+                  "replacement_digest": "4a6ec42efd8bffce77f3bb26a6bc074715701254af280e829084293bcfd4b1b8"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 715,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 212,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 715,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            },
+            {
+              "index": 3,
+              "response_digest": "e179d4d486be1396043d3f8caac362156b4986a25fc707ea1678d9ff622e73d0",
+              "response_chars": 419,
+              "prompt_eval_count": 2765,
+              "eval_count": 127,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 212,
+                  "replacement_digest": "4a6ec42efd8bffce77f3bb26a6bc074715701254af280e829084293bcfd4b1b8"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 715,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 212,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 715,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            },
+            {
+              "index": 4,
+              "response_digest": "e179d4d486be1396043d3f8caac362156b4986a25fc707ea1678d9ff622e73d0",
+              "response_chars": 419,
+              "prompt_eval_count": 2765,
+              "eval_count": 127,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 212,
+                  "replacement_digest": "4a6ec42efd8bffce77f3bb26a6bc074715701254af280e829084293bcfd4b1b8"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 715,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 212,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 715,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            }
+          ],
+          "summary": {
+            "repeats": 5,
+            "distinct_responses": 2,
+            "distinct_eval_counts": 1,
+            "distinct_edit_sets": 2,
+            "identical_to_historical": 1,
+            "common_prefix_chars_first_two": 289,
+            "response_chars_first_two": [
+              419,
+              419
+            ]
+          }
+        },
+        {
+          "prompt_hash": "15cfa81aadfd0431f79b5c6dedc7511700e2e81f60afa08cc2fc223a8001e0ce",
+          "prompt_tokens": 2924,
+          "token_roundtrip": true,
+          "historical_response_digest": "f45077578c6e88ff48ef8160fa8c507de66355954c4b30593705229dc41950f4",
+          "historical_eval_count": 110,
+          "runs": [
+            {
+              "index": 0,
+              "response_digest": "0cdcb9449aad6505139e62dd77111b6791e698b4328416a2a74515289bdf1af8",
+              "response_chars": 370,
+              "prompt_eval_count": 2924,
+              "eval_count": 124,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "eae982a1a524e46597d0f368b42cf567033aa081563849b35bc1f8afcf811073"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    if rounded_value * power == powers[ordinal + 1]:\\n        # After rounding, we end up just at the next power\\n        ordinal += 1\\n        rounded_value = 1.0\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 1,
+              "response_digest": "f1f6aff1ce544e0cba880b6389a51c7a2c186d83b867c0b7b356e0e8ae1a3434",
+              "response_chars": 335,
+              "prompt_eval_count": 2924,
+              "eval_count": 117,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "be001c1b7c5ab4cff0fc5f044446234721ba0a0cc19cd1d057a50d6cf184500c"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    # Fix rounding carry for very large numbers\\n    if rounded_value > 10.0:\\n        rounded_value = int(rounded_value) / 10.0\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 2,
+              "response_digest": "f1f6aff1ce544e0cba880b6389a51c7a2c186d83b867c0b7b356e0e8ae1a3434",
+              "response_chars": 335,
+              "prompt_eval_count": 2924,
+              "eval_count": 117,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "be001c1b7c5ab4cff0fc5f044446234721ba0a0cc19cd1d057a50d6cf184500c"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    # Fix rounding carry for very large numbers\\n    if rounded_value > 10.0:\\n        rounded_value = int(rounded_value) / 10.0\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 3,
+              "response_digest": "f1f6aff1ce544e0cba880b6389a51c7a2c186d83b867c0b7b356e0e8ae1a3434",
+              "response_chars": 335,
+              "prompt_eval_count": 2924,
+              "eval_count": 117,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "be001c1b7c5ab4cff0fc5f044446234721ba0a0cc19cd1d057a50d6cf184500c"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    # Fix rounding carry for very large numbers\\n    if rounded_value > 10.0:\\n        rounded_value = int(rounded_value) / 10.0\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 4,
+              "response_digest": "f1f6aff1ce544e0cba880b6389a51c7a2c186d83b867c0b7b356e0e8ae1a3434",
+              "response_chars": 335,
+              "prompt_eval_count": 2924,
+              "eval_count": 117,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "be001c1b7c5ab4cff0fc5f044446234721ba0a0cc19cd1d057a50d6cf184500c"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    # Fix rounding carry for very large numbers\\n    if rounded_value > 10.0:\\n        rounded_value = int(rounded_value) / 10.0\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            }
+          ],
+          "summary": {
+            "repeats": 5,
+            "distinct_responses": 2,
+            "distinct_eval_counts": 2,
+            "distinct_edit_sets": 2,
+            "identical_to_historical": 0,
+            "common_prefix_chars_first_two": 176,
+            "response_chars_first_two": [
+              370,
+              335
+            ]
+          }
+        },
+        {
+          "prompt_hash": "200c18653b53fb0f1b310dea2b923b3b43da830d32a81d306037417e597cfe00",
+          "prompt_tokens": 2593,
+          "token_roundtrip": true,
+          "historical_response_digest": "fe262c5664c1f3237f6c13ee5346c882da544777027c3984014f5ca968368567",
+          "historical_eval_count": 140,
+          "runs": [
+            {
+              "index": 0,
+              "response_digest": "b1e693c4066f1541d16943e4a8072a0b6ec7fd8aa0982b9eb116db4614c22763",
+              "response_chars": 430,
+              "prompt_eval_count": 2593,
+              "eval_count": 145,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 31,
+                  "last": 31,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 206,
+                  "last": 206,
+                  "replacement_digest": "aa4bb48f2f6f792d8e42f4c676c6a5f722d93a8cda56bb1e2290fdd5cc3c3356"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 206,\n      \"last\": 206,\n      \"replacement\": \"        self.allow_none = load_default is None if allow_none is None else allow_none\"\n    }\n  ]\n}\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 1,
+              "response_digest": "5556f79dd074cb0d97c725b9ebabc393ebcdb9bd04a260c1b6417a85841d86e2",
+              "response_chars": 430,
+              "prompt_eval_count": 2593,
+              "eval_count": 138,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 31,
+                  "last": 31,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 206,
+                  "last": 206,
+                  "replacement_digest": "aa4bb48f2f6f792d8e42f4c676c6a5f722d93a8cda56bb1e2290fdd5cc3c3356"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 206,\n      \"last\": 206,\n      \"replacement\": \"        self.allow_none = load_default is None if allow_none is None else allow_none\"\n    }\n  ]\n}\n  \t\t\t  \t\t\t\t  \t\t\t\t  \t"
+            },
+            {
+              "index": 2,
+              "response_digest": "5556f79dd074cb0d97c725b9ebabc393ebcdb9bd04a260c1b6417a85841d86e2",
+              "response_chars": 430,
+              "prompt_eval_count": 2593,
+              "eval_count": 138,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 31,
+                  "last": 31,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 206,
+                  "last": 206,
+                  "replacement_digest": "aa4bb48f2f6f792d8e42f4c676c6a5f722d93a8cda56bb1e2290fdd5cc3c3356"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 206,\n      \"last\": 206,\n      \"replacement\": \"        self.allow_none = load_default is None if allow_none is None else allow_none\"\n    }\n  ]\n}\n  \t\t\t  \t\t\t\t  \t\t\t\t  \t"
+            },
+            {
+              "index": 3,
+              "response_digest": "5556f79dd074cb0d97c725b9ebabc393ebcdb9bd04a260c1b6417a85841d86e2",
+              "response_chars": 430,
+              "prompt_eval_count": 2593,
+              "eval_count": 138,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 31,
+                  "last": 31,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 206,
+                  "last": 206,
+                  "replacement_digest": "aa4bb48f2f6f792d8e42f4c676c6a5f722d93a8cda56bb1e2290fdd5cc3c3356"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 206,\n      \"last\": 206,\n      \"replacement\": \"        self.allow_none = load_default is None if allow_none is None else allow_none\"\n    }\n  ]\n}\n  \t\t\t  \t\t\t\t  \t\t\t\t  \t"
+            },
+            {
+              "index": 4,
+              "response_digest": "5556f79dd074cb0d97c725b9ebabc393ebcdb9bd04a260c1b6417a85841d86e2",
+              "response_chars": 430,
+              "prompt_eval_count": 2593,
+              "eval_count": 138,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 31,
+                  "last": 31,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 206,
+                  "last": 206,
+                  "replacement_digest": "aa4bb48f2f6f792d8e42f4c676c6a5f722d93a8cda56bb1e2290fdd5cc3c3356"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 206,\n      \"last\": 206,\n      \"replacement\": \"        self.allow_none = load_default is None if allow_none is None else allow_none\"\n    }\n  ]\n}\n  \t\t\t  \t\t\t\t  \t\t\t\t  \t"
+            }
+          ],
+          "summary": {
+            "repeats": 5,
+            "distinct_responses": 2,
+            "distinct_eval_counts": 2,
+            "distinct_edit_sets": 1,
+            "identical_to_historical": 0,
+            "common_prefix_chars_first_two": 415,
+            "response_chars_first_two": [
+              430,
+              430
+            ]
+          }
+        }
+      ],
+      "reproducible_prompts": 0,
+      "prompt_count": 3
+    },
+    {
+      "name": "num_batch_512",
+      "options": {
+        "num_batch": 512
+      },
+      "prompts": [
+        {
+          "prompt_hash": "00300706dc9636a9d974b81f0fbe881ea65e78029b4d903acdce16bc170c0f34",
+          "prompt_tokens": 2765,
+          "token_roundtrip": true,
+          "historical_response_digest": "731cd73aa264a5c7c64239fa8b7b8e0257a7c117c57296a74fd2003f4b447ca8",
+          "historical_eval_count": 127,
+          "runs": [
+            {
+              "index": 0,
+              "response_digest": "731cd73aa264a5c7c64239fa8b7b8e0257a7c117c57296a74fd2003f4b447ca8",
+              "response_chars": 419,
+              "prompt_eval_count": 2765,
+              "eval_count": 127,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 212,
+                  "replacement_digest": "4a6ec42efd8bffce77f3bb26a6bc074715701254af280e829084293bcfd4b1b8"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 716,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 212,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 716,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            },
+            {
+              "index": 1,
+              "response_digest": "731cd73aa264a5c7c64239fa8b7b8e0257a7c117c57296a74fd2003f4b447ca8",
+              "response_chars": 419,
+              "prompt_eval_count": 2765,
+              "eval_count": 127,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 212,
+                  "replacement_digest": "4a6ec42efd8bffce77f3bb26a6bc074715701254af280e829084293bcfd4b1b8"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 716,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 212,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 716,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            },
+            {
+              "index": 2,
+              "response_digest": "731cd73aa264a5c7c64239fa8b7b8e0257a7c117c57296a74fd2003f4b447ca8",
+              "response_chars": 419,
+              "prompt_eval_count": 2765,
+              "eval_count": 127,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 212,
+                  "replacement_digest": "4a6ec42efd8bffce77f3bb26a6bc074715701254af280e829084293bcfd4b1b8"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 716,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 212,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 716,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            },
+            {
+              "index": 3,
+              "response_digest": "731cd73aa264a5c7c64239fa8b7b8e0257a7c117c57296a74fd2003f4b447ca8",
+              "response_chars": 419,
+              "prompt_eval_count": 2765,
+              "eval_count": 127,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 212,
+                  "replacement_digest": "4a6ec42efd8bffce77f3bb26a6bc074715701254af280e829084293bcfd4b1b8"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 716,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 212,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 716,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            },
+            {
+              "index": 4,
+              "response_digest": "731cd73aa264a5c7c64239fa8b7b8e0257a7c117c57296a74fd2003f4b447ca8",
+              "response_chars": 419,
+              "prompt_eval_count": 2765,
+              "eval_count": 127,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 212,
+                  "replacement_digest": "4a6ec42efd8bffce77f3bb26a6bc074715701254af280e829084293bcfd4b1b8"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 716,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 212,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 716,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            }
+          ],
+          "summary": {
+            "repeats": 5,
+            "distinct_responses": 1,
+            "distinct_eval_counts": 1,
+            "distinct_edit_sets": 1,
+            "identical_to_historical": 5,
+            "common_prefix_chars_first_two": 419,
+            "response_chars_first_two": [
+              419,
+              419
+            ]
+          }
+        },
+        {
+          "prompt_hash": "15cfa81aadfd0431f79b5c6dedc7511700e2e81f60afa08cc2fc223a8001e0ce",
+          "prompt_tokens": 2924,
+          "token_roundtrip": true,
+          "historical_response_digest": "f45077578c6e88ff48ef8160fa8c507de66355954c4b30593705229dc41950f4",
+          "historical_eval_count": 110,
+          "runs": [
+            {
+              "index": 0,
+              "response_digest": "0cdcb9449aad6505139e62dd77111b6791e698b4328416a2a74515289bdf1af8",
+              "response_chars": 370,
+              "prompt_eval_count": 2924,
+              "eval_count": 124,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "eae982a1a524e46597d0f368b42cf567033aa081563849b35bc1f8afcf811073"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    if rounded_value * power == powers[ordinal + 1]:\\n        # After rounding, we end up just at the next power\\n        ordinal += 1\\n        rounded_value = 1.0\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 1,
+              "response_digest": "f1f6aff1ce544e0cba880b6389a51c7a2c186d83b867c0b7b356e0e8ae1a3434",
+              "response_chars": 335,
+              "prompt_eval_count": 2924,
+              "eval_count": 117,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "be001c1b7c5ab4cff0fc5f044446234721ba0a0cc19cd1d057a50d6cf184500c"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    # Fix rounding carry for very large numbers\\n    if rounded_value > 10.0:\\n        rounded_value = int(rounded_value) / 10.0\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 2,
+              "response_digest": "f1f6aff1ce544e0cba880b6389a51c7a2c186d83b867c0b7b356e0e8ae1a3434",
+              "response_chars": 335,
+              "prompt_eval_count": 2924,
+              "eval_count": 117,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "be001c1b7c5ab4cff0fc5f044446234721ba0a0cc19cd1d057a50d6cf184500c"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    # Fix rounding carry for very large numbers\\n    if rounded_value > 10.0:\\n        rounded_value = int(rounded_value) / 10.0\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 3,
+              "response_digest": "f1f6aff1ce544e0cba880b6389a51c7a2c186d83b867c0b7b356e0e8ae1a3434",
+              "response_chars": 335,
+              "prompt_eval_count": 2924,
+              "eval_count": 117,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "be001c1b7c5ab4cff0fc5f044446234721ba0a0cc19cd1d057a50d6cf184500c"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    # Fix rounding carry for very large numbers\\n    if rounded_value > 10.0:\\n        rounded_value = int(rounded_value) / 10.0\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 4,
+              "response_digest": "f1f6aff1ce544e0cba880b6389a51c7a2c186d83b867c0b7b356e0e8ae1a3434",
+              "response_chars": 335,
+              "prompt_eval_count": 2924,
+              "eval_count": 117,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "be001c1b7c5ab4cff0fc5f044446234721ba0a0cc19cd1d057a50d6cf184500c"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    # Fix rounding carry for very large numbers\\n    if rounded_value > 10.0:\\n        rounded_value = int(rounded_value) / 10.0\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            }
+          ],
+          "summary": {
+            "repeats": 5,
+            "distinct_responses": 2,
+            "distinct_eval_counts": 2,
+            "distinct_edit_sets": 2,
+            "identical_to_historical": 0,
+            "common_prefix_chars_first_two": 176,
+            "response_chars_first_two": [
+              370,
+              335
+            ]
+          }
+        },
+        {
+          "prompt_hash": "200c18653b53fb0f1b310dea2b923b3b43da830d32a81d306037417e597cfe00",
+          "prompt_tokens": 2593,
+          "token_roundtrip": true,
+          "historical_response_digest": "fe262c5664c1f3237f6c13ee5346c882da544777027c3984014f5ca968368567",
+          "historical_eval_count": 140,
+          "runs": [
+            {
+              "index": 0,
+              "response_digest": "b1e693c4066f1541d16943e4a8072a0b6ec7fd8aa0982b9eb116db4614c22763",
+              "response_chars": 430,
+              "prompt_eval_count": 2593,
+              "eval_count": 145,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 31,
+                  "last": 31,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 206,
+                  "last": 206,
+                  "replacement_digest": "aa4bb48f2f6f792d8e42f4c676c6a5f722d93a8cda56bb1e2290fdd5cc3c3356"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 206,\n      \"last\": 206,\n      \"replacement\": \"        self.allow_none = load_default is None if allow_none is None else allow_none\"\n    }\n  ]\n}\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 1,
+              "response_digest": "5556f79dd074cb0d97c725b9ebabc393ebcdb9bd04a260c1b6417a85841d86e2",
+              "response_chars": 430,
+              "prompt_eval_count": 2593,
+              "eval_count": 138,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 31,
+                  "last": 31,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 206,
+                  "last": 206,
+                  "replacement_digest": "aa4bb48f2f6f792d8e42f4c676c6a5f722d93a8cda56bb1e2290fdd5cc3c3356"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 206,\n      \"last\": 206,\n      \"replacement\": \"        self.allow_none = load_default is None if allow_none is None else allow_none\"\n    }\n  ]\n}\n  \t\t\t  \t\t\t\t  \t\t\t\t  \t"
+            },
+            {
+              "index": 2,
+              "response_digest": "5556f79dd074cb0d97c725b9ebabc393ebcdb9bd04a260c1b6417a85841d86e2",
+              "response_chars": 430,
+              "prompt_eval_count": 2593,
+              "eval_count": 138,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 31,
+                  "last": 31,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 206,
+                  "last": 206,
+                  "replacement_digest": "aa4bb48f2f6f792d8e42f4c676c6a5f722d93a8cda56bb1e2290fdd5cc3c3356"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 206,\n      \"last\": 206,\n      \"replacement\": \"        self.allow_none = load_default is None if allow_none is None else allow_none\"\n    }\n  ]\n}\n  \t\t\t  \t\t\t\t  \t\t\t\t  \t"
+            },
+            {
+              "index": 3,
+              "response_digest": "5556f79dd074cb0d97c725b9ebabc393ebcdb9bd04a260c1b6417a85841d86e2",
+              "response_chars": 430,
+              "prompt_eval_count": 2593,
+              "eval_count": 138,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 31,
+                  "last": 31,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 206,
+                  "last": 206,
+                  "replacement_digest": "aa4bb48f2f6f792d8e42f4c676c6a5f722d93a8cda56bb1e2290fdd5cc3c3356"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 206,\n      \"last\": 206,\n      \"replacement\": \"        self.allow_none = load_default is None if allow_none is None else allow_none\"\n    }\n  ]\n}\n  \t\t\t  \t\t\t\t  \t\t\t\t  \t"
+            },
+            {
+              "index": 4,
+              "response_digest": "5556f79dd074cb0d97c725b9ebabc393ebcdb9bd04a260c1b6417a85841d86e2",
+              "response_chars": 430,
+              "prompt_eval_count": 2593,
+              "eval_count": 138,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 31,
+                  "last": 31,
+                  "replacement_digest": "04727d80eafaa8b6fc259e42933253ea3d6eea0810df57a315cfd04830d7cb27"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 206,
+                  "last": 206,
+                  "replacement_digest": "aa4bb48f2f6f792d8e42f4c676c6a5f722d93a8cda56bb1e2290fdd5cc3c3356"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.data_key = data_key\\n        self.attribute = attribute\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 206,\n      \"last\": 206,\n      \"replacement\": \"        self.allow_none = load_default is None if allow_none is None else allow_none\"\n    }\n  ]\n}\n  \t\t\t  \t\t\t\t  \t\t\t\t  \t"
+            }
+          ],
+          "summary": {
+            "repeats": 5,
+            "distinct_responses": 2,
+            "distinct_eval_counts": 2,
+            "distinct_edit_sets": 1,
+            "identical_to_historical": 0,
+            "common_prefix_chars_first_two": 415,
+            "response_chars_first_two": [
+              430,
+              430
+            ]
+          }
+        }
+      ],
+      "reproducible_prompts": 1,
+      "prompt_count": 3
+    }
+  ],
+  "caveats": "token_roundtrip 为真表示还原出的 prompt 与历史请求逐 token 一致，因此回答差异不能归因于 prompt 还原；identical_to_historical 为 0 表示当前模型无法复现历史回答。"
+}

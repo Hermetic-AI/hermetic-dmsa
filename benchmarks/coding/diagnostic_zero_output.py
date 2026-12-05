@@ -71,6 +71,12 @@ def main() -> None:
         default=None,
         help="读取端 src 的上级目录; 默认用当时的 candidate 快照, 可换成当前工作树做对照",
     )
+    parser.add_argument(
+        "--writer",
+        type=Path,
+        default=None,
+        help="写入端 src 的上级目录; 默认用当时的 candidate 快照, 可换成当前工作树做对照",
+    )
     args = parser.parse_args()
     lab = args.lab.resolve()
     results = json.loads(args.results.read_text("utf8"))
@@ -78,6 +84,7 @@ def main() -> None:
     candidate = json.loads((lab / "candidate-source.json").read_text("utf8"))
     root = Path(candidate["checkout"])
     reader = args.reader.resolve() if args.reader else root
+    writer = args.writer.resolve() if args.writer else root
     triggered = [c for c in results["cases"] if c["diagnostic"]["triggered"]]
     groups: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
     for case in triggered:
@@ -90,7 +97,7 @@ def main() -> None:
         rebuilt = digest(turns)
         with tempfile.TemporaryDirectory() as tmp:
             db = Path(tmp) / "new.db"
-            isolated(root, "write", db, {"history": turns, "reference": ""})
+            isolated(writer, "write", db, {"history": turns, "reference": ""})
             for member in members:
                 arm = member["arm"]
                 recorded = rows[(member["split"], repo_name, task, level + "/" + arm)]
@@ -146,6 +153,7 @@ def main() -> None:
         "lab": str(lab),
         "reader_snapshot": candidate["source_sha256"],
         "reader_root": str(reader),
+        "writer_root": str(writer),
         "n_triggered_cases": len(triggered),
         "n_distinct_configurations": len(groups),
         "fidelity_note": (

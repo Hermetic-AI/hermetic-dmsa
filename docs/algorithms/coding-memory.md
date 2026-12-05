@@ -50,6 +50,14 @@ LIKE 兜底通道，同 scope 内对 `text/paths/symbols` 做转义后的字面�
 影响，仍作为可追溯的原始证据。经验卡不调用模型、不执行文本中的命令，也不把自述升级为已验证
 事实；它只是把已存在于会话里的显式内容压缩成可复用的工程经验视图。
 
+验证行与补丁的绑定分两档（`adapters.code.match_rank`）：测试文件名与被改模块对应
+（`<模块>.py` / `test_<模块>.py` / `<模块>_test.py`）为强绑定；测试按功能分文件、被改模块位于
+包内且测试路径除通用测试目录外不带包信息时（`src/click/core.py` 之于
+`tests/test_arguments.py`），只能按包范围回退，且仅当该档只有一个候选补丁时才生效；扁平布局
+（`src/cache.py`）不做回退。回退提高了应绑未绑的覆盖率，也会在包内遇到无关测试时产生错绑，
+两项代价在 `benchmarks/coding/attribution_audit.py` 的反例集上分别计数（见
+[论文映射](../paper-mapping.md) 的「字段级归因的绑定强度与代价」）。
+
 `coding.packing` 负责证据挑选：`top_k` 只作为上限，实际返回受 `evidence_limit`、分数下限
 `score_floor_ratio`、最小条数 `min_evidence`、单会话 `per_session_limit` 与单路径
 `per_path_limit` 共同约束，再叠加词项近重过滤与字符/token 预算。默认额度与平台契约固定的

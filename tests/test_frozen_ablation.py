@@ -8,10 +8,13 @@ import pytest
 from benchmarks.coding import public_solver
 from benchmarks.coding.chain_read import targeted
 from benchmarks.coding.public_cases import parent_test
-from dmsa.memory import SourceReader
+from dmsa.memory import CodingMemoryValidationError, SourceReader
 
 
-@pytest.mark.parametrize(("limit", "calls"), [(256, [256, 256]), (384, [384, 128]), (512, [512])])
+@pytest.mark.parametrize(
+    ("limit", "calls"),
+    [(256, [256, 256]), (384, [384, 128]), (512, [512]), (768, [768])],
+)
 def test_explicit_budget_and_final_json(tmp_path, monkeypatch, limit, calls):
     observed = []
 
@@ -26,8 +29,15 @@ def test_explicit_budget_and_final_json(tmp_path, monkeypatch, limit, calls):
     )
     assert observed == calls
     assert not row["first_complete"]
-    assert row["final_complete"] == (limit != 512)
-    assert row["edit_status"] == ("abstained" if limit != 512 else "invalid_edit")
+    assert row["final_complete"] == (limit < 512)
+    assert row["edit_status"] == ("abstained" if limit < 512 else "invalid_edit")
+
+
+def test_unsupported_first_limit_is_rejected(tmp_path):
+    with pytest.raises(CodingMemoryValidationError):
+        public_solver.solve(
+            tmp_path, "x", "pkg", "", "model", tmp_path, repair=True, first_limit=640
+        )
 
 
 def test_read_uses_unseen_backend_and_readonly_test(tmp_path, monkeypatch):

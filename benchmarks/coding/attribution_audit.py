@@ -17,7 +17,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from benchmarks.coding.attribution_cases import CASES, Case
+from benchmarks.coding.attribution_cases import CASES, EXTRA_CASES, Case
 
 NODEID = re.compile(r"[\w./-]+\.py::[\w.\[\]-]+(?:::[\w.\[\]-]+)*")
 SCOPE = "audit"
@@ -157,8 +157,14 @@ def main() -> None:
     """跑完整反例集并落盘。"""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--extra", action="store_true", help="并入 EXTRA_CASES 追加反例")
+    parser.add_argument("--strict", action="store_true", help="退回只认文件名对应的严格口径")
     args = parser.parse_args()
-    cases = [run_case(case) for case in CASES]
+    if args.strict:
+        from dmsa.memory.adapters import code, verification
+
+        verification.match_rank = lambda test, path: 2 if code.matches_test(test, path) else 0
+    cases = [run_case(case) for case in (*CASES, *(EXTRA_CASES if args.extra else ()))]
     total_cards = sum(c["n_cards"] for c in cases)
     total_correct = sum(c["n_correct"] for c in cases)
     truth_pairs = sum(len(c["ground_truth"]) for c in cases)
@@ -172,6 +178,8 @@ def main() -> None:
             "的记录级五类 provenance 查询不同层级，不可混同。"
         ),
         "scope": "仅 hermetic-dmsa 自身；未运行任何模型，未改动既有结果文件",
+        "mode": "strict" if args.strict else "relaxed",
+        "extra_cases": bool(args.extra),
         "n_cases": len(cases),
         "n_ground_truth_pairs": truth_pairs,
         "n_generated_cards": total_cards,

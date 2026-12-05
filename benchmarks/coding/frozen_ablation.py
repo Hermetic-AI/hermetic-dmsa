@@ -63,11 +63,9 @@ def frozen_reads(root, points):
     return [*reads, None, None][:2]
 
 
-def run(labs, dest, answer_cache=None):
-    """先冻结全部题目与实验臂，再独立运行每组的上游测试。"""
-    model, tok = version(), codec()
-    cache = answer_cache or labs[0] / "cache"
-    records, gates, plan = [], [], []
+def build_plan(labs, model):
+    """按冻结回执重建题目、历史与读点清单；模型指纹必须与回执一致。"""
+    plan = []
     for lab, filename, split in zip(
         labs, ("public-chain-repair", "public-chain-confirmation"), ("dev", "holdout"), strict=True
     ):
@@ -96,6 +94,15 @@ def run(labs, dest, answer_cache=None):
                     "factorial": ref in FACTORIAL,
                 }
             )
+    return plan
+
+
+def run(labs, dest, answer_cache=None):
+    """先冻结全部题目与实验臂，再独立运行每组的上游测试。"""
+    model, tok = version(), codec()
+    cache = answer_cache or labs[0] / "cache"
+    records, gates = [], []
+    plan = build_plan(labs, model)
     plan_hash = digest([model, plan, POLICIES, sorted(FACTORIAL)])
     manifest = labs[0] / "frozen-ablation" / (plan_hash + ".json")
     if not manifest.exists():

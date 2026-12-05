@@ -6,7 +6,7 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from dmsa.memory.adapters.code import FAIL, TEST, Patch, Span, matches_test, patches
+from dmsa.memory.adapters.code import FAIL, TEST, Patch, Span, match_rank, patches
 from dmsa.memory.coding.extraction import NEGATED_PASS_RE, PASS_RE
 from dmsa.memory.coding.models import SourceMessage
 
@@ -54,7 +54,11 @@ def verdicts(messages: tuple[SourceMessage, ...]) -> Iterator[Verdict]:
                 ]
                 if named:
                     named_scope = True
-                    matches = [p for p in pending if any(matches_test(t, p) for t in named)]
+                    ranks = {
+                        p: max((match_rank(t, p) for t in named), default=0) for p in pending
+                    }
+                    best = max(ranks.values(), default=0)
+                    matches = [p for p, rank in ranks.items() if rank == best and rank > 0]
                     target = matches[0] if len(matches) == 1 and len(set(named)) == 1 else None
                 elif explicit:
                     named_scope = True

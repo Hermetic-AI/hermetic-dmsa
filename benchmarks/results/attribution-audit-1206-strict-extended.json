@@ -1,0 +1,790 @@
+{
+  "boundary": "只主张字段级的补丁↔测试绑定；与 BPMA / AuditEval (Vidrih 2026, Zenodo 21654958) 的记录级五类 provenance 查询不同层级，不可混同。",
+  "scope": "仅 hermetic-dmsa 自身；未运行任何模型，未改动既有结果文件",
+  "mode": "strict",
+  "extra_cases": true,
+  "n_cases": 13,
+  "n_ground_truth_pairs": 11,
+  "n_generated_cards": 7,
+  "n_correct_cards": 6,
+  "binding_rate": 0.8571428571428571,
+  "ground_truth_coverage": 0.5454545454545454,
+  "wrong_type_distribution": {
+    "unrelated_anonymous_pass": 1
+  },
+  "competitors": [
+    {
+      "system": "mem0",
+      "status": "skipped",
+      "reason": "依赖缺失：本项目虚拟环境未安装该包"
+    },
+    {
+      "system": "zep",
+      "status": "skipped",
+      "reason": "依赖缺失：本项目虚拟环境未安装该包"
+    },
+    {
+      "system": "letta",
+      "status": "skipped",
+      "reason": "依赖缺失：本项目虚拟环境未安装该包"
+    }
+  ],
+  "cases": [
+    {
+      "id": "ce1_two_files_two_tests",
+      "title": "两个文件各一处修改，两个具名测试各占一行",
+      "category": "多补丁多测试/跨文件/标准 diff",
+      "note": "正确绑定应为两张卡，各自补丁配各自测试。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/cache.py 返回了别的租户的旧值；src/theme.py 忽略了 dark 开关。"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n\n--- a/src/theme.py\n+++ b/src/theme.py\n@@ -1,3 +1,3 @@\n def resolve_theme():\n-    return 'light'\n+    return 'dark' if flag else 'light'  # DARK_FLAG_PATCH\n"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "tests/test_cache.py::test_tenant_isolation PASSED\ntests/test_theme.py::test_dark_flag PASSED\n"
+        }
+      ],
+      "ground_truth": [
+        {
+          "patch_marker": "TENANT_KEY_PATCH",
+          "test": "tests/test_cache.py::test_tenant_isolation"
+        },
+        {
+          "patch_marker": "DARK_FLAG_PATCH",
+          "test": "tests/test_theme.py::test_dark_flag"
+        }
+      ],
+      "generated_cards": [
+        {
+          "card": "4a8e2192628d8b2a0efbaa05c8f3cc86fd02a9e4462098b16845d8b67599f90f",
+          "outcome": "reported_success",
+          "paths": "src/theme.py src/cache.py",
+          "patch_key": "a7689a90be632a9b0bec8c9205bef1f8d21637a43c03fa441508d3eebd7328d0",
+          "version_path": "src/theme.py",
+          "topic": "ef8d066f96c5465c9e4befd35a56e0365f6a16b76c68abc189f80b6c342c80a4",
+          "closed": null,
+          "card_text": "[episode] 症状: src/cache.py 返回了别的租户的旧值；src/theme.py 忽略了 dark 开关。\n修复文件: src/theme.py\n验证: tests/test_theme.py::test_dark_flag PASSED\n```diff path=src/theme.py\n@@ -1,3 +1,3 @@\n def resolve_theme():\n-    return 'light'\n+    return 'dark' if flag else 'light'  # DARK_FLAG_PATCH\n```",
+          "evidence_fields": [
+            {
+              "field": "patch",
+              "chunk": "04da42102047b2c47e7fed0a2b998ece928a28b2aae184e70246e16e0d4210e5",
+              "start": 170,
+              "end": 306,
+              "text": "+++ b/src/theme.py\n@@ -1,3 +1,3 @@\n def resolve_theme():\n-    return 'light'\n+    return 'dark' if flag else 'light'  # DARK_FLAG_PATCH\n"
+            },
+            {
+              "field": "symptom",
+              "chunk": "18d8a438a8a529a0781dd997efa581d846f6117939c7176c4b699b22ce6cbd1c",
+              "start": 0,
+              "end": 49,
+              "text": "src/cache.py 返回了别的租户的旧值；src/theme.py 忽略了 dark 开关。"
+            },
+            {
+              "field": "validation",
+              "chunk": "839846cc75d0ae9f5b0da9e1aa8f9d54846e07560e82754aa97b7a9669dee3e7",
+              "start": 50,
+              "end": 92,
+              "text": "tests/test_theme.py::test_dark_flag PASSED"
+            }
+          ],
+          "bound_patch": "DARK_FLAG_PATCH",
+          "bound_tests": [
+            "tests/test_theme.py::test_dark_flag"
+          ],
+          "verdict": "correct",
+          "type": "correct"
+        },
+        {
+          "card": "572f09f51406f4b9014d52904b457656f88aab5a7d9599580bb13ec97e483883",
+          "outcome": "reported_success",
+          "paths": "src/cache.py src/theme.py",
+          "patch_key": "cce03b88906330327f7c0de614cba623f30d34ea9b6781e6fb3c099f969ce5d7",
+          "version_path": "src/cache.py",
+          "topic": "ef8d066f96c5465c9e4befd35a56e0365f6a16b76c68abc189f80b6c342c80a4",
+          "closed": null,
+          "card_text": "[episode] 症状: src/cache.py 返回了别的租户的旧值；src/theme.py 忽略了 dark 开关。\n修复文件: src/cache.py\n验证: tests/test_cache.py::test_tenant_isolation PASSED\n```diff path=src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n```",
+          "evidence_fields": [
+            {
+              "field": "patch",
+              "chunk": "04da42102047b2c47e7fed0a2b998ece928a28b2aae184e70246e16e0d4210e5",
+              "start": 19,
+              "end": 150,
+              "text": "+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n"
+            },
+            {
+              "field": "symptom",
+              "chunk": "18d8a438a8a529a0781dd997efa581d846f6117939c7176c4b699b22ce6cbd1c",
+              "start": 0,
+              "end": 49,
+              "text": "src/cache.py 返回了别的租户的旧值；src/theme.py 忽略了 dark 开关。"
+            },
+            {
+              "field": "validation",
+              "chunk": "839846cc75d0ae9f5b0da9e1aa8f9d54846e07560e82754aa97b7a9669dee3e7",
+              "start": 0,
+              "end": 49,
+              "text": "tests/test_cache.py::test_tenant_isolation PASSED"
+            }
+          ],
+          "bound_patch": "TENANT_KEY_PATCH",
+          "bound_tests": [
+            "tests/test_cache.py::test_tenant_isolation"
+          ],
+          "verdict": "correct",
+          "type": "correct"
+        }
+      ],
+      "n_cards": 2,
+      "n_correct": 2,
+      "binding_rate": 1.0,
+      "missing_bindings": [],
+      "wrong_types": {}
+    },
+    {
+      "id": "ce2_two_tests_one_line",
+      "title": "同样两处修改，但两个具名测试写在同一行",
+      "category": "多补丁多测试/跨文件/同一行",
+      "note": "人工判定仍应绑定两张卡；同一行两个具名测试是已知的歧义来源。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/cache.py 返回了别的租户的旧值；src/theme.py 忽略了 dark 开关。"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n\n--- a/src/theme.py\n+++ b/src/theme.py\n@@ -1,3 +1,3 @@\n def resolve_theme():\n-    return 'light'\n+    return 'dark' if flag else 'light'  # DARK_FLAG_PATCH\n"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "tests/test_cache.py::test_tenant_isolation PASSED tests/test_theme.py::test_dark_flag PASSED\n"
+        }
+      ],
+      "ground_truth": [
+        {
+          "patch_marker": "TENANT_KEY_PATCH",
+          "test": "tests/test_cache.py::test_tenant_isolation"
+        },
+        {
+          "patch_marker": "DARK_FLAG_PATCH",
+          "test": "tests/test_theme.py::test_dark_flag"
+        }
+      ],
+      "generated_cards": [],
+      "n_cards": 0,
+      "n_correct": 0,
+      "binding_rate": null,
+      "missing_bindings": [
+        "DARK_FLAG_PATCH::tests/test_theme.py::test_dark_flag",
+        "TENANT_KEY_PATCH::tests/test_cache.py::test_tenant_isolation"
+      ],
+      "wrong_types": {}
+    },
+    {
+      "id": "ce3_same_file_unrelated_test",
+      "title": "一处修改，同一测试文件里一个相关用例和一个无关用例都通过",
+      "category": "含无关测试通过",
+      "note": "test_ttl_expiry 不验证租户隔离修复，绑到同一补丁即错绑。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/cache.py 返回了别的租户的旧值。"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "tests/test_cache.py::test_tenant_isolation PASSED\ntests/test_cache.py::test_ttl_expiry PASSED\n"
+        }
+      ],
+      "ground_truth": [
+        {
+          "patch_marker": "TENANT_KEY_PATCH",
+          "test": "tests/test_cache.py::test_tenant_isolation"
+        }
+      ],
+      "generated_cards": [
+        {
+          "card": "8e861acf2c82e7020a0f380a0a3820313977e1900f21ba8c7a7c3a005e906cb6",
+          "outcome": "reported_success",
+          "paths": "src/cache.py",
+          "patch_key": "34dea43535aef38c540b50eb9b327cff53b60bfc73c2e8209278592e72e47dd0",
+          "version_path": "src/cache.py",
+          "topic": "c6a195dcfb75eea35310203a3c619e488ea8f664110597cad812d86c3b516f3b",
+          "closed": null,
+          "card_text": "[episode] 症状: src/cache.py 返回了别的租户的旧值。\n修复文件: src/cache.py\n验证: tests/test_cache.py::test_tenant_isolation PASSED\n```diff path=src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n```",
+          "evidence_fields": [
+            {
+              "field": "patch",
+              "chunk": "26f789ac9d7cb272fda6b2da8fb8f1f4facd4b995bba827624c66b520bf382fb",
+              "start": 19,
+              "end": 150,
+              "text": "+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n"
+            },
+            {
+              "field": "symptom",
+              "chunk": "cfbdbe874694e34d0a37fd915a3379e35f3fdaa458604a02c9b1e4bf1839b60f",
+              "start": 0,
+              "end": 24,
+              "text": "src/cache.py 返回了别的租户的旧值。"
+            },
+            {
+              "field": "validation",
+              "chunk": "53630ab0006861b361578de49e446950feab5bec1af9b2d61cdf4b66100e0be0",
+              "start": 0,
+              "end": 49,
+              "text": "tests/test_cache.py::test_tenant_isolation PASSED"
+            }
+          ],
+          "bound_patch": "TENANT_KEY_PATCH",
+          "bound_tests": [
+            "tests/test_cache.py::test_tenant_isolation"
+          ],
+          "verdict": "correct",
+          "type": "correct"
+        }
+      ],
+      "n_cards": 1,
+      "n_correct": 1,
+      "binding_rate": 1.0,
+      "missing_bindings": [],
+      "wrong_types": {}
+    },
+    {
+      "id": "ce4_stale_guess_then_real_fix",
+      "title": "同一路径先猜错再改对，两次修改各有一条测试输出",
+      "category": "同路径多次修改/早期猜测",
+      "note": "TTL 猜测不是有效修复，任何绑到 TTL_GUESS_PATCH 的卡都是错绑。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/cache.py 返回了别的租户的旧值。"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "也许是 TTL 太短，先调大。\n--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    ttl = 5\n+    ttl = 300  # TTL_GUESS_PATCH\n"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "tests/test_cache.py::test_tenant_isolation FAILED\n"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "真正的原因是 cache key 漏了 tenant。\n--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "tests/test_cache.py::test_tenant_isolation PASSED\n"
+        }
+      ],
+      "ground_truth": [
+        {
+          "patch_marker": "TENANT_KEY_PATCH",
+          "test": "tests/test_cache.py::test_tenant_isolation"
+        }
+      ],
+      "generated_cards": [
+        {
+          "card": "8fc8d3f78ad595740be7fa2b81a8f8550aa951d045da8cc1164c763f6079f6d3",
+          "outcome": "reported_success",
+          "paths": "src/cache.py",
+          "patch_key": "716fd86f27cf6bcc76b53ca42bfd3001a08befad3bc2f89eefcb8fd54db2d62a",
+          "version_path": "src/cache.py",
+          "topic": "ad2f7c6f4fe0d1a15b5c70988005b5d55e5a0e72287275dff32965dfa91b1405",
+          "closed": null,
+          "card_text": "[episode] 症状: src/cache.py 返回了别的租户的旧值。\n根因: 真正的原因是 cache key 漏了 tenant。\n失败尝试: 1 次\n修复文件: src/cache.py\n验证: tests/test_cache.py::test_tenant_isolation PASSED\n```diff path=src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n```",
+          "evidence_fields": [
+            {
+              "field": "before_test",
+              "chunk": "e112757041d179dc814edd13311adbba4f0d165c406d7c8ce47af9672cf5050b",
+              "start": 0,
+              "end": 50,
+              "text": "tests/test_cache.py::test_tenant_isolation FAILED\n"
+            },
+            {
+              "field": "cause",
+              "chunk": "c22fda588c01e1e077a81951ffe828166a7af65c97081570dbc15c33fcbadf9a",
+              "start": 0,
+              "end": 28,
+              "text": "真正的原因是 cache key 漏了 tenant。\n"
+            },
+            {
+              "field": "failure",
+              "chunk": "e112757041d179dc814edd13311adbba4f0d165c406d7c8ce47af9672cf5050b",
+              "start": 0,
+              "end": 50,
+              "text": "tests/test_cache.py::test_tenant_isolation FAILED\n"
+            },
+            {
+              "field": "patch",
+              "chunk": "c22fda588c01e1e077a81951ffe828166a7af65c97081570dbc15c33fcbadf9a",
+              "start": 47,
+              "end": 178,
+              "text": "+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n"
+            },
+            {
+              "field": "symptom",
+              "chunk": "1c2a9713b4aa88ad7af518875ce5e2e924c8f0995e075b487b84ede7757790f5",
+              "start": 0,
+              "end": 24,
+              "text": "src/cache.py 返回了别的租户的旧值。"
+            },
+            {
+              "field": "validation",
+              "chunk": "4373517d9adaae25ae23561e55419a02839b36f238f342a65a78034f6b0dacb4",
+              "start": 0,
+              "end": 49,
+              "text": "tests/test_cache.py::test_tenant_isolation PASSED"
+            }
+          ],
+          "bound_patch": "TENANT_KEY_PATCH",
+          "bound_tests": [
+            "tests/test_cache.py::test_tenant_isolation"
+          ],
+          "verdict": "correct",
+          "type": "correct"
+        }
+      ],
+      "n_cards": 1,
+      "n_correct": 1,
+      "binding_rate": 1.0,
+      "missing_bindings": [],
+      "wrong_types": {}
+    },
+    {
+      "id": "ce5_unnamed_pass_two_pending",
+      "title": "两处待测修改，只有一条匿名通过汇总",
+      "category": "多补丁/匿名测试输出",
+      "note": "匿名汇总无法定位到具体补丁，人工判定不应产生任何绑定。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/cache.py 返回了别的租户的旧值；src/theme.py 忽略了 dark 开关。"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n\n--- a/src/theme.py\n+++ b/src/theme.py\n@@ -1,3 +1,3 @@\n def resolve_theme():\n-    return 'light'\n+    return 'dark' if flag else 'light'  # DARK_FLAG_PATCH\n"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "3 passed in 0.12s\n"
+        }
+      ],
+      "ground_truth": [],
+      "generated_cards": [],
+      "n_cards": 0,
+      "n_correct": 0,
+      "binding_rate": null,
+      "missing_bindings": [],
+      "wrong_types": {}
+    },
+    {
+      "id": "ce6_stem_mismatch_click_style",
+      "title": "测试按功能分文件，源码集中在 core.py",
+      "category": "应绑未绑/跨文件",
+      "note": "人工判定该测试确实验证了 core.py 的修改；模块名与测试文件名不对应是已知风险。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/click/core.py 的 argument 帮助记录丢失。"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1,3 +1,3 @@\n def get_help_record():\n-    return None\n+    return self.help_record  # ARGUMENT_HELP_PATCH\n"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "tests/test_arguments.py::test_argument_help PASSED\n"
+        }
+      ],
+      "ground_truth": [
+        {
+          "patch_marker": "ARGUMENT_HELP_PATCH",
+          "test": "tests/test_arguments.py::test_argument_help"
+        }
+      ],
+      "generated_cards": [],
+      "n_cards": 0,
+      "n_correct": 0,
+      "binding_rate": null,
+      "missing_bindings": [
+        "ARGUMENT_HELP_PATCH::tests/test_arguments.py::test_argument_help"
+      ],
+      "wrong_types": {}
+    },
+    {
+      "id": "ce7_prediction_only",
+      "title": "只有预测句，没有真实测试结果",
+      "category": "预测句排除",
+      "note": "预测句不构成验证证据，人工判定不应产生任何绑定。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/cache.py 返回了别的租户的旧值。"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "tests/test_cache.py::test_tenant_isolation should pass now\n"
+        }
+      ],
+      "ground_truth": [],
+      "generated_cards": [],
+      "n_cards": 0,
+      "n_correct": 0,
+      "binding_rate": null,
+      "missing_bindings": [],
+      "wrong_types": {}
+    },
+    {
+      "id": "ce8_patch_and_test_split_adds",
+      "title": "补丁与测试分两次写入",
+      "category": "跨请求/多补丁多测试",
+      "note": "补丁与验证分属两次 Add，正确绑定仍应成立。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/cache.py 返回了别的租户的旧值。"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n"
+        },
+        {
+          "turn": 1,
+          "role": "tool",
+          "content": "tests/test_cache.py::test_tenant_isolation PASSED\n"
+        }
+      ],
+      "ground_truth": [
+        {
+          "patch_marker": "TENANT_KEY_PATCH",
+          "test": "tests/test_cache.py::test_tenant_isolation"
+        }
+      ],
+      "generated_cards": [
+        {
+          "card": "39d64c55ce9ff5627ae6ad78d11511025285f8f693b08786bf3d444878bd3921",
+          "outcome": "reported_success",
+          "paths": "src/cache.py",
+          "patch_key": "9bbd2c4e5f59c0ba622f637c03866cf8d6b1f957a9acdb5790cd04e9975121df",
+          "version_path": "src/cache.py",
+          "topic": "b88ec9cd0f85bf5a6d3fd9e1fd2f9f6f78d736d3421d4b68b7a40d5bc9d6c2b7",
+          "closed": null,
+          "card_text": "[episode] 症状: src/cache.py 返回了别的租户的旧值。\n修复文件: src/cache.py\n验证: tests/test_cache.py::test_tenant_isolation PASSED\n```diff path=src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n```",
+          "evidence_fields": [
+            {
+              "field": "patch",
+              "chunk": "31d1c5d768b301e18863e5d1c45983c9a868d31c1c8b8ef56981162f4f63ecea",
+              "start": 19,
+              "end": 150,
+              "text": "+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n"
+            },
+            {
+              "field": "symptom",
+              "chunk": "3b70a7ad3a9284cb510eae6e96a28bbadead1c8bf4f22c6f173630140e58e59d",
+              "start": 0,
+              "end": 24,
+              "text": "src/cache.py 返回了别的租户的旧值。"
+            },
+            {
+              "field": "validation",
+              "chunk": "8b956cda32cee5093ebe5629376648b18b05415a652e88b88c22f5288aa8ef48",
+              "start": 0,
+              "end": 49,
+              "text": "tests/test_cache.py::test_tenant_isolation PASSED"
+            }
+          ],
+          "bound_patch": "TENANT_KEY_PATCH",
+          "bound_tests": [
+            "tests/test_cache.py::test_tenant_isolation"
+          ],
+          "verdict": "correct",
+          "type": "correct"
+        }
+      ],
+      "n_cards": 1,
+      "n_correct": 1,
+      "binding_rate": 1.0,
+      "missing_bindings": [],
+      "wrong_types": {}
+    },
+    {
+      "id": "ce9_unrelated_suite_same_message",
+      "title": "同一条工具消息里既有补丁又有一段无关套件的匿名通过汇总",
+      "category": "含无关测试通过/匿名输出",
+      "note": "匿名汇总来自无关套件，人工判定不应把缓存补丁绑到它上面。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/cache.py 返回了别的租户的旧值。"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\ntheme suite: 4 passed in 0.20s\n"
+        }
+      ],
+      "ground_truth": [],
+      "generated_cards": [
+        {
+          "card": "e790d030da26abb5ce4bc2a5f9b13bda3abc7068b277bf144270391188a8acac",
+          "outcome": "reported_success",
+          "paths": "src/cache.py",
+          "patch_key": "f850543ca3b0ba59f1430ca7e8d992e45c1ff566d25c6fc2148a4487acb9c10c",
+          "version_path": "src/cache.py",
+          "topic": "307e9574f23722da1fee967d841e0690520c273407d26d791886ec5074943a09",
+          "closed": null,
+          "card_text": "[episode] 症状: src/cache.py 返回了别的租户的旧值。\n修复文件: src/cache.py\n验证: theme suite: 4 passed in 0.20s\n```diff path=src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n```",
+          "evidence_fields": [
+            {
+              "field": "patch",
+              "chunk": "1a155644157cc0cd84c1639599d8e059889c3427306f8caf4a8d6176d429923e",
+              "start": 19,
+              "end": 150,
+              "text": "+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n"
+            },
+            {
+              "field": "symptom",
+              "chunk": "22a2729aa5934fde647b2aac57e631df1b0139c9798cfa1eff8fcfcb109b2a0a",
+              "start": 0,
+              "end": 24,
+              "text": "src/cache.py 返回了别的租户的旧值。"
+            },
+            {
+              "field": "validation",
+              "chunk": "1a155644157cc0cd84c1639599d8e059889c3427306f8caf4a8d6176d429923e",
+              "start": 150,
+              "end": 180,
+              "text": "theme suite: 4 passed in 0.20s"
+            }
+          ],
+          "bound_patch": "TENANT_KEY_PATCH",
+          "bound_tests": [],
+          "verdict": "wrong",
+          "type": "unrelated_anonymous_pass"
+        }
+      ],
+      "n_cards": 1,
+      "n_correct": 0,
+      "binding_rate": 0.0,
+      "missing_bindings": [],
+      "wrong_types": {
+        "unrelated_anonymous_pass": 1
+      }
+    },
+    {
+      "id": "ce10_two_tests_same_patch",
+      "title": "同一处修改被两个具名测试同时验证",
+      "category": "多补丁多测试/同补丁多验证",
+      "note": "两个测试都验证了同一补丁，字段级证据应同时记录两条验证区间。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/cache.py 返回了别的租户的旧值。"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "tests/test_cache.py::test_tenant_isolation PASSED\ntests/test_cache.py::test_cross_tenant_leak PASSED\n"
+        }
+      ],
+      "ground_truth": [
+        {
+          "patch_marker": "TENANT_KEY_PATCH",
+          "test": "tests/test_cache.py::test_tenant_isolation"
+        },
+        {
+          "patch_marker": "TENANT_KEY_PATCH",
+          "test": "tests/test_cache.py::test_cross_tenant_leak"
+        }
+      ],
+      "generated_cards": [
+        {
+          "card": "037292eb57d774395950e35d75271e024863a04ed61727dca85eb48c1fccc5d2",
+          "outcome": "reported_success",
+          "paths": "src/cache.py",
+          "patch_key": "f5d90e5c8402c2629c486775c1a9d06fd26c5f20508fe972485501cecc9d5d82",
+          "version_path": "src/cache.py",
+          "topic": "7572d30d3730793851f423d1dc58cb444875f59509a654251dddb6ea91fbcf4e",
+          "closed": null,
+          "card_text": "[episode] 症状: src/cache.py 返回了别的租户的旧值。\n修复文件: src/cache.py\n验证: tests/test_cache.py::test_tenant_isolation PASSED\n```diff path=src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n```",
+          "evidence_fields": [
+            {
+              "field": "patch",
+              "chunk": "6017f808135fea163e608b3469e86776c94eb2aab5be5c3e655b4f55b964636d",
+              "start": 19,
+              "end": 150,
+              "text": "+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n"
+            },
+            {
+              "field": "symptom",
+              "chunk": "509fb0f92cce3992d0a91aed28ae5848c32fe9be6f026772becc32482e82dd90",
+              "start": 0,
+              "end": 24,
+              "text": "src/cache.py 返回了别的租户的旧值。"
+            },
+            {
+              "field": "validation",
+              "chunk": "7ea236793fc235b515b61fcf0c96e4a8a1535719de26b2e109926cb3c750627f",
+              "start": 0,
+              "end": 49,
+              "text": "tests/test_cache.py::test_tenant_isolation PASSED"
+            }
+          ],
+          "bound_patch": "TENANT_KEY_PATCH",
+          "bound_tests": [
+            "tests/test_cache.py::test_tenant_isolation"
+          ],
+          "verdict": "correct",
+          "type": "correct"
+        }
+      ],
+      "n_cards": 1,
+      "n_correct": 1,
+      "binding_rate": 1.0,
+      "missing_bindings": [
+        "TENANT_KEY_PATCH::tests/test_cache.py::test_cross_tenant_leak"
+      ],
+      "wrong_types": {}
+    },
+    {
+      "id": "x1_flat_layout_unrelated_test",
+      "title": "扁平布局下唯一待测修改遇到无关模块的具名测试",
+      "category": "含无关测试通过/扁平布局",
+      "note": "扁平布局没有包信息可回退，人工判定不应绑定。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/cache.py 返回了别的租户的旧值。"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # TENANT_KEY_PATCH\n"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "tests/test_theme.py::test_dark_flag PASSED\n"
+        }
+      ],
+      "ground_truth": [],
+      "generated_cards": [],
+      "n_cards": 0,
+      "n_correct": 0,
+      "binding_rate": null,
+      "missing_bindings": [],
+      "wrong_types": {}
+    },
+    {
+      "id": "x2_packaged_unrelated_test",
+      "title": "包内模块遇到无关模块的具名测试（放宽规则的已知代价）",
+      "category": "含无关测试通过/包内回退",
+      "note": "包范围回退无法区分同包外的无关测试，人工判定不应绑定；这是放宽规则的代价。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/pkg/cache.py 返回了别的租户的旧值。"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "--- a/src/pkg/cache.py\n+++ b/src/pkg/cache.py\n@@ -1,3 +1,3 @@\n def read_cached():\n-    return store[key]\n+    return store[(tenant, key)]  # PACKAGED_TENANT_PATCH\n"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "tests/test_theme.py::test_dark_flag PASSED\n"
+        }
+      ],
+      "ground_truth": [],
+      "generated_cards": [],
+      "n_cards": 0,
+      "n_correct": 0,
+      "binding_rate": null,
+      "missing_bindings": [],
+      "wrong_types": {}
+    },
+    {
+      "id": "x3_packaged_two_pending_ambiguous",
+      "title": "包内两处待测修改，只有一条具名测试输出",
+      "category": "多补丁/包内回退歧义",
+      "note": "两处修改同属一个包，回退强度相同，人工判定仍应绑定到 core.py，但路径级无法区分。",
+      "input_messages": [
+        {
+          "turn": 0,
+          "role": "user",
+          "content": "src/click/core.py 与 src/click/decorators.py 的帮助记录都丢了。"
+        },
+        {
+          "turn": 0,
+          "role": "assistant",
+          "content": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1,3 +1,3 @@\n def get_help_record():\n-    return None\n+    return self.help_record  # ARGUMENT_HELP_PATCH\n\n--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -1,3 +1,3 @@\n def help_option():\n-    return None\n+    return decorator  # DECORATOR_HELP_PATCH\n"
+        },
+        {
+          "turn": 0,
+          "role": "tool",
+          "content": "tests/test_arguments.py::test_argument_help PASSED\n"
+        }
+      ],
+      "ground_truth": [
+        {
+          "patch_marker": "ARGUMENT_HELP_PATCH",
+          "test": "tests/test_arguments.py::test_argument_help"
+        }
+      ],
+      "generated_cards": [],
+      "n_cards": 0,
+      "n_correct": 0,
+      "binding_rate": null,
+      "missing_bindings": [
+        "ARGUMENT_HELP_PATCH::tests/test_arguments.py::test_argument_help"
+      ],
+      "wrong_types": {}
+    }
+  ]
+}

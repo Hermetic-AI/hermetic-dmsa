@@ -47,7 +47,9 @@ from dmsa.observability.logging import get_logger
 LOG = get_logger(__name__)
 
 
-def analyse(key: str, entry: dict[str, Any], tokenizer: Any) -> dict[str, Any]:
+def analyse(
+    key: str, entry: dict[str, Any], tokenizer: Any, budget: int = BUDGET
+) -> dict[str, Any]:
     """恢复一次生成的 prompt 与回答，并判定证据是否被用上。"""
     context = entry.get("context") or []
     prompt_tokens = int(entry.get("prompt_eval_count") or 0)
@@ -112,7 +114,8 @@ def analyse(key: str, entry: dict[str, Any], tokenizer: Any) -> dict[str, Any]:
             "nonblank": bool(body),
             "padding_dots": evidence.count(" ."),
             "tokens": evidence_tokens,
-            "truncated": evidence_tokens >= BUDGET and evidence.count(" .") == 0,
+            "budget": budget,
+            "truncated": evidence_tokens >= budget and evidence.count(" .") == 0,
             "paths": paths,
             "hunks": hunks,
             "hunks_actionable": actionable,

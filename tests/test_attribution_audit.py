@@ -44,6 +44,17 @@ def test_two_named_tests_on_one_line_produce_no_card() -> None:
     assert len(result["missing_bindings"]) == 2
 
 
+def test_click_style_stem_mismatch_binds_to_the_only_pending_patch() -> None:
+    """回归：测试按功能分文件、源码集中在 core.py 时，唯一待测修改必须绑定到验证它的测试."""
+    result = run_case(_BY_ID["ce6_stem_mismatch_click_style"])
+    assert result["n_cards"] == 1
+    assert result["n_correct"] == 1
+    assert result["missing_bindings"] == []
+    assert result["generated_cards"][0]["bound_tests"] == [
+        "tests/test_arguments.py::test_argument_help"
+    ]
+
+
 def test_same_patch_second_validation_is_dropped() -> None:
     """边界：同一补丁的第二个通过用例不会产生第二条字段级证据."""
     result = run_case(_BY_ID["ce10_two_tests_same_patch"])

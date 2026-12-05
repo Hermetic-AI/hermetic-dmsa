@@ -1,0 +1,304 @@
+{
+  "purpose": "同一 prompt 重复生成是否逐字一致",
+  "historical_cache": "F:\\Jensen\\code\\agent-memory\\.experiments\\code-round4\\frozen-ablation\\fresh-cache",
+  "num_ctx": 4096,
+  "num_predict": 256,
+  "repeats": 4,
+  "prompts": 3,
+  "variants": [
+    {
+      "name": "cold_flush",
+      "options": {},
+      "cold_flush": true,
+      "prompts": [
+        {
+          "prompt_hash": "00300706dc9636a9d974b81f0fbe881ea65e78029b4d903acdce16bc170c0f34",
+          "prompt_tokens": 2765,
+          "token_roundtrip": true,
+          "historical_response_digest": "731cd73aa264a5c7c64239fa8b7b8e0257a7c117c57296a74fd2003f4b447ca8",
+          "historical_eval_count": 127,
+          "runs": [
+            {
+              "index": 0,
+              "response_digest": "066e28dff2b47bfd71034d92dac15c3f3b3f6cc6ceb9d882441166d874b5a2ec",
+              "response_chars": 939,
+              "prompt_eval_count": 2765,
+              "eval_count": 251,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 210,
+                  "replacement_digest": "d9acbb59bfeb6c986fa8dd71e91b84a27c1ec044e164a79608119f7f4b5d6d18"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 723,
+                  "replacement_digest": "f2af5c372a0cae2bb1d5d4bc9cfde49f72bf3d22540b93c1481c74de0c4aff3e"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 210,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n        self.validate = validate\\n        self.validators = self._normalize_processors(validate, param=\\\"validate\\\")\\n        self.pre_load = self._normalize_processors(pre_load, param=\\\"pre_load\\\")\\n        self.post_load = self._normalize_processors(post_load, param=\\\"post_load\\\")\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 723,\n      \"replacement\": \"    def _serialize(self, nested_obj, attr, obj, **kwargs):\\n        ret = super()._serialize(nested_obj, attr, obj, **kwargs)\\n        if ret is None:\\n            return None\\n        if self.many:\\n            return utils.pluck(ret, key=self._field_data_key)\\n        return ret[self._field_data_key]\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            },
+            {
+              "index": 1,
+              "response_digest": "066e28dff2b47bfd71034d92dac15c3f3b3f6cc6ceb9d882441166d874b5a2ec",
+              "response_chars": 939,
+              "prompt_eval_count": 2765,
+              "eval_count": 251,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 210,
+                  "replacement_digest": "d9acbb59bfeb6c986fa8dd71e91b84a27c1ec044e164a79608119f7f4b5d6d18"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 723,
+                  "replacement_digest": "f2af5c372a0cae2bb1d5d4bc9cfde49f72bf3d22540b93c1481c74de0c4aff3e"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 210,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n        self.validate = validate\\n        self.validators = self._normalize_processors(validate, param=\\\"validate\\\")\\n        self.pre_load = self._normalize_processors(pre_load, param=\\\"pre_load\\\")\\n        self.post_load = self._normalize_processors(post_load, param=\\\"post_load\\\")\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 723,\n      \"replacement\": \"    def _serialize(self, nested_obj, attr, obj, **kwargs):\\n        ret = super()._serialize(nested_obj, attr, obj, **kwargs)\\n        if ret is None:\\n            return None\\n        if self.many:\\n            return utils.pluck(ret, key=self._field_data_key)\\n        return ret[self._field_data_key]\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            },
+            {
+              "index": 2,
+              "response_digest": "066e28dff2b47bfd71034d92dac15c3f3b3f6cc6ceb9d882441166d874b5a2ec",
+              "response_chars": 939,
+              "prompt_eval_count": 2765,
+              "eval_count": 251,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 210,
+                  "replacement_digest": "d9acbb59bfeb6c986fa8dd71e91b84a27c1ec044e164a79608119f7f4b5d6d18"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 723,
+                  "replacement_digest": "f2af5c372a0cae2bb1d5d4bc9cfde49f72bf3d22540b93c1481c74de0c4aff3e"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 210,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n        self.validate = validate\\n        self.validators = self._normalize_processors(validate, param=\\\"validate\\\")\\n        self.pre_load = self._normalize_processors(pre_load, param=\\\"pre_load\\\")\\n        self.post_load = self._normalize_processors(post_load, param=\\\"post_load\\\")\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 723,\n      \"replacement\": \"    def _serialize(self, nested_obj, attr, obj, **kwargs):\\n        ret = super()._serialize(nested_obj, attr, obj, **kwargs)\\n        if ret is None:\\n            return None\\n        if self.many:\\n            return utils.pluck(ret, key=self._field_data_key)\\n        return ret[self._field_data_key]\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            },
+            {
+              "index": 3,
+              "response_digest": "066e28dff2b47bfd71034d92dac15c3f3b3f6cc6ceb9d882441166d874b5a2ec",
+              "response_chars": 939,
+              "prompt_eval_count": 2765,
+              "eval_count": 251,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 193,
+                  "last": 210,
+                  "replacement_digest": "d9acbb59bfeb6c986fa8dd71e91b84a27c1ec044e164a79608119f7f4b5d6d18"
+                },
+                {
+                  "file": "src/marshmallow/fields.py",
+                  "first": 715,
+                  "last": 723,
+                  "replacement_digest": "f2af5c372a0cae2bb1d5d4bc9cfde49f72bf3d22540b93c1481c74de0c4aff3e"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 193,\n      \"last\": 210,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n        self.validate = validate\\n        self.validators = self._normalize_processors(validate, param=\\\"validate\\\")\\n        self.pre_load = self._normalize_processors(pre_load, param=\\\"pre_load\\\")\\n        self.post_load = self._normalize_processors(post_load, param=\\\"post_load\\\")\\n\"\n    },\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 715,\n      \"last\": 723,\n      \"replacement\": \"    def _serialize(self, nested_obj, attr, obj, **kwargs):\\n        ret = super()._serialize(nested_obj, attr, obj, **kwargs)\\n        if ret is None:\\n            return None\\n        if self.many:\\n            return utils.pluck(ret, key=self._field_data_key)\\n        return ret[self._field_data_key]\\n\"\n    }\n  ]\n}\n\n\t\t                \t\t"
+            }
+          ],
+          "summary": {
+            "repeats": 4,
+            "distinct_responses": 1,
+            "distinct_eval_counts": 1,
+            "distinct_edit_sets": 1,
+            "identical_to_historical": 0,
+            "common_prefix_chars_first_two": 939,
+            "response_chars_first_two": [
+              939,
+              939
+            ]
+          }
+        },
+        {
+          "prompt_hash": "15cfa81aadfd0431f79b5c6dedc7511700e2e81f60afa08cc2fc223a8001e0ce",
+          "prompt_tokens": 2924,
+          "token_roundtrip": true,
+          "historical_response_digest": "f45077578c6e88ff48ef8160fa8c507de66355954c4b30593705229dc41950f4",
+          "historical_eval_count": 110,
+          "runs": [
+            {
+              "index": 0,
+              "response_digest": "f45077578c6e88ff48ef8160fa8c507de66355954c4b30593705229dc41950f4",
+              "response_chars": 328,
+              "prompt_eval_count": 2924,
+              "eval_count": 110,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "e78f99e4c312699d22fd1f5a0ad2de54ec3c28bec089a17f24fcc7ffd2a1425b"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    # Fix rounding carry for very large numbers\\n    if rounded_value > 10.0:\\n        rounded_value = int(rounded_value)\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 1,
+              "response_digest": "f45077578c6e88ff48ef8160fa8c507de66355954c4b30593705229dc41950f4",
+              "response_chars": 328,
+              "prompt_eval_count": 2924,
+              "eval_count": 110,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "e78f99e4c312699d22fd1f5a0ad2de54ec3c28bec089a17f24fcc7ffd2a1425b"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    # Fix rounding carry for very large numbers\\n    if rounded_value > 10.0:\\n        rounded_value = int(rounded_value)\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 2,
+              "response_digest": "f45077578c6e88ff48ef8160fa8c507de66355954c4b30593705229dc41950f4",
+              "response_chars": 328,
+              "prompt_eval_count": 2924,
+              "eval_count": 110,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "e78f99e4c312699d22fd1f5a0ad2de54ec3c28bec089a17f24fcc7ffd2a1425b"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    # Fix rounding carry for very large numbers\\n    if rounded_value > 10.0:\\n        rounded_value = int(rounded_value)\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            },
+            {
+              "index": 3,
+              "response_digest": "f45077578c6e88ff48ef8160fa8c507de66355954c4b30593705229dc41950f4",
+              "response_chars": 328,
+              "prompt_eval_count": 2924,
+              "eval_count": 110,
+              "done_reason": "stop",
+              "json_parseable": true,
+              "edits": [
+                {
+                  "file": "src/humanize/number.py",
+                  "first": 283,
+                  "last": 284,
+                  "replacement_digest": "e78f99e4c312699d22fd1f5a0ad2de54ec3c28bec089a17f24fcc7ffd2a1425b"
+                }
+              ],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/humanize/number.py\",\n      \"first\": 283,\n      \"last\": 284\n    ,\n      \"replacement\": \"    rounded_value = float(format % chopped)\\n    # Fix rounding carry for very large numbers\\n    if rounded_value > 10.0:\\n        rounded_value = int(rounded_value)\"\n    }\n  ]\n}\n\n  \t\t\t\t \t\t\t\t\t\t\t\t\t\t\t\t\t"
+            }
+          ],
+          "summary": {
+            "repeats": 4,
+            "distinct_responses": 1,
+            "distinct_eval_counts": 1,
+            "distinct_edit_sets": 1,
+            "identical_to_historical": 4,
+            "common_prefix_chars_first_two": 328,
+            "response_chars_first_two": [
+              328,
+              328
+            ]
+          }
+        },
+        {
+          "prompt_hash": "200c18653b53fb0f1b310dea2b923b3b43da830d32a81d306037417e597cfe00",
+          "prompt_tokens": 2593,
+          "token_roundtrip": true,
+          "historical_response_digest": "fe262c5664c1f3237f6c13ee5346c882da544777027c3984014f5ca968368567",
+          "historical_eval_count": 140,
+          "runs": [
+            {
+              "index": 0,
+              "response_digest": "1ea1bf869cdad3e8dd4a48179be9c487c30abeda832c57b6d263b8d20752ce68",
+              "response_chars": 1128,
+              "prompt_eval_count": 2593,
+              "eval_count": 256,
+              "done_reason": "length",
+              "json_parseable": false,
+              "edits": [],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n        self.validate = validate\\n        self.validators = self._normalize_processors(validate, param=\\\"validate\\\")\\n        self.pre_load = self._normalize_processors(pre_load, param=\\\"pre_load\\\")\\n        self.post_load = self._normalize_processors(post_load, param=\\\"post_load\\\")\\n        \\n        # If allow_none is None and load_default is None\\n        # None should be considered valid by default\\n        self.allow_none = load_default is None if allow_none is None else allow_none\\n        self.load_only = load_only\\n        self.dump_only = dump_only\\n        if required is True and load_default is not missing_:\\n            raise ValueError(\\\"'load_default' must not be set for required fields.\\\")\\n        self.required = required\\n        \\n        metadata = metadata or {}\\n        self.metadata = metadata\\n        # Collect default error message from self and parent classes\\n        messages: types.ErrorMessages"
+            },
+            {
+              "index": 1,
+              "response_digest": "1ea1bf869cdad3e8dd4a48179be9c487c30abeda832c57b6d263b8d20752ce68",
+              "response_chars": 1128,
+              "prompt_eval_count": 2593,
+              "eval_count": 256,
+              "done_reason": "length",
+              "json_parseable": false,
+              "edits": [],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n        self.validate = validate\\n        self.validators = self._normalize_processors(validate, param=\\\"validate\\\")\\n        self.pre_load = self._normalize_processors(pre_load, param=\\\"pre_load\\\")\\n        self.post_load = self._normalize_processors(post_load, param=\\\"post_load\\\")\\n        \\n        # If allow_none is None and load_default is None\\n        # None should be considered valid by default\\n        self.allow_none = load_default is None if allow_none is None else allow_none\\n        self.load_only = load_only\\n        self.dump_only = dump_only\\n        if required is True and load_default is not missing_:\\n            raise ValueError(\\\"'load_default' must not be set for required fields.\\\")\\n        self.required = required\\n        \\n        metadata = metadata or {}\\n        self.metadata = metadata\\n        # Collect default error message from self and parent classes\\n        messages: types.ErrorMessages"
+            },
+            {
+              "index": 2,
+              "response_digest": "1ea1bf869cdad3e8dd4a48179be9c487c30abeda832c57b6d263b8d20752ce68",
+              "response_chars": 1128,
+              "prompt_eval_count": 2593,
+              "eval_count": 256,
+              "done_reason": "length",
+              "json_parseable": false,
+              "edits": [],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n        self.validate = validate\\n        self.validators = self._normalize_processors(validate, param=\\\"validate\\\")\\n        self.pre_load = self._normalize_processors(pre_load, param=\\\"pre_load\\\")\\n        self.post_load = self._normalize_processors(post_load, param=\\\"post_load\\\")\\n        \\n        # If allow_none is None and load_default is None\\n        # None should be considered valid by default\\n        self.allow_none = load_default is None if allow_none is None else allow_none\\n        self.load_only = load_only\\n        self.dump_only = dump_only\\n        if required is True and load_default is not missing_:\\n            raise ValueError(\\\"'load_default' must not be set for required fields.\\\")\\n        self.required = required\\n        \\n        metadata = metadata or {}\\n        self.metadata = metadata\\n        # Collect default error message from self and parent classes\\n        messages: types.ErrorMessages"
+            },
+            {
+              "index": 3,
+              "response_digest": "1ea1bf869cdad3e8dd4a48179be9c487c30abeda832c57b6d263b8d20752ce68",
+              "response_chars": 1128,
+              "prompt_eval_count": 2593,
+              "eval_count": 256,
+              "done_reason": "length",
+              "json_parseable": false,
+              "edits": [],
+              "response": "{\n  \"edits\": [\n    {\n      \"file\": \"src/marshmallow/fields.py\",\n      \"first\": 31,\n      \"last\": 31,\n      \"replacement\": \"        self.attribute = attribute\\n        self.data_key = data_key\\n        self.validate = validate\\n        self.validators = self._normalize_processors(validate, param=\\\"validate\\\")\\n        self.pre_load = self._normalize_processors(pre_load, param=\\\"pre_load\\\")\\n        self.post_load = self._normalize_processors(post_load, param=\\\"post_load\\\")\\n        \\n        # If allow_none is None and load_default is None\\n        # None should be considered valid by default\\n        self.allow_none = load_default is None if allow_none is None else allow_none\\n        self.load_only = load_only\\n        self.dump_only = dump_only\\n        if required is True and load_default is not missing_:\\n            raise ValueError(\\\"'load_default' must not be set for required fields.\\\")\\n        self.required = required\\n        \\n        metadata = metadata or {}\\n        self.metadata = metadata\\n        # Collect default error message from self and parent classes\\n        messages: types.ErrorMessages"
+            }
+          ],
+          "summary": {
+            "repeats": 4,
+            "distinct_responses": 1,
+            "distinct_eval_counts": 1,
+            "distinct_edit_sets": 1,
+            "identical_to_historical": 0,
+            "common_prefix_chars_first_two": 1128,
+            "response_chars_first_two": [
+              1128,
+              1128
+            ]
+          }
+        }
+      ],
+      "reproducible_prompts": 3,
+      "prompt_count": 3
+    }
+  ],
+  "model": {
+    "model_name": "dmsa-eval-qwen3:4b",
+    "digest": "cf3a8117db16db8f213233d43575a12140b64fda7a9993e338b823dd7feca742",
+    "modified_at": "2026-12-05T23:45:06.8989775+08:00",
+    "size": 2497280521,
+    "quantization": "Q4_K_M",
+    "loaded": true,
+    "size_vram": 4057821696
+  },
+  "caveats": "token_roundtrip 为真表示还原出的 prompt 与历史请求逐 token 一致，因此回答差异不能归因于 prompt 还原；identical_to_historical 为 0 表示当前模型无法复现历史回答。"
+}

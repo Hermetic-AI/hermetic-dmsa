@@ -184,3 +184,35 @@ bidict 的旧材料中，交换操作数的两个表达式出现在同一段测�
 ### OCR 词框匹配与裁图
 
 ASCII 词框在查询中匹配完整标识符，避免单字母词误命中普通英文单词；中文词框允许贴邻中文查询。仅唯一词框且裁图字节更小时返回裁图。此规则是工程实现，不声称为论文贡献。Windows OCR 试验仅在回放注入真实识别词框，生产路径优先 Tesseract，Windows 可安装可选依赖以启用系统 OCR 回退。[实验结果](../benchmarks/results/visual-windows-ocr-fixed.json)
+
+### 生成可复现性与模型指纹（2026-12-06）
+
+本地评测模型 `dmsa-eval-qwen3:4b` 的内容指纹在 2026-12-05 23:45 由 `c6eae078…` 变为
+`cf3a8117…`。用历史回答缓存逐 token 还原 prompt（`encode(decode(context[:prompt_eval_count]))`
+与原 token 序列一致）后重复生成：同一 prompt 连续 5 次有 2 个不同回答，首个回答与后续回答不同；
+在每次生成前插入一条填满上下文、首 token 不同的请求挤掉前缀缓存后，3 个 prompt 各 3–4 次生成
+全部逐字一致，但只有 1 个 prompt 复现了历史回答。结论是：历史单次运行的配对数字带有未知的
+运行间方差，新实验必须在同一模型、同一 flush 策略下自建基线，不得与历史数字混用。
+[基线变体](../benchmarks/results/generation-determinism-1206.json) ·
+[冷启动变体](../benchmarks/results/generation-determinism-1206-coldflush.json) ·
+[深冷启动变体](../benchmarks/results/generation-determinism-1206-deepflush.json)
+
+### 字段级归因的绑定强度与代价（2026-12-06）
+
+把验证行与补丁的绑定从「只认文件名对应」放宽为「强绑定优先、唯一候选时才按包范围回退」后，
+在原有 10 个反例上绑定正确率由 0.857 升到 0.875、ground truth 覆盖率由 0.6 升到 0.7
+（`ce6_stem_mismatch_click_style` 从 0 张卡变为 1 张正确卡）。在追加的 3 个反例上（扁平布局无关
+测试、包内无关测试、同包两处待测修改）覆盖率由 0.545 升到 0.636，绑定正确率由 0.857 降到
+0.778：包内无关测试会被错绑 1 次，同包两处修改因回退强度相同而仍然无法区分。这条规则是工程
+修正，不构成论文已验证的创新点。
+[放宽后 10 例](../benchmarks/results/attribution-audit-1206-relaxed.json) ·
+[严格口径 13 例](../benchmarks/results/attribution-audit-1206-strict-extended.json) ·
+[放宽口径 13 例](../benchmarks/results/attribution-audit-1206-relaxed-extended.json)
+
+同一改动写入端重跑判别器诊断：原先 24 次触发里有 6 次因 `no_cards`（click 按功能分文件，
+整个 scope 的卡数为 0）被拦下，现在 24 次全部到达配对门。24 次触发共 150 个
+`(check, phase)` 组，全部是单卡组（`n_groups_multi_card=0`），`n_accepted_pairs=0`，
+`n_rejected_by_verdict_uniqueness=0`。判别器要求同一 `(check, phase)` 组内出现两张不同的卡、
+补丁不同且结果相反；公开语料里每个祖先提交自带唯一 nodeid 与唯一补丁，因此在这批语料上结构性
+不可能产出。保持 `diagnostic_weight` 默认关闭是正确处置。
+[放宽后逐门诊断](../benchmarks/results/diagnostic-zero-output-1206-relaxed.json)

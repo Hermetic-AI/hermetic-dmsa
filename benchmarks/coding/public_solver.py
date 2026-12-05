@@ -142,7 +142,7 @@ def solve(
 ) -> dict[str, Any]:
     """Cache by full prompt and model digest, and apply exact unique replacements atomically."""
     initial_limit = first_limit if first_limit is not None else (256 if repair else 512)
-    if initial_limit not in (256, 384, 512) or (not repair and initial_limit != 512):
+    if initial_limit not in (256, 384, 512, 768) or (not repair and initial_limit != 512):
         raise CodingMemoryValidationError("unsupported initial output allocation")
     sources = excerpts(root, query, package)
     source_text = json.dumps(sources, ensure_ascii=False)
