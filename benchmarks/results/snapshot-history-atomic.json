@@ -1,0 +1,187 @@
+{
+  "plan": "be93780a02dfefc986a71e8cf28b17e0c5c5e9a2796dc71b57fbe1c7917b0f8c",
+  "snapshots": {
+    "de8429ffda8cfb54db175529e2bae72a24e1fa7e": "7f4971e53a8ea24cef4e5baa3d156cb8f79ef026256382c6e301360a5cfcfe22",
+    "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b": "75f424c473d13a4292c101913f7e3097ed8c31ba157e5c0dd2ecfcb25e11680b",
+    "8b4fd5d18611e63080b826ecfefe8659dba7d2e4": "10079f4f951f7e77ac9e16f9b2a3bb024587172dad259b23b610dcfd689fb163",
+    "6a2f545bfd8ed31e19066a299296917e034aca58": "30cb485422a8876e129935f5887757df2fa1d7a995585066f1f797e5b9808175",
+    "36e4a824f340fdee7ed50937ba8e7f6bc7d17f81": "67d390af58e3aeabdb8daaf22296980d3057019f22055a92bb3313571416f8ce",
+    "954f5684e4841aad84a8eec7ace7b81a0d3f6831": "72e92fca45c6525b1c8022bb54652ea6a726ce555d8b2d3ae971ce0fbab28615",
+    "9fcd34c9f3065640bd1cd86234216ca068633fb9": "a9c3e2d09d969fbddbe177dfd301a5ed5ea6c4c5c72c8aecb27e0ed5f9414295",
+    "7374c85ddefc3f4b177a698ab9f0cbb6a5c0b392": "dcbf500e3aacd3a3fc49d03f3fb824ae8e6b05d6cebe0b4d6c55871a80e34d86",
+    "dcbede0cb00df32e7f1895e19e37d5f40a75d1f6": "53cb8a0bceba44786cb1eb8a989056759c7252756ba6e14baccecafa471753c3",
+    "06ea505ce2b2042af26e96d35ebf159af7c0869d": "17f5d3014c0baa1404eaf8d3330c8d4788fdd9b6f271c64beaefa7645b949243",
+    "2ac89889f4cc330eabd50f295dcef02828522c69": "61836a733d818fbcde950f4245c66aee08d7779872ccb71fe4970c62bcbb18d5",
+    "a411a2434b09d9cbaa4074232b2c247d591bb655": "ffa641d69a3bbb61c307d8db804d02fd684ecef496b59413925dfe02b4b4b5ce",
+    "daca74d93a0edc458e618136de7d14803f06bc28": "ff4d476eb24965bb3a1da16f347c944d6df5a94e4aa4b7935d0e7aabe9eee22a",
+    "d98eb69a354158252854ed4a5c9778e03d089191": "b68d19014c6aa707734ead8a9911165d884ceaffe7e3dbbdc0b3031949c0f0d6",
+    "12e95c93b488725f80753f34b2e0d24838ca4646": "a35d058210f9ff75134792669ac8716cbf344b0b25a2fc1ea8576781643e827e",
+    "663198d7b453ffdbe86d0e0238b1feafde6ce569": "a8bb98637f9f685d4874abaa29fcb1b5a7ad0170606886f1e3e8e25d3ee025fd",
+    "976459f7cb35c8c3abc3a6e6a2728d76d1a0a5f2": "05278cf536078caf7d805eefb3c1578ca484fd4bfe70cdd5ad66fb9d999f7e1b",
+    "5e621a2801daf95be6d208da9dcc287bb251f63c": "e4793641cabbac5f9e33644dafbbf7a4a56ff93a6ddb47ad8908ea151d63cd96",
+    "798e006f435887adceb6aab9b57cde8e20276793": "d53039ecb872d95d934381e9b2054734876914cf221b906c34307d21b08d6df3",
+    "0292047b22c82921dcf165322d93a0b988328c2e": "1a2e7444d81eb2775b21d11dd53ad98bbb0ad4ca6271c4b67416f6bdb2565ff4",
+    "9b74a90dd3c47f792734823e8793ac36f38bc4dd": "e1ad670c15ba72d427aea3b3b06f717d73436cf238c4a8ce26e9ac50d195313f",
+    "5880befcd22490c40f3c63d6178427f7753672c1": "edfd4f0d32f32f408678fd45646d37262bd9b924572e3809dd2bf90d7cc75d53",
+    "88a65bb374e87a18816a780dbd4ae69d307aa85c": "fd5164ce4f3140aa6b0c2f424a647e79a7d7a8d6b3bb205280bda96a5982abde",
+    "adf363679da2d9a5ddc564bb2da563c7ca083916": "1a00ffef2725557d417ac08bd6cf9984b0b1349ee6e627b05bc9389a79dc0869",
+    "3596b1ab61cea85edb8970e83ff61daa073facf8": "7473c8c2fb375962033160efeb3031f48193fc981a93c7237141a92535788af5",
+    "05e9c6bd630ecf4ec0ec884b1fc7901663737bc7": "7bd340e84b63d210a9259c3658ea7ad5ffff17c0e39051dd61b350657dee7ffc"
+  },
+  "histories": [
+    {
+      "original_child": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "turns": [
+        {
+          "order": 0,
+          "request_id": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+          "session_id": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix IPv6 session transactions"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/testing.py\n+++ b/src/flask/testing.py\n@@ -178,5 +178,5 @@\n \n         self._update_cookies_from_response(\n-            ctx.request.host.partition(\":\")[0],\n+            urlsplit(ctx.request.host_url).hostname or \"localhost\",\n             ctx.request.path,\n             resp.headers.getlist(\"Set-Cookie\"),\n"
+            }
+          ],
+          "proxy": 1
+        },
+        {
+          "order": 4,
+          "request_id": "36e4a824f340fdee7ed50937ba8e7f6bc7d17f81",
+          "session_id": "36e4a824f340fdee7ed50937ba8e7f6bc7d17f81",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Any for  CertParamType type"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/cli.py\n+++ b/src/flask/cli.py\n@@ -778,5 +778,5 @@\n \n \n-class CertParamType(click.ParamType[str | os.PathLike[str] | ssl.SSLContext]):\n+class CertParamType(click.ParamType[t.Any]):\n     \"\"\"Click option type for the ``--cert`` option. Allows either an\n     existing file, the string ``'adhoc'``, or an import for a\n"
+            }
+          ],
+          "proxy": 0
+        },
+        {
+          "order": 5,
+          "request_id": "954f5684e4841aad84a8eec7ace7b81a0d3f6831",
+          "session_id": "954f5684e4841aad84a8eec7ace7b81a0d3f6831",
+          "messages": [
+            {
+              "role": "user",
+              "content": "update dev dependencies"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/cli.py\n+++ b/src/flask/cli.py\n@@ -469,5 +469,5 @@\n     # If the flag isn't provided, it will default to False. Don't use\n     # that, let debug be set by env in that case.\n-    source = ctx.get_parameter_source(param.name)  # type: ignore[arg-type]\n+    source = ctx.get_parameter_source(param.name)\n \n     if source is not None and source in (\n@@ -778,5 +778,5 @@\n \n \n-class CertParamType(click.ParamType):\n+class CertParamType(click.ParamType[str | os.PathLike[str] | ssl.SSLContext]):\n     \"\"\"Click option type for the ``--cert`` option. Allows either an\n     existing file, the string ``'adhoc'``, or an import for a\n@@ -804,5 +804,5 @@\n             return self.path_type(value, param, ctx)\n         except click.BadParameter:\n-            value = click.STRING(value, param, ctx).lower()\n+            value = click.STRING(value, param, ctx).lower()  # type: ignore[union-attr]\n \n             if value == \"adhoc\":\n"
+            }
+          ],
+          "proxy": 0
+        },
+        {
+          "order": 9,
+          "request_id": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+          "session_id": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+          "messages": [
+            {
+              "role": "user",
+              "content": "separate copy per call"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/ctx.py\n+++ b/src/flask/ctx.py\n@@ -190,7 +190,8 @@\n     .. versionadded:: 0.10\n     \"\"\"\n-    ctx = _cv_app.get(None)\n-\n-    if ctx is None:\n+    # Store the context that was active when the decorator was applied.\n+    original = _cv_app.get(None)\n+\n+    if original is None:\n         raise RuntimeError(\n             \"'copy_current_request_context' can only be used when a\"\n@@ -198,8 +199,7 @@\n         )\n \n-    ctx = ctx.copy()\n-\n     def wrapper(*args: t.Any, **kwargs: t.Any) -> t.Any:\n-        with ctx:\n+        # Copy the context before pushing, so each worker acts independently.\n+        with original.copy() as ctx:\n             return ctx.app.ensure_sync(f)(*args, **kwargs)\n \n"
+            }
+          ],
+          "proxy": 0
+        },
+        {
+          "order": 18,
+          "request_id": "a411a2434b09d9cbaa4074232b2c247d591bb655",
+          "session_id": "a411a2434b09d9cbaa4074232b2c247d591bb655",
+          "messages": [
+            {
+              "role": "user",
+              "content": "add back opening session on context push"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/ctx.py\n+++ b/src/flask/ctx.py\n@@ -378,4 +378,18 @@\n         return self._request\n \n+    def _get_session(self) -> SessionMixin:\n+        \"\"\"Open the session if it is not already open for this request context.\"\"\"\n+        if self._request is None:\n+            raise RuntimeError(\"There is no request in this context.\")\n+\n+        if self._session is None:\n+            si = self.app.session_interface\n+            self._session = si.open_session(self.app, self.request)\n+\n+            if self._session is None:\n+                self._session = si.make_null_session(self.app)\n+\n+        return self._session\n+\n     @property\n     def session(self) -> SessionMixin:\n"
+            }
+          ],
+          "proxy": 0
+        }
+      ]
+    },
+    {
+      "original_child": "89992954ec71b594b1b911f98977cdc8ad46a057",
+      "turns": [
+        {
+          "order": 5,
+          "request_id": "36e4a824f340fdee7ed50937ba8e7f6bc7d17f81",
+          "session_id": "36e4a824f340fdee7ed50937ba8e7f6bc7d17f81",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Any for  CertParamType type"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/cli.py\n+++ b/src/flask/cli.py\n@@ -778,5 +778,5 @@\n \n \n-class CertParamType(click.ParamType[str | os.PathLike[str] | ssl.SSLContext]):\n+class CertParamType(click.ParamType[t.Any]):\n     \"\"\"Click option type for the ``--cert`` option. Allows either an\n     existing file, the string ``'adhoc'``, or an import for a\n"
+            }
+          ],
+          "proxy": 0
+        },
+        {
+          "order": 6,
+          "request_id": "954f5684e4841aad84a8eec7ace7b81a0d3f6831",
+          "session_id": "954f5684e4841aad84a8eec7ace7b81a0d3f6831",
+          "messages": [
+            {
+              "role": "user",
+              "content": "update dev dependencies"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/cli.py\n+++ b/src/flask/cli.py\n@@ -469,5 +469,5 @@\n     # If the flag isn't provided, it will default to False. Don't use\n     # that, let debug be set by env in that case.\n-    source = ctx.get_parameter_source(param.name)  # type: ignore[arg-type]\n+    source = ctx.get_parameter_source(param.name)\n \n     if source is not None and source in (\n@@ -778,5 +778,5 @@\n \n \n-class CertParamType(click.ParamType):\n+class CertParamType(click.ParamType[str | os.PathLike[str] | ssl.SSLContext]):\n     \"\"\"Click option type for the ``--cert`` option. Allows either an\n     existing file, the string ``'adhoc'``, or an import for a\n@@ -804,5 +804,5 @@\n             return self.path_type(value, param, ctx)\n         except click.BadParameter:\n-            value = click.STRING(value, param, ctx).lower()\n+            value = click.STRING(value, param, ctx).lower()  # type: ignore[union-attr]\n \n             if value == \"adhoc\":\n"
+            }
+          ],
+          "proxy": 0
+        },
+        {
+          "order": 10,
+          "request_id": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+          "session_id": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+          "messages": [
+            {
+              "role": "user",
+              "content": "separate copy per call"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/ctx.py\n+++ b/src/flask/ctx.py\n@@ -190,7 +190,8 @@\n     .. versionadded:: 0.10\n     \"\"\"\n-    ctx = _cv_app.get(None)\n-\n-    if ctx is None:\n+    # Store the context that was active when the decorator was applied.\n+    original = _cv_app.get(None)\n+\n+    if original is None:\n         raise RuntimeError(\n             \"'copy_current_request_context' can only be used when a\"\n@@ -198,8 +199,7 @@\n         )\n \n-    ctx = ctx.copy()\n-\n     def wrapper(*args: t.Any, **kwargs: t.Any) -> t.Any:\n-        with ctx:\n+        # Copy the context before pushing, so each worker acts independently.\n+        with original.copy() as ctx:\n             return ctx.app.ensure_sync(f)(*args, **kwargs)\n \n"
+            }
+          ],
+          "proxy": 0
+        },
+        {
+          "order": 19,
+          "request_id": "a411a2434b09d9cbaa4074232b2c247d591bb655",
+          "session_id": "a411a2434b09d9cbaa4074232b2c247d591bb655",
+          "messages": [
+            {
+              "role": "user",
+              "content": "add back opening session on context push"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/ctx.py\n+++ b/src/flask/ctx.py\n@@ -378,4 +378,18 @@\n         return self._request\n \n+    def _get_session(self) -> SessionMixin:\n+        \"\"\"Open the session if it is not already open for this request context.\"\"\"\n+        if self._request is None:\n+            raise RuntimeError(\"There is no request in this context.\")\n+\n+        if self._session is None:\n+            si = self.app.session_interface\n+            self._session = si.open_session(self.app, self.request)\n+\n+            if self._session is None:\n+                self._session = si.make_null_session(self.app)\n+\n+        return self._session\n+\n     @property\n     def session(self) -> SessionMixin:\n"
+            }
+          ],
+          "proxy": 0
+        }
+      ]
+    }
+  ]
+}

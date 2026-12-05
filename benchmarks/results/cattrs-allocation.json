@@ -1,0 +1,236 @@
+{
+  "plan": "07c138a8c96f4a95c34d11656d26e0efaa51c708812d116378700f7799175ddd",
+  "rows": [
+    {
+      "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+      "repo": "cattrs",
+      "kind": "bug",
+      "noise": "relevant",
+      "baseline_pass": false,
+      "baseline_complete": true,
+      "baseline_edit_status": "invalid_edit",
+      "candidate": {
+        "first_limit": 384,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "40c55d472f68c20c1cfc31bf253d87a78e838dca54f67361eb501ca31f4fbe4e",
+        "prompt_hashes": [
+          "1d48d2b7a4f024780249b05901b95b57693835f04b935e301782a4cf58ecc3aa",
+          "40c55d472f68c20c1cfc31bf253d87a78e838dca54f67361eb501ca31f4fbe4e"
+        ],
+        "input_tokens": 4975,
+        "output_tokens": 170,
+        "initial_status": "invalid_edit",
+        "initial_error": "unknown file or invalid inclusive range",
+        "final_error": "unknown file or invalid inclusive range",
+        "edit_status": "invalid_edit",
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+      "repo": "cattrs",
+      "kind": "bug",
+      "noise": "noisy",
+      "baseline_pass": false,
+      "baseline_complete": true,
+      "baseline_edit_status": "invalid_edit",
+      "candidate": {
+        "first_limit": 384,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "11208f1b95653c7cf517b070b6e6aba78482416be8b6307eebb2be71b3c0c875",
+        "prompt_hashes": [
+          "d59747f67c6e9e02ba6f4815e76cbd3699a01c7433880882b02b600a64b57557",
+          "11208f1b95653c7cf517b070b6e6aba78482416be8b6307eebb2be71b3c0c875"
+        ],
+        "input_tokens": 5016,
+        "output_tokens": 252,
+        "initial_status": "invalid_edit",
+        "initial_error": "unknown file or invalid inclusive range",
+        "final_error": "",
+        "edit_status": "edited",
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+      "repo": "cattrs",
+      "kind": "bug",
+      "noise": "relevant",
+      "baseline_pass": false,
+      "baseline_complete": true,
+      "baseline_edit_status": "edited",
+      "candidate": {
+        "first_limit": 384,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "96b976a4057c6b7afc9c660940ea58371153046672da76dd9b83ac7ae07ea633",
+        "prompt_hashes": [
+          "96b976a4057c6b7afc9c660940ea58371153046672da76dd9b83ac7ae07ea633"
+        ],
+        "input_tokens": 2188,
+        "output_tokens": 96,
+        "initial_status": "edited",
+        "initial_error": "",
+        "final_error": "",
+        "edit_status": "edited",
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+      "repo": "cattrs",
+      "kind": "bug",
+      "noise": "noisy",
+      "baseline_pass": false,
+      "baseline_complete": true,
+      "baseline_edit_status": "edited",
+      "candidate": {
+        "first_limit": 384,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "1d9b2f405ad867ce8f23bdc359b050f7eed416c6839772ab4ea25ebc04ea19ee",
+        "prompt_hashes": [
+          "1d9b2f405ad867ce8f23bdc359b050f7eed416c6839772ab4ea25ebc04ea19ee"
+        ],
+        "input_tokens": 2187,
+        "output_tokens": 106,
+        "initial_status": "edited",
+        "initial_error": "",
+        "final_error": "",
+        "edit_status": "edited",
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+      "repo": "cattrs",
+      "kind": "feature",
+      "noise": "relevant",
+      "baseline_pass": false,
+      "baseline_complete": false,
+      "baseline_edit_status": "invalid_edit",
+      "candidate": {
+        "first_limit": 384,
+        "first_complete": false,
+        "final_complete": false,
+        "prompt_hash": "3b3a159fc3664c875c9e3e7223ae7bdce48ce272fb65c5deb275c661dff40186",
+        "prompt_hashes": [
+          "9e978005b965571b2588201483f7650609031ad213a7016cbe2d477f7f65d371",
+          "3b3a159fc3664c875c9e3e7223ae7bdce48ce272fb65c5deb275c661dff40186"
+        ],
+        "input_tokens": 5227,
+        "output_tokens": 512,
+        "initial_status": "invalid_edit",
+        "initial_error": "incomplete JSON or malformed edit",
+        "final_error": "incomplete JSON or malformed edit",
+        "edit_status": "invalid_edit",
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+      "repo": "cattrs",
+      "kind": "feature",
+      "noise": "noisy",
+      "baseline_pass": false,
+      "baseline_complete": false,
+      "baseline_edit_status": "invalid_edit",
+      "candidate": {
+        "first_limit": 384,
+        "first_complete": false,
+        "final_complete": false,
+        "prompt_hash": "3b3a159fc3664c875c9e3e7223ae7bdce48ce272fb65c5deb275c661dff40186",
+        "prompt_hashes": [
+          "9e978005b965571b2588201483f7650609031ad213a7016cbe2d477f7f65d371",
+          "3b3a159fc3664c875c9e3e7223ae7bdce48ce272fb65c5deb275c661dff40186"
+        ],
+        "input_tokens": 5227,
+        "output_tokens": 512,
+        "initial_status": "invalid_edit",
+        "initial_error": "incomplete JSON or malformed edit",
+        "final_error": "incomplete JSON or malformed edit",
+        "edit_status": "invalid_edit",
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+      "repo": "cattrs",
+      "kind": "feature",
+      "noise": "relevant",
+      "baseline_pass": false,
+      "baseline_complete": false,
+      "baseline_edit_status": "invalid_edit",
+      "candidate": {
+        "first_limit": 384,
+        "first_complete": false,
+        "final_complete": false,
+        "prompt_hash": "77cdefb74229f94a3e055bddefb75ac4a40b373792b9d893934d7655389a198d",
+        "prompt_hashes": [
+          "c1813cbeec815d4a567666d613a77c6296fbee8966ef25255bdf139cd4a49b9f",
+          "77cdefb74229f94a3e055bddefb75ac4a40b373792b9d893934d7655389a198d"
+        ],
+        "input_tokens": 4976,
+        "output_tokens": 512,
+        "initial_status": "invalid_edit",
+        "initial_error": "incomplete JSON or malformed edit",
+        "final_error": "incomplete JSON or malformed edit",
+        "edit_status": "invalid_edit",
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+      "repo": "cattrs",
+      "kind": "feature",
+      "noise": "noisy",
+      "baseline_pass": false,
+      "baseline_complete": false,
+      "baseline_edit_status": "invalid_edit",
+      "candidate": {
+        "first_limit": 384,
+        "first_complete": false,
+        "final_complete": false,
+        "prompt_hash": "77cdefb74229f94a3e055bddefb75ac4a40b373792b9d893934d7655389a198d",
+        "prompt_hashes": [
+          "c1813cbeec815d4a567666d613a77c6296fbee8966ef25255bdf139cd4a49b9f",
+          "77cdefb74229f94a3e055bddefb75ac4a40b373792b9d893934d7655389a198d"
+        ],
+        "input_tokens": 4976,
+        "output_tokens": 512,
+        "initial_status": "invalid_edit",
+        "initial_error": "incomplete JSON or malformed edit",
+        "final_error": "incomplete JSON or malformed edit",
+        "edit_status": "invalid_edit",
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    }
+  ],
+  "complete": true
+}

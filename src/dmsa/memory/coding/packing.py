@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 
+from dmsa.memory.coding.budget import estimate_tokens
 from dmsa.memory.coding.models import SearchPolicy
 
 _TOKEN_RE = re.compile(r"[\w./-]+")
@@ -26,6 +27,9 @@ def select_evidence(
     ranked: Sequence[tuple[str, float, Mapping[str, object]]],
     top_k: int,
     policy: SearchPolicy,
+    accept: Callable[[str, float, Mapping[str, object]], bool] | None = None,
+    *,
+    slots: Mapping[str, frozenset[str]] | None = None,
 ) -> list[tuple[str, float, Mapping[str, object]]]:
     """按排名挑选证据: 数量上限、分数下限、会话限额、路径限额与近重过滤."""
     limit = min(top_k, policy.evidence_limit)
@@ -34,7 +38,20 @@ def select_evidence(
     paths: dict[str, int] = {}
     token_sets: list[set[str]] = []
     best = ranked[0][1] if ranked else 0.0
-    for chunk_id, score, row in ranked:
+    remaining = list(ranked)
+    covered: set[str] = set()
+    while remaining:
+        index = 0
+        if slots and selected:
+
+            def utility(i: int) -> tuple[float, int]:
+                cid, rank, item = remaining[i]
+                gain = len(slots.get(cid, frozenset()) - covered)
+                cost = max(16, estimate_tokens(str(item["text"])))
+                return rank + abs(best) * gain * 32 / cost, -i
+
+            index = max(range(min(24, len(remaining))), key=utility)
+        chunk_id, score, row = remaining.pop(index)
         if len(selected) >= limit:
             break
         if (
@@ -42,6 +59,8 @@ def select_evidence(
             and len(selected) >= policy.min_evidence
             and score < best * policy.score_floor_ratio
         ):
+            if slots:
+                continue
             break
         body = str(row["text"])
         session = str(row["session_id"])
@@ -56,7 +75,11 @@ def select_evidence(
             for existing in token_sets
         ):
             continue
+        if accept and not accept(chunk_id, score, row):
+            continue
         selected.append((chunk_id, score, row))
+        if slots:
+            covered.update(slots.get(chunk_id, frozenset()))
         token_sets.append(terms)
         sessions[session] = sessions.get(session, 0) + 1
         if path_key:

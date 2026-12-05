@@ -1,0 +1,239 @@
+{
+  "model_name": "dmsa-eval-qwen3:4b",
+  "model_digest": "768323a705a0f33cd38def5caecee770759987902659a3fb948458ce163a62fa",
+  "development": "synthetic applicability regressions, no held-out repo tuning",
+  "arms": {
+    "baseline": 0,
+    "applicability": 1
+  },
+  "memory_token_budget": 256,
+  "output_token_budget": 512,
+  "items": [
+    {
+      "case": {
+        "repo": "click",
+        "task": "c53d3732b98c764932e146c007146ad402acb229",
+        "revision": "bb695aaecdef95832d167fc1d508921745aa824e",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_options.py::test_show_envvar_empty",
+          "tests/test_options.py::test_missing_envvar_sequence"
+        ],
+        "split": "dev",
+        "query": "Fix `show_envvar` output for a sequence or an empty `envvar`",
+        "preflight": [
+          1,
+          0
+        ]
+      },
+      "noise": "relevant",
+      "history_hash": "788685939b39ea095b565c19b5681a03662d5826fa9464e5605789f66a52b657",
+      "relevant_request_ids": [
+        "d340b0c1202284a1b9d0ca892549208527d586ce",
+        "a3321c9ca14ddb951f04ac981f275b0de2f46208",
+        "4d3db84b251518e97299a38a5ca4bab3d01873a2",
+        "399919f740bfd26cb30d544877fafd03cfcd9091"
+      ],
+      "noise_request_ids": []
+    },
+    {
+      "case": {
+        "repo": "click",
+        "task": "c53d3732b98c764932e146c007146ad402acb229",
+        "revision": "bb695aaecdef95832d167fc1d508921745aa824e",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_options.py::test_show_envvar_empty",
+          "tests/test_options.py::test_missing_envvar_sequence"
+        ],
+        "split": "dev",
+        "query": "Fix `show_envvar` output for a sequence or an empty `envvar`",
+        "preflight": [
+          1,
+          0
+        ]
+      },
+      "noise": "noisy",
+      "history_hash": "f578c25ab5aad5769eb56d961026b049ee08d0a9675ea5d56b5854ca867b2a69",
+      "relevant_request_ids": [
+        "d340b0c1202284a1b9d0ca892549208527d586ce",
+        "a3321c9ca14ddb951f04ac981f275b0de2f46208",
+        "4d3db84b251518e97299a38a5ca4bab3d01873a2",
+        "399919f740bfd26cb30d544877fafd03cfcd9091"
+      ],
+      "noise_request_ids": [
+        "f25f697a439acc2b0d84aa8f5413330f4e2e75cf",
+        "405a5481e4dbd5022799993d787bd8446137d9a3",
+        "05f6fd0df4ecbd104eb7a229f9f185c2484dee69",
+        "f67c2bb6c2f055c1c7a57cd46c3697fc26a7742e"
+      ]
+    },
+    {
+      "case": {
+        "repo": "marshmallow",
+        "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+        "revision": "d08471b17880c62b789971ada638707a11d3f8d4",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_fields.py::TestPluckFiekd::test_pluck_empty_data_key"
+        ],
+        "split": "holdout",
+        "query": "Fix Pluck handling of empty data_key",
+        "preflight": [
+          1,
+          0
+        ]
+      },
+      "noise": "relevant",
+      "history_hash": "f5a507e60a70d461732fe7a8fa62e54568c5d6ebd0e85e1ae04ab1a0180655a0",
+      "relevant_request_ids": [
+        "76bc28ae74e723760d54f097290ba85e717d5fe4",
+        "252090c7c707166cf4fcfcdc73eb4376b7bbc4b7",
+        "902f99c4151d1f0c4c3b8e8dfbafc7b6a76aeaa6"
+      ],
+      "noise_request_ids": []
+    },
+    {
+      "case": {
+        "repo": "marshmallow",
+        "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+        "revision": "d08471b17880c62b789971ada638707a11d3f8d4",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_fields.py::TestPluckFiekd::test_pluck_empty_data_key"
+        ],
+        "split": "holdout",
+        "query": "Fix Pluck handling of empty data_key",
+        "preflight": [
+          1,
+          0
+        ]
+      },
+      "noise": "noisy",
+      "history_hash": "f17bde09b95528cebdf496f423b85052c89aec9eae14b4ba81a5a0762a25a2cb",
+      "relevant_request_ids": [
+        "76bc28ae74e723760d54f097290ba85e717d5fe4",
+        "252090c7c707166cf4fcfcdc73eb4376b7bbc4b7",
+        "902f99c4151d1f0c4c3b8e8dfbafc7b6a76aeaa6"
+      ],
+      "noise_request_ids": [
+        "ec2178c26b1a0b46e162a48a4aa5fd9840c0de59",
+        "7dff08fcb7fb40d2772728bb8d8a76b5beff3200",
+        "324f387b023d5f94cab847f6ce702f684e908700",
+        "6ae09656078a1ae21a011199bbbdbeccabbc5754"
+      ]
+    },
+    {
+      "case": {
+        "repo": "tenacity",
+        "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+        "revision": "d4e868d6b8368c00b5a1fad54de36c2c8c3a0fb3",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_utils.py::test_find_ordinal"
+        ],
+        "split": "holdout",
+        "query": "Fix ordinal suffix generation for numbers ending in 11, 12, 13 (#556)",
+        "preflight": [
+          1,
+          0
+        ]
+      },
+      "noise": "relevant",
+      "history_hash": "89839378e1c27c88a837c8798b7fe10bd9c7132e86ca016f50367dfd2e8e6019",
+      "relevant_request_ids": [
+        "2aa46b3ab5c36d377fdf7108fbdf2bc882c9bd74",
+        "5a66d389ac3c90c80c8bc9ad7694b810c392d39b",
+        "e189aab94284f4b3b1e2c529d9f16c923937c1ff"
+      ],
+      "noise_request_ids": []
+    },
+    {
+      "case": {
+        "repo": "tenacity",
+        "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+        "revision": "d4e868d6b8368c00b5a1fad54de36c2c8c3a0fb3",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_utils.py::test_find_ordinal"
+        ],
+        "split": "holdout",
+        "query": "Fix ordinal suffix generation for numbers ending in 11, 12, 13 (#556)",
+        "preflight": [
+          1,
+          0
+        ]
+      },
+      "noise": "noisy",
+      "history_hash": "7f9535e6a0ee9ee4f420033403c9dead467e33499abf28ebefc1a9d36b635358",
+      "relevant_request_ids": [
+        "2aa46b3ab5c36d377fdf7108fbdf2bc882c9bd74",
+        "5a66d389ac3c90c80c8bc9ad7694b810c392d39b",
+        "e189aab94284f4b3b1e2c529d9f16c923937c1ff"
+      ],
+      "noise_request_ids": [
+        "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+        "e792bbaf0cab3685c8000899cb9f61e04d6f3e23",
+        "21ae7d0cc27069defd111e8ec81407f6d14089f6",
+        "24415ebbca6ecafdf870af06441656dd96149d1d"
+      ]
+    },
+    {
+      "case": {
+        "repo": "tenacity",
+        "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+        "revision": "d6e57dd1bd6eb1971bbe57169f98cd9c4f7aae6c",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_tenacity.py::TestWaitConditions::test_wait_exception"
+        ],
+        "split": "holdout",
+        "query": "feat(wait): add `wait_exception` strategy (#541)",
+        "preflight": [
+          1,
+          0
+        ]
+      },
+      "noise": "relevant",
+      "history_hash": "20450be35c28aab399ab5638fd5b34fba9e1ff4abb8c67a5841d43efd7ff63f8",
+      "relevant_request_ids": [
+        "aac4307a0aa30d7befd0ebe4212ee4fc69083a95",
+        "da1bfc9cfdf259b5f28c0f89408065b03afb9894",
+        "014b8e6c39d0052d9bb80ad85bae9a390d1aad09",
+        "7fbaf4d519041d9054ad6dca46b172686a2faf68"
+      ],
+      "noise_request_ids": []
+    },
+    {
+      "case": {
+        "repo": "tenacity",
+        "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+        "revision": "d6e57dd1bd6eb1971bbe57169f98cd9c4f7aae6c",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_tenacity.py::TestWaitConditions::test_wait_exception"
+        ],
+        "split": "holdout",
+        "query": "feat(wait): add `wait_exception` strategy (#541)",
+        "preflight": [
+          1,
+          0
+        ]
+      },
+      "noise": "noisy",
+      "history_hash": "e866286330fb21b69d919672464484f998f4aed1a9f515c916727f9a798b1ae2",
+      "relevant_request_ids": [
+        "aac4307a0aa30d7befd0ebe4212ee4fc69083a95",
+        "da1bfc9cfdf259b5f28c0f89408065b03afb9894",
+        "014b8e6c39d0052d9bb80ad85bae9a390d1aad09",
+        "7fbaf4d519041d9054ad6dca46b172686a2faf68"
+      ],
+      "noise_request_ids": [
+        "a15fa645326ef776dbef81ee13e3833cd14bdced",
+        "31fe2d0cf2505bffd0cf1ffda8c7e30450ce709f",
+        "a662bbb487cd6d34541824589f8e8c7a1f7791bb",
+        "eed7d785e667df145c0e3eeddff59af64e4e860d"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+services:
+  memory:
+    environment:
+      DMSA_FROZEN_POLICY: /run/dmsa/frozen-policy.json
+    volumes:
+      - type: bind
+        source: "${DMSA_RELEASE_FILE:?Set DMSA_RELEASE_FILE to an accepted release JSON}"
+        target: /run/dmsa/frozen-policy.json
+        read_only: true
+        bind:
+          create_host_path: false

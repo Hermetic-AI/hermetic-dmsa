@@ -1,0 +1,2188 @@
+{
+  "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+  "code_sha256": "1713bb41ea287e540407dd1395bdc845c6e299ebb4180a86121b0a068f13090b",
+  "model_name": "dmsa-eval-qwen3:4b",
+  "cohort": "confirmation",
+  "history_budget": 256,
+  "source_budget": 256,
+  "output_limit": 512,
+  "release": {
+    "status": "rejected",
+    "chosen": "pair",
+    "bug_net": 0,
+    "lower": 0.0,
+    "feature_lower": 0.0,
+    "noisy_feature_lower": 0.0,
+    "feature_regression_limit": 0.02,
+    "slices": {
+      "bug/relevant": {
+        "rescued": 0,
+        "harmed": 0,
+        "unchanged": 2,
+        "paired": 2
+      },
+      "bug/noisy": {
+        "rescued": 0,
+        "harmed": 0,
+        "unchanged": 2,
+        "paired": 2
+      },
+      "feature/relevant": {
+        "rescued": 0,
+        "harmed": 0,
+        "unchanged": 4,
+        "paired": 4
+      },
+      "feature/noisy": {
+        "rescued": 0,
+        "harmed": 0,
+        "unchanged": 4,
+        "paired": 4
+      }
+    },
+    "paired": 12,
+    "trials_hash": "1e9444a699138ee5af665abcf3bf1a24dbd4dccd87cea7d9f6c8c683c2f0f665"
+  },
+  "slices": {
+    "dev": {
+      "arms": {
+        "fixed": {
+          "executions": 4,
+          "valid_first_edits": 0,
+          "valid_final_edits": 0,
+          "retries": 4,
+          "fixed_invalid_edit": 0,
+          "passed_first": 0,
+          "passed_final": 0,
+          "passed_after_retry": 0,
+          "two_source_reads": 0
+        },
+        "entry": {
+          "executions": 4,
+          "valid_first_edits": 0,
+          "valid_final_edits": 0,
+          "retries": 4,
+          "fixed_invalid_edit": 0,
+          "passed_first": 0,
+          "passed_final": 0,
+          "passed_after_retry": 0,
+          "two_source_reads": 0
+        },
+        "pair": {
+          "executions": 4,
+          "valid_first_edits": 0,
+          "valid_final_edits": 0,
+          "retries": 4,
+          "fixed_invalid_edit": 0,
+          "passed_first": 0,
+          "passed_final": 0,
+          "passed_after_retry": 0,
+          "two_source_reads": 0
+        }
+      },
+      "pairwise": {
+        "fixed_to_pair": {
+          "rescued": 0,
+          "harmed": 0,
+          "unchanged": 4,
+          "flips": []
+        },
+        "entry_to_pair": {
+          "rescued": 0,
+          "harmed": 0,
+          "unchanged": 4,
+          "flips": []
+        }
+      }
+    },
+    "holdout": {
+      "arms": {
+        "fixed": {
+          "executions": 12,
+          "valid_first_edits": 3,
+          "valid_final_edits": 3,
+          "retries": 9,
+          "fixed_invalid_edit": 0,
+          "passed_first": 0,
+          "passed_final": 0,
+          "passed_after_retry": 0,
+          "two_source_reads": 0
+        },
+        "entry": {
+          "executions": 12,
+          "valid_first_edits": 4,
+          "valid_final_edits": 4,
+          "retries": 8,
+          "fixed_invalid_edit": 0,
+          "passed_first": 0,
+          "passed_final": 0,
+          "passed_after_retry": 0,
+          "two_source_reads": 0
+        },
+        "pair": {
+          "executions": 12,
+          "valid_first_edits": 4,
+          "valid_final_edits": 4,
+          "retries": 8,
+          "fixed_invalid_edit": 0,
+          "passed_first": 0,
+          "passed_final": 0,
+          "passed_after_retry": 0,
+          "two_source_reads": 0
+        }
+      },
+      "pairwise": {
+        "fixed_to_pair": {
+          "rescued": 0,
+          "harmed": 0,
+          "unchanged": 12,
+          "flips": []
+        },
+        "entry_to_pair": {
+          "rescued": 0,
+          "harmed": 0,
+          "unchanged": 12,
+          "flips": []
+        }
+      }
+    }
+  },
+  "gate_rows": [
+    {
+      "repo": "click",
+      "split": "dev",
+      "task": "c53d3732b98c764932e146c007146ad402acb229",
+      "kind": "bug",
+      "noise": "relevant",
+      "revision": "bb695aaecdef95832d167fc1d508921745aa824e",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "788685939b39ea095b565c19b5681a03662d5826fa9464e5605789f66a52b657",
+      "test_hash": "d846da474995f1bd4979964cbddf052d028dfc146b5e9f70cbc055cc95ccf2cd",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 5436,
+      "candidate_tokens": 5510,
+      "add_delta_ms": -0.5494249999173917,
+      "search_delta_ms": -0.541499990504235
+    },
+    {
+      "repo": "click",
+      "split": "dev",
+      "task": "c53d3732b98c764932e146c007146ad402acb229",
+      "kind": "bug",
+      "noise": "noisy",
+      "revision": "bb695aaecdef95832d167fc1d508921745aa824e",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "f578c25ab5aad5769eb56d961026b049ee08d0a9675ea5d56b5854ca867b2a69",
+      "test_hash": "d846da474995f1bd4979964cbddf052d028dfc146b5e9f70cbc055cc95ccf2cd",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 5436,
+      "candidate_tokens": 5510,
+      "add_delta_ms": -0.028124999516876414,
+      "search_delta_ms": 1.699700005701743
+    },
+    {
+      "repo": "click",
+      "split": "dev",
+      "task": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+      "kind": "feature",
+      "noise": "relevant",
+      "revision": "ac0e297ec2d7d78455a7d18ce306996e668c4a85",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "3f5c1681a4333c246a3680d51e97d1eb3ce694b6651cfd748b171ad137cd61ce",
+      "test_hash": "71a45d846bb0356e0fbc9d084114822f10d765e00daceb2627ac09665da10b0c",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 5345,
+      "candidate_tokens": 5340,
+      "add_delta_ms": -0.35835000016959384,
+      "search_delta_ms": -0.9231000149156898
+    },
+    {
+      "repo": "click",
+      "split": "dev",
+      "task": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+      "kind": "feature",
+      "noise": "noisy",
+      "revision": "ac0e297ec2d7d78455a7d18ce306996e668c4a85",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "14da2947998c7fbdce22c2e76f860fa91080f7e6fc3ea17b87c7f3b1c87cade8",
+      "test_hash": "71a45d846bb0356e0fbc9d084114822f10d765e00daceb2627ac09665da10b0c",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 5345,
+      "candidate_tokens": 5340,
+      "add_delta_ms": -1.3945624996267725,
+      "search_delta_ms": -4.154099995503202
+    },
+    {
+      "repo": "marshmallow",
+      "split": "holdout",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "kind": "bug",
+      "noise": "relevant",
+      "revision": "d08471b17880c62b789971ada638707a11d3f8d4",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "f5a507e60a70d461732fe7a8fa62e54568c5d6ebd0e85e1ae04ab1a0180655a0",
+      "test_hash": "db28b81a155d01bd6d93ca41a6f0ae55beee6766580fe366b6c7c9267204b63a",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 5982,
+      "candidate_tokens": 5982,
+      "add_delta_ms": 0.6910999994336935,
+      "search_delta_ms": 7.273200011695735
+    },
+    {
+      "repo": "marshmallow",
+      "split": "holdout",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "kind": "bug",
+      "noise": "noisy",
+      "revision": "d08471b17880c62b789971ada638707a11d3f8d4",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "f17bde09b95528cebdf496f423b85052c89aec9eae14b4ba81a5a0762a25a2cb",
+      "test_hash": "db28b81a155d01bd6d93ca41a6f0ae55beee6766580fe366b6c7c9267204b63a",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 5982,
+      "candidate_tokens": 5982,
+      "add_delta_ms": -1.1896571439657633,
+      "search_delta_ms": -0.6577000021934509
+    },
+    {
+      "repo": "marshmallow",
+      "split": "holdout",
+      "task": "256f0aabbc18232219e33854999372cfe1643f52",
+      "kind": "feature",
+      "noise": "relevant",
+      "revision": "c847ad47a3f1235021bd2624b10c255a936ed107",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "7cca4483e1d5cf188727127c67631fef0b3dde7ca068d10d10efa1620bd6480b",
+      "test_hash": "6dd248c7f1e559f3f76c4cd8f63ffcf918d65054d49ca01b456a7f0a1f333d89",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 5359,
+      "candidate_tokens": 5359,
+      "add_delta_ms": 0.43229999573668465,
+      "search_delta_ms": 0.6193000008352101
+    },
+    {
+      "repo": "marshmallow",
+      "split": "holdout",
+      "task": "256f0aabbc18232219e33854999372cfe1643f52",
+      "kind": "feature",
+      "noise": "noisy",
+      "revision": "c847ad47a3f1235021bd2624b10c255a936ed107",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "8544ec3185c1fa40f547ae4602d7ce206baa73b5f58d46894e63a292786db5a8",
+      "test_hash": "6dd248c7f1e559f3f76c4cd8f63ffcf918d65054d49ca01b456a7f0a1f333d89",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 5385,
+      "candidate_tokens": 5385,
+      "add_delta_ms": 3.07968749984866,
+      "search_delta_ms": -1.098200009437278
+    },
+    {
+      "repo": "marshmallow",
+      "split": "holdout",
+      "task": "2fc8207da9cf0cf1d9b9b4ab76d4d0478b588325",
+      "kind": "feature",
+      "noise": "relevant",
+      "revision": "b7026f3b2622cffc981588b647526fa9525f063d",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "959265be12a2c58a9faec86ba35776a9661d1312af039603bafbfbf600394915",
+      "test_hash": "8c0ef60397ce4f349c8db9d840ac359528f92ba2622caa2a85813687ce750620",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 2526,
+      "candidate_tokens": 2526,
+      "add_delta_ms": 2.7181000004929956,
+      "search_delta_ms": 5.443999994895421
+    },
+    {
+      "repo": "marshmallow",
+      "split": "holdout",
+      "task": "2fc8207da9cf0cf1d9b9b4ab76d4d0478b588325",
+      "kind": "feature",
+      "noise": "noisy",
+      "revision": "b7026f3b2622cffc981588b647526fa9525f063d",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "a9e703c7372f4a6fac06318ae447c07984bbbae4fe375c486eba6d2014600b66",
+      "test_hash": "8c0ef60397ce4f349c8db9d840ac359528f92ba2622caa2a85813687ce750620",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 5705,
+      "candidate_tokens": 2583,
+      "add_delta_ms": -2.0274999988032505,
+      "search_delta_ms": -10.543899988988414
+    },
+    {
+      "repo": "tenacity",
+      "split": "holdout",
+      "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+      "kind": "bug",
+      "noise": "relevant",
+      "revision": "d4e868d6b8368c00b5a1fad54de36c2c8c3a0fb3",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "89839378e1c27c88a837c8798b7fe10bd9c7132e86ca016f50367dfd2e8e6019",
+      "test_hash": "be22b7cff60fb0d874f8254d768991cd999b2b7652b274ff7b2e855e3eaa0a6a",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 6138,
+      "candidate_tokens": 6150,
+      "add_delta_ms": 6.745899998350069,
+      "search_delta_ms": -8.830100006889552
+    },
+    {
+      "repo": "tenacity",
+      "split": "holdout",
+      "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+      "kind": "bug",
+      "noise": "noisy",
+      "revision": "d4e868d6b8368c00b5a1fad54de36c2c8c3a0fb3",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "7f9535e6a0ee9ee4f420033403c9dead467e33499abf28ebefc1a9d36b635358",
+      "test_hash": "be22b7cff60fb0d874f8254d768991cd999b2b7652b274ff7b2e855e3eaa0a6a",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 6120,
+      "candidate_tokens": 6142,
+      "add_delta_ms": 2.4338285729754716,
+      "search_delta_ms": 9.843200008617714
+    },
+    {
+      "repo": "tenacity",
+      "split": "holdout",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "kind": "feature",
+      "noise": "relevant",
+      "revision": "d6e57dd1bd6eb1971bbe57169f98cd9c4f7aae6c",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "20450be35c28aab399ab5638fd5b34fba9e1ff4abb8c67a5841d43efd7ff63f8",
+      "test_hash": "4d73f8dff666313607f92a2e560a46f8ecbc89cd125d716ca72af5b76368723a",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 2723,
+      "candidate_tokens": 2723,
+      "add_delta_ms": -0.7659499970031902,
+      "search_delta_ms": -5.081399998744018
+    },
+    {
+      "repo": "tenacity",
+      "split": "holdout",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "kind": "feature",
+      "noise": "noisy",
+      "revision": "d6e57dd1bd6eb1971bbe57169f98cd9c4f7aae6c",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "e866286330fb21b69d919672464484f998f4aed1a9f515c916727f9a798b1ae2",
+      "test_hash": "4d73f8dff666313607f92a2e560a46f8ecbc89cd125d716ca72af5b76368723a",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 2722,
+      "candidate_tokens": 2722,
+      "add_delta_ms": 0.32743750125519,
+      "search_delta_ms": -1.2947000068379566
+    },
+    {
+      "repo": "tenacity",
+      "split": "holdout",
+      "task": "bfa2c800ea17d5cbfacf51003627ada4a7c3691f",
+      "kind": "feature",
+      "noise": "relevant",
+      "revision": "b7e488379a5de01b54fc77bd598bdccecf199e47",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "d76aabd9dd4ec083ed89226db7a9ec498a1d6ce493ae4af38d3c316dd0f3f959",
+      "test_hash": "e5ffe1003f62990043696591744e4bb0767225c7ad638d8f1358e738c7ea8788",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 5713,
+      "candidate_tokens": 5712,
+      "add_delta_ms": 1.0121250015799887,
+      "search_delta_ms": 7.497499987948686
+    },
+    {
+      "repo": "tenacity",
+      "split": "holdout",
+      "task": "bfa2c800ea17d5cbfacf51003627ada4a7c3691f",
+      "kind": "feature",
+      "noise": "noisy",
+      "revision": "b7e488379a5de01b54fc77bd598bdccecf199e47",
+      "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+      "history_hash": "4c19c7d2097395ad502e90ca3b9e242aa59a1cd834fb4fd48dd9a9eae2cccc41",
+      "test_hash": "e5ffe1003f62990043696591744e4bb0767225c7ad638d8f1358e738c7ea8788",
+      "seed": 42,
+      "policy": "pair",
+      "baseline_exit": 1,
+      "candidate_exit": 1,
+      "baseline_tokens": 5719,
+      "candidate_tokens": 5716,
+      "add_delta_ms": 2.1475124995049555,
+      "search_delta_ms": -4.417100019054487
+    }
+  ],
+  "receipts": [
+    {
+      "prompt_hash": "0262135392424405adbfc56152171a346dc686da1608d056481ce4c22870bd6f",
+      "prompt_hashes": [
+        "fe184e6411faa41eed5726d3564c36d422b460251701128e49d7f69182b70728",
+        "0262135392424405adbfc56152171a346dc686da1608d056481ce4c22870bd6f"
+      ],
+      "input_tokens": 5136,
+      "output_tokens": 300,
+      "initial_status": "invalid_edit",
+      "initial_error": "unknown file or invalid inclusive range",
+      "final_error": "unknown file or invalid inclusive range",
+      "edit_status": "invalid_edit",
+      "repo": "click",
+      "task": "c53d3732b98c764932e146c007146ad402acb229",
+      "kind": "bug",
+      "noise": "relevant",
+      "split": "dev",
+      "arm": "fixed",
+      "seal": "8d2987ef44c51ad1428c49cf0bb5e80a4bc01d65d0ebbca1be2f4eb2edf67dad",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.684799998765811,
+      "search_ms": 28.64759998919908,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Option",
+          "first": 2912,
+          "last": 2925
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "nits' (env var: '[]').\\n\" = <Result SystemExit(2)>.output\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpgtbo3tft\\src-tree\\tests\\test_options.py:1054: assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '[]').\\n\"\r\nE   assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\r\n     +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\" = <Result SystemExit(2)>.output\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpgtbo3tft\\src-tree\\tests\\test_options.py:1054: assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpv19620wk::test_show_envvar_empty[None-  --units TEXT\\n-envvar1]\r\nFAILED ..\\..\\tmpv19620wk::test_show_envvar_empty[None-  --units TEXT\\n-] - As...\r\nFAILED ..\\..\\tmpv19620wk::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]\r\nFAILED ..\\..\\tmpv19620wk::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]\r\nFAILED ..\\..\\tmpv19620wk::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]\r\nFAILED ..\\..\\tmpv19620wk::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]\r\nFAILED ..\\..\\tmpv19620wk::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]\r\nFAILED ..\\..\\tmpv19620wk::test_missing_envvar_sequence[envvar4-'--units'] - a...\r\nFAILED ..\\..\\tmpv19620wk::test_missing_envvar_sequence[-'--units'] - assert \"...\r\n9 failed, 3 passed in 0.17s\r\n"
+    },
+    {
+      "prompt_hash": "8b2d8bdec85ed04924d0f1429759be8f52b3020aeb50785f4e852ab9d5a87ca0",
+      "prompt_hashes": [
+        "d25b2bd2943a0357a2e21194a481628723670dc8fe0237cfa24d8c07cc6a3509",
+        "8b2d8bdec85ed04924d0f1429759be8f52b3020aeb50785f4e852ab9d5a87ca0"
+      ],
+      "input_tokens": 5203,
+      "output_tokens": 384,
+      "initial_status": "invalid_edit",
+      "initial_error": "range outside shown lines or invalid replacement in src/click/core.py: 2716-2761",
+      "final_error": "range outside shown lines or invalid replacement in src/click/core.py: 2716-2761",
+      "edit_status": "invalid_edit",
+      "repo": "click",
+      "task": "c53d3732b98c764932e146c007146ad402acb229",
+      "kind": "bug",
+      "noise": "relevant",
+      "split": "dev",
+      "arm": "entry",
+      "seal": "da8f7f51322a4bec373e65f9088a544b723cd627c9677a46f2e07041b090f360",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.637950001982972,
+      "search_ms": 29.32830000645481,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Option",
+          "first": 2912,
+          "last": 2925
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=missing\n",
+      "test_log": "nits' (env var: '[]').\\n\" = <Result SystemExit(2)>.output\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpae_93_39\\src-tree\\tests\\test_options.py:1054: assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '[]').\\n\"\r\nE   assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\r\n     +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\" = <Result SystemExit(2)>.output\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpae_93_39\\src-tree\\tests\\test_options.py:1054: assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpubjkzlzp::test_show_envvar_empty[None-  --units TEXT\\n-envvar1]\r\nFAILED ..\\..\\tmpubjkzlzp::test_show_envvar_empty[None-  --units TEXT\\n-] - As...\r\nFAILED ..\\..\\tmpubjkzlzp::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]\r\nFAILED ..\\..\\tmpubjkzlzp::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]\r\nFAILED ..\\..\\tmpubjkzlzp::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]\r\nFAILED ..\\..\\tmpubjkzlzp::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]\r\nFAILED ..\\..\\tmpubjkzlzp::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]\r\nFAILED ..\\..\\tmpubjkzlzp::test_missing_envvar_sequence[envvar4-'--units'] - a...\r\nFAILED ..\\..\\tmpubjkzlzp::test_missing_envvar_sequence[-'--units'] - assert \"...\r\n9 failed, 3 passed in 0.25s\r\n"
+    },
+    {
+      "prompt_hash": "f3591569825fdf6d7f8520ba47400aac58415dd2ef94a3ac2d4d57a7ae62ceb1",
+      "prompt_hashes": [
+        "9eea67ce99c79ace412e64cb9ce936b09c20e513093b2d57a3a8960da10ef5b3",
+        "f3591569825fdf6d7f8520ba47400aac58415dd2ef94a3ac2d4d57a7ae62ceb1"
+      ],
+      "input_tokens": 5181,
+      "output_tokens": 329,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: invalid syntax at line 2741 in src/click/core.py",
+      "final_error": "Python syntax: invalid syntax at line 2738 in src/click/core.py",
+      "edit_status": "invalid_edit",
+      "repo": "click",
+      "task": "c53d3732b98c764932e146c007146ad402acb229",
+      "kind": "bug",
+      "noise": "relevant",
+      "split": "dev",
+      "arm": "pair",
+      "seal": "e47ceea784c72f34307d6778af55dfd7a17594800360a335961fe0165b713d20",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.13537499884842,
+      "search_ms": 28.106099998694845,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Option",
+          "first": 2912,
+          "last": 2925
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=missing\nimplementation=missing\npatch_check=missing\n",
+      "test_log": "nits' (env var: '[]').\\n\" = <Result SystemExit(2)>.output\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp3xwe9fdp\\src-tree\\tests\\test_options.py:1054: assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '[]').\\n\"\r\nE   assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\r\n     +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\" = <Result SystemExit(2)>.output\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp3xwe9fdp\\src-tree\\tests\\test_options.py:1054: assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpmobepfy7::test_show_envvar_empty[None-  --units TEXT\\n-envvar1]\r\nFAILED ..\\..\\tmpmobepfy7::test_show_envvar_empty[None-  --units TEXT\\n-] - As...\r\nFAILED ..\\..\\tmpmobepfy7::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]\r\nFAILED ..\\..\\tmpmobepfy7::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]\r\nFAILED ..\\..\\tmpmobepfy7::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]\r\nFAILED ..\\..\\tmpmobepfy7::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]\r\nFAILED ..\\..\\tmpmobepfy7::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]\r\nFAILED ..\\..\\tmpmobepfy7::test_missing_envvar_sequence[envvar4-'--units'] - a...\r\nFAILED ..\\..\\tmpmobepfy7::test_missing_envvar_sequence[-'--units'] - assert \"...\r\n9 failed, 3 passed in 0.17s\r\n"
+    },
+    {
+      "prompt_hash": "0262135392424405adbfc56152171a346dc686da1608d056481ce4c22870bd6f",
+      "prompt_hashes": [
+        "fe184e6411faa41eed5726d3564c36d422b460251701128e49d7f69182b70728",
+        "0262135392424405adbfc56152171a346dc686da1608d056481ce4c22870bd6f"
+      ],
+      "input_tokens": 5136,
+      "output_tokens": 300,
+      "initial_status": "invalid_edit",
+      "initial_error": "unknown file or invalid inclusive range",
+      "final_error": "unknown file or invalid inclusive range",
+      "edit_status": "invalid_edit",
+      "repo": "click",
+      "task": "c53d3732b98c764932e146c007146ad402acb229",
+      "kind": "bug",
+      "noise": "noisy",
+      "split": "dev",
+      "arm": "fixed",
+      "seal": "ebf29ca1646d5025c70e943bab070a4dd23c3d324269e857c29993bd37c7f9db",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.872775000170805,
+      "search_ms": 27.332899990142323,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Option",
+          "first": 2912,
+          "last": 2925
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "nits' (env var: '[]').\\n\" = <Result SystemExit(2)>.output\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpmtk9hmfc\\src-tree\\tests\\test_options.py:1054: assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '[]').\\n\"\r\nE   assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\r\n     +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\" = <Result SystemExit(2)>.output\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpmtk9hmfc\\src-tree\\tests\\test_options.py:1054: assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpod1e0714::test_show_envvar_empty[None-  --units TEXT\\n-envvar1]\r\nFAILED ..\\..\\tmpod1e0714::test_show_envvar_empty[None-  --units TEXT\\n-] - As...\r\nFAILED ..\\..\\tmpod1e0714::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]\r\nFAILED ..\\..\\tmpod1e0714::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]\r\nFAILED ..\\..\\tmpod1e0714::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]\r\nFAILED ..\\..\\tmpod1e0714::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]\r\nFAILED ..\\..\\tmpod1e0714::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]\r\nFAILED ..\\..\\tmpod1e0714::test_missing_envvar_sequence[envvar4-'--units'] - a...\r\nFAILED ..\\..\\tmpod1e0714::test_missing_envvar_sequence[-'--units'] - assert \"...\r\n9 failed, 3 passed in 0.17s\r\n"
+    },
+    {
+      "prompt_hash": "8b2d8bdec85ed04924d0f1429759be8f52b3020aeb50785f4e852ab9d5a87ca0",
+      "prompt_hashes": [
+        "d25b2bd2943a0357a2e21194a481628723670dc8fe0237cfa24d8c07cc6a3509",
+        "8b2d8bdec85ed04924d0f1429759be8f52b3020aeb50785f4e852ab9d5a87ca0"
+      ],
+      "input_tokens": 5203,
+      "output_tokens": 384,
+      "initial_status": "invalid_edit",
+      "initial_error": "range outside shown lines or invalid replacement in src/click/core.py: 2716-2761",
+      "final_error": "range outside shown lines or invalid replacement in src/click/core.py: 2716-2761",
+      "edit_status": "invalid_edit",
+      "repo": "click",
+      "task": "c53d3732b98c764932e146c007146ad402acb229",
+      "kind": "bug",
+      "noise": "noisy",
+      "split": "dev",
+      "arm": "entry",
+      "seal": "d3fed1afb33dbb2f63db4fa08f5799d118571d4b6f4abdcb9d126b6f142ea08a",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.067037500542938,
+      "search_ms": 29.415999990305863,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Option",
+          "first": 2912,
+          "last": 2925
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=missing\n",
+      "test_log": "nits' (env var: '[]').\\n\" = <Result SystemExit(2)>.output\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpgic6_ow3\\src-tree\\tests\\test_options.py:1054: assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '[]').\\n\"\r\nE   assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\r\n     +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\" = <Result SystemExit(2)>.output\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpgic6_ow3\\src-tree\\tests\\test_options.py:1054: assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmp__pyqo00::test_show_envvar_empty[None-  --units TEXT\\n-envvar1]\r\nFAILED ..\\..\\tmp__pyqo00::test_show_envvar_empty[None-  --units TEXT\\n-] - As...\r\nFAILED ..\\..\\tmp__pyqo00::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]\r\nFAILED ..\\..\\tmp__pyqo00::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]\r\nFAILED ..\\..\\tmp__pyqo00::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]\r\nFAILED ..\\..\\tmp__pyqo00::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]\r\nFAILED ..\\..\\tmp__pyqo00::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]\r\nFAILED ..\\..\\tmp__pyqo00::test_missing_envvar_sequence[envvar4-'--units'] - a...\r\nFAILED ..\\..\\tmp__pyqo00::test_missing_envvar_sequence[-'--units'] - assert \"...\r\n9 failed, 3 passed in 0.19s\r\n"
+    },
+    {
+      "prompt_hash": "f3591569825fdf6d7f8520ba47400aac58415dd2ef94a3ac2d4d57a7ae62ceb1",
+      "prompt_hashes": [
+        "9eea67ce99c79ace412e64cb9ce936b09c20e513093b2d57a3a8960da10ef5b3",
+        "f3591569825fdf6d7f8520ba47400aac58415dd2ef94a3ac2d4d57a7ae62ceb1"
+      ],
+      "input_tokens": 5181,
+      "output_tokens": 329,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: invalid syntax at line 2741 in src/click/core.py",
+      "final_error": "Python syntax: invalid syntax at line 2738 in src/click/core.py",
+      "edit_status": "invalid_edit",
+      "repo": "click",
+      "task": "c53d3732b98c764932e146c007146ad402acb229",
+      "kind": "bug",
+      "noise": "noisy",
+      "split": "dev",
+      "arm": "pair",
+      "seal": "04004706e6d21d94a0c0966ce04cfdcdba20ab07b0c7eb45b97b1e5b14973838",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.844650000653928,
+      "search_ms": 29.032599995844066,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Option",
+          "first": 2912,
+          "last": 2925
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=missing\nimplementation=missing\npatch_check=missing\n",
+      "test_log": "nits' (env var: '[]').\\n\" = <Result SystemExit(2)>.output\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmptbye5565\\src-tree\\tests\\test_options.py:1054: assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '[]').\\n\"\r\nE   assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\r\n     +  where \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\" = <Result SystemExit(2)>.output\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmptbye5565\\src-tree\\tests\\test_options.py:1054: assert \"Error: Missing option '--units'.\" in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--units' (env var: '').\\n\"\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpgjnis289::test_show_envvar_empty[None-  --units TEXT\\n-envvar1]\r\nFAILED ..\\..\\tmpgjnis289::test_show_envvar_empty[None-  --units TEXT\\n-] - As...\r\nFAILED ..\\..\\tmpgjnis289::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]\r\nFAILED ..\\..\\tmpgjnis289::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]\r\nFAILED ..\\..\\tmpgjnis289::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]\r\nFAILED ..\\..\\tmpgjnis289::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]\r\nFAILED ..\\..\\tmpgjnis289::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]\r\nFAILED ..\\..\\tmpgjnis289::test_missing_envvar_sequence[envvar4-'--units'] - a...\r\nFAILED ..\\..\\tmpgjnis289::test_missing_envvar_sequence[-'--units'] - assert \"...\r\n9 failed, 3 passed in 0.17s\r\n"
+    },
+    {
+      "prompt_hash": "b8145b5bdfb7d504492d21cf86f36e3022670e9c131d780ceae7453accf5d7a2",
+      "prompt_hashes": [
+        "218b6993343fa9594be3b43dfa78ad3d397d6c0589799439c938ece9a758e31e",
+        "b8145b5bdfb7d504492d21cf86f36e3022670e9c131d780ceae7453accf5d7a2"
+      ],
+      "input_tokens": 5123,
+      "output_tokens": 222,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: invalid syntax at line 889 in src/click/core.py",
+      "final_error": "Python syntax: invalid syntax at line 889 in src/click/core.py",
+      "edit_status": "invalid_edit",
+      "repo": "click",
+      "task": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "dev",
+      "arm": "fixed",
+      "seal": "8f183bddb6392e44e1026754aae4d126857b7dd1f2d8be90a7d5bb60433814a8",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.6103999997721985,
+      "search_ms": 28.674600005615503,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/click/testing.py",
+          "symbol": "CliRunner",
+          "first": 350,
+          "last": 361
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "\r\nFAILED ..\\..\\tmpix0vlb5j::test_prompt_and_confirm_ansi_respects_color[no-color-prompt]\r\nFAILED ..\\..\\tmpix0vlb5j::test_prompt_and_confirm_ansi_respects_color[color-confirm]\r\nFAILED ..\\..\\tmpix0vlb5j::test_prompt_and_confirm_ansi_respects_color[color-prompt]\r\nFAILED ..\\..\\tmpix0vlb5j::test_prompt_and_confirm_ansi_respects_color[context-color-confirm]\r\nFAILED ..\\..\\tmpix0vlb5j::test_prompt_and_confirm_ansi_respects_color[context-color-prompt]\r\nFAILED ..\\..\\tmpix0vlb5j::test_prompt_and_confirm_ansi_respects_color[context-no-color-confirm]\r\nFAILED ..\\..\\tmpix0vlb5j::test_prompt_and_confirm_ansi_respects_color[context-no-color-prompt]\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_color[False-None-None-False]\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_color[True-None-None-True] - ...\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_color[False-context_settings2-None-False]\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_color[True-context_settings3-None-True]\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_color[False-context_settings4-None-False]\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_color[True-context_settings5-None-True]\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_color[False-context_settings6-True-True]\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_color[True-context_settings7-True-True]\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_color[False-context_settings8-False-False]\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_color[True-context_settings9-False-False]\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_override_command[100] - asser...\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_override_command[None] - asse...\r\nFAILED ..\\..\\tmpix0vlb5j::test_context_settings_duplicates_extra - AssertionE...\r\n21 failed, 3 skipped in 0.19s\r\n"
+    },
+    {
+      "prompt_hash": "eb094b978d8b4064c7285edc508a6a51011d64019bed1139ac2a4fb5269f2700",
+      "prompt_hashes": [
+        "730019af19cf78a2bf9f996d21ec065c73fdd106d8e833876122f2afa7ee7046",
+        "eb094b978d8b4064c7285edc508a6a51011d64019bed1139ac2a4fb5269f2700"
+      ],
+      "input_tokens": 5119,
+      "output_tokens": 214,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: invalid syntax at line 889 in src/click/core.py",
+      "final_error": "Python syntax: invalid syntax at line 889 in src/click/core.py",
+      "edit_status": "invalid_edit",
+      "repo": "click",
+      "task": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "dev",
+      "arm": "entry",
+      "seal": "4e3c56a5ba6283096fb7dd2fc6fd88c228a21e8451ff8fde6f17a10746f77a70",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.152074998681201,
+      "search_ms": 27.044000002206303,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/click/testing.py",
+          "symbol": "CliRunner",
+          "first": 350,
+          "last": 361
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=missing\n",
+      "test_log": "\r\nFAILED ..\\..\\tmpqa3y7syr::test_prompt_and_confirm_ansi_respects_color[no-color-prompt]\r\nFAILED ..\\..\\tmpqa3y7syr::test_prompt_and_confirm_ansi_respects_color[color-confirm]\r\nFAILED ..\\..\\tmpqa3y7syr::test_prompt_and_confirm_ansi_respects_color[color-prompt]\r\nFAILED ..\\..\\tmpqa3y7syr::test_prompt_and_confirm_ansi_respects_color[context-color-confirm]\r\nFAILED ..\\..\\tmpqa3y7syr::test_prompt_and_confirm_ansi_respects_color[context-color-prompt]\r\nFAILED ..\\..\\tmpqa3y7syr::test_prompt_and_confirm_ansi_respects_color[context-no-color-confirm]\r\nFAILED ..\\..\\tmpqa3y7syr::test_prompt_and_confirm_ansi_respects_color[context-no-color-prompt]\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_color[False-None-None-False]\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_color[True-None-None-True] - ...\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_color[False-context_settings2-None-False]\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_color[True-context_settings3-None-True]\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_color[False-context_settings4-None-False]\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_color[True-context_settings5-None-True]\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_color[False-context_settings6-True-True]\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_color[True-context_settings7-True-True]\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_color[False-context_settings8-False-False]\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_color[True-context_settings9-False-False]\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_override_command[100] - asser...\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_override_command[None] - asse...\r\nFAILED ..\\..\\tmpqa3y7syr::test_context_settings_duplicates_extra - AssertionE...\r\n21 failed, 3 skipped in 0.19s\r\n"
+    },
+    {
+      "prompt_hash": "170ddefe27c308794f57e217107f84016c2468085b3623ac5425c4a71d5df8c5",
+      "prompt_hashes": [
+        "d30c78c0722df384158fc37290eeb45de76722fafec081ccd4d17cbd4756e1e7",
+        "170ddefe27c308794f57e217107f84016c2468085b3623ac5425c4a71d5df8c5"
+      ],
+      "input_tokens": 5121,
+      "output_tokens": 219,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: invalid syntax at line 889 in src/click/core.py",
+      "final_error": "Python syntax: invalid syntax at line 889 in src/click/core.py",
+      "edit_status": "invalid_edit",
+      "repo": "click",
+      "task": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "dev",
+      "arm": "pair",
+      "seal": "eb7302acf6f39aec6522e26d7ba4d280d252871850a1228d05413734cae7fe55",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.252049999602605,
+      "search_ms": 27.751499990699813,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/click/testing.py",
+          "symbol": "CliRunner",
+          "first": 350,
+          "last": 361
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=missing\nimplementation=missing\npatch_check=missing\n",
+      "test_log": "\r\nFAILED ..\\..\\tmp1bxb5onv::test_prompt_and_confirm_ansi_respects_color[no-color-prompt]\r\nFAILED ..\\..\\tmp1bxb5onv::test_prompt_and_confirm_ansi_respects_color[color-confirm]\r\nFAILED ..\\..\\tmp1bxb5onv::test_prompt_and_confirm_ansi_respects_color[color-prompt]\r\nFAILED ..\\..\\tmp1bxb5onv::test_prompt_and_confirm_ansi_respects_color[context-color-confirm]\r\nFAILED ..\\..\\tmp1bxb5onv::test_prompt_and_confirm_ansi_respects_color[context-color-prompt]\r\nFAILED ..\\..\\tmp1bxb5onv::test_prompt_and_confirm_ansi_respects_color[context-no-color-confirm]\r\nFAILED ..\\..\\tmp1bxb5onv::test_prompt_and_confirm_ansi_respects_color[context-no-color-prompt]\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_color[False-None-None-False]\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_color[True-None-None-True] - ...\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_color[False-context_settings2-None-False]\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_color[True-context_settings3-None-True]\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_color[False-context_settings4-None-False]\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_color[True-context_settings5-None-True]\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_color[False-context_settings6-True-True]\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_color[True-context_settings7-True-True]\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_color[False-context_settings8-False-False]\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_color[True-context_settings9-False-False]\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_override_command[100] - asser...\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_override_command[None] - asse...\r\nFAILED ..\\..\\tmp1bxb5onv::test_context_settings_duplicates_extra - AssertionE...\r\n21 failed, 3 skipped in 0.18s\r\n"
+    },
+    {
+      "prompt_hash": "b8145b5bdfb7d504492d21cf86f36e3022670e9c131d780ceae7453accf5d7a2",
+      "prompt_hashes": [
+        "218b6993343fa9594be3b43dfa78ad3d397d6c0589799439c938ece9a758e31e",
+        "b8145b5bdfb7d504492d21cf86f36e3022670e9c131d780ceae7453accf5d7a2"
+      ],
+      "input_tokens": 5123,
+      "output_tokens": 222,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: invalid syntax at line 889 in src/click/core.py",
+      "final_error": "Python syntax: invalid syntax at line 889 in src/click/core.py",
+      "edit_status": "invalid_edit",
+      "repo": "click",
+      "task": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "dev",
+      "arm": "fixed",
+      "seal": "0feaf50fcc70d7001f14b612f9f92daffc713c2f473e262c25c42e4b16c702f4",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 7.715962499787565,
+      "search_ms": 34.998400005861185,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/click/testing.py",
+          "symbol": "CliRunner",
+          "first": 350,
+          "last": 361
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "\r\nFAILED ..\\..\\tmpbe19lz0w::test_prompt_and_confirm_ansi_respects_color[no-color-prompt]\r\nFAILED ..\\..\\tmpbe19lz0w::test_prompt_and_confirm_ansi_respects_color[color-confirm]\r\nFAILED ..\\..\\tmpbe19lz0w::test_prompt_and_confirm_ansi_respects_color[color-prompt]\r\nFAILED ..\\..\\tmpbe19lz0w::test_prompt_and_confirm_ansi_respects_color[context-color-confirm]\r\nFAILED ..\\..\\tmpbe19lz0w::test_prompt_and_confirm_ansi_respects_color[context-color-prompt]\r\nFAILED ..\\..\\tmpbe19lz0w::test_prompt_and_confirm_ansi_respects_color[context-no-color-confirm]\r\nFAILED ..\\..\\tmpbe19lz0w::test_prompt_and_confirm_ansi_respects_color[context-no-color-prompt]\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_color[False-None-None-False]\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_color[True-None-None-True] - ...\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_color[False-context_settings2-None-False]\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_color[True-context_settings3-None-True]\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_color[False-context_settings4-None-False]\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_color[True-context_settings5-None-True]\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_color[False-context_settings6-True-True]\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_color[True-context_settings7-True-True]\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_color[False-context_settings8-False-False]\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_color[True-context_settings9-False-False]\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_override_command[100] - asser...\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_override_command[None] - asse...\r\nFAILED ..\\..\\tmpbe19lz0w::test_context_settings_duplicates_extra - AssertionE...\r\n21 failed, 3 skipped in 0.19s\r\n"
+    },
+    {
+      "prompt_hash": "eb094b978d8b4064c7285edc508a6a51011d64019bed1139ac2a4fb5269f2700",
+      "prompt_hashes": [
+        "730019af19cf78a2bf9f996d21ec065c73fdd106d8e833876122f2afa7ee7046",
+        "eb094b978d8b4064c7285edc508a6a51011d64019bed1139ac2a4fb5269f2700"
+      ],
+      "input_tokens": 5119,
+      "output_tokens": 214,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: invalid syntax at line 889 in src/click/core.py",
+      "final_error": "Python syntax: invalid syntax at line 889 in src/click/core.py",
+      "edit_status": "invalid_edit",
+      "repo": "click",
+      "task": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "dev",
+      "arm": "entry",
+      "seal": "18f9c238f7d17fe22bd06b7bbd890df536627db257354a061e83c5e8b823862c",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.8903499995940365,
+      "search_ms": 31.055200000992045,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/click/testing.py",
+          "symbol": "CliRunner",
+          "first": 350,
+          "last": 361
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=missing\n",
+      "test_log": "\r\nFAILED ..\\..\\tmpo6iip_px::test_prompt_and_confirm_ansi_respects_color[no-color-prompt]\r\nFAILED ..\\..\\tmpo6iip_px::test_prompt_and_confirm_ansi_respects_color[color-confirm]\r\nFAILED ..\\..\\tmpo6iip_px::test_prompt_and_confirm_ansi_respects_color[color-prompt]\r\nFAILED ..\\..\\tmpo6iip_px::test_prompt_and_confirm_ansi_respects_color[context-color-confirm]\r\nFAILED ..\\..\\tmpo6iip_px::test_prompt_and_confirm_ansi_respects_color[context-color-prompt]\r\nFAILED ..\\..\\tmpo6iip_px::test_prompt_and_confirm_ansi_respects_color[context-no-color-confirm]\r\nFAILED ..\\..\\tmpo6iip_px::test_prompt_and_confirm_ansi_respects_color[context-no-color-prompt]\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_color[False-None-None-False]\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_color[True-None-None-True] - ...\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_color[False-context_settings2-None-False]\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_color[True-context_settings3-None-True]\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_color[False-context_settings4-None-False]\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_color[True-context_settings5-None-True]\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_color[False-context_settings6-True-True]\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_color[True-context_settings7-True-True]\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_color[False-context_settings8-False-False]\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_color[True-context_settings9-False-False]\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_override_command[100] - asser...\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_override_command[None] - asse...\r\nFAILED ..\\..\\tmpo6iip_px::test_context_settings_duplicates_extra - AssertionE...\r\n21 failed, 3 skipped in 0.19s\r\n"
+    },
+    {
+      "prompt_hash": "170ddefe27c308794f57e217107f84016c2468085b3623ac5425c4a71d5df8c5",
+      "prompt_hashes": [
+        "d30c78c0722df384158fc37290eeb45de76722fafec081ccd4d17cbd4756e1e7",
+        "170ddefe27c308794f57e217107f84016c2468085b3623ac5425c4a71d5df8c5"
+      ],
+      "input_tokens": 5121,
+      "output_tokens": 219,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: invalid syntax at line 889 in src/click/core.py",
+      "final_error": "Python syntax: invalid syntax at line 889 in src/click/core.py",
+      "edit_status": "invalid_edit",
+      "repo": "click",
+      "task": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "dev",
+      "arm": "pair",
+      "seal": "d389f0f72a42a6fa7cefdcfaabe9649469a8c27e8c9ad168ae56537dd3735543",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.321400000160793,
+      "search_ms": 30.844300010357983,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/click/testing.py",
+          "symbol": "CliRunner",
+          "first": 350,
+          "last": 361
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=missing\nimplementation=missing\npatch_check=missing\n",
+      "test_log": "\r\nFAILED ..\\..\\tmp5trsysxf::test_prompt_and_confirm_ansi_respects_color[no-color-prompt]\r\nFAILED ..\\..\\tmp5trsysxf::test_prompt_and_confirm_ansi_respects_color[color-confirm]\r\nFAILED ..\\..\\tmp5trsysxf::test_prompt_and_confirm_ansi_respects_color[color-prompt]\r\nFAILED ..\\..\\tmp5trsysxf::test_prompt_and_confirm_ansi_respects_color[context-color-confirm]\r\nFAILED ..\\..\\tmp5trsysxf::test_prompt_and_confirm_ansi_respects_color[context-color-prompt]\r\nFAILED ..\\..\\tmp5trsysxf::test_prompt_and_confirm_ansi_respects_color[context-no-color-confirm]\r\nFAILED ..\\..\\tmp5trsysxf::test_prompt_and_confirm_ansi_respects_color[context-no-color-prompt]\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_color[False-None-None-False]\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_color[True-None-None-True] - ...\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_color[False-context_settings2-None-False]\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_color[True-context_settings3-None-True]\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_color[False-context_settings4-None-False]\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_color[True-context_settings5-None-True]\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_color[False-context_settings6-True-True]\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_color[True-context_settings7-True-True]\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_color[False-context_settings8-False-False]\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_color[True-context_settings9-False-False]\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_override_command[100] - asser...\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_override_command[None] - asse...\r\nFAILED ..\\..\\tmp5trsysxf::test_context_settings_duplicates_extra - AssertionE...\r\n21 failed, 3 skipped in 0.18s\r\n"
+    },
+    {
+      "prompt_hash": "2f7b1400f8b968f80fb17eb465f2929df4e401537324fce421d128098b7cb9a9",
+      "prompt_hashes": [
+        "32c78bcf8f2d73ee01495642b7a8355df9428acc51f7f704c750a3cd307d70be",
+        "2f7b1400f8b968f80fb17eb465f2929df4e401537324fce421d128098b7cb9a9"
+      ],
+      "input_tokens": 5470,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "kind": "bug",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "fixed",
+      "seal": "2aff02725a40d7e3788681a9a6fcd7fe896977856657ddffaa8849e14d854363",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.4995666675192,
+      "search_ms": 24.400099995546043,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "symbol": "Field",
+          "first": 124,
+          "last": 135
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\nE   marshmallow.exceptions.ValidationError: {'child': {'value': ['Unknown field.']}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpx4o3fw3t\\src-tree\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {'value': ['Unknown field.']}}\r\nE   marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpx4o3fw3t\\src-tree\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpjthg1jea::TestPluckFiekd::test_pluck_empty_data_key[False] - ...\r\nFAILED ..\\..\\tmpjthg1jea::TestPluckFiekd::test_pluck_empty_data_key[True] - m...\r\n2 failed in 0.08s\r\n"
+    },
+    {
+      "prompt_hash": "2f7b1400f8b968f80fb17eb465f2929df4e401537324fce421d128098b7cb9a9",
+      "prompt_hashes": [
+        "32c78bcf8f2d73ee01495642b7a8355df9428acc51f7f704c750a3cd307d70be",
+        "2f7b1400f8b968f80fb17eb465f2929df4e401537324fce421d128098b7cb9a9"
+      ],
+      "input_tokens": 5470,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "kind": "bug",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "entry",
+      "seal": "564dcc5d930b6f60e4921ea9c65d7431a32c2825fb3e4c93f89b76aea275fbdd",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.6271666690008715,
+      "search_ms": 23.14920000208076,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "symbol": "Field",
+          "first": 124,
+          "last": 135
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\nE   marshmallow.exceptions.ValidationError: {'child': {'value': ['Unknown field.']}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpc_hczs7b\\src-tree\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {'value': ['Unknown field.']}}\r\nE   marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpc_hczs7b\\src-tree\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpscs0eh5f::TestPluckFiekd::test_pluck_empty_data_key[False] - ...\r\nFAILED ..\\..\\tmpscs0eh5f::TestPluckFiekd::test_pluck_empty_data_key[True] - m...\r\n2 failed in 0.07s\r\n"
+    },
+    {
+      "prompt_hash": "2f7b1400f8b968f80fb17eb465f2929df4e401537324fce421d128098b7cb9a9",
+      "prompt_hashes": [
+        "32c78bcf8f2d73ee01495642b7a8355df9428acc51f7f704c750a3cd307d70be",
+        "2f7b1400f8b968f80fb17eb465f2929df4e401537324fce421d128098b7cb9a9"
+      ],
+      "input_tokens": 5470,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "kind": "bug",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "pair",
+      "seal": "0ffb6398f10221835af269714c5f593b22db65456553c6eac01af9176f286e3c",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.190666666952893,
+      "search_ms": 31.673300007241778,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "symbol": "Field",
+          "first": 124,
+          "last": 135
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\nE   marshmallow.exceptions.ValidationError: {'child': {'value': ['Unknown field.']}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp32_4bdu5\\src-tree\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {'value': ['Unknown field.']}}\r\nE   marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp32_4bdu5\\src-tree\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmp84iiak9v::TestPluckFiekd::test_pluck_empty_data_key[False] - ...\r\nFAILED ..\\..\\tmp84iiak9v::TestPluckFiekd::test_pluck_empty_data_key[True] - m...\r\n2 failed in 0.07s\r\n"
+    },
+    {
+      "prompt_hash": "2f7b1400f8b968f80fb17eb465f2929df4e401537324fce421d128098b7cb9a9",
+      "prompt_hashes": [
+        "32c78bcf8f2d73ee01495642b7a8355df9428acc51f7f704c750a3cd307d70be",
+        "2f7b1400f8b968f80fb17eb465f2929df4e401537324fce421d128098b7cb9a9"
+      ],
+      "input_tokens": 5470,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "kind": "bug",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "fixed",
+      "seal": "a7a4c9e2b1818511bf259e4ac82e7d6b8cc2e6cc0eec73dcdfd6de64c4c6f74f",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.021871428986612,
+      "search_ms": 28.86679999937769,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "symbol": "Field",
+          "first": 124,
+          "last": 135
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\nE   marshmallow.exceptions.ValidationError: {'child': {'value': ['Unknown field.']}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp2fc0a0n_\\src-tree\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {'value': ['Unknown field.']}}\r\nE   marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp2fc0a0n_\\src-tree\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpjzzc_f4g::TestPluckFiekd::test_pluck_empty_data_key[False] - ...\r\nFAILED ..\\..\\tmpjzzc_f4g::TestPluckFiekd::test_pluck_empty_data_key[True] - m...\r\n2 failed in 0.07s\r\n"
+    },
+    {
+      "prompt_hash": "2f7b1400f8b968f80fb17eb465f2929df4e401537324fce421d128098b7cb9a9",
+      "prompt_hashes": [
+        "32c78bcf8f2d73ee01495642b7a8355df9428acc51f7f704c750a3cd307d70be",
+        "2f7b1400f8b968f80fb17eb465f2929df4e401537324fce421d128098b7cb9a9"
+      ],
+      "input_tokens": 5470,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "kind": "bug",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "entry",
+      "seal": "56fcf83b1c8489f8ddfc50deabf5ed0093f943dd724834de21b244e9db1f75f2",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 4.966657143086195,
+      "search_ms": 24.454300000797957,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "symbol": "Field",
+          "first": 124,
+          "last": 135
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\nE   marshmallow.exceptions.ValidationError: {'child': {'value': ['Unknown field.']}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp7cu2z7zz\\src-tree\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {'value': ['Unknown field.']}}\r\nE   marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp7cu2z7zz\\src-tree\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpi3vfnval::TestPluckFiekd::test_pluck_empty_data_key[False] - ...\r\nFAILED ..\\..\\tmpi3vfnval::TestPluckFiekd::test_pluck_empty_data_key[True] - m...\r\n2 failed in 0.08s\r\n"
+    },
+    {
+      "prompt_hash": "2f7b1400f8b968f80fb17eb465f2929df4e401537324fce421d128098b7cb9a9",
+      "prompt_hashes": [
+        "32c78bcf8f2d73ee01495642b7a8355df9428acc51f7f704c750a3cd307d70be",
+        "2f7b1400f8b968f80fb17eb465f2929df4e401537324fce421d128098b7cb9a9"
+      ],
+      "input_tokens": 5470,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "kind": "bug",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "pair",
+      "seal": "90ffd5c78f89a7205391a678b528c1b9faabbdb4f9f4c9d2043e7f2256d695fa",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 4.832214285020849,
+      "search_ms": 28.20909999718424,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "symbol": "Field",
+          "first": 124,
+          "last": 135
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\nE   marshmallow.exceptions.ValidationError: {'child': {'value': ['Unknown field.']}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpz96cwzi6\\src-tree\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {'value': ['Unknown field.']}}\r\nE   marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpz96cwzi6\\src-tree\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpzx1b73p4::TestPluckFiekd::test_pluck_empty_data_key[False] - ...\r\nFAILED ..\\..\\tmpzx1b73p4::TestPluckFiekd::test_pluck_empty_data_key[True] - m...\r\n2 failed in 0.08s\r\n"
+    },
+    {
+      "prompt_hash": "6f2da1300a61bd176b1a40cfe56f266fd635a26eae59ef84732722dfe021e6b5",
+      "prompt_hashes": [
+        "2a0da622689f26a9ee9be23bb835b2779ec93c86060b37c1df394bc331296c23",
+        "6f2da1300a61bd176b1a40cfe56f266fd635a26eae59ef84732722dfe021e6b5"
+      ],
+      "input_tokens": 4870,
+      "output_tokens": 489,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: expected ':' at line 201 in src/marshmallow/decorators.py",
+      "final_error": "Python syntax: expected ':' at line 201 in src/marshmallow/decorators.py",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "256f0aabbc18232219e33854999372cfe1643f52",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "fixed",
+      "seal": "ef9a15fae2aacb26c5b9ea2bfdeefc31fa8ebb00bd9870aec339c12ca7d689b6",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.0178000019514,
+      "search_ms": 25.615999998990446,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/decorators.py",
+          "symbol": "",
+          "first": 1,
+          "last": 22
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "oad'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp7q3yayhh\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp7q3yayhh\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp7q3yayhh\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpxwdeyltz::TestFieldPreAndPostLoad::test_field_pre_load - Type...\r\nFAILED ..\\..\\tmpxwdeyltz::TestFieldPreAndPostLoad::test_field_pre_load_multiple\r\nFAILED ..\\..\\tmpxwdeyltz::TestFieldPreAndPostLoad::test_field_post_load - Typ...\r\nFAILED ..\\..\\tmpxwdeyltz::TestFieldPreAndPostLoad::test_field_post_load_multiple\r\nFAILED ..\\..\\tmpxwdeyltz::TestFieldPreAndPostLoad::test_field_pre_and_post_load\r\nFAILED ..\\..\\tmpxwdeyltz::TestFieldPreAndPostLoad::test_field_pre_load_validation_error\r\nFAILED ..\\..\\tmpxwdeyltz::TestFieldPreAndPostLoad::test_field_post_load_validation_error\r\nFAILED ..\\..\\tmpxwdeyltz::TestFieldPreAndPostLoad::test_field_pre_load_none\r\nFAILED ..\\..\\tmpxwdeyltz::TestFieldPreAndPostLoad::test_field_post_load_not_called_with_none_input_when_not_allowed\r\nFAILED ..\\..\\tmpxwdeyltz::TestFieldPreAndPostLoad::test_invalid_type_passed_to_pre_load\r\nFAILED ..\\..\\tmpxwdeyltz::TestFieldPreAndPostLoad::test_invalid_type_passed_to_post_load\r\n11 failed in 0.09s\r\n"
+    },
+    {
+      "prompt_hash": "6f2da1300a61bd176b1a40cfe56f266fd635a26eae59ef84732722dfe021e6b5",
+      "prompt_hashes": [
+        "2a0da622689f26a9ee9be23bb835b2779ec93c86060b37c1df394bc331296c23",
+        "6f2da1300a61bd176b1a40cfe56f266fd635a26eae59ef84732722dfe021e6b5"
+      ],
+      "input_tokens": 4870,
+      "output_tokens": 489,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: expected ':' at line 201 in src/marshmallow/decorators.py",
+      "final_error": "Python syntax: expected ':' at line 201 in src/marshmallow/decorators.py",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "256f0aabbc18232219e33854999372cfe1643f52",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "entry",
+      "seal": "30b4a9edee5971465f404e724715dea838e133131e0d056a2be99bbd44151d59",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.691824997687945,
+      "search_ms": 32.74879998934921,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/decorators.py",
+          "symbol": "",
+          "first": 1,
+          "last": 22
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "oad'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpud1t3g98\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpud1t3g98\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpud1t3g98\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmp0zb2parx::TestFieldPreAndPostLoad::test_field_pre_load - Type...\r\nFAILED ..\\..\\tmp0zb2parx::TestFieldPreAndPostLoad::test_field_pre_load_multiple\r\nFAILED ..\\..\\tmp0zb2parx::TestFieldPreAndPostLoad::test_field_post_load - Typ...\r\nFAILED ..\\..\\tmp0zb2parx::TestFieldPreAndPostLoad::test_field_post_load_multiple\r\nFAILED ..\\..\\tmp0zb2parx::TestFieldPreAndPostLoad::test_field_pre_and_post_load\r\nFAILED ..\\..\\tmp0zb2parx::TestFieldPreAndPostLoad::test_field_pre_load_validation_error\r\nFAILED ..\\..\\tmp0zb2parx::TestFieldPreAndPostLoad::test_field_post_load_validation_error\r\nFAILED ..\\..\\tmp0zb2parx::TestFieldPreAndPostLoad::test_field_pre_load_none\r\nFAILED ..\\..\\tmp0zb2parx::TestFieldPreAndPostLoad::test_field_post_load_not_called_with_none_input_when_not_allowed\r\nFAILED ..\\..\\tmp0zb2parx::TestFieldPreAndPostLoad::test_invalid_type_passed_to_pre_load\r\nFAILED ..\\..\\tmp0zb2parx::TestFieldPreAndPostLoad::test_invalid_type_passed_to_post_load\r\n11 failed in 0.11s\r\n"
+    },
+    {
+      "prompt_hash": "6f2da1300a61bd176b1a40cfe56f266fd635a26eae59ef84732722dfe021e6b5",
+      "prompt_hashes": [
+        "2a0da622689f26a9ee9be23bb835b2779ec93c86060b37c1df394bc331296c23",
+        "6f2da1300a61bd176b1a40cfe56f266fd635a26eae59ef84732722dfe021e6b5"
+      ],
+      "input_tokens": 4870,
+      "output_tokens": 489,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: expected ':' at line 201 in src/marshmallow/decorators.py",
+      "final_error": "Python syntax: expected ':' at line 201 in src/marshmallow/decorators.py",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "256f0aabbc18232219e33854999372cfe1643f52",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "pair",
+      "seal": "283f8a10044f39fdf3ac7f5aa3262fa8514651f6c44fd4eadffbcc19725d58cd",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.450099997688085,
+      "search_ms": 26.235299999825656,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/decorators.py",
+          "symbol": "",
+          "first": 1,
+          "last": 22
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "oad'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp676r91ua\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp676r91ua\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp676r91ua\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpr0g06rzf::TestFieldPreAndPostLoad::test_field_pre_load - Type...\r\nFAILED ..\\..\\tmpr0g06rzf::TestFieldPreAndPostLoad::test_field_pre_load_multiple\r\nFAILED ..\\..\\tmpr0g06rzf::TestFieldPreAndPostLoad::test_field_post_load - Typ...\r\nFAILED ..\\..\\tmpr0g06rzf::TestFieldPreAndPostLoad::test_field_post_load_multiple\r\nFAILED ..\\..\\tmpr0g06rzf::TestFieldPreAndPostLoad::test_field_pre_and_post_load\r\nFAILED ..\\..\\tmpr0g06rzf::TestFieldPreAndPostLoad::test_field_pre_load_validation_error\r\nFAILED ..\\..\\tmpr0g06rzf::TestFieldPreAndPostLoad::test_field_post_load_validation_error\r\nFAILED ..\\..\\tmpr0g06rzf::TestFieldPreAndPostLoad::test_field_pre_load_none\r\nFAILED ..\\..\\tmpr0g06rzf::TestFieldPreAndPostLoad::test_field_post_load_not_called_with_none_input_when_not_allowed\r\nFAILED ..\\..\\tmpr0g06rzf::TestFieldPreAndPostLoad::test_invalid_type_passed_to_pre_load\r\nFAILED ..\\..\\tmpr0g06rzf::TestFieldPreAndPostLoad::test_invalid_type_passed_to_post_load\r\n11 failed in 0.09s\r\n"
+    },
+    {
+      "prompt_hash": "cf595ff8775467214651fa4ec27f1f1e534b2685159950d3971887d058c7cc1f",
+      "prompt_hashes": [
+        "ef3e2367826a816bdb69c82d64c304f81223064d6ab3eef2a71e7f38f4325edc",
+        "cf595ff8775467214651fa4ec27f1f1e534b2685159950d3971887d058c7cc1f"
+      ],
+      "input_tokens": 4873,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "256f0aabbc18232219e33854999372cfe1643f52",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "fixed",
+      "seal": "b1e5b8f1b1879f03c70449e248da3887e111126e82378be47b4224bbcd4411b1",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.296587500197347,
+      "search_ms": 34.92700000060722,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/decorators.py",
+          "symbol": "",
+          "first": 1,
+          "last": 22
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "oad'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmppl9h1pba\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmppl9h1pba\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmppl9h1pba\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpdznrxfvq::TestFieldPreAndPostLoad::test_field_pre_load - Type...\r\nFAILED ..\\..\\tmpdznrxfvq::TestFieldPreAndPostLoad::test_field_pre_load_multiple\r\nFAILED ..\\..\\tmpdznrxfvq::TestFieldPreAndPostLoad::test_field_post_load - Typ...\r\nFAILED ..\\..\\tmpdznrxfvq::TestFieldPreAndPostLoad::test_field_post_load_multiple\r\nFAILED ..\\..\\tmpdznrxfvq::TestFieldPreAndPostLoad::test_field_pre_and_post_load\r\nFAILED ..\\..\\tmpdznrxfvq::TestFieldPreAndPostLoad::test_field_pre_load_validation_error\r\nFAILED ..\\..\\tmpdznrxfvq::TestFieldPreAndPostLoad::test_field_post_load_validation_error\r\nFAILED ..\\..\\tmpdznrxfvq::TestFieldPreAndPostLoad::test_field_pre_load_none\r\nFAILED ..\\..\\tmpdznrxfvq::TestFieldPreAndPostLoad::test_field_post_load_not_called_with_none_input_when_not_allowed\r\nFAILED ..\\..\\tmpdznrxfvq::TestFieldPreAndPostLoad::test_invalid_type_passed_to_pre_load\r\nFAILED ..\\..\\tmpdznrxfvq::TestFieldPreAndPostLoad::test_invalid_type_passed_to_post_load\r\n11 failed in 0.09s\r\n"
+    },
+    {
+      "prompt_hash": "cf595ff8775467214651fa4ec27f1f1e534b2685159950d3971887d058c7cc1f",
+      "prompt_hashes": [
+        "ef3e2367826a816bdb69c82d64c304f81223064d6ab3eef2a71e7f38f4325edc",
+        "cf595ff8775467214651fa4ec27f1f1e534b2685159950d3971887d058c7cc1f"
+      ],
+      "input_tokens": 4873,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "256f0aabbc18232219e33854999372cfe1643f52",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "entry",
+      "seal": "f032e1fdbb95f9598817d7e83303c71dae08ab606289beb1a63de66befaf1ef4",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.409999999959837,
+      "search_ms": 32.73360000457615,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/decorators.py",
+          "symbol": "",
+          "first": 1,
+          "last": 22
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "oad'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmporxc9n3g\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmporxc9n3g\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmporxc9n3g\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpblyyam4d::TestFieldPreAndPostLoad::test_field_pre_load - Type...\r\nFAILED ..\\..\\tmpblyyam4d::TestFieldPreAndPostLoad::test_field_pre_load_multiple\r\nFAILED ..\\..\\tmpblyyam4d::TestFieldPreAndPostLoad::test_field_post_load - Typ...\r\nFAILED ..\\..\\tmpblyyam4d::TestFieldPreAndPostLoad::test_field_post_load_multiple\r\nFAILED ..\\..\\tmpblyyam4d::TestFieldPreAndPostLoad::test_field_pre_and_post_load\r\nFAILED ..\\..\\tmpblyyam4d::TestFieldPreAndPostLoad::test_field_pre_load_validation_error\r\nFAILED ..\\..\\tmpblyyam4d::TestFieldPreAndPostLoad::test_field_post_load_validation_error\r\nFAILED ..\\..\\tmpblyyam4d::TestFieldPreAndPostLoad::test_field_pre_load_none\r\nFAILED ..\\..\\tmpblyyam4d::TestFieldPreAndPostLoad::test_field_post_load_not_called_with_none_input_when_not_allowed\r\nFAILED ..\\..\\tmpblyyam4d::TestFieldPreAndPostLoad::test_invalid_type_passed_to_pre_load\r\nFAILED ..\\..\\tmpblyyam4d::TestFieldPreAndPostLoad::test_invalid_type_passed_to_post_load\r\n11 failed in 0.10s\r\n"
+    },
+    {
+      "prompt_hash": "cf595ff8775467214651fa4ec27f1f1e534b2685159950d3971887d058c7cc1f",
+      "prompt_hashes": [
+        "ef3e2367826a816bdb69c82d64c304f81223064d6ab3eef2a71e7f38f4325edc",
+        "cf595ff8775467214651fa4ec27f1f1e534b2685159950d3971887d058c7cc1f"
+      ],
+      "input_tokens": 4873,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "256f0aabbc18232219e33854999372cfe1643f52",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "pair",
+      "seal": "dbe4a427228c1c8b15b9678cecb267c5c5506b02ef614c5d20bedd2bbfd0644b",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 8.376275000046007,
+      "search_ms": 33.828799991169944,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/decorators.py",
+          "symbol": "",
+          "first": 1,
+          "last": 22
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "oad'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpkgsrxrce\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpkgsrxrce\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\r\nE   TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpkgsrxrce\\src-tree\\src\\marshmallow\\fields.py:936: TypeError: Field.__init__() got an unexpected keyword argument 'post_load'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmprrdetoax::TestFieldPreAndPostLoad::test_field_pre_load - Type...\r\nFAILED ..\\..\\tmprrdetoax::TestFieldPreAndPostLoad::test_field_pre_load_multiple\r\nFAILED ..\\..\\tmprrdetoax::TestFieldPreAndPostLoad::test_field_post_load - Typ...\r\nFAILED ..\\..\\tmprrdetoax::TestFieldPreAndPostLoad::test_field_post_load_multiple\r\nFAILED ..\\..\\tmprrdetoax::TestFieldPreAndPostLoad::test_field_pre_and_post_load\r\nFAILED ..\\..\\tmprrdetoax::TestFieldPreAndPostLoad::test_field_pre_load_validation_error\r\nFAILED ..\\..\\tmprrdetoax::TestFieldPreAndPostLoad::test_field_post_load_validation_error\r\nFAILED ..\\..\\tmprrdetoax::TestFieldPreAndPostLoad::test_field_pre_load_none\r\nFAILED ..\\..\\tmprrdetoax::TestFieldPreAndPostLoad::test_field_post_load_not_called_with_none_input_when_not_allowed\r\nFAILED ..\\..\\tmprrdetoax::TestFieldPreAndPostLoad::test_invalid_type_passed_to_pre_load\r\nFAILED ..\\..\\tmprrdetoax::TestFieldPreAndPostLoad::test_invalid_type_passed_to_post_load\r\n11 failed in 0.43s\r\n"
+    },
+    {
+      "prompt_hash": "938e5ebd127f71c659e64eaaf6a809ccc5d0dd449d87286ab4b69b8e3048ff8e",
+      "prompt_hashes": [
+        "938e5ebd127f71c659e64eaaf6a809ccc5d0dd449d87286ab4b69b8e3048ff8e"
+      ],
+      "input_tokens": 2451,
+      "output_tokens": 75,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "marshmallow",
+      "task": "2fc8207da9cf0cf1d9b9b4ab76d4d0478b588325",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "fixed",
+      "seal": "afe066ae02576fef30c5a7332fad966274a79a7e0a19e3f117d92f13f57ce34c",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 10.65967499744147,
+      "search_ms": 39.178199993330054,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "symbol": "Field",
+          "first": 126,
+          "last": 138
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": ".......F..                                                               [100%]\r\n================================== FAILURES ===================================\r\nE   TypeError: validates() takes 1 positional argument but 2 were given\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpz9nuc5ij\\src-tree\\tests\\test_decorators.py:393: TypeError: validates() takes 1 positional argument but 2 were given\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpw_jbp3kz::TestValidatesDecorator::test_validates_accepts_multiple_fields\r\n1 failed, 9 passed in 0.49s\r\n"
+    },
+    {
+      "prompt_hash": "938e5ebd127f71c659e64eaaf6a809ccc5d0dd449d87286ab4b69b8e3048ff8e",
+      "prompt_hashes": [
+        "938e5ebd127f71c659e64eaaf6a809ccc5d0dd449d87286ab4b69b8e3048ff8e"
+      ],
+      "input_tokens": 2451,
+      "output_tokens": 75,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "marshmallow",
+      "task": "2fc8207da9cf0cf1d9b9b4ab76d4d0478b588325",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "entry",
+      "seal": "0769ea57ffe4113d189101399d2b65922c16c5d2ecbd0e30347139a41158d28a",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 8.763624999119202,
+      "search_ms": 61.09430000651628,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "symbol": "Field",
+          "first": 126,
+          "last": 138
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": ".......F..                                                               [100%]\r\n================================== FAILURES ===================================\r\nE   TypeError: validates() takes 1 positional argument but 2 were given\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpfa1ktpok\\src-tree\\tests\\test_decorators.py:393: TypeError: validates() takes 1 positional argument but 2 were given\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpp2e8vyrc::TestValidatesDecorator::test_validates_accepts_multiple_fields\r\n1 failed, 9 passed in 0.61s\r\n"
+    },
+    {
+      "prompt_hash": "938e5ebd127f71c659e64eaaf6a809ccc5d0dd449d87286ab4b69b8e3048ff8e",
+      "prompt_hashes": [
+        "938e5ebd127f71c659e64eaaf6a809ccc5d0dd449d87286ab4b69b8e3048ff8e"
+      ],
+      "input_tokens": 2451,
+      "output_tokens": 75,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "marshmallow",
+      "task": "2fc8207da9cf0cf1d9b9b4ab76d4d0478b588325",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "pair",
+      "seal": "fbf2d923c0da38638904b7e96aa315e9e07cac54848c7f7b0bda12cf5b1d1bb5",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 13.377774997934466,
+      "search_ms": 44.622199988225475,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "symbol": "Field",
+          "first": 126,
+          "last": 138
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": ".......F..                                                               [100%]\r\n================================== FAILURES ===================================\r\nE   TypeError: validates() takes 1 positional argument but 2 were given\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmprydymnh_\\src-tree\\tests\\test_decorators.py:393: TypeError: validates() takes 1 positional argument but 2 were given\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmp8y8xlcdc::TestValidatesDecorator::test_validates_accepts_multiple_fields\r\n1 failed, 9 passed in 0.38s\r\n"
+    },
+    {
+      "prompt_hash": "8ebbed9af2c395b2bd478006423738937035f9f46697bd0938f906b804a877fe",
+      "prompt_hashes": [
+        "66ea27dd53f6a526e91248eb3019ca2cc4d81d892ce8fb1c7945f62eca3cefd5",
+        "8ebbed9af2c395b2bd478006423738937035f9f46697bd0938f906b804a877fe"
+      ],
+      "input_tokens": 5193,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "2fc8207da9cf0cf1d9b9b4ab76d4d0478b588325",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "fixed",
+      "seal": "1429ab9fbb48f85ba8c6128bb1c129a282699a2d556e72d85ffb2585ccd7f74e",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 8.258187499450287,
+      "search_ms": 41.761799991945736,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "symbol": "Field",
+          "first": 126,
+          "last": 138
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": ".......F..                                                               [100%]\r\n================================== FAILURES ===================================\r\nE   TypeError: validates() takes 1 positional argument but 2 were given\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpec7aejef\\src-tree\\tests\\test_decorators.py:393: TypeError: validates() takes 1 positional argument but 2 were given\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpbnau8m7n::TestValidatesDecorator::test_validates_accepts_multiple_fields\r\n1 failed, 9 passed in 0.90s\r\n"
+    },
+    {
+      "prompt_hash": "f1d827d6ce37c10b57f4ccbd68e04e0f39fd869b010f2ec805cd887311f41892",
+      "prompt_hashes": [
+        "8f9a80817c427bc0e611724131eb3bd03fe323bf1f8ef08e2c75290255bdee5b",
+        "f1d827d6ce37c10b57f4ccbd68e04e0f39fd869b010f2ec805cd887311f41892"
+      ],
+      "input_tokens": 5193,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "2fc8207da9cf0cf1d9b9b4ab76d4d0478b588325",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "entry",
+      "seal": "8e46b6c8bfde61e99ede02bbb473c3cd2e79e92ad4c554928fe77269df059cf3",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 16.669837499648565,
+      "search_ms": 68.31120001152158,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/decorators.py",
+          "symbol": "",
+          "first": 1,
+          "last": 22
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=src/marshmallow/decorators.py::validates @d1ef03b9824b177fbe5631e33ca22e85840a8fa600c7b4f7d8d6a44dc2b182bb\n",
+      "test_log": ".......F..                                                               [100%]\r\n================================== FAILURES ===================================\r\nE   TypeError: validates() takes 1 positional argument but 2 were given\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpfppqt7_g\\src-tree\\tests\\test_decorators.py:393: TypeError: validates() takes 1 positional argument but 2 were given\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpw_9eszwu::TestValidatesDecorator::test_validates_accepts_multiple_fields\r\n1 failed, 9 passed in 0.28s\r\n"
+    },
+    {
+      "prompt_hash": "aeaf43c7bdca882ebf07731899d80fb392737d229da54355440caf51355c97cf",
+      "prompt_hashes": [
+        "aeaf43c7bdca882ebf07731899d80fb392737d229da54355440caf51355c97cf"
+      ],
+      "input_tokens": 2452,
+      "output_tokens": 131,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "marshmallow",
+      "task": "2fc8207da9cf0cf1d9b9b4ab76d4d0478b588325",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "pair",
+      "seal": "323ffe518f10687baf73cf428e8b18f7c1ddca47f2aa7c41720708f618b5d5ac",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.230687500647036,
+      "search_ms": 31.21790000295732,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "src/marshmallow/decorators.py",
+          "symbol": "",
+          "first": 1,
+          "last": 22
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=src/marshmallow/decorators.py::validates @d1ef03b9824b177fbe5631e33ca22e85840a8fa600c7b4f7d8d6a44dc2b182bb\nimplementation=missing\npatch_check=missing\n",
+      "test_log": ".......F..                                                               [100%]\r\n================================== FAILURES ===================================\r\nE   TypeError: validates() takes 1 positional argument but 2 were given\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpy86xl1im\\src-tree\\tests\\test_decorators.py:393: TypeError: validates() takes 1 positional argument but 2 were given\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpy184mgur::TestValidatesDecorator::test_validates_accepts_multiple_fields\r\n1 failed, 9 passed in 0.28s\r\n"
+    },
+    {
+      "prompt_hash": "7a0644d280fe811fef0b9b120981ab63f2e054929530c7b61de70b58a3208e75",
+      "prompt_hashes": [
+        "5bfdd01bb3f1a4a5c3c73fff1a041cdd584e78b9245b3190bc40cebce2ffce2a",
+        "7a0644d280fe811fef0b9b120981ab63f2e054929530c7b61de70b58a3208e75"
+      ],
+      "input_tokens": 5626,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+      "kind": "bug",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "fixed",
+      "seal": "bff4d9f5de9cff756250391c6b67e18575c8d0bed23ecffdfd975dec9b676b63",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.241333332378417,
+      "search_ms": 42.49360000540037,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/_utils.py",
+          "symbol": "get_callback_name",
+          "first": 58,
+          "last": 87
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AssertionError: assert 'st' == 'th'\r\n      \r\n      - th\r\n      + st\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpv935e_x6\\src-tree\\tests\\test_utils.py:55: AssertionError: assert 'st' == 'th'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpdocbdo6o::test_find_ordinal - AssertionError: assert 'st' == ...\r\n1 failed in 0.06s\r\n"
+    },
+    {
+      "prompt_hash": "920dff2354a94f1c3103251bb3beb431939067d9681e573b9c22a205fe7eb3f1",
+      "prompt_hashes": [
+        "b4012dfbd1e97e8456dbf62cd7bd94099b157f67119f73d05fe8fcbb57b6e333",
+        "920dff2354a94f1c3103251bb3beb431939067d9681e573b9c22a205fe7eb3f1"
+      ],
+      "input_tokens": 5632,
+      "output_tokens": 504,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: '(' was never closed at line 42 in tenacity/after.py",
+      "final_error": "Python syntax: '(' was never closed at line 42 in tenacity/after.py",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+      "kind": "bug",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "entry",
+      "seal": "65685ea966d4baa52a3a6102cad1a5adeb1f057070cd53ac72e248ec0fd92874",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 7.338600000366569,
+      "search_ms": 31.14110000024084,
+      "two_reads": false,
+      "read_points": [],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=tenacity/_utils.py::find_ordinal @34f8fe9ca06536725efcb1396701a9ea48fd1a67686df95b8ab2b7ab2ed01b70\n",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AssertionError: assert 'st' == 'th'\r\n      \r\n      - th\r\n      + st\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpx5tzlgcn\\src-tree\\tests\\test_utils.py:55: AssertionError: assert 'st' == 'th'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmp0w0ah8r2::test_find_ordinal - AssertionError: assert 'st' == ...\r\n1 failed in 0.07s\r\n"
+    },
+    {
+      "prompt_hash": "a6fb5fa48a6f6f9413b9ad048882db77ecb18f678280a69c2470fedbdffca050",
+      "prompt_hashes": [
+        "eac92be9d8936419c89a26d27fd5a8d3ff97093f6ac89a47f81066b7f62378c2",
+        "a6fb5fa48a6f6f9413b9ad048882db77ecb18f678280a69c2470fedbdffca050"
+      ],
+      "input_tokens": 5638,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: '(' was never closed at line 42 in tenacity/after.py",
+      "final_error": "Python syntax: '(' was never closed at line 42 in tenacity/after.py",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+      "kind": "bug",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "pair",
+      "seal": "4eddea34854a5591e9a17aba4b88c9db6acbb8c64ee7a9a288dca2b97f25caec",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 11.987233330728486,
+      "search_ms": 33.663499998510815,
+      "two_reads": false,
+      "read_points": [],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=tenacity/_utils.py::find_ordinal @34f8fe9ca06536725efcb1396701a9ea48fd1a67686df95b8ab2b7ab2ed01b70\nimplementation=missing\npatch_check=missing\n",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AssertionError: assert 'st' == 'th'\r\n      \r\n      - th\r\n      + st\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmprpd_4vwz\\src-tree\\tests\\test_utils.py:55: AssertionError: assert 'st' == 'th'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmp54n_je0b::test_find_ordinal - AssertionError: assert 'st' == ...\r\n1 failed in 0.06s\r\n"
+    },
+    {
+      "prompt_hash": "2474014f60475ba42acbcce94b8947d4e81be816cfc50829207bbcc9a6c06f83",
+      "prompt_hashes": [
+        "f3d511f8f4ef61773f12ea0699f6ee01b1528d3f53b93be78d9071d3a3bdc609",
+        "2474014f60475ba42acbcce94b8947d4e81be816cfc50829207bbcc9a6c06f83"
+      ],
+      "input_tokens": 5627,
+      "output_tokens": 493,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: '(' was never closed at line 42 in tenacity/after.py",
+      "final_error": "Python syntax: '(' was never closed at line 42 in tenacity/after.py",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+      "kind": "bug",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "fixed",
+      "seal": "79d3f6ee061f9388b861b5561f84346aa072fe40ce2ae1891069e31af49e7dd8",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.058128571437139,
+      "search_ms": 33.77850000106264,
+      "two_reads": false,
+      "read_points": [],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AssertionError: assert 'st' == 'th'\r\n      \r\n      - th\r\n      + st\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp3x769cod\\src-tree\\tests\\test_utils.py:55: AssertionError: assert 'st' == 'th'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpa9ogergr::test_find_ordinal - AssertionError: assert 'st' == ...\r\n1 failed in 0.05s\r\n"
+    },
+    {
+      "prompt_hash": "b6d377d20c2412bd537984a8c12b24aaa0950ce0cff83fc86407e994e776e2a2",
+      "prompt_hashes": [
+        "b6d377d20c2412bd537984a8c12b24aaa0950ce0cff83fc86407e994e776e2a2"
+      ],
+      "input_tokens": 2671,
+      "output_tokens": 126,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "tenacity",
+      "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+      "kind": "bug",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "entry",
+      "seal": "7830208127f31548131207a1de856118104fcb9e665384fb7b86340bb9a5a2af",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.537199999837737,
+      "search_ms": 28.94070000911597,
+      "two_reads": false,
+      "read_points": [],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=tenacity/_utils.py::find_ordinal @34f8fe9ca06536725efcb1396701a9ea48fd1a67686df95b8ab2b7ab2ed01b70\n",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AssertionError: assert 'st' == 'th'\r\n      \r\n      - th\r\n      + st\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpyk3ij7c5\\src-tree\\tests\\test_utils.py:55: AssertionError: assert 'st' == 'th'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmphk5z4245::test_find_ordinal - AssertionError: assert 'st' == ...\r\n1 failed in 0.11s\r\n"
+    },
+    {
+      "prompt_hash": "b5f04c3c00e1f91d22f7eb082071fd7ecdf2a5d7b3454205940de98d2bbd65b9",
+      "prompt_hashes": [
+        "fb0c077223fec319c3230a8d4ce80c4b0fafa70a032c66ac3bd34cb3f92bfac0",
+        "b5f04c3c00e1f91d22f7eb082071fd7ecdf2a5d7b3454205940de98d2bbd65b9"
+      ],
+      "input_tokens": 5630,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+      "kind": "bug",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "pair",
+      "seal": "bdfb6ab142d1f1c1e7ad14b6e21cd245e13ad0896ec3a5f8149ebefecaea6351",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 8.491957144412611,
+      "search_ms": 43.62170000968035,
+      "two_reads": false,
+      "read_points": [],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=tenacity/_utils.py::find_ordinal @34f8fe9ca06536725efcb1396701a9ea48fd1a67686df95b8ab2b7ab2ed01b70\nimplementation=missing\npatch_check=missing\n",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AssertionError: assert 'st' == 'th'\r\n      \r\n      - th\r\n      + st\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp7yuw6gy5\\src-tree\\tests\\test_utils.py:55: AssertionError: assert 'st' == 'th'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmp6_6drxo4::test_find_ordinal - AssertionError: assert 'st' == ...\r\n1 failed in 0.06s\r\n"
+    },
+    {
+      "prompt_hash": "3c0a6f0b00794e172803658e586ed7c115d73ccca44579183f5193c36d537ccf",
+      "prompt_hashes": [
+        "3c0a6f0b00794e172803658e586ed7c115d73ccca44579183f5193c36d537ccf"
+      ],
+      "input_tokens": 2561,
+      "output_tokens": 162,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "fixed",
+      "seal": "d83e22ef6e4e857da43ff1bdc601fec112c3772dcab633f3bf1af980af393077",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 7.486924998374889,
+      "search_ms": 35.59430000314023,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/asyncio/retry.py",
+          "symbol": "retry_if_exception",
+          "first": 49,
+          "last": 71
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'tenacity' has no attribute 'wait_exception'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmplizidpnr\\src-tree\\tests\\test_tenacity.py:378: AttributeError: module 'tenacity' has no attribute 'wait_exception'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmp41hnsggj::TestWaitConditions::test_wait_exception - Attribute...\r\n1 failed in 0.08s\r\n"
+    },
+    {
+      "prompt_hash": "3c0a6f0b00794e172803658e586ed7c115d73ccca44579183f5193c36d537ccf",
+      "prompt_hashes": [
+        "3c0a6f0b00794e172803658e586ed7c115d73ccca44579183f5193c36d537ccf"
+      ],
+      "input_tokens": 2561,
+      "output_tokens": 162,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "entry",
+      "seal": "9663428e4502f0735dffcf41bdd6dab21ccb6ffd83eb042544f172fa28250bac",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.2550750006048474,
+      "search_ms": 31.03069998905994,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/asyncio/retry.py",
+          "symbol": "retry_if_exception",
+          "first": 49,
+          "last": 71
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'tenacity' has no attribute 'wait_exception'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmprjhgjzvt\\src-tree\\tests\\test_tenacity.py:378: AttributeError: module 'tenacity' has no attribute 'wait_exception'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpe_o2qc0q::TestWaitConditions::test_wait_exception - Attribute...\r\n1 failed in 0.08s\r\n"
+    },
+    {
+      "prompt_hash": "3c0a6f0b00794e172803658e586ed7c115d73ccca44579183f5193c36d537ccf",
+      "prompt_hashes": [
+        "3c0a6f0b00794e172803658e586ed7c115d73ccca44579183f5193c36d537ccf"
+      ],
+      "input_tokens": 2561,
+      "output_tokens": 162,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "pair",
+      "seal": "b6a7d7afb6b51332f41bf1dcec49157cd0931ce7c512d8286cf2b35a9a5b58f6",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.7209750013716985,
+      "search_ms": 30.512900004396215,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/asyncio/retry.py",
+          "symbol": "retry_if_exception",
+          "first": 49,
+          "last": 71
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'tenacity' has no attribute 'wait_exception'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpu3ehib9o\\src-tree\\tests\\test_tenacity.py:378: AttributeError: module 'tenacity' has no attribute 'wait_exception'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmp6rllkglt::TestWaitConditions::test_wait_exception - Attribute...\r\n1 failed in 0.08s\r\n"
+    },
+    {
+      "prompt_hash": "2b759e76fdcd7fce03970f6bbc5a1e148d814b1403aa2570955d775320f43a13",
+      "prompt_hashes": [
+        "2b759e76fdcd7fce03970f6bbc5a1e148d814b1403aa2570955d775320f43a13"
+      ],
+      "input_tokens": 2561,
+      "output_tokens": 161,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "fixed",
+      "seal": "467804cc4daa999393df7af4909f4603f27c500bcab844c1dc322b3f7011edc4",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.600162500035367,
+      "search_ms": 34.61550000065472,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/asyncio/retry.py",
+          "symbol": "retry_if_exception",
+          "first": 49,
+          "last": 71
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'tenacity' has no attribute 'wait_exception'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpnmmx07k6\\src-tree\\tests\\test_tenacity.py:378: AttributeError: module 'tenacity' has no attribute 'wait_exception'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpz5ganu9w::TestWaitConditions::test_wait_exception - Attribute...\r\n1 failed in 0.08s\r\n"
+    },
+    {
+      "prompt_hash": "2b759e76fdcd7fce03970f6bbc5a1e148d814b1403aa2570955d775320f43a13",
+      "prompt_hashes": [
+        "2b759e76fdcd7fce03970f6bbc5a1e148d814b1403aa2570955d775320f43a13"
+      ],
+      "input_tokens": 2561,
+      "output_tokens": 161,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "entry",
+      "seal": "cc3f77d4ab3b8bf99bd9d1a079abd4a3d1f43ffee9bf06015ee767fd7a4ede73",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.622012499065022,
+      "search_ms": 35.61459999764338,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/asyncio/retry.py",
+          "symbol": "retry_if_exception",
+          "first": 49,
+          "last": 71
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'tenacity' has no attribute 'wait_exception'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpg_9e9kn5\\src-tree\\tests\\test_tenacity.py:378: AttributeError: module 'tenacity' has no attribute 'wait_exception'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmp0k1okwf1::TestWaitConditions::test_wait_exception - Attribute...\r\n1 failed in 0.08s\r\n"
+    },
+    {
+      "prompt_hash": "2b759e76fdcd7fce03970f6bbc5a1e148d814b1403aa2570955d775320f43a13",
+      "prompt_hashes": [
+        "2b759e76fdcd7fce03970f6bbc5a1e148d814b1403aa2570955d775320f43a13"
+      ],
+      "input_tokens": 2561,
+      "output_tokens": 161,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "pair",
+      "seal": "eddfca0c03dd9862b3ac8436fc1275e260e592ad1b88b11f66851bb96b882544",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.927600001290557,
+      "search_ms": 33.32079999381676,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/asyncio/retry.py",
+          "symbol": "retry_if_exception",
+          "first": 49,
+          "last": 71
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'tenacity' has no attribute 'wait_exception'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpqv6z72wu\\src-tree\\tests\\test_tenacity.py:378: AttributeError: module 'tenacity' has no attribute 'wait_exception'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmp23dwezt2::TestWaitConditions::test_wait_exception - Attribute...\r\n1 failed in 0.08s\r\n"
+    },
+    {
+      "prompt_hash": "b69ff62929c27fdf848bac06252ef622d3409cd55806f25bb2b3be64986d53c3",
+      "prompt_hashes": [
+        "da87c1d07a5d011ae502515d636d7eb6e2165efcb8003c18a8a231b357d91f7b",
+        "b69ff62929c27fdf848bac06252ef622d3409cd55806f25bb2b3be64986d53c3"
+      ],
+      "input_tokens": 5201,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "range outside shown lines or invalid replacement in tenacity/__init__.py: 389-412",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "bfa2c800ea17d5cbfacf51003627ada4a7c3691f",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "fixed",
+      "seal": "60a5de930fbcb0e770badf7d04b2804bfe5838970c476eaee147ff8f93af5e3a",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 4.787750000105007,
+      "search_ms": 23.086900007911026,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/__init__.py",
+          "symbol": "BaseRetrying",
+          "first": 205,
+          "last": 222
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'tenacity._utils' has no attribute 'is_coroutine_callable'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmphvk7yj06\\src-tree\\tests\\test_utils.py:29: AttributeError: module 'tenacity._utils' has no attribute 'is_coroutine_callable'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpehcwr3fh::test_is_coroutine_callable - AttributeError: module...\r\n1 failed in 0.05s\r\n"
+    },
+    {
+      "prompt_hash": "2dd212d5b0d9932e64d7e7a70485108c66a43ea7adbab94a5a89cb6adcb15996",
+      "prompt_hashes": [
+        "827c55da90d6e4f7d151881a63d3f1da9e3d3c6568397cb6fdcf51cd79a3817a",
+        "2dd212d5b0d9932e64d7e7a70485108c66a43ea7adbab94a5a89cb6adcb15996"
+      ],
+      "input_tokens": 5200,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "bfa2c800ea17d5cbfacf51003627ada4a7c3691f",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "entry",
+      "seal": "409b123497906e0b06afd8879fe13c68cb545aa1f98bd9890e16e93e32cf8c71",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 6.860674999188632,
+      "search_ms": 34.739300012006424,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/__init__.py",
+          "symbol": "BaseRetrying",
+          "first": 205,
+          "last": 222
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=missing\n",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'tenacity._utils' has no attribute 'is_coroutine_callable'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpf6tyd4mo\\src-tree\\tests\\test_utils.py:29: AttributeError: module 'tenacity._utils' has no attribute 'is_coroutine_callable'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmps59csps3::test_is_coroutine_callable - AttributeError: module...\r\n1 failed in 0.04s\r\n"
+    },
+    {
+      "prompt_hash": "e9a19f148e6850d4fbcff598f9f69aadf3dfe94219d3634af6c2f31888fc1970",
+      "prompt_hashes": [
+        "f28042e45226e9f8192e2f2d56a07707a940e86722858aaa8d40f2dde07eed65",
+        "e9a19f148e6850d4fbcff598f9f69aadf3dfe94219d3634af6c2f31888fc1970"
+      ],
+      "input_tokens": 5200,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "range outside shown lines or invalid replacement in tenacity/__init__.py: 388-425",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "bfa2c800ea17d5cbfacf51003627ada4a7c3691f",
+      "kind": "feature",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "pair",
+      "seal": "c9b33eb279791da3a2cce3e77e4250f0f6e95ef6c2e6e758426c49674fe653ce",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.799875001684995,
+      "search_ms": 30.584399995859712,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/__init__.py",
+          "symbol": "BaseRetrying",
+          "first": 205,
+          "last": 222
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=missing\nimplementation=missing\npatch_check=missing\n",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'tenacity._utils' has no attribute 'is_coroutine_callable'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpxhkv7lfh\\src-tree\\tests\\test_utils.py:29: AttributeError: module 'tenacity._utils' has no attribute 'is_coroutine_callable'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpkxlkookv::test_is_coroutine_callable - AttributeError: module...\r\n1 failed in 0.04s\r\n"
+    },
+    {
+      "prompt_hash": "c7ec1a7cc33b8aeb3947f6692031c7a2344b8334be62d9a0fdf0a8e5dbcfe482",
+      "prompt_hashes": [
+        "9e66a72705a0a694ac74ab35cabcc5d18c24dbd820a7ae3002008f2435d2e652",
+        "c7ec1a7cc33b8aeb3947f6692031c7a2344b8334be62d9a0fdf0a8e5dbcfe482"
+      ],
+      "input_tokens": 5207,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "bfa2c800ea17d5cbfacf51003627ada4a7c3691f",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "fixed",
+      "seal": "82aed03866c20a52e005d6a6b06672c4850069d24ab0851a53e005720c85d505",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 5.087400000775233,
+      "search_ms": 26.714200008427724,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/__init__.py",
+          "symbol": "BaseAction",
+          "first": 123,
+          "last": 150
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'tenacity._utils' has no attribute 'is_coroutine_callable'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp__1oh58y\\src-tree\\tests\\test_utils.py:29: AttributeError: module 'tenacity._utils' has no attribute 'is_coroutine_callable'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpjthymc4m::test_is_coroutine_callable - AttributeError: module...\r\n1 failed in 0.04s\r\n"
+    },
+    {
+      "prompt_hash": "d64975330949bc4ed3e0abac69d59bb7d2a8b2dcf5719c0d2fd1e1b146e0e313",
+      "prompt_hashes": [
+        "18f6fb470ea835985f41cbbdd8b5a4996fcb3e6df469d7eacaf0cb186a62fae4",
+        "d64975330949bc4ed3e0abac69d59bb7d2a8b2dcf5719c0d2fd1e1b146e0e313"
+      ],
+      "input_tokens": 5205,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "bfa2c800ea17d5cbfacf51003627ada4a7c3691f",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "entry",
+      "seal": "71219a742dafc5276ba750cb849726e9930961fb9774af5dcf03b35613de3606",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 7.5217875000817,
+      "search_ms": 33.567299993592314,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/__init__.py",
+          "symbol": "BaseAction",
+          "first": 123,
+          "last": 150
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=missing\n",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'tenacity._utils' has no attribute 'is_coroutine_callable'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpylxhy39h\\src-tree\\tests\\test_utils.py:29: AttributeError: module 'tenacity._utils' has no attribute 'is_coroutine_callable'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpslkqnyt4::test_is_coroutine_callable - AttributeError: module...\r\n1 failed in 0.04s\r\n"
+    },
+    {
+      "prompt_hash": "56badca538991be8ffde3087cf47475d9b9ae20db5998d83cc7198dae6dc099f",
+      "prompt_hashes": [
+        "0de2a32f1d3b2758c0e6f5ca59794d92f8c509322c35f0c0337f3f9a107fbb46",
+        "56badca538991be8ffde3087cf47475d9b9ae20db5998d83cc7198dae6dc099f"
+      ],
+      "input_tokens": 5204,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "bfa2c800ea17d5cbfacf51003627ada4a7c3691f",
+      "kind": "feature",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "pair",
+      "seal": "43e6d19318e4b561451735e4c50340013676c7f65019a0477371ccb73d35cf7d",
+      "test_exit": 1,
+      "initial_exit": 1,
+      "add_ms": 7.234912500280188,
+      "search_ms": 22.297099989373237,
+      "two_reads": false,
+      "read_points": [
+        {
+          "path": "tenacity/__init__.py",
+          "symbol": "BaseAction",
+          "first": 123,
+          "last": 150
+        }
+      ],
+      "evidence_tokens": 256,
+      "source_tokens": 256,
+      "chain": "[history-chain]\nentry=missing\nimplementation=missing\npatch_check=missing\n",
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'tenacity._utils' has no attribute 'is_coroutine_callable'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpc2cpme3g\\src-tree\\tests\\test_utils.py:29: AttributeError: module 'tenacity._utils' has no attribute 'is_coroutine_callable'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\tmpbmr5xcoz::test_is_coroutine_callable - AttributeError: module...\r\n1 failed in 0.04s\r\n"
+    }
+  ]
+}

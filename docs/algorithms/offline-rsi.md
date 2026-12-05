@@ -96,3 +96,7 @@ This module is an engineering realization of offline, evidence-gated retrieval
 policy iteration around the coding-memory retriever. It complements the
 provenance-grounded memory design in §3 and the evaluation methodology; it does
 not claim a new paper result or validate an outer self-evolution loop.
+
+### 两个 Feature 条件独立验收
+
+发布报告的 `slices` 分别列出 Bug 与 Feature 在 relevant、noisy 下的救回、带坏和持平。沿用仓库、题目两层配对重抽样，分别计算 `feature_lower` 与 `noisy_feature_lower`。两项下界均需达到 −0.02，同时满足整体下界大于零、Bug 净增及成本条件。任一 Feature 条件缺少至少两个仓和四道独立任务时返回 `insufficient_support`。历史上已发布的策略仍可按原文件指纹加载。

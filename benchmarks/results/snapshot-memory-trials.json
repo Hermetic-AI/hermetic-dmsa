@@ -1,0 +1,149 @@
+{
+  "plan": "b21d0728dba1b4d726554ea90211052b3498147cc6475fde3a6ec82e7085ca63",
+  "rows": [
+    {
+      "task": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "kind": "bug",
+      "level": "relevant",
+      "arm": "blank",
+      "answer": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "1ff6f4de7125fa438e27aa2db377e90a1118e7606ad15397973ece4f44360ca5",
+        "prompt_hashes": [
+          "1ff6f4de7125fa438e27aa2db377e90a1118e7606ad15397973ece4f44360ca5"
+        ],
+        "input_tokens": 2161,
+        "output_tokens": 277,
+        "initial_status": "invalid_edit",
+        "initial_error": "range outside shown lines or invalid replacement in src/flask/app.py: 560-561",
+        "final_error": "range outside shown lines or invalid replacement in src/flask/app.py: 560-561",
+        "edit_status": "invalid_edit"
+      },
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false
+    },
+    {
+      "task": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "kind": "bug",
+      "level": "relevant",
+      "arm": "fixed",
+      "answer": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "6b0d9b938624f6a93757943a11568a304562b2564afbfd96fcdba8d7e05007d4",
+        "prompt_hashes": [
+          "6b0d9b938624f6a93757943a11568a304562b2564afbfd96fcdba8d7e05007d4"
+        ],
+        "input_tokens": 2163,
+        "output_tokens": 375,
+        "initial_status": "invalid_edit",
+        "initial_error": "Python syntax: expected an indented block after 'if' statement on line 556 at line 557 in src/flask/app.py",
+        "final_error": "Python syntax: expected an indented block after 'if' statement on line 556 at line 557 in src/flask/app.py",
+        "edit_status": "invalid_edit"
+      },
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false
+    },
+    {
+      "task": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "kind": "bug",
+      "level": "relevant",
+      "arm": "dmsa",
+      "answer": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "6b0d9b938624f6a93757943a11568a304562b2564afbfd96fcdba8d7e05007d4",
+        "prompt_hashes": [
+          "6b0d9b938624f6a93757943a11568a304562b2564afbfd96fcdba8d7e05007d4"
+        ],
+        "input_tokens": 2163,
+        "output_tokens": 375,
+        "initial_status": "invalid_edit",
+        "initial_error": "Python syntax: expected an indented block after 'if' statement on line 556 at line 557 in src/flask/app.py",
+        "final_error": "Python syntax: expected an indented block after 'if' statement on line 556 at line 557 in src/flask/app.py",
+        "edit_status": "invalid_edit"
+      },
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false
+    },
+    {
+      "task": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "kind": "bug",
+      "level": "noisy",
+      "arm": "blank",
+      "answer": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "1ff6f4de7125fa438e27aa2db377e90a1118e7606ad15397973ece4f44360ca5",
+        "prompt_hashes": [
+          "1ff6f4de7125fa438e27aa2db377e90a1118e7606ad15397973ece4f44360ca5"
+        ],
+        "input_tokens": 2161,
+        "output_tokens": 277,
+        "initial_status": "invalid_edit",
+        "initial_error": "range outside shown lines or invalid replacement in src/flask/app.py: 560-561",
+        "final_error": "range outside shown lines or invalid replacement in src/flask/app.py: 560-561",
+        "edit_status": "invalid_edit"
+      },
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false
+    },
+    {
+      "task": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "kind": "bug",
+      "level": "noisy",
+      "arm": "fixed",
+      "answer": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "a2753b93b5bff83286e675bd68118ffd68add309e22a0133239cc197dcb24a19",
+        "prompt_hashes": [
+          "a2753b93b5bff83286e675bd68118ffd68add309e22a0133239cc197dcb24a19"
+        ],
+        "input_tokens": 2163,
+        "output_tokens": 99,
+        "initial_status": "edited",
+        "initial_error": "",
+        "final_error": "",
+        "edit_status": "edited"
+      },
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false
+    },
+    {
+      "task": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "kind": "bug",
+      "level": "noisy",
+      "arm": "dmsa",
+      "answer": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "a2753b93b5bff83286e675bd68118ffd68add309e22a0133239cc197dcb24a19",
+        "prompt_hashes": [
+          "a2753b93b5bff83286e675bd68118ffd68add309e22a0133239cc197dcb24a19"
+        ],
+        "input_tokens": 2163,
+        "output_tokens": 99,
+        "initial_status": "edited",
+        "initial_error": "",
+        "final_error": "",
+        "edit_status": "edited"
+      },
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false
+    }
+  ]
+}

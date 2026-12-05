@@ -53,7 +53,7 @@ def test_http_auth_add_search_and_idempotency(tmp_path) -> None:
         client.post(
             "/search", json={"query": "bug", "user_id": "u", "options": ["dense"]}, headers=headers
         ).status_code
-        == 422
+        == 200
     )
     memory.close()
 

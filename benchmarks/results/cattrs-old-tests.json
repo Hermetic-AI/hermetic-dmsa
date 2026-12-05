@@ -1,0 +1,382 @@
+{
+  "source_report": "261b14899d1b5b84236b4b47a673e08df0314ed82ff68f23aaca05b36aa525cc",
+  "selection": "b562c9954816f48c6a118d665431fe4d71b388a9b685e60d0bd6d5a1eadb6bbb",
+  "rows": [
+    {
+      "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+      "noise": "relevant",
+      "nodes": [
+        "tests/test_gen_dict.py::test_init_false_no_structure_hook",
+        "tests/test_gen_dict.py::test_omitting_structure",
+        "tests/test_structure_attrs.py::test_structure_simple_from_dict"
+      ],
+      "arms": {
+        "baseline": {
+          "edit_status": "invalid_edit",
+          "old_cases": {
+            "test_init_false_no_structure_hook[BaseConverter-True]": "passed",
+            "test_init_false_no_structure_hook[BaseConverter-False]": "passed",
+            "test_init_false_no_structure_hook[Converter-True]": "passed",
+            "test_init_false_no_structure_hook[Converter-False]": "passed",
+            "test_omitting_structure[True]": "passed",
+            "test_omitting_structure[False]": "passed",
+            "test_structure_simple_from_dict": "passed"
+          }
+        },
+        "dmsa": {
+          "edit_status": "invalid_edit",
+          "old_cases": {
+            "test_init_false_no_structure_hook[BaseConverter-True]": "passed",
+            "test_init_false_no_structure_hook[BaseConverter-False]": "passed",
+            "test_init_false_no_structure_hook[Converter-True]": "passed",
+            "test_init_false_no_structure_hook[Converter-False]": "passed",
+            "test_omitting_structure[True]": "passed",
+            "test_omitting_structure[False]": "passed",
+            "test_structure_simple_from_dict": "passed"
+          }
+        }
+      }
+    },
+    {
+      "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+      "noise": "noisy",
+      "nodes": [
+        "tests/test_gen_dict.py::test_init_false_no_structure_hook",
+        "tests/test_gen_dict.py::test_omitting_structure",
+        "tests/test_structure_attrs.py::test_structure_simple_from_dict"
+      ],
+      "arms": {
+        "baseline": {
+          "edit_status": "invalid_edit",
+          "old_cases": {
+            "test_init_false_no_structure_hook[BaseConverter-True]": "passed",
+            "test_init_false_no_structure_hook[BaseConverter-False]": "passed",
+            "test_init_false_no_structure_hook[Converter-True]": "passed",
+            "test_init_false_no_structure_hook[Converter-False]": "passed",
+            "test_omitting_structure[True]": "passed",
+            "test_omitting_structure[False]": "passed",
+            "test_structure_simple_from_dict": "passed"
+          }
+        },
+        "dmsa": {
+          "edit_status": "invalid_edit",
+          "old_cases": {
+            "test_init_false_no_structure_hook[BaseConverter-True]": "passed",
+            "test_init_false_no_structure_hook[BaseConverter-False]": "passed",
+            "test_init_false_no_structure_hook[Converter-True]": "passed",
+            "test_init_false_no_structure_hook[Converter-False]": "passed",
+            "test_omitting_structure[True]": "passed",
+            "test_omitting_structure[False]": "passed",
+            "test_structure_simple_from_dict": "passed"
+          }
+        }
+      }
+    },
+    {
+      "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+      "noise": "relevant",
+      "nodes": [
+        "tests/test_generics.py::test_able_to_structure_deeply_nested_generics_gen",
+        "tests/test_generics.py::test_structure_nested_generics",
+        "tests/test_generics.py::test_structure_nested_generics_with_cols"
+      ],
+      "arms": {
+        "baseline": {
+          "edit_status": "edited",
+          "old_cases": {
+            "test_able_to_structure_deeply_nested_generics_gen[BaseConverter-True]": "passed",
+            "test_able_to_structure_deeply_nested_generics_gen[BaseConverter-False]": "passed",
+            "test_structure_nested_generics[BaseConverter-True-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[BaseConverter-True-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[BaseConverter-True-Sequence-str-str-result2]": "passed",
+            "test_structure_nested_generics[BaseConverter-False-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[BaseConverter-False-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[BaseConverter-False-Sequence-str-str-result2]": "passed",
+            "test_able_to_structure_deeply_nested_generics_gen[Converter-True]": "passed",
+            "test_able_to_structure_deeply_nested_generics_gen[Converter-False]": "passed",
+            "test_structure_nested_generics[Converter-True-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[Converter-True-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[Converter-True-Sequence-str-str-result2]": "passed",
+            "test_structure_nested_generics[Converter-False-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[Converter-False-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[Converter-False-Sequence-str-str-result2]": "passed",
+            "test_structure_nested_generics_with_cols[True-int-result0]": "passed",
+            "test_structure_nested_generics_with_cols[True-int-result1]": "passed",
+            "test_structure_nested_generics_with_cols[False-int-result0]": "passed",
+            "test_structure_nested_generics_with_cols[False-int-result1]": "passed"
+          }
+        },
+        "dmsa": {
+          "edit_status": "edited",
+          "old_cases": {
+            "test_able_to_structure_deeply_nested_generics_gen[BaseConverter-True]": "passed",
+            "test_able_to_structure_deeply_nested_generics_gen[BaseConverter-False]": "passed",
+            "test_structure_nested_generics[BaseConverter-True-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[BaseConverter-True-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[BaseConverter-True-Sequence-str-str-result2]": "passed",
+            "test_structure_nested_generics[BaseConverter-False-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[BaseConverter-False-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[BaseConverter-False-Sequence-str-str-result2]": "passed",
+            "test_able_to_structure_deeply_nested_generics_gen[Converter-True]": "passed",
+            "test_able_to_structure_deeply_nested_generics_gen[Converter-False]": "passed",
+            "test_structure_nested_generics[Converter-True-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[Converter-True-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[Converter-True-Sequence-str-str-result2]": "passed",
+            "test_structure_nested_generics[Converter-False-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[Converter-False-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[Converter-False-Sequence-str-str-result2]": "passed",
+            "test_structure_nested_generics_with_cols[True-int-result0]": "passed",
+            "test_structure_nested_generics_with_cols[True-int-result1]": "passed",
+            "test_structure_nested_generics_with_cols[False-int-result0]": "passed",
+            "test_structure_nested_generics_with_cols[False-int-result1]": "passed"
+          }
+        }
+      }
+    },
+    {
+      "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+      "noise": "noisy",
+      "nodes": [
+        "tests/test_generics.py::test_able_to_structure_deeply_nested_generics_gen",
+        "tests/test_generics.py::test_structure_nested_generics",
+        "tests/test_generics.py::test_structure_nested_generics_with_cols"
+      ],
+      "arms": {
+        "baseline": {
+          "edit_status": "edited",
+          "old_cases": {
+            "test_able_to_structure_deeply_nested_generics_gen[BaseConverter-True]": "passed",
+            "test_able_to_structure_deeply_nested_generics_gen[BaseConverter-False]": "passed",
+            "test_structure_nested_generics[BaseConverter-True-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[BaseConverter-True-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[BaseConverter-True-Sequence-str-str-result2]": "passed",
+            "test_structure_nested_generics[BaseConverter-False-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[BaseConverter-False-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[BaseConverter-False-Sequence-str-str-result2]": "passed",
+            "test_able_to_structure_deeply_nested_generics_gen[Converter-True]": "passed",
+            "test_able_to_structure_deeply_nested_generics_gen[Converter-False]": "passed",
+            "test_structure_nested_generics[Converter-True-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[Converter-True-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[Converter-True-Sequence-str-str-result2]": "passed",
+            "test_structure_nested_generics[Converter-False-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[Converter-False-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[Converter-False-Sequence-str-str-result2]": "passed",
+            "test_structure_nested_generics_with_cols[True-int-result0]": "passed",
+            "test_structure_nested_generics_with_cols[True-int-result1]": "passed",
+            "test_structure_nested_generics_with_cols[False-int-result0]": "passed",
+            "test_structure_nested_generics_with_cols[False-int-result1]": "passed"
+          }
+        },
+        "dmsa": {
+          "edit_status": "edited",
+          "old_cases": {
+            "test_able_to_structure_deeply_nested_generics_gen[BaseConverter-True]": "passed",
+            "test_able_to_structure_deeply_nested_generics_gen[BaseConverter-False]": "passed",
+            "test_structure_nested_generics[BaseConverter-True-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[BaseConverter-True-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[BaseConverter-True-Sequence-str-str-result2]": "passed",
+            "test_structure_nested_generics[BaseConverter-False-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[BaseConverter-False-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[BaseConverter-False-Sequence-str-str-result2]": "passed",
+            "test_able_to_structure_deeply_nested_generics_gen[Converter-True]": "passed",
+            "test_able_to_structure_deeply_nested_generics_gen[Converter-False]": "passed",
+            "test_structure_nested_generics[Converter-True-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[Converter-True-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[Converter-True-Sequence-str-str-result2]": "passed",
+            "test_structure_nested_generics[Converter-False-TClass-str-int-result0]": "passed",
+            "test_structure_nested_generics[Converter-False-List-str-int-result1]": "passed",
+            "test_structure_nested_generics[Converter-False-Sequence-str-str-result2]": "passed",
+            "test_structure_nested_generics_with_cols[True-int-result0]": "passed",
+            "test_structure_nested_generics_with_cols[True-int-result1]": "passed",
+            "test_structure_nested_generics_with_cols[False-int-result0]": "passed",
+            "test_structure_nested_generics_with_cols[False-int-result1]": "passed"
+          }
+        }
+      }
+    },
+    {
+      "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+      "noise": "relevant",
+      "nodes": [
+        "tests/strategies/test_include_subclasses.py::test_overrides",
+        "tests/test_converter.py::test_annotated_attrs",
+        "tests/test_converter.py::test_annotated_with_typing_extensions_attrs"
+      ],
+      "arms": {
+        "baseline": {
+          "edit_status": "invalid_edit",
+          "old_cases": {
+            "test_overrides[with-union-strategy-parent-only]": "passed",
+            "test_overrides[with-union-strategy-child1-only]": "passed",
+            "test_overrides[with-union-strategy-child2-only]": "passed",
+            "test_overrides[with-union-strategy-grandchild-only]": "passed",
+            "test_overrides[wo-union-strategy-parent-only]": "passed",
+            "test_overrides[wo-union-strategy-child1-only]": "passed",
+            "test_overrides[wo-union-strategy-child2-only]": "passed",
+            "test_overrides[wo-union-strategy-grandchild-only]": "passed",
+            "test_annotated_attrs": "passed",
+            "test_annotated_with_typing_extensions_attrs": "passed"
+          }
+        },
+        "dmsa": {
+          "edit_status": "invalid_edit",
+          "old_cases": {
+            "test_overrides[with-union-strategy-parent-only]": "passed",
+            "test_overrides[with-union-strategy-child1-only]": "passed",
+            "test_overrides[with-union-strategy-child2-only]": "passed",
+            "test_overrides[with-union-strategy-grandchild-only]": "passed",
+            "test_overrides[wo-union-strategy-parent-only]": "passed",
+            "test_overrides[wo-union-strategy-child1-only]": "passed",
+            "test_overrides[wo-union-strategy-child2-only]": "passed",
+            "test_overrides[wo-union-strategy-grandchild-only]": "passed",
+            "test_annotated_attrs": "passed",
+            "test_annotated_with_typing_extensions_attrs": "passed"
+          }
+        }
+      }
+    },
+    {
+      "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+      "noise": "noisy",
+      "nodes": [
+        "tests/strategies/test_include_subclasses.py::test_overrides",
+        "tests/test_converter.py::test_annotated_attrs",
+        "tests/test_converter.py::test_annotated_with_typing_extensions_attrs"
+      ],
+      "arms": {
+        "baseline": {
+          "edit_status": "invalid_edit",
+          "old_cases": {
+            "test_overrides[with-union-strategy-parent-only]": "passed",
+            "test_overrides[with-union-strategy-child1-only]": "passed",
+            "test_overrides[with-union-strategy-child2-only]": "passed",
+            "test_overrides[with-union-strategy-grandchild-only]": "passed",
+            "test_overrides[wo-union-strategy-parent-only]": "passed",
+            "test_overrides[wo-union-strategy-child1-only]": "passed",
+            "test_overrides[wo-union-strategy-child2-only]": "passed",
+            "test_overrides[wo-union-strategy-grandchild-only]": "passed",
+            "test_annotated_attrs": "passed",
+            "test_annotated_with_typing_extensions_attrs": "passed"
+          }
+        },
+        "dmsa": {
+          "edit_status": "invalid_edit",
+          "old_cases": {
+            "test_overrides[with-union-strategy-parent-only]": "passed",
+            "test_overrides[with-union-strategy-child1-only]": "passed",
+            "test_overrides[with-union-strategy-child2-only]": "passed",
+            "test_overrides[with-union-strategy-grandchild-only]": "passed",
+            "test_overrides[wo-union-strategy-parent-only]": "passed",
+            "test_overrides[wo-union-strategy-child1-only]": "passed",
+            "test_overrides[wo-union-strategy-child2-only]": "passed",
+            "test_overrides[wo-union-strategy-grandchild-only]": "passed",
+            "test_annotated_attrs": "passed",
+            "test_annotated_with_typing_extensions_attrs": "passed"
+          }
+        }
+      }
+    },
+    {
+      "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+      "noise": "relevant",
+      "nodes": [
+        "tests/test_converter.py::test_annotated_with_typing_extensions_attrs",
+        "tests/test_converter_inheritance.py::test_inherit_typing",
+        "tests/test_defaultdicts.py::test_typing_defaultdicts"
+      ],
+      "arms": {
+        "baseline": {
+          "edit_status": "invalid_edit",
+          "old_cases": {
+            "test_annotated_with_typing_extensions_attrs": "passed",
+            "test_inherit_typing[BaseConverter-True-Hashable]": "passed",
+            "test_inherit_typing[BaseConverter-True-Iterable]": "passed",
+            "test_inherit_typing[BaseConverter-True-Reversible]": "passed",
+            "test_inherit_typing[BaseConverter-False-Hashable]": "passed",
+            "test_inherit_typing[BaseConverter-False-Iterable]": "passed",
+            "test_inherit_typing[BaseConverter-False-Reversible]": "passed",
+            "test_inherit_typing[Converter-True-Hashable]": "passed",
+            "test_inherit_typing[Converter-True-Iterable]": "passed",
+            "test_inherit_typing[Converter-True-Reversible]": "passed",
+            "test_inherit_typing[Converter-False-Hashable]": "passed",
+            "test_inherit_typing[Converter-False-Iterable]": "passed",
+            "test_inherit_typing[Converter-False-Reversible]": "passed",
+            "test_typing_defaultdicts[True]": "passed",
+            "test_typing_defaultdicts[False]": "passed"
+          }
+        },
+        "dmsa": {
+          "edit_status": "invalid_edit",
+          "old_cases": {
+            "test_annotated_with_typing_extensions_attrs": "passed",
+            "test_inherit_typing[BaseConverter-True-Hashable]": "passed",
+            "test_inherit_typing[BaseConverter-True-Iterable]": "passed",
+            "test_inherit_typing[BaseConverter-True-Reversible]": "passed",
+            "test_inherit_typing[BaseConverter-False-Hashable]": "passed",
+            "test_inherit_typing[BaseConverter-False-Iterable]": "passed",
+            "test_inherit_typing[BaseConverter-False-Reversible]": "passed",
+            "test_inherit_typing[Converter-True-Hashable]": "passed",
+            "test_inherit_typing[Converter-True-Iterable]": "passed",
+            "test_inherit_typing[Converter-True-Reversible]": "passed",
+            "test_inherit_typing[Converter-False-Hashable]": "passed",
+            "test_inherit_typing[Converter-False-Iterable]": "passed",
+            "test_inherit_typing[Converter-False-Reversible]": "passed",
+            "test_typing_defaultdicts[True]": "passed",
+            "test_typing_defaultdicts[False]": "passed"
+          }
+        }
+      }
+    },
+    {
+      "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+      "noise": "noisy",
+      "nodes": [
+        "tests/test_converter.py::test_annotated_with_typing_extensions_attrs",
+        "tests/test_converter_inheritance.py::test_inherit_typing",
+        "tests/test_defaultdicts.py::test_typing_defaultdicts"
+      ],
+      "arms": {
+        "baseline": {
+          "edit_status": "invalid_edit",
+          "old_cases": {
+            "test_annotated_with_typing_extensions_attrs": "passed",
+            "test_inherit_typing[BaseConverter-True-Hashable]": "passed",
+            "test_inherit_typing[BaseConverter-True-Iterable]": "passed",
+            "test_inherit_typing[BaseConverter-True-Reversible]": "passed",
+            "test_inherit_typing[BaseConverter-False-Hashable]": "passed",
+            "test_inherit_typing[BaseConverter-False-Iterable]": "passed",
+            "test_inherit_typing[BaseConverter-False-Reversible]": "passed",
+            "test_inherit_typing[Converter-True-Hashable]": "passed",
+            "test_inherit_typing[Converter-True-Iterable]": "passed",
+            "test_inherit_typing[Converter-True-Reversible]": "passed",
+            "test_inherit_typing[Converter-False-Hashable]": "passed",
+            "test_inherit_typing[Converter-False-Iterable]": "passed",
+            "test_inherit_typing[Converter-False-Reversible]": "passed",
+            "test_typing_defaultdicts[True]": "passed",
+            "test_typing_defaultdicts[False]": "passed"
+          }
+        },
+        "dmsa": {
+          "edit_status": "invalid_edit",
+          "old_cases": {
+            "test_annotated_with_typing_extensions_attrs": "passed",
+            "test_inherit_typing[BaseConverter-True-Hashable]": "passed",
+            "test_inherit_typing[BaseConverter-True-Iterable]": "passed",
+            "test_inherit_typing[BaseConverter-True-Reversible]": "passed",
+            "test_inherit_typing[BaseConverter-False-Hashable]": "passed",
+            "test_inherit_typing[BaseConverter-False-Iterable]": "passed",
+            "test_inherit_typing[BaseConverter-False-Reversible]": "passed",
+            "test_inherit_typing[Converter-True-Hashable]": "passed",
+            "test_inherit_typing[Converter-True-Iterable]": "passed",
+            "test_inherit_typing[Converter-True-Reversible]": "passed",
+            "test_inherit_typing[Converter-False-Hashable]": "passed",
+            "test_inherit_typing[Converter-False-Iterable]": "passed",
+            "test_inherit_typing[Converter-False-Reversible]": "passed",
+            "test_typing_defaultdicts[True]": "passed",
+            "test_typing_defaultdicts[False]": "passed"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+  "case": {
+    "repo": "cattrs",
+    "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+    "revision": "573915b6b450c23eaf818370ac2e339dd9aee262",
+    "kind": "bug",
+    "nodes": [
+      "tests/test_tuples.py::test_dict_namedtuples_detailed_validation"
+    ],
+    "split": "holdout",
+    "query": "Fix wrong parameter name in namedtuple_dict_structure_factory (#723)"
+  },
+  "location": "src/cattrs/cols.py:275",
+  "source": "upstream fix, post-hoc oracle; not sent to model",
+  "old_baseline": 0,
+  "status": "edited",
+  "old_exit": 0,
+  "target_exit": 0,
+  "exact_upstream_file": true
+}

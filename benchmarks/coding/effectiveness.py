@@ -22,12 +22,17 @@ DEFAULT_ARM_ON = "sparse"
 DEFAULT_ARM_OFF = "no_memory"
 
 
-def _index_rows(report: dict[str, Any]) -> dict[str, dict[str, dict[str, Any]]]:
-    """按任务 ID 索引各臂的结果行."""
-    indexed: dict[str, dict[str, dict[str, Any]]] = {}
-    for level_rows in report.get("noise_levels", {}).values():
-        for row in level_rows:
-            indexed.setdefault(str(row["task_id"]), {})[str(row["arm"])] = row
+def _index_rows(report: dict[str, Any]) -> dict[tuple[str, str, int], dict[str, dict[str, Any]]]:
+    """按任务、噪声和种子配对；重复行视为评测输入错误。"""
+    indexed: dict[tuple[str, str, int], dict[str, dict[str, Any]]] = {}
+    seed = report.get("run_metadata", {}).get("seed", 0)
+    for level, rows in report.get("noise_levels", {}).items():
+        for row in rows:
+            key = str(row["task_id"]), level, int(row.get("seed", seed))
+            arms = indexed.setdefault(key, {})
+            if row["arm"] in arms:
+                raise ValueError("duplicate task/noise/seed/arm")
+            arms[row["arm"]] = row
     return indexed
 
 
@@ -59,10 +64,16 @@ def paired_comparison(
         off_result = off_row.get("agent_result")
         if on_result is None or off_result is None:
             continue
-        on_pass.append(bool(on_result["test_passed"]))
-        off_pass.append(bool(off_result["test_passed"]))
-        on_resolved.append(bool(on_result["resolved"]))
-        off_resolved.append(bool(off_result["resolved"]))
+        if type(on_result.get("resolved")) is bool and type(off_result.get("resolved")) is bool:
+            on_resolved.append(on_result["resolved"])
+            off_resolved.append(off_result["resolved"])
+        if (
+            type(on_result.get("test_passed")) is not bool
+            or type(off_result.get("test_passed")) is not bool
+        ):
+            continue
+        on_pass.append(on_result["test_passed"])
+        off_pass.append(off_result["test_passed"])
         if on_result["test_passed"] == off_result["test_passed"]:
             ties += 1
         elif on_result["test_passed"]:
@@ -77,6 +88,7 @@ def paired_comparison(
         "arm_on": arm_on,
         "arm_off": arm_off,
         "paired_tasks": len(on_pass),
+        "resolved_pairs": len(on_resolved),
         "memory_on_test_pass_rate": on_rate,
         "memory_off_test_pass_rate": off_rate,
         "test_pass_rate_delta": None if on_rate is None or off_rate is None else on_rate - off_rate,
@@ -87,6 +99,10 @@ def paired_comparison(
             if on_resolved_rate is None or off_resolved_rate is None
             else on_resolved_rate - off_resolved_rate
         ),
+        "resolved_rescues": sum(
+            a and not b for a, b in zip(on_resolved, off_resolved, strict=True)
+        ),
+        "resolved_harms": sum(b and not a for a, b in zip(on_resolved, off_resolved, strict=True)),
         "wins": wins,
         "losses": losses,
         "ties": ties,

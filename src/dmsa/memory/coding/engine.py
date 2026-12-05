@@ -46,6 +46,7 @@ from dmsa.memory.coding.temporal_api import TemporalApi
 from dmsa.memory.coding.temporal_service import TemporalService
 from dmsa.memory.coding.vector_index import VectorIndex
 from dmsa.memory.coding.write_service import WriteService
+from dmsa.memory.kernel.views import EvidenceViews
 
 
 class CodingMemory(ConsolidationApi, HybridApi, TemporalApi):
@@ -68,6 +69,7 @@ class CodingMemory(ConsolidationApi, HybridApi, TemporalApi):
                 raise CodingMemoryValidationError("vector_index requires an embedder")
             self.vector_index = vector_index
             self.retriever = CodingRetriever(self.store, embedder, vector_index)
+            self.views = EvidenceViews(self.store)
             self.governance = MemoryGovernance(self.store)
             self.policy = policy or SearchPolicy()
             if not isinstance(self.policy, SearchPolicy):

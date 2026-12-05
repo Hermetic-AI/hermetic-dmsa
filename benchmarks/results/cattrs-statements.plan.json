@@ -1,0 +1,397 @@
+{
+  "cohort": "a903e7deccba9e090eac5273c5b2f22612520b2657d549170903a88304dcedfe",
+  "model": "768323a705a0f33cd38def5caecee770759987902659a3fb948458ce163a62fa",
+  "inputs": [
+    {
+      "case": {
+        "repo": "cattrs",
+        "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+        "revision": "573915b6b450c23eaf818370ac2e339dd9aee262",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_tuples.py::test_dict_namedtuples_detailed_validation"
+        ],
+        "split": "holdout",
+        "query": "Fix wrong parameter name in namedtuple_dict_structure_factory (#723)"
+      },
+      "noise": "relevant",
+      "history_hash": "e364d13768e8687bc0dd6231c621788a7f1d0a17033923335e8ca300b25585e0",
+      "baseline": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "416820d4b208cbaa3944eca5e265d99368bb0199beb65c818ae24facec83fd5b",
+        "prompt_hashes": [
+          "416820d4b208cbaa3944eca5e265d99368bb0199beb65c818ae24facec83fd5b"
+        ],
+        "input_tokens": 2434,
+        "output_tokens": 96,
+        "initial_status": "invalid_edit",
+        "initial_error": "unknown file or invalid inclusive range",
+        "final_error": "unknown file or invalid inclusive range",
+        "edit_status": "invalid_edit",
+        "test_exit": 1,
+        "old_exit": 0,
+        "old_nodes": [
+          "tests/test_tuples.py::test_dict_nametuples_forbid_extra_keys",
+          "tests/test_tuples.py::test_named_tuple_predicate",
+          "tests/test_tuples.py::test_recursive_dict_nametuples"
+        ],
+        "pass": false,
+        "evidence_hash": "c905bc66e1b55c939705d2f024522ac792f0ec99f327756cb7958e6fd75aa4f4",
+        "evidence": "[request=456c7498eab10e1f480c23df004ef6aa98e0f78e session=456c7498eab10e1f480c23df004ef6aa98e0f78e message=8c93ce51b7b2b848741f5e9d91459db0a31b54ffd09f1fd853143010eed73705 chars=0:461 role=assistant outcome=unknown][path=a/src/cattrs/converters.py b/src/cattrs/converters.py][symbol=BaseConverter forbid_extra_keys type_overrides AttributeOverride unstruct_collection_overrides UnstructureHook]\n[anchors] src/cattrs/converters.py\n--- a/src/cattrs/converters.py\n+++ b/src/cattrs/converters.py\n@@ -1047,5 +1047,5 @@ class Converter(BaseConverter):\n         forbid_extra_keys: bool = False,\n         type_overrides: Mapping",
+        "memory_tokens": 256,
+        "add_ms": 5.311233340762556,
+        "search_ms": 23.45249999780208
+      },
+      "old_nodes": [
+        "tests/test_gen_dict.py::test_init_false_no_structure_hook",
+        "tests/test_gen_dict.py::test_omitting_structure",
+        "tests/test_structure_attrs.py::test_structure_simple_from_dict"
+      ]
+    },
+    {
+      "case": {
+        "repo": "cattrs",
+        "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+        "revision": "573915b6b450c23eaf818370ac2e339dd9aee262",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_tuples.py::test_dict_namedtuples_detailed_validation"
+        ],
+        "split": "holdout",
+        "query": "Fix wrong parameter name in namedtuple_dict_structure_factory (#723)"
+      },
+      "noise": "noisy",
+      "history_hash": "76f9743ba395a9e98767f809af737d49007c7566bcc7ecdec652c2b88b51faea",
+      "baseline": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "9735b3962337f12b7723f228dadc733ac4f320d479fe4b07d99c86824ed7929b",
+        "prompt_hashes": [
+          "9735b3962337f12b7723f228dadc733ac4f320d479fe4b07d99c86824ed7929b"
+        ],
+        "input_tokens": 2434,
+        "output_tokens": 136,
+        "initial_status": "invalid_edit",
+        "initial_error": "unknown file or invalid inclusive range",
+        "final_error": "unknown file or invalid inclusive range",
+        "edit_status": "invalid_edit",
+        "test_exit": 1,
+        "old_exit": 0,
+        "old_nodes": [
+          "tests/test_tuples.py::test_dict_nametuples_forbid_extra_keys",
+          "tests/test_tuples.py::test_named_tuple_predicate",
+          "tests/test_tuples.py::test_recursive_dict_nametuples"
+        ],
+        "pass": false,
+        "evidence_hash": "19ad1fc0ca9c43ed9f0967293f5aca8ea22668e62a96ae79fd673d5135a420ca",
+        "evidence": "[request=fd887b7b268d5e2b550beafe0cbde5e6f514646b session=fd887b7b268d5e2b550beafe0cbde5e6f514646b message=6ac314058892f3b1e42f9c38b17e42cfec5f60932aa310b35bba49df847ce621 chars=0:1004 role=assistant outcome=reported_success][path=a/src/cattrs/gen/__init__.py b/src/cattrs/gen/__init__.py a/src/cattrs/preconf/tomlkit.py][symbol=make_dict_unstructure_fn_from_attrs configure_converter BaseConverter]\n[anchors] src/cattrs/gen/__init__.py; src/cattrs/preconf/tomlkit.py\n--- a/src/cattrs/gen/__init__.py\n+++ b/src/cattrs/gen/__init__.py\n@@ -100,8 +100,8 @@ def make_dict_un",
+        "memory_tokens": 256,
+        "add_ms": 4.892714288351791,
+        "search_ms": 31.010700040496886
+      },
+      "old_nodes": [
+        "tests/test_gen_dict.py::test_init_false_no_structure_hook",
+        "tests/test_gen_dict.py::test_omitting_structure",
+        "tests/test_structure_attrs.py::test_structure_simple_from_dict"
+      ]
+    },
+    {
+      "case": {
+        "repo": "cattrs",
+        "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+        "revision": "29f3a4ecff1f375791c036493f67f38656c9d571",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_generics_nested.py::test_structure_nested_roundtrip"
+        ],
+        "split": "holdout",
+        "query": "Fix structuring of nested generics, add test (#688)"
+      },
+      "noise": "relevant",
+      "history_hash": "e1804746c5b8b05a6b8073b4a5bf241464aa9fc65f37d82b1d665b0466b26761",
+      "baseline": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "aa61939b673b62ead6ef2c1e2e5977f7516459a698e7b4078b7b5aed998f9ac2",
+        "prompt_hashes": [
+          "aa61939b673b62ead6ef2c1e2e5977f7516459a698e7b4078b7b5aed998f9ac2"
+        ],
+        "input_tokens": 2188,
+        "output_tokens": 96,
+        "initial_status": "edited",
+        "initial_error": "",
+        "final_error": "",
+        "edit_status": "edited",
+        "test_exit": 1,
+        "old_exit": null,
+        "old_nodes": [],
+        "pass": false,
+        "evidence_hash": "1651ab51838e431268e5bb08ed371dd1201a08a3c27e4ce42f1f536bc5a36349",
+        "evidence": "[request=527291fc0c8885e4eac415223bab03e90c9f403e session=527291fc0c8885e4eac415223bab03e90c9f403e message=56132c3ed15f48c462f623437b95bd7fed91a24bdb9aef765c07f12e1b0d53f4 chars=0:1780 role=assistant outcome=unknown][path=a/src/cattrs/_compat.py b/src/cattrs/_compat.py a/src/cattrs/converters.py][symbol=is_typeddict is_type_alias get_type_alias_base make_dict_structure_fn make_typeddict_dict_struct make_dict_unstructure_fn]\n[anchors] src/cattrs/_compat.py; src/cattrs/converters.py; src/cattrs/gen/typeddicts.py; src/cattrs/typealiases.py; has\n--- a/src/cattrs/_compat.py\n+++ b/src/cattrs/_compat",
+        "memory_tokens": 256,
+        "add_ms": 4.669024987379089,
+        "search_ms": 26.748200063593686
+      },
+      "old_nodes": [
+        "tests/test_generics.py::test_able_to_structure_deeply_nested_generics_gen",
+        "tests/test_generics.py::test_structure_nested_generics",
+        "tests/test_generics.py::test_structure_nested_generics_with_cols"
+      ]
+    },
+    {
+      "case": {
+        "repo": "cattrs",
+        "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+        "revision": "29f3a4ecff1f375791c036493f67f38656c9d571",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_generics_nested.py::test_structure_nested_roundtrip"
+        ],
+        "split": "holdout",
+        "query": "Fix structuring of nested generics, add test (#688)"
+      },
+      "noise": "noisy",
+      "history_hash": "39e71cf142145fac4ab5954b0650964706f145b95f02a8dcbe77c6a8d30f3c4d",
+      "baseline": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "7e19a0897e0030893a2a11ab88ded12c971db7701a859d74eff1f50e430114f2",
+        "prompt_hashes": [
+          "7e19a0897e0030893a2a11ab88ded12c971db7701a859d74eff1f50e430114f2"
+        ],
+        "input_tokens": 2187,
+        "output_tokens": 106,
+        "initial_status": "edited",
+        "initial_error": "",
+        "final_error": "",
+        "edit_status": "edited",
+        "test_exit": 1,
+        "old_exit": null,
+        "old_nodes": [],
+        "pass": false,
+        "evidence_hash": "cf2a818edf0c13d18463f378bcb772d18b3776e391edf1b6bf36e42b6510ca8a",
+        "evidence": "[request=88af007e5f601b54b50a0aca72c0d0f876ce02e2 session=88af007e5f601b54b50a0aca72c0d0f876ce02e2 message=7401a425161a626f8fdf1ae0257935f1b6cf98f38b5c57d1ae6e6ed093ac5148 chars=0:1760 role=assistant outcome=unknown][path=a/src/cattrs/_compat.py b/src/cattrs/_compat.py a/src/cattrs/_generics.py][symbol=get_args get_origin typing_extensions copy_with is_annotated is_generic]\n[anchors] src/cattrs/_compat.py; src/cattrs/_generics.py; src/cattrs/disambiguators.py; src/cattrs/strategies/_subclasses.py; src/cattrs/subclasses.py; subclasses\n--- a/src/cattrs/_compat.py\n+++ b/src/cattrs/_compat.py\n\n",
+        "memory_tokens": 256,
+        "add_ms": 5.1097000105073676,
+        "search_ms": 24.186299997381866
+      },
+      "old_nodes": [
+        "tests/test_generics.py::test_able_to_structure_deeply_nested_generics_gen",
+        "tests/test_generics.py::test_structure_nested_generics",
+        "tests/test_generics.py::test_structure_nested_generics_with_cols"
+      ]
+    },
+    {
+      "case": {
+        "repo": "cattrs",
+        "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+        "revision": "309e9d1413cfb0947b8ba4e704dd5dcd2652ae27",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_annotated_overrides.py::test_annotated_override_attrs",
+          "tests/test_annotated_overrides.py::test_annotated_override_dataclasses",
+          "tests/test_annotated_overrides.py::test_annotated_override_typeddict",
+          "tests/test_annotated_overrides.py::test_annotated_override_namedtuple",
+          "tests/test_annotated_overrides.py::test_annotated_override_precedence",
+          "tests/test_annotated_overrides.py::test_annotated_override_hooks",
+          "tests/test_annotated_overrides.py::test_annotated_override_omit_if_default",
+          "tests/test_annotated_overrides.py::test_overrides_attribute_populated"
+        ],
+        "split": "holdout",
+        "query": "Support overrides in annotated attributes (#717)"
+      },
+      "noise": "relevant",
+      "history_hash": "bc7e2daeca603a9b7f74b47dd7f7489aa3d6f1ad8f2caa2401cbbca8e5eab6df",
+      "baseline": {
+        "first_limit": 512,
+        "first_complete": false,
+        "final_complete": false,
+        "prompt_hash": "ee0bbf1ac4c2f2838f9046aaa8162cbe42b136ece9505ec7a17182b77b2ec037",
+        "prompt_hashes": [
+          "ee0bbf1ac4c2f2838f9046aaa8162cbe42b136ece9505ec7a17182b77b2ec037"
+        ],
+        "input_tokens": 2410,
+        "output_tokens": 512,
+        "initial_status": "invalid_edit",
+        "initial_error": "incomplete JSON or malformed edit",
+        "final_error": "incomplete JSON or malformed edit",
+        "edit_status": "invalid_edit",
+        "test_exit": 1,
+        "old_exit": null,
+        "old_nodes": [],
+        "pass": false,
+        "evidence_hash": "60419c24e70010eb300c36807f68515f970ebd06250e1cce5b7709d699c5abb2",
+        "evidence": "[request=c95a0a596fc2d81024e6551761ebbd79d4a4fa95 session=c95a0a596fc2d81024e6551761ebbd79d4a4fa95 message=74bc5f5146721cfa4e0218b59d12b58dba3a57e4533fabc172c66ac039633cfb chars=0:1169 role=assistant outcome=unknown][path=a/src/cattrs/strategies/_unions.py b/src/cattrs/strategies/_unions.py un/structured][symbol=NothingType BaseConverter get_newtype_base is_literal is_subclass is_union_type]\n[anchors] src/cattrs/strategies/_unions.py\n--- a/src/cattrs/strategies/_unions.py\n+++ b/src/cattrs/strategies/_unions.py\n@@ -4,6 +4,7 @@ from typing import Any, Callable, Union\n from attrs import",
+        "memory_tokens": 256,
+        "add_ms": 4.3231750023551285,
+        "search_ms": 23.848599987104535
+      },
+      "old_nodes": [
+        "tests/strategies/test_include_subclasses.py::test_overrides",
+        "tests/test_converter.py::test_annotated_attrs",
+        "tests/test_converter.py::test_annotated_with_typing_extensions_attrs"
+      ]
+    },
+    {
+      "case": {
+        "repo": "cattrs",
+        "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+        "revision": "309e9d1413cfb0947b8ba4e704dd5dcd2652ae27",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_annotated_overrides.py::test_annotated_override_attrs",
+          "tests/test_annotated_overrides.py::test_annotated_override_dataclasses",
+          "tests/test_annotated_overrides.py::test_annotated_override_typeddict",
+          "tests/test_annotated_overrides.py::test_annotated_override_namedtuple",
+          "tests/test_annotated_overrides.py::test_annotated_override_precedence",
+          "tests/test_annotated_overrides.py::test_annotated_override_hooks",
+          "tests/test_annotated_overrides.py::test_annotated_override_omit_if_default",
+          "tests/test_annotated_overrides.py::test_overrides_attribute_populated"
+        ],
+        "split": "holdout",
+        "query": "Support overrides in annotated attributes (#717)"
+      },
+      "noise": "noisy",
+      "history_hash": "9020316e54e995041029d2fa4525514b85028365a2dde8a0224d60272d088436",
+      "baseline": {
+        "first_limit": 512,
+        "first_complete": false,
+        "final_complete": false,
+        "prompt_hash": "ee0bbf1ac4c2f2838f9046aaa8162cbe42b136ece9505ec7a17182b77b2ec037",
+        "prompt_hashes": [
+          "ee0bbf1ac4c2f2838f9046aaa8162cbe42b136ece9505ec7a17182b77b2ec037"
+        ],
+        "input_tokens": 2410,
+        "output_tokens": 512,
+        "initial_status": "invalid_edit",
+        "initial_error": "incomplete JSON or malformed edit",
+        "final_error": "incomplete JSON or malformed edit",
+        "edit_status": "invalid_edit",
+        "test_exit": 1,
+        "old_exit": null,
+        "old_nodes": [],
+        "pass": false,
+        "evidence_hash": "60419c24e70010eb300c36807f68515f970ebd06250e1cce5b7709d699c5abb2",
+        "evidence": "[request=c95a0a596fc2d81024e6551761ebbd79d4a4fa95 session=c95a0a596fc2d81024e6551761ebbd79d4a4fa95 message=74bc5f5146721cfa4e0218b59d12b58dba3a57e4533fabc172c66ac039633cfb chars=0:1169 role=assistant outcome=unknown][path=a/src/cattrs/strategies/_unions.py b/src/cattrs/strategies/_unions.py un/structured][symbol=NothingType BaseConverter get_newtype_base is_literal is_subclass is_union_type]\n[anchors] src/cattrs/strategies/_unions.py\n--- a/src/cattrs/strategies/_unions.py\n+++ b/src/cattrs/strategies/_unions.py\n@@ -4,6 +4,7 @@ from typing import Any, Callable, Union\n from attrs import",
+        "memory_tokens": 256,
+        "add_ms": 5.443387504783459,
+        "search_ms": 30.749799916520715
+      },
+      "old_nodes": [
+        "tests/strategies/test_include_subclasses.py::test_overrides",
+        "tests/test_converter.py::test_annotated_attrs",
+        "tests/test_converter.py::test_annotated_with_typing_extensions_attrs"
+      ]
+    },
+    {
+      "case": {
+        "repo": "cattrs",
+        "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+        "revision": "0b3b5f6c511021db656b002d9961789e53278c33",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_self.py::test_self_roundtrip",
+          "tests/test_self.py::test_self_roundtrip_dataclass",
+          "tests/test_self.py::test_self_roundtrip_typeddict",
+          "tests/test_self.py::test_self_roundtrip_namedtuple",
+          "tests/test_self.py::test_subclass_roundtrip",
+          "tests/test_self.py::test_subclass_roundtrip_dataclass",
+          "tests/test_self.py::test_nested_roundtrip"
+        ],
+        "split": "holdout",
+        "query": "Support `typing.Self` (#627)"
+      },
+      "noise": "relevant",
+      "history_hash": "335425dd1641a3028a12be476305bc4dc9e91ba6defd4b0239af7691880e69a2",
+      "baseline": {
+        "first_limit": 512,
+        "first_complete": false,
+        "final_complete": false,
+        "prompt_hash": "c9395eb19fd25477784112f0c6b7854feba4d09a37773047990f9546daff4926",
+        "prompt_hashes": [
+          "c9395eb19fd25477784112f0c6b7854feba4d09a37773047990f9546daff4926"
+        ],
+        "input_tokens": 2280,
+        "output_tokens": 512,
+        "initial_status": "invalid_edit",
+        "initial_error": "incomplete JSON or malformed edit",
+        "final_error": "incomplete JSON or malformed edit",
+        "edit_status": "invalid_edit",
+        "test_exit": 1,
+        "old_exit": null,
+        "old_nodes": [],
+        "pass": false,
+        "evidence_hash": "d53f2726be531adda90341de30c9bff230e3c0574c69739c995c0425128ba77f",
+        "evidence": "[request=0ad5cae3f4d746b9e456ca0ac94b61d31f68c5e4 session=0ad5cae3f4d746b9e456ca0ac94b61d31f68c5e4 message=c616abd87b49bded8194721daa339bfd4783c3ac85c90fe3ef8e5d1009c9870a chars=0:1799 role=assistant outcome=unknown][path=a/src/cattrs/converters.py b/src/cattrs/converters.py a/src/cattrs/dispatch.py][symbol=inspect_signature TYPE_CHECKING TypeVar TypeAlias HeteroTupleUnstructureFn make_hetero_tuple_unstructure_fn]\n[anchors] src/cattrs/converters.py; src/cattrs/dispatch.py; src/cattrs/gen/__init__.py; src/cattrs/preconf/msgspec.py; src/cattrs/preconf/orjson.py; src/cattrs/preconf/pyyaml.py; +1\n--- a",
+        "memory_tokens": 256,
+        "add_ms": 4.737299983389676,
+        "search_ms": 25.946400011889637
+      },
+      "old_nodes": [
+        "tests/test_converter.py::test_annotated_with_typing_extensions_attrs",
+        "tests/test_converter_inheritance.py::test_inherit_typing",
+        "tests/test_defaultdicts.py::test_typing_defaultdicts"
+      ]
+    },
+    {
+      "case": {
+        "repo": "cattrs",
+        "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+        "revision": "0b3b5f6c511021db656b002d9961789e53278c33",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_self.py::test_self_roundtrip",
+          "tests/test_self.py::test_self_roundtrip_dataclass",
+          "tests/test_self.py::test_self_roundtrip_typeddict",
+          "tests/test_self.py::test_self_roundtrip_namedtuple",
+          "tests/test_self.py::test_subclass_roundtrip",
+          "tests/test_self.py::test_subclass_roundtrip_dataclass",
+          "tests/test_self.py::test_nested_roundtrip"
+        ],
+        "split": "holdout",
+        "query": "Support `typing.Self` (#627)"
+      },
+      "noise": "noisy",
+      "history_hash": "73d2e4b2069355841ba86c693aabbe0c8283d8b3475598cd4aa2bf0b82d5e34d",
+      "baseline": {
+        "first_limit": 512,
+        "first_complete": false,
+        "final_complete": false,
+        "prompt_hash": "c9395eb19fd25477784112f0c6b7854feba4d09a37773047990f9546daff4926",
+        "prompt_hashes": [
+          "c9395eb19fd25477784112f0c6b7854feba4d09a37773047990f9546daff4926"
+        ],
+        "input_tokens": 2280,
+        "output_tokens": 512,
+        "initial_status": "invalid_edit",
+        "initial_error": "incomplete JSON or malformed edit",
+        "final_error": "incomplete JSON or malformed edit",
+        "edit_status": "invalid_edit",
+        "test_exit": 1,
+        "old_exit": null,
+        "old_nodes": [],
+        "pass": false,
+        "evidence_hash": "d53f2726be531adda90341de30c9bff230e3c0574c69739c995c0425128ba77f",
+        "evidence": "[request=0ad5cae3f4d746b9e456ca0ac94b61d31f68c5e4 session=0ad5cae3f4d746b9e456ca0ac94b61d31f68c5e4 message=c616abd87b49bded8194721daa339bfd4783c3ac85c90fe3ef8e5d1009c9870a chars=0:1799 role=assistant outcome=unknown][path=a/src/cattrs/converters.py b/src/cattrs/converters.py a/src/cattrs/dispatch.py][symbol=inspect_signature TYPE_CHECKING TypeVar TypeAlias HeteroTupleUnstructureFn make_hetero_tuple_unstructure_fn]\n[anchors] src/cattrs/converters.py; src/cattrs/dispatch.py; src/cattrs/gen/__init__.py; src/cattrs/preconf/msgspec.py; src/cattrs/preconf/orjson.py; src/cattrs/preconf/pyyaml.py; +1\n--- a",
+        "memory_tokens": 256,
+        "add_ms": 4.939625010592863,
+        "search_ms": 28.504699934273958
+      },
+      "old_nodes": [
+        "tests/test_converter.py::test_annotated_with_typing_extensions_attrs",
+        "tests/test_converter_inheritance.py::test_inherit_typing",
+        "tests/test_defaultdicts.py::test_typing_defaultdicts"
+      ]
+    }
+  ],
+  "allocation": [
+    512
+  ],
+  "edit_format": "shown_complete_statements",
+  "max_output_tokens": 512
+}

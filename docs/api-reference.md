@@ -373,3 +373,160 @@ competition scale is claimed.
 补算侧 `dmsa.reindex.embedded` / `dmsa.reindex.published` 与失败计数
 `dmsa.reindex.embedding_failed` / `dmsa.reindex.publish_failed`。这些计数存在的意义是让降级
 可见：稠密通道缺失只影响排序质量，但如果不计数就与"本来就没有稠密证据"无法区分。
+
+
+## 代码、文本及图文检索
+
+原有纯字符串 Add/Search 和鉴权方式继续可用。`POST /add` 的消息内容及 `POST /search` 的 query 也可用有序部件数组。文本部件形如 `{"type":"text","text":"票号"}`，图片部件形如 `{"type":"image_url","image_url":{"url":"data:image/png;base64,..."}}`。服务端只读内联 JPEG、PNG、WebP，单张解码字节上限 10 MiB，请求总图片上限 30 MiB。重复请求内容冲突返回 409，损坏图片返回 422。细节题的 `data[].content` 可以是保留文本与图片顺序的数组，普通文本命中仍为字符串。
+
+文本选择题可传 `options: ["Paris","Rome"]`，选项不作为用户事实写入。对于支持的事实句式，`valid_at` 接 ISO 日期，`known_at_revision` 指定当时已知的最大写入版本。例：先写入 “Alice reports to Bob.” 和 “Bob lives in Paris from 2023-01-01.”，再用 `{"user_id":"u","query":"Where does Alice's manager live?","valid_at":"2024-01-01","known_at_revision":2}` 取两条原文。图片按同一仓库和版本隔离。
+
+代码检索由 RSI 执行时回传 `policy_version` 和 `trace_id`。比赛 profile 默认使用冻结策略；设置 `DMSA_FROZEN_POLICY` 指向本地已通过验收的 JSON，重启后所有用户使用相同版本。冻结状态下 evolve 返回 `frozen`。离线验收、数据格式与回退见[算法说明](algorithms/diagnostic-evidence.md)。
+
+一次 `/add` 可以包含多个文件修改。每个能定位到补丁的通过结果生成独立经验卡，未验证的修改仍可按原文检索。后来的负面测试会结束该卡的有效期，`known_at_revision` 可以回看当时可见的卡和验证状态。`SearchPolicy.observation_weight` 控制同会话条件观测的权重，`slot_packing=1` 在 Bug 查询时按触发、修改和验证的缺口挑选原文。两项默认值均为零。
+
+比赛容器加载策略时，在原有两个 Compose 文件后追加 `-f deploy/compose.frozen-policy.yaml`，并用 `DMSA_RELEASE_FILE` 指定宿主机已验收的 JSON。容器只读挂载文件。移除该覆盖层并重建服务即可回退到比赛默认策略。每次通过 RSI 的普通代码搜索都能用 `policy_version` 核对实际加载的版本。
+
+### 给拥有代码副本的 Agent 补读一次源码
+
+在解题器所在进程使用 `dmsa.memory.SourceReader`。把允许编辑的当前版本 Python 源码做成“仓内相对路径 → 原文”的字典，传入同一次 Search 已交付的文字和模型已经看过的行号。返回值携带当前路径、从 1 开始的起始行、连续原文、定位方式和当前符号。历史补丁里的行号可能已经移动，读取器在当前快照中重新定位。
+
+~~~python
+from dmsa.memory import SourceReader
+
+reader = SourceReader({"src/cache.py": current_cache_source})
+extra = reader.read(
+    query,
+    "\n".join(hit.content for hit in search_hits),
+    {"src/cache.py": {1, 2, 3}},
+    token_count=lambda text: len(tokenizer.encode(text).ids),
+    max_tokens=256,
+)
+if extra is not None:
+    # 将这段文字交给模型，把窗口里的行加入本次可编辑的范围。
+    context.append(extra.text)
+~~~
+
+`extra.reason` 可取 `query`、`history_path`、`history_symbol`。如果缺少匹配或连一行都超预算，返回 `None`。同名符号需要路径消歧；失效路径回退到问题本身。调用方负责选择允许读取的快照和文件，并提供实际解题模型的 token 计数函数。没有仓库副本的 HTTP 记忆服务仍然只交付历史证据。
+
+同一份源码快照可复用一个读取器。仓库版本或未提交的源码内容改变后要重建索引。解题器在授予编辑权限之前，应核对该路径和这些行仍与 `extra.lines` 逐字相同；仓内回放入口已经执行此项检查。
+
+### 在比赛接口预演历史证据链
+
+用比赛原命令追加 `--candidate-chain` 即可通过普通 `POST /add`、`POST /search` 验收候选。请求 JSON 不变。新选项与 `DMSA_FROZEN_POLICY` 互斥；正式部署继续由通过门禁的冻结策略决定。通过 Python 配置 `SearchPolicy(history_chain=1)` 可看单入口对照，`2` 返回整条链，`0` 沿用原有装包。服务从该用户和仓库的已写入历史取出处，支持按写入版本查询。
+
+第一条可交付证据的内容可带有如下前缀。每个 `@` 后是原始切片 ID。缺少来源的项写为 `missing`，很小的返回预算优先保住原文。检查结果描述历史补丁当时的验证。
+
+~~~text
+[history-chain]
+entry=p/api.py::wrapper @<原文 ID>
+implementation=p/impl.py::total @<原文 ID>
+patch_check=tests/p/test_impl.py::test_total PASSED @<原文 ID>
+~~~
+
+本地解题器可用 `SourceReader.read(..., target=("p/impl.py", "total"), token_count=count)` 将补读限定到当前文件的指定定义。如果符号已消失、有歧义、目标行全已展示或预算不足，返回 `None`。
+
+`SourceReader.target_status((path, symbol), shown)` 在当前快照中返回 `missing`（无定义或同名有歧义）、`already_shown`（目标行都已展示）或 `unseen`。本地补读器最多返回两个有出处的未读窗口，优先后端与已通过的历史测试，然后是入口。测试正文只从父版本读取，只读。三个位置均无出处时，可按原题做一次补读。
+
+启用 `observation_weight` 后，撤回可引用返回的完整 64 位来源编号，或同时给出 `metric`、全部条件和 `expected`，可再给 `actual`。检索按同一会话和可见版本解析；模糊撤回保留历史，明确说“撤回上一条”才按最近观测处理。否认曾撤回会保留原证据。
+
+### 用历史源码给跨文件调用标出处
+
+采集端持有同一 Git 提交的原文时，可向普通 Add 写入静态调用观测。下面的 `commit_sha` 是完整提交号，`files` 是仓内相对 Python 路径到该提交正文的映射。只把确实读取过的文件放进去。Search 不访问 Git 或用户工作目录。
+
+~~~python
+from dmsa.memory import SourceMessage, snapshot_witnesses
+
+receipts = snapshot_witnesses(commit_sha, files)
+if receipts:
+    memory.add(request_id, user_id, session_id,
+               [SourceMessage("tool", receipt) for receipt in receipts], repo=repo)
+~~~
+
+HTTP 客户端可将同一批字符串放入 `POST /add` 的 tool 消息。使用已有的 `--candidate-chain` 或 `history_chain=2` 搜索时，题面点名入口且命中该观测，`static_source` 给出历史提交号、调用行和目标定义行，两端的 `@id` 指向同一条原文。它表达该版本的静态调用关系。服务校验记录的格式与导入关系，Git 内容的来源由采集端负责。
+
+旧版本实测通过的用例可写为两行 tool 消息，第一行是 `[historical-pytest rev=<完整提交号>]`，第二行是 `tests/test_x.py::test_rounding PASSED`。若 pytest 收集的是继承的方法，可加第三行 `definition=tests/__init__.py::SharedTests.test_rounding`。当题目与用例有共同词、且缺少直接验证补丁的用例时，Search 可返回独立的 `historical_test`。它只证明旧测试在所记版本通过。读取端在父版本重新解析定义；`SourceReader.read(..., target=(path, symbol), prefer_complete=True)` 优先返回预算放得下、尚未展示的完整函数，包括函数内部的测试辅助类。
+
+### 用当前测试的执行行约束补读
+
+持有源码的调用方可以传入同一快照中已执行的行号。路径相对于快照根目录，行号从 1 开始。
+
+~~~python
+reader = SourceReader({"pkg/backend.py": "def lookup(key):\n    return store[key]"})
+hit = reader.read("store", "", {}, executed_lines={"pkg/backend.py": {2}},
+                  token_count=count_tokens, max_tokens=256)
+~~~
+
+只有已执行且尚未展示的行可以成为命中点。返回值仍是连续的原文，可以带同一函数内的上下文。空观测、位置不在快照里或已经展示时可以返回 `None`。如果调用方同时给出 `target=(path, symbol)`，读取器还会核对定义并把命中限制在这个函数中。HTTP 服务提供历史指针，重放旧测试需要调用方持有可运行的当前检出。
+
+### 引用确实执行过指定复制操作的旧测试
+
+持有历史检出的采集器可在 `[historical-pytest rev=…]` 工具消息的最后追加一行。示例表示该测试执行期间调用过标准库浅拷贝，实参类型或基类为 `pkg.Cache`。
+
+~~~text
+observed_operations=shallow:copy.copy@pkg.Cache
+~~~
+
+多条观测按字符串排序、去重，用逗号连接。深拷贝写作 `deep:copy.deepcopy`。在 `history_chain=2` 下，命中有观测的候选时，明确的复制查询会优先要求操作和对象匹配。成功时，`historical_operation` 和 `historical_test` 引用同一条工具记录。候选中有复制观测却没有相符对象时会返回 `missing`。没有观测字段的旧历史继续按用例名检索。采集在调用方进行，比赛服务只读取已经写入的证据。
+
+### 写入与检索跨版本行为观测
+
+采集器通过普通 `POST /add` 写一条 `role="tool"` 消息。以下是发送者故障的最小例子。每个观测行依次给出输入关系、指标、参照版本的值、待修版本的值。版本号指 Git 提交，探针编号是可执行脚本的 SHA-256。
+
+~~~text
+[behavior-replay v1]
+subject=sender identity
+action=Signal.connect+Signal.send
+test=tests/test_signals.py::test_int_sender
+probe=e415118fb6e19580408fd369f2b257ca778f779e02d612e5c7532cea1d2c4809
+reference=8a6693cf7c985ec67062399143c70aff156a2ed6
+current=3f9f1c9dd560588c118d5b5e23bce2e47f8fbf9d
+int.equal_distinct callbacks 1 0
+object.same callbacks 1 1
+~~~
+
+同一用户与仓库使用 `POST /search`，策略 `history_chain=2` 时，返回可容纳的行为摘要及原记录引用。原文可选 `helpers=<旧路径>::<函数> <当前路径>::<函数>`、`example=<输入关系> <实测示例值>` 和 `<输入关系> helper.return value address`。每个被提升的外部变化指标至少需要一个稳定对照。普通症状查询可通过发送者、等值关系、适用类型及通知症状匹配。返回头含 `behavior=`、`test=`、变化值与对照值。相同版本和操作下的第二份佐证可出现为 `corroborating_test=`。同一输入、同一指标的互斥实测显示为 `behavior_conflict=`，并附两份引用。格式不完整、仅命中半份消息或写入晚于查询截止点时，跳过相应回执。
+
+### 从原有测试文件和 pytest 输出查证
+
+按现有 `/add` 消息格式传入 `role="tool"`。工具展示的 Python 测试源码使用已有的 `python path=tests/test_x.py` 代码围栏。符合“复制、修改一侧、检查另一侧”或“同一对变量分别相等且不是同一对象”的直线断言会进入索引。普通 pytest 长格式失败日志需要同时包含单一失败节点、对应文件及行号、源码断言、pytest 展开的断言和失败汇总。仅有通过状态或仅有一段代码时，不会生成实测失败。
+
+`history_chain=2` 下的 Search 可以返回 `historical_expectation=<测试节点> source_message=<来源消息>`，以及带字符偏移的原文；实际失败则使用 `historical_failure=`。同一测试里的断言预期和实测失败独立检索。HTTP 服务无需运行历史代码。RSI 发布报告新增 `noisy_bug_lower`、`noisy_bug_regression_limit`；相应配对样本不足时，`missing_support` 标明缺失的分项。
+
+查询非对称相等或明确交换比较操作数时，`history_chain=2` 可以在普通 `/search` 响应里返回两类来源。测试里有相反方向的两条明确断言时，使用 `historical_expectation=`。当依据来自测试的文档字符串，使用 `historical_test_doc=<pytest 节点> source_message=<消息 ID>`，后接带 `chars=` 偏移的完整原段落。这个标签说明测试作者写了什么。是否运行过该测试由独立回放记录。两个接口都沿用已有请求格式，升级后旧工具消息自动补建索引。
+
+### 由旧测试定位跨文件实现
+
+启用 `history_chain=2` 时，普通 `/search` 可在已选中的测试证据下附带 `historical_dispatch=`、两行 `observed_target=` 以及可选的 `observed_helper=`。调用方须已通过 `/add` 写入同一历史提交的工具回执。服务只检索已写入的数据。
+
+- `dmsa.memory.dispatch_receipts(revision, source_message, node, files, calls, hits)` 供能运行旧测试的工具调用。`calls` 按完整 pytest 参数节点记录四元组（调用文件、调用行、目的文件、限定方法名），`hits` 按同一组节点记录各文件的实测行。调用方先确认所有参数完整通过，再将返回的字符串逐条以 `role="tool"` 发送到 Add。原测试消息及回执须属于同一用户、仓库和以提交哈希命名的会话。
+- `read_dispatch(..., token_count=..., prefer_helper=False)` 用完整的 Search 返回头、调用方的提交哈希、源码和已展示行核对位置。确认另一文件尚未展示时，返回一个 `SourceRead`；选择 `prefer_helper=True` 则查找实测辅助方法。条件不足返回 `None`。
+- `read_dispatch_branches(evidence, revision, files, shown, token_count=..., max_tokens=256)` 返回最多两个 `SourceRead`，共享总预算。选择依据是互斥分支中同一方法接收了不同参数。条件不足返回空元组。
+
+### 用历史检查守住候选补丁
+
+`invariant_baseline(source, node, revision, recipe, runs)` 接收旧测试消息 ID、pytest 节点、提交哈希、检查配方的 SHA-256，以及至少两次独立运行的 `{检查名: bool}`。调用方负责完整运行配方。两次结果一致且至少有一项通过时，返回 `InvariantBaseline`。把 `record.encode()` 作为同提交会话的一条 tool 消息送给 `/add`。检查名只接受字母、数字、下划线、连字符和点，长度上限 160。
+
+`history_chain=2` 的普通 `/search` 可在原测试后交付 `historical_invariants=`。父版有失败时，`parent_failed_check=` 给出一个可重放的场景。找到操作和检查相同的通过样本时，`parent_passed_control=` 给出对照。完整头部还包含配方、基线、提交和回执 ID。运行器按这些字段核对本地已注册的检查程序，保留逐项父版记录供重放。
+
+`invariant_delta(record, recipe, parent, runs)` 返回两个按名称排序的元组，依次列出原先通过而现在失败的项、原先失败而现在通过的项。调换配方、缺项或复测不一致会抛出 `DMSAError`。保护已有行为时拒绝有退步的补丁。若还要证明修复有进展，可额外要求第二个元组非空。
+
+### 从回执取回可读的失败样例
+
+`invariant_examples(record, observations)` 接受至少两次独立运行。每次都是完整的 `{检查名: (输入文本, 期望文本, 实测文本)}`，调用方使用一致的值编码。函数核对逐项真值与原基线指纹，只把指定的失败样例和通过对照编码成一条短消息。把原基线及这条消息分别以 tool 角色送入同一提交会话的 `/add`。历史输入输出可由工具执行可信配方后提供。
+
+启用 `history_chain=2` 后，普通 `/search` 可在原测试引文旁返回 `parent_failure_example=`、可选的 `parent_control_example=` 与明细出处。当两份可见明细互相矛盾时，搜索仅交付能独立核实的基线。旧库首次打开时补建同名序列断言的索引。
+
+`invariant_witness(record, recipe, parent, runs)` 返回状态、失败检查名和对照检查名。有原通过项丢失时返回 `regressed`；父版指定的失败项继续失败时返回 `unresolved`；守住原通过项且修复了指定项时返回 `verified`。缺项、基线指纹不符或重复运行结果不一致会抛出 `DMSAError`。独立目标测试另行判分。
+
+启用 `history_chain=2` 时，序列类测试的历史引文可附带 `historical_preserve=chars=… assert …`。它引用前文同一个 `source_message`，只在 Search 同时获得对应父版失败明细时交付。引用来自原测试文本，调用方仍按本地测试结果判断候选补丁。
+
+### 实验性记忆适用性
+
+`SearchPolicy(applicability=1)` 在证据装包时启用适用性检查。默认值 `0`
+沿用现有策略。实验策略以写入请求为单位核对已召回的来源切片。结构化观测可用
+`metric=writer mode=rollback expected=clean actual=dirty` 表达组件、条件和失败现象。
+同条件、同期望值且先失败后通过的工具记录可支持这条历史经验，后续可比结果
+如果再次失败，先前的通过记录即失效。缓存隔离场景也支持自然语言触发条件，
+并要求工具报告对应隔离检查的最后可见结果为通过。条件不足或冲突时，
+输出带历史来源的诊断提示。无法识别结构化条件或已支持场景的记忆仍按原策略装包。

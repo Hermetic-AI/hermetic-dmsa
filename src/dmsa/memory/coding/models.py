@@ -5,7 +5,10 @@ from __future__ import annotations
 import math
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import Protocol, cast
+from typing import TYPE_CHECKING, Protocol, cast
+
+if TYPE_CHECKING:
+    from dmsa.memory.adapters.media import ImagePart
 
 from dmsa.errors import MemoryLayerError
 
@@ -50,6 +53,7 @@ class SourceMessage:
     role: str
     content: str
     timestamp: int | None = None
+    parts: tuple[str | ImagePart, ...] = ()
 
     def __post_init__(self) -> None:
         """拒绝内容部件及非法原始字段."""
@@ -123,6 +127,11 @@ class SearchPolicy:
     lineage_window: int = 0
     # 锚点作用域的验证强度先验默认关闭; 只调分, 不创建新候选。
     verification_weight: float = 0.0
+    diagnostic_weight: float = 1.0
+    observation_weight: float = 0.0
+    slot_packing: int = 0
+    history_chain: int = 0
+    applicability: int = 0
 
     def __post_init__(self) -> None:
         """拒绝非有限权重、布尔整数和无界策略值."""
@@ -135,6 +144,8 @@ class SearchPolicy:
             self.admission_similarity,
             self.adjustment_weight,
             self.verification_weight,
+            self.diagnostic_weight,
+            self.observation_weight,
         ):
             if isinstance(value, bool) or not isinstance(value, (float, int)):
                 raise CodingMemoryValidationError("policy weights must be finite numbers")
@@ -154,11 +165,18 @@ class SearchPolicy:
             raise CodingMemoryValidationError("stale_penalty must be in [0, 1]")
         if not 0 <= self.adjustment_weight <= 10:
             raise CodingMemoryValidationError("adjustment_weight must be in [0, 10]")
+        if not 0 <= self.observation_weight <= 1:
+            raise CodingMemoryValidationError("observation_weight must be in [0, 1]")
+        if not 0 <= self.diagnostic_weight <= 1:
+            raise CodingMemoryValidationError("diagnostic_weight must be in [0, 1]")
         if not 0 <= self.verification_weight <= 1:
             raise CodingMemoryValidationError("verification_weight must be in [0, 1]")
         if any(
             type(value) is not int or not lower <= value <= upper
             for value, lower, upper in (
+                (self.slot_packing, 0, 1),
+                (self.history_chain, 0, 2),
+                (self.applicability, 0, 1),
                 (self.chunk_size, 200, 8000),
                 (self.chunk_overlap, 0, 2000),
                 (self.skeleton_depth, 0, 40),

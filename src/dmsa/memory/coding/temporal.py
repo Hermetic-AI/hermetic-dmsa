@@ -90,3 +90,20 @@ def as_of_filter(alias: str, as_of: AsOf | None) -> tuple[str, tuple[int, ...]]:
     if not clauses:
         return "", ()
     return " AND " + " AND ".join(clauses), tuple(params)
+
+
+def visible_outcome(as_of: AsOf | None) -> tuple[str, tuple[int, ...]]:
+    """查询使用 chunks c 与 episode_versions v，返回当时的验证状态。"""
+    if as_of is None:
+        return "c.outcome", ()
+    after = []
+    dates = []
+    for name, value in (("closed", as_of.revision), ("closed_at", as_of.timestamp)):
+        if value is not None:
+            after.append(f"v.{name}>?")
+            dates.append(value)
+    return (
+        "CASE WHEN c.outcome='superseded' AND ("
+        + " OR ".join(after)
+        + ") THEN 'reported_success' ELSE c.outcome END"
+    ), tuple(dates)

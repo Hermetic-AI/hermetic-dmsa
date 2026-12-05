@@ -1,0 +1,107 @@
+{
+  "turns": [
+    "Alice lives in Paris from 2020-01-01.",
+    "Alice prefers tea from 2020-01-01.",
+    "Alice temporarily lives in Berlin from 2024-03-04 until 2024-03-11.",
+    "Alice is also known as Ally.",
+    "Alice moved to Rome from 2024-06-01."
+  ],
+  "rows": [
+    {
+      "name": "long_term",
+      "query": "Where does Alice live?",
+      "valid_at": "2024-02-01",
+      "expected": "Paris",
+      "found": true,
+      "source_visible": true,
+      "response_bytes": 216,
+      "hits": [
+        {
+          "id": "3cbf658740ee9e3fd7779dba9aacb591a64d52c9ede51db13acd934a99ec2633",
+          "content": "[source=3cbf658740ee9e3fd7779dba9aacb591a64d52c9ede51db13acd934a99ec2633] Alice lives in Paris from 2020-01-01.",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "temporary",
+      "query": "Where does Alice live?",
+      "valid_at": "2024-03-06",
+      "expected": "Berlin",
+      "found": true,
+      "source_visible": true,
+      "response_bytes": 246,
+      "hits": [
+        {
+          "id": "72ac743cbbc5b326e137ad02c035849e797c141edb9d241b90530f1e550a6b48",
+          "content": "[source=72ac743cbbc5b326e137ad02c035849e797c141edb9d241b90530f1e550a6b48] Alice temporarily lives in Berlin from 2024-03-04 until 2024-03-11.",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "after_temporary",
+      "query": "Where does Alice live?",
+      "valid_at": "2024-04-01",
+      "expected": "Paris",
+      "found": true,
+      "source_visible": true,
+      "response_bytes": 216,
+      "hits": [
+        {
+          "id": "3cbf658740ee9e3fd7779dba9aacb591a64d52c9ede51db13acd934a99ec2633",
+          "content": "[source=3cbf658740ee9e3fd7779dba9aacb591a64d52c9ede51db13acd934a99ec2633] Alice lives in Paris from 2020-01-01.",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "correction",
+      "query": "Where does Alice live?",
+      "valid_at": "2024-07-01",
+      "expected": "Rome",
+      "found": true,
+      "source_visible": true,
+      "response_bytes": 215,
+      "hits": [
+        {
+          "id": "9a024facf1c673d78af83ffcfe5547af429037c40cebf2650060e6e72feda19e",
+          "content": "[source=9a024facf1c673d78af83ffcfe5547af429037c40cebf2650060e6e72feda19e] Alice moved to Rome from 2024-06-01.",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "alias",
+      "query": "Where does Ally live?",
+      "valid_at": "2024-07-01",
+      "expected": "Rome",
+      "found": true,
+      "source_visible": true,
+      "response_bytes": 319,
+      "hits": [
+        {
+          "id": "9a024facf1c673d78af83ffcfe5547af429037c40cebf2650060e6e72feda19e",
+          "content": "[source=8109abae9993d189c34d26e76b1eef8551c71a763944735c47391a8a3863be06] Alice is also known as Ally.\n[source=9a024facf1c673d78af83ffcfe5547af429037c40cebf2650060e6e72feda19e] Alice moved to Rome from 2024-06-01.",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "preference",
+      "query": "What does Alice prefer?",
+      "valid_at": "2024-07-01",
+      "expected": "tea",
+      "found": true,
+      "source_visible": true,
+      "response_bytes": 213,
+      "hits": [
+        {
+          "id": "8efb21be010f77b01b0a7faf879bbb4ed55d41c8007ce22eb1288e0a45003dfc",
+          "content": "[source=8efb21be010f77b01b0a7faf879bbb4ed55d41c8007ce22eb1288e0a45003dfc] Alice prefers tea from 2020-01-01.",
+          "score": 1.0
+        }
+      ]
+    }
+  ]
+}

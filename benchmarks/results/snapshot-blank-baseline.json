@@ -1,0 +1,61 @@
+{
+  "plan": "c6ec0b5441a6fd2b62257913768806d7f8b2a25741557b2242503821d33d9d8b",
+  "rows": [
+    {
+      "original_child": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "kind": "bug",
+      "query": "Fix IPv6 server name parsing",
+      "old_nodes": [
+        "tests/test_appctx.py::test_url_generation_requires_server_name",
+        "tests/test_basic.py::test_server_name_matching",
+        "tests/test_basic.py::test_server_name_subdomain"
+      ],
+      "answer": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "752a6d453904566245e7b322fe0e0f5dc2e97828277af7a30d139109cc5502eb",
+        "prompt_hashes": [
+          "752a6d453904566245e7b322fe0e0f5dc2e97828277af7a30d139109cc5502eb"
+        ],
+        "input_tokens": 1906,
+        "output_tokens": 176,
+        "initial_status": "edited",
+        "initial_error": "",
+        "final_error": "",
+        "edit_status": "edited"
+      },
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false
+    },
+    {
+      "original_child": "89992954ec71b594b1b911f98977cdc8ad46a057",
+      "kind": "feature",
+      "query": "add app.query route decorator",
+      "old_nodes": [
+        "tests/test_basic.py::test_route_decorator_custom_endpoint",
+        "tests/test_blueprints.py::test_route_decorator_custom_endpoint",
+        "tests/test_blueprints.py::test_route_decorator_custom_endpoint_with_dots"
+      ],
+      "answer": {
+        "first_limit": 512,
+        "first_complete": false,
+        "final_complete": false,
+        "prompt_hash": "f2c7e3b9469c10baf4959d08d6b93997a471f078596b6ab41ed86f4e979c8aa1",
+        "prompt_hashes": [
+          "f2c7e3b9469c10baf4959d08d6b93997a471f078596b6ab41ed86f4e979c8aa1"
+        ],
+        "input_tokens": 1952,
+        "output_tokens": 512,
+        "initial_status": "invalid_edit",
+        "initial_error": "incomplete JSON or malformed edit",
+        "final_error": "incomplete JSON or malformed edit",
+        "edit_status": "invalid_edit"
+      },
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false
+    }
+  ]
+}

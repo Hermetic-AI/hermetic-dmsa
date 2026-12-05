@@ -1,0 +1,41 @@
+{
+  "plan": "ef1b26163bcd7a455301933a4ebb28e33c1542e77590f6e9b72d412c16310554",
+  "rows": {
+    "generic": {
+      "key": "87f71c9a2d57c50562d5da95fac44d030ad5afd714fb772910a222ad76436959",
+      "response": "{\n  \"edits\": [\n    {\n      \"at\": \"src/cattrs/gen/_lc.py:13\",\n      \"replacement\": \"linecache\"\n    },\n    {\n      \"at\": \"src/cattrs/gen/_lc.py:17\",\n      \"replacement\": \"linecache\"\n    },\n    {\n      \"at\": \"src/cattrs/gen/_lc.py:24\",\n      \"replacement\": \"linecache\"\n    }\n  ]\n}\n \t                \t\t",
+      "input_tokens": 2801,
+      "output_tokens": 99,
+      "complete": true,
+      "status": "edited",
+      "error": "",
+      "old_exit": 1,
+      "target_exit": 1,
+      "pass": false
+    },
+    "historical": {
+      "key": "955c0294cc46d7f20c12c2bd6cfc05d582bc0e98e5fe8a0e5bcce6a746bca618",
+      "response": "{\n  \"edits\": []\n}\n  \t\t\t\t \t \t\t\t\t \t\t\t\t\t ",
+      "input_tokens": 2801,
+      "output_tokens": 16,
+      "complete": true,
+      "status": "abstained",
+      "error": "",
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false
+    },
+    "observed": {
+      "key": "320ab29cb0907891ffa8ccdeac00a2e955295307825fd878cdf2f4dce4ab56e5",
+      "response": "{\n  \"edits\": [\n    {\n      \"at\": \"src/cattrs/gen/_lc.py:13\",\n      \"replacement\": \"linecache\"\n    },\n    {\n      \"at\": \"src/cattrs/gen/_lc.py:17\",\n      \"replacement\": \"linecache\"\n    },\n    {\n      \"at\": \"src/cattrs/gen/_lc.py:24\",\n      \"replacement\": \"linecache\"\n    }\n  ]\n}\n  \t\t\t\t \t\t\t\t\t\t       ",
+      "input_tokens": 2801,
+      "output_tokens": 101,
+      "complete": true,
+      "status": "edited",
+      "error": "",
+      "old_exit": 1,
+      "target_exit": 1,
+      "pass": false
+    }
+  }
+}

@@ -11,6 +11,10 @@ import sqlite3
 from collections.abc import Iterable, Iterator, Sequence
 from contextlib import contextmanager
 
+from dmsa.memory.adapters.code import TEST
+from dmsa.memory.adapters.media import ocr_boxes
+from dmsa.memory.adapters.source_witness import parse_witness
+from dmsa.memory.adapters.text import FACT
 from dmsa.memory.coding.admission import (
     DEGRADED_EMBEDDING,
     DEGRADED_NONE,
@@ -34,6 +38,7 @@ from dmsa.memory.coding.models import (
 )
 from dmsa.memory.coding.retrieval import CodingRetriever
 from dmsa.memory.coding.storage import CodingStore
+from dmsa.memory.kernel.observations import changes_observations
 from dmsa.observability import observe_count
 
 
@@ -104,11 +109,29 @@ class WriteService:
                 threshold=selected.admission_similarity,
                 author=author,
             )
+        if verdict.reason == "redundant" and any(
+            msg.parts
+            or (msg.role in ("user", "tool") and changes_observations(msg.content))
+            or (msg.role == "user" and FACT.fullmatch(msg.content.strip()))
+            or (msg.role == "tool" and (TEST.search(msg.content) or parse_witness(msg.content)))
+            for msg in parsed
+        ):
+            verdict = AdmissionDecision(True, "novel", 1.0)
         if not verdict.admitted:
             return AdmissionResult(self.store.revision(scope), verdict)
         rival: tuple[str, float] | None = None
         if verdict.reason == REASON_CONFLICT and verdict.duplicate_of:
             rival = (verdict.duplicate_of, 1.0 - verdict.novelty)
+        assets = {p.digest: p for m in parsed for p in m.parts if not isinstance(p, str)}
+        with self._operation():
+            missing = [
+                p
+                for key, p in assets.items()
+                if not self.store.db.execute(
+                    "SELECT 1 FROM media_assets WHERE user_id=? AND digest=?", (scope, key)
+                ).fetchone()
+            ]
+        prepared = {p.digest: ocr_boxes(p) for p in missing}
         vectors, degraded = self._embed_vectors(chunks)
         if vectors and not self._publish_vectors(scope, request_id, chunks, vectors):
             degraded = DEGRADED_VECTOR_INDEX
@@ -123,6 +146,7 @@ class WriteService:
                 self.retriever.fingerprint if vectors else None,
                 author=author,
                 rival=rival,
+                prepared=prepared,
             )
         return AdmissionResult(revision, verdict, degraded)
 

@@ -37,9 +37,12 @@ class ReplayCase:
     relevant_ids: tuple[str, ...]
     slice: str
     noise_group: str = "default"
+    top_k: int | None = None
 
     def __post_init__(self) -> None:
         """拒绝缺失标签、可变相关 ID 和非文本字段."""
+        if self.top_k is not None and (type(self.top_k) is not int or self.top_k < 1):
+            raise OfflineRSIError("invalid trace top_k")
         if any(
             not isinstance(x, str) or not x.strip()
             for x in (self.case_id, self.user_id, self.query, self.slice, self.noise_group)

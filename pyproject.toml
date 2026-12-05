@@ -65,6 +65,7 @@ docs = [
 # 开发工具（CI lint/type/test 一条命令拉齐）
 dev = [
     "pytest>=8.0",
+    "pytest-asyncio>=1,<2",
     "pytest-cov>=4.1",
     "ruff>=0.4",
     "mypy>=1.10",
@@ -78,6 +79,7 @@ all = [
     "hermetic-dmsa[llm,clustering,docs,dev,http]",
 ]
 http = [
+    "Pillow>=10.0",
     "fastapi>=0.110",
     "httpx>=0.27",
     "uvicorn>=0.27",
@@ -85,6 +87,14 @@ http = [
 ]
 vector = [
     "qdrant-client>=1.10.0,<2.0.0",
+]
+windows-ocr = [
+    "winrt-Windows.Media.Ocr~=3.2.1; sys_platform == 'win32'",
+    "winrt-Windows.Graphics.Imaging~=3.2.1; sys_platform == 'win32'",
+    "winrt-Windows.Storage~=3.2.1; sys_platform == 'win32'",
+    "winrt-Windows.Storage.Streams~=3.2.1; sys_platform == 'win32'",
+    "winrt-Windows.Foundation~=3.2.1; sys_platform == 'win32'",
+    "winrt-Windows.Foundation.Collections~=3.2.1; sys_platform == 'win32'",
 ]
 
 [project.urls]

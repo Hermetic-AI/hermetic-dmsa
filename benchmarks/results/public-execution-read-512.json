@@ -1,0 +1,1391 @@
+{
+  "model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+  "prior_plan_sha256": "038a02ec09a468d5d18922f7c5cbae4c4c66f093a17b69ce45f91d6ee049d833",
+  "read_plan_sha256": "a7a469893677c801838987e485f1b97eb116dce617e39142efdd31e136f69458",
+  "budgets": {
+    "source": 256,
+    "memory": 256,
+    "output": 512,
+    "first_limit": 512
+  },
+  "traces": [
+    {
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "query": "Signal.connected_to should always disconnect the receiver",
+      "revision": "e7a10d998c1b8f3cfaa30c26f32c6726cbc2e2b1",
+      "probe_and_route_ms": null,
+      "node": "tests/test_signals.py::test_has_receivers",
+      "receipt": "7e943e2a03ca1589788dacecf73536b26ebc413997c5fdf342af15fc7414132e",
+      "status": "delivered",
+      "executed": {
+        "src/blinker/_utilities.py": [
+          55,
+          57,
+          59,
+          60,
+          62,
+          79,
+          80,
+          82,
+          83,
+          85,
+          90,
+          92,
+          94
+        ],
+        "src/blinker/base.py": [
+          92,
+          100,
+          101,
+          102,
+          103,
+          104,
+          127,
+          130,
+          131,
+          132,
+          134,
+          136,
+          137,
+          139,
+          141,
+          142,
+          143,
+          144,
+          146,
+          148,
+          149,
+          150,
+          151,
+          152,
+          154,
+          155,
+          158,
+          166,
+          174,
+          367,
+          368,
+          369,
+          370,
+          371,
+          372,
+          373,
+          380,
+          422,
+          423,
+          424,
+          425,
+          426,
+          433,
+          437,
+          438,
+          439,
+          440
+        ]
+      },
+      "call_edges": [
+        [
+          "src/blinker/_utilities.py",
+          80,
+          "src/blinker/_utilities.py",
+          "callable_reference"
+        ],
+        [
+          "src/blinker/base.py",
+          127,
+          "src/blinker/_utilities.py",
+          "hashable_identity"
+        ],
+        [
+          "src/blinker/base.py",
+          131,
+          "src/blinker/_utilities.py",
+          "reference"
+        ],
+        [
+          "src/blinker/base.py",
+          139,
+          "src/blinker/_utilities.py",
+          "hashable_identity"
+        ],
+        [
+          "src/blinker/base.py",
+          149,
+          "src/blinker/_utilities.py",
+          "reference"
+        ],
+        [
+          "src/blinker/base.py",
+          373,
+          "src/blinker/_utilities.py",
+          "hashable_identity"
+        ],
+        [
+          "src/blinker/base.py",
+          433,
+          "src/blinker/base.py",
+          "Signal._disconnect"
+        ]
+      ],
+      "route": "query_on_executed_line",
+      "implementation": "Signal.connect"
+    },
+    {
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "query": "restore identity handling for str and int senders",
+      "revision": "3f9f1c9dd560588c118d5b5e23bce2e47f8fbf9d",
+      "probe_and_route_ms": null,
+      "node": "tests/test_signals.py::test_int_sender",
+      "receipt": "1e4facd3fbb2390f25427ef171bb6330d7833ca7a267f480e42747f9a00d6e31",
+      "status": "delivered",
+      "executed": {
+        "src/blinker/_utilities.py": [
+          42,
+          45,
+          49,
+          52
+        ],
+        "src/blinker/base.py": [
+          91,
+          100,
+          102,
+          103,
+          104,
+          105,
+          106,
+          126,
+          127,
+          129,
+          130,
+          131,
+          136,
+          137,
+          139,
+          141,
+          142,
+          143,
+          145,
+          146,
+          148,
+          158,
+          167,
+          279,
+          282,
+          284,
+          285,
+          291,
+          293,
+          295,
+          359,
+          362,
+          364,
+          365,
+          369,
+          370,
+          372,
+          375,
+          376,
+          378,
+          382,
+          412,
+          413,
+          414,
+          415,
+          417,
+          427,
+          428,
+          430,
+          436,
+          438,
+          444
+        ]
+      },
+      "call_edges": [
+        [
+          "src/blinker/base.py",
+          126,
+          "src/blinker/_utilities.py",
+          "make_id"
+        ],
+        [
+          "src/blinker/base.py",
+          127,
+          "src/blinker/_utilities.py",
+          "make_id"
+        ],
+        [
+          "src/blinker/base.py",
+          130,
+          "src/blinker/_utilities.py",
+          "make_ref"
+        ],
+        [
+          "src/blinker/base.py",
+          131,
+          "src/blinker/base.py",
+          "Signal._make_cleanup_receiver"
+        ],
+        [
+          "src/blinker/base.py",
+          142,
+          "src/blinker/_utilities.py",
+          "make_ref"
+        ],
+        [
+          "src/blinker/base.py",
+          143,
+          "src/blinker/base.py",
+          "Signal._make_cleanup_sender"
+        ],
+        [
+          "src/blinker/base.py",
+          284,
+          "src/blinker/base.py",
+          "Signal.receivers_for"
+        ],
+        [
+          "src/blinker/base.py",
+          362,
+          "src/blinker/_utilities.py",
+          "make_id"
+        ],
+        [
+          "src/blinker/base.py",
+          428,
+          "src/blinker/base.py",
+          "Signal._disconnect"
+        ]
+      ],
+      "route": "visible_call_to_unseen_callee",
+      "caller_sites": [
+        [
+          "src/blinker/base.py",
+          126
+        ],
+        [
+          "src/blinker/base.py",
+          127
+        ],
+        [
+          "src/blinker/base.py",
+          362
+        ]
+      ],
+      "implementation": "make_id"
+    },
+    {
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "query": "Fix #481: Fix deep-copying timed caches whose timer defines __deepcopy__.",
+      "revision": "498bd83c1938d9dd5d9aaf4dab3043fb15fb1e42",
+      "probe_and_route_ms": null,
+      "node": "tests/test_rr.py::RRCacheTest::test_deepcopy",
+      "receipt": "a471cc8617b0c6ae8ecbd5c1645b0c10aff688ed93d1987aa5862ab3a86bb5d1",
+      "status": "no_new_matching_line",
+      "executed": {
+        "src/cachetools/__init__.py": [
+          36,
+          38,
+          40,
+          42,
+          43,
+          44,
+          55,
+          56,
+          61,
+          62,
+          63,
+          64,
+          65,
+          67,
+          70,
+          71,
+          72,
+          73,
+          95,
+          96,
+          97,
+          98,
+          105,
+          111,
+          114,
+          170,
+          175,
+          390,
+          391,
+          392,
+          393,
+          407,
+          408,
+          409,
+          410,
+          413,
+          414,
+          415,
+          419,
+          423,
+          424,
+          426,
+          427,
+          428,
+          429
+        ]
+      },
+      "call_edges": [
+        [
+          "src/cachetools/__init__.py",
+          71,
+          "src/cachetools/__init__.py",
+          "RRCache.popitem"
+        ],
+        [
+          "src/cachetools/__init__.py",
+          390,
+          "src/cachetools/__init__.py",
+          "Cache.__init__"
+        ],
+        [
+          "src/cachetools/__init__.py",
+          407,
+          "src/cachetools/__init__.py",
+          "Cache.__setitem__"
+        ],
+        [
+          "src/cachetools/__init__.py",
+          413,
+          "src/cachetools/__init__.py",
+          "Cache.__delitem__"
+        ],
+        [
+          "src/cachetools/__init__.py",
+          427,
+          "src/cachetools/__init__.py",
+          "Cache.__getitem__"
+        ],
+        [
+          "src/cachetools/__init__.py",
+          428,
+          "src/cachetools/__init__.py",
+          "RRCache.__delitem__"
+        ]
+      ]
+    },
+    {
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "query": "Fix #473: Fix shallow copies of caches deep-copying subclass attributes.",
+      "revision": "a14178f0cd3d03db5604e1518e0954cf4bd04645",
+      "probe_and_route_ms": null,
+      "node": "tests/test_rr.py::RRCacheTest::test_getsizeof_subclass",
+      "receipt": "3772e5fa27c4af7194606f9ccf6fdc468f87e7f13ea674e627112d2540b6e5bd",
+      "status": "delivered",
+      "executed": {
+        "src/cachetools/__init__.py": [
+          36,
+          38,
+          40,
+          41,
+          42,
+          43,
+          44,
+          55,
+          56,
+          61,
+          62,
+          63,
+          64,
+          75,
+          76,
+          77,
+          78,
+          80,
+          81,
+          82,
+          83,
+          85,
+          86,
+          87,
+          88,
+          90,
+          91,
+          92,
+          95,
+          96,
+          100,
+          101,
+          102,
+          105,
+          114,
+          161,
+          166,
+          357,
+          358,
+          359,
+          360,
+          368,
+          369,
+          370,
+          371,
+          374,
+          375,
+          376,
+          380,
+          384,
+          385,
+          387,
+          388,
+          389,
+          390
+        ]
+      },
+      "call_edges": [
+        [
+          "src/cachetools/__init__.py",
+          83,
+          "src/cachetools/__init__.py",
+          "RRCache.popitem"
+        ],
+        [
+          "src/cachetools/__init__.py",
+          87,
+          "src/cachetools/__init__.py",
+          "RRCache.popitem"
+        ],
+        [
+          "src/cachetools/__init__.py",
+          357,
+          "src/cachetools/__init__.py",
+          "Cache.__init__"
+        ],
+        [
+          "src/cachetools/__init__.py",
+          368,
+          "src/cachetools/__init__.py",
+          "Cache.__setitem__"
+        ],
+        [
+          "src/cachetools/__init__.py",
+          374,
+          "src/cachetools/__init__.py",
+          "Cache.__delitem__"
+        ],
+        [
+          "src/cachetools/__init__.py",
+          388,
+          "src/cachetools/__init__.py",
+          "Cache.__getitem__"
+        ],
+        [
+          "src/cachetools/__init__.py",
+          389,
+          "src/cachetools/__init__.py",
+          "RRCache.__delitem__"
+        ]
+      ],
+      "route": "visible_call_to_unseen_callee",
+      "caller_sites": [
+        [
+          "src/cachetools/__init__.py",
+          83
+        ],
+        [
+          "src/cachetools/__init__.py",
+          87
+        ]
+      ],
+      "implementation": "RRCache.popitem"
+    }
+  ],
+  "posthoc_source_visibility": [
+    {
+      "repo": "blinker",
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "hunks": [
+        {
+          "path": "src/blinker/base.py",
+          "first": 232,
+          "last": 235,
+          "initial": true,
+          "historical_test": true,
+          "test_and_execution": true
+        }
+      ]
+    },
+    {
+      "repo": "blinker",
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "hunks": [
+        {
+          "path": "src/blinker/_utilities.py",
+          "first": 41,
+          "last": 42,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": true
+        },
+        {
+          "path": "src/blinker/_utilities.py",
+          "first": 42,
+          "last": 43,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": true
+        },
+        {
+          "path": "src/blinker/_utilities.py",
+          "first": 44,
+          "last": 45,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": true
+        }
+      ]
+    },
+    {
+      "repo": "cachetools",
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "hunks": [
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 464,
+          "last": 465,
+          "initial": true,
+          "historical_test": true,
+          "test_and_execution": true
+        }
+      ]
+    },
+    {
+      "repo": "cachetools",
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "hunks": [
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 115,
+          "last": 116,
+          "initial": true,
+          "historical_test": true,
+          "test_and_execution": true
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 191,
+          "last": 192,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 220,
+          "last": 221,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 260,
+          "last": 261,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 267,
+          "last": 269,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 329,
+          "last": 330,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 361,
+          "last": 362,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 422,
+          "last": 423,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 432,
+          "last": 433,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 488,
+          "last": 489,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 535,
+          "last": 537,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 555,
+          "last": 556,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 561,
+          "last": 563,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        },
+        {
+          "path": "src/cachetools/__init__.py",
+          "first": 695,
+          "last": 696,
+          "initial": false,
+          "historical_test": false,
+          "test_and_execution": false
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "repo": "blinker",
+      "repeat": 0,
+      "arm": "historical_test",
+      "evidence_hash": "e4e76199290bcb686342462085ada5369663de3ee8e6044ac3ce655ab7b9a69e",
+      "read": [
+        [
+          "tests/test_signals.py",
+          "test_has_receivers",
+          495,
+          10
+        ]
+      ],
+      "window_hash": "e986c71cf3540f7e61fe5791c5130c26f2a38c8a29af6642e73515f25466e06f",
+      "test_nodes": [
+        "tests/test_context.py::test_temp_connection_failure"
+      ],
+      "guard_nodes": [
+        "tests/test_context.py::test_temp_connection",
+        "tests/test_context.py::test_temp_connection_for_sender"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "c2177db3766fc3fee52aceedb254dcfcdadc1dd04dfb531e57e0a66895d6af46",
+      "prompt_hashes": [
+        "c2177db3766fc3fee52aceedb254dcfcdadc1dd04dfb531e57e0a66895d6af46"
+      ],
+      "input_tokens": 2439,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "repo": "blinker",
+      "repeat": 0,
+      "arm": "test_and_execution",
+      "evidence_hash": "e4e76199290bcb686342462085ada5369663de3ee8e6044ac3ce655ab7b9a69e",
+      "read": [
+        [
+          "tests/test_signals.py",
+          "test_has_receivers",
+          495,
+          6
+        ],
+        [
+          "src/blinker/base.py",
+          "Signal.connect",
+          150,
+          16
+        ]
+      ],
+      "window_hash": "238f6fa58d65f1ed2c082a56a0afcd7d9ec748ccc024733e94a543b26af49d25",
+      "test_nodes": [
+        "tests/test_context.py::test_temp_connection_failure"
+      ],
+      "guard_nodes": [
+        "tests/test_context.py::test_temp_connection",
+        "tests/test_context.py::test_temp_connection_for_sender"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "7d3904e866cf4246d81dc8de3134c4bb7960bda2056ecb03a6b3a94e82a4765d",
+      "prompt_hashes": [
+        "7d3904e866cf4246d81dc8de3134c4bb7960bda2056ecb03a6b3a94e82a4765d"
+      ],
+      "input_tokens": 2439,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "repo": "blinker",
+      "repeat": 1,
+      "arm": "test_and_execution",
+      "evidence_hash": "e4e76199290bcb686342462085ada5369663de3ee8e6044ac3ce655ab7b9a69e",
+      "read": [
+        [
+          "tests/test_signals.py",
+          "test_has_receivers",
+          495,
+          6
+        ],
+        [
+          "src/blinker/base.py",
+          "Signal.connect",
+          150,
+          16
+        ]
+      ],
+      "window_hash": "238f6fa58d65f1ed2c082a56a0afcd7d9ec748ccc024733e94a543b26af49d25",
+      "test_nodes": [
+        "tests/test_context.py::test_temp_connection_failure"
+      ],
+      "guard_nodes": [
+        "tests/test_context.py::test_temp_connection",
+        "tests/test_context.py::test_temp_connection_for_sender"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "7d3904e866cf4246d81dc8de3134c4bb7960bda2056ecb03a6b3a94e82a4765d",
+      "prompt_hashes": [
+        "7d3904e866cf4246d81dc8de3134c4bb7960bda2056ecb03a6b3a94e82a4765d"
+      ],
+      "input_tokens": 2439,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "repo": "blinker",
+      "repeat": 1,
+      "arm": "historical_test",
+      "evidence_hash": "e4e76199290bcb686342462085ada5369663de3ee8e6044ac3ce655ab7b9a69e",
+      "read": [
+        [
+          "tests/test_signals.py",
+          "test_has_receivers",
+          495,
+          10
+        ]
+      ],
+      "window_hash": "e986c71cf3540f7e61fe5791c5130c26f2a38c8a29af6642e73515f25466e06f",
+      "test_nodes": [
+        "tests/test_context.py::test_temp_connection_failure"
+      ],
+      "guard_nodes": [
+        "tests/test_context.py::test_temp_connection",
+        "tests/test_context.py::test_temp_connection_for_sender"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "c2177db3766fc3fee52aceedb254dcfcdadc1dd04dfb531e57e0a66895d6af46",
+      "prompt_hashes": [
+        "c2177db3766fc3fee52aceedb254dcfcdadc1dd04dfb531e57e0a66895d6af46"
+      ],
+      "input_tokens": 2439,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "repo": "blinker",
+      "repeat": 0,
+      "arm": "historical_test",
+      "evidence_hash": "c1cb57dfddfe52bf839fce6a4e2acf973e2de04f9680fb3baef48bbb4e3afa41",
+      "read": [
+        [
+          "tests/test_signals.py",
+          "test_int_sender",
+          487,
+          13
+        ]
+      ],
+      "window_hash": "7a0fe75678c5301a78cfe7856f5f06c7a13d59f99c09162e8beaa6f71c99690e",
+      "test_nodes": [
+        "tests/test_signals.py::test_int_sender"
+      ],
+      "guard_nodes": [
+        "tests/test_signals.py::test_decorated_receiver",
+        "tests/test_signals.py::test_empty_bucket_growth",
+        "tests/test_signals.py::test_filtered_receiver"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "c1978cfcc69018b3c32b8a2bd204788ffd3dc7ae1025a4296c31eae518035d52",
+      "prompt_hashes": [
+        "c1978cfcc69018b3c32b8a2bd204788ffd3dc7ae1025a4296c31eae518035d52"
+      ],
+      "input_tokens": 2517,
+      "output_tokens": 244,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: unindent does not match any outer indentation level at line 116 in src/blinker/base.py",
+      "final_error": "Python syntax: unindent does not match any outer indentation level at line 116 in src/blinker/base.py",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "repo": "blinker",
+      "repeat": 0,
+      "arm": "test_and_execution",
+      "evidence_hash": "c1cb57dfddfe52bf839fce6a4e2acf973e2de04f9680fb3baef48bbb4e3afa41",
+      "read": [
+        [
+          "tests/test_signals.py",
+          "test_int_sender",
+          487,
+          13
+        ],
+        [
+          "src/blinker/_utilities.py",
+          "make_id",
+          41,
+          5
+        ]
+      ],
+      "window_hash": "67db27d87a46ff93ea8f163757c86529dd070160c6dda536e9292cbab2098452",
+      "test_nodes": [
+        "tests/test_signals.py::test_int_sender"
+      ],
+      "guard_nodes": [
+        "tests/test_signals.py::test_decorated_receiver",
+        "tests/test_signals.py::test_empty_bucket_growth",
+        "tests/test_signals.py::test_filtered_receiver"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "6f25e380a52770318536a722124be52f17a4808a0e4ba7766d77e60c4a6ce973",
+      "prompt_hashes": [
+        "6f25e380a52770318536a722124be52f17a4808a0e4ba7766d77e60c4a6ce973"
+      ],
+      "input_tokens": 2517,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "repo": "blinker",
+      "repeat": 1,
+      "arm": "test_and_execution",
+      "evidence_hash": "c1cb57dfddfe52bf839fce6a4e2acf973e2de04f9680fb3baef48bbb4e3afa41",
+      "read": [
+        [
+          "tests/test_signals.py",
+          "test_int_sender",
+          487,
+          13
+        ],
+        [
+          "src/blinker/_utilities.py",
+          "make_id",
+          41,
+          5
+        ]
+      ],
+      "window_hash": "67db27d87a46ff93ea8f163757c86529dd070160c6dda536e9292cbab2098452",
+      "test_nodes": [
+        "tests/test_signals.py::test_int_sender"
+      ],
+      "guard_nodes": [
+        "tests/test_signals.py::test_decorated_receiver",
+        "tests/test_signals.py::test_empty_bucket_growth",
+        "tests/test_signals.py::test_filtered_receiver"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "6f25e380a52770318536a722124be52f17a4808a0e4ba7766d77e60c4a6ce973",
+      "prompt_hashes": [
+        "6f25e380a52770318536a722124be52f17a4808a0e4ba7766d77e60c4a6ce973"
+      ],
+      "input_tokens": 2517,
+      "output_tokens": 251,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: unindent does not match any outer indentation level at line 116 in src/blinker/base.py",
+      "final_error": "Python syntax: unindent does not match any outer indentation level at line 116 in src/blinker/base.py",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "repo": "blinker",
+      "repeat": 1,
+      "arm": "historical_test",
+      "evidence_hash": "c1cb57dfddfe52bf839fce6a4e2acf973e2de04f9680fb3baef48bbb4e3afa41",
+      "read": [
+        [
+          "tests/test_signals.py",
+          "test_int_sender",
+          487,
+          13
+        ]
+      ],
+      "window_hash": "7a0fe75678c5301a78cfe7856f5f06c7a13d59f99c09162e8beaa6f71c99690e",
+      "test_nodes": [
+        "tests/test_signals.py::test_int_sender"
+      ],
+      "guard_nodes": [
+        "tests/test_signals.py::test_decorated_receiver",
+        "tests/test_signals.py::test_empty_bucket_growth",
+        "tests/test_signals.py::test_filtered_receiver"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "c1978cfcc69018b3c32b8a2bd204788ffd3dc7ae1025a4296c31eae518035d52",
+      "prompt_hashes": [
+        "c1978cfcc69018b3c32b8a2bd204788ffd3dc7ae1025a4296c31eae518035d52"
+      ],
+      "input_tokens": 2517,
+      "output_tokens": 348,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: unindent does not match any outer indentation level at line 134 in src/blinker/base.py",
+      "final_error": "Python syntax: unindent does not match any outer indentation level at line 134 in src/blinker/base.py",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "repo": "cachetools",
+      "repeat": 0,
+      "arm": "historical_test",
+      "evidence_hash": "b97ab5f6c71bb0fff70351ee8f13d9ea1478335ec842b50c47bbe2dc42fa232b",
+      "read": [
+        [
+          "tests/__init__.py",
+          "CacheTestMixin.test_deepcopy",
+          599,
+          22
+        ]
+      ],
+      "window_hash": "9709c9a7aed2b4b5a9f8c4afff4ea8086d420dc0923614f73d7cd332a5b450cc",
+      "test_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_deepcopy_timer",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_deepcopy_timer"
+      ],
+      "guard_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "f80ef2d9293aec68466871010eca459a7b0d1dc6d4f2301c0a49f3b20fed6c59",
+      "prompt_hashes": [
+        "f80ef2d9293aec68466871010eca459a7b0d1dc6d4f2301c0a49f3b20fed6c59"
+      ],
+      "input_tokens": 2747,
+      "output_tokens": 158,
+      "initial_status": "invalid_edit",
+      "initial_error": "overlapping edits in src/cachetools/_cached.py",
+      "final_error": "overlapping edits in src/cachetools/_cached.py",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "repo": "cachetools",
+      "repeat": 0,
+      "arm": "test_and_execution",
+      "evidence_hash": "b97ab5f6c71bb0fff70351ee8f13d9ea1478335ec842b50c47bbe2dc42fa232b",
+      "read": [
+        [
+          "tests/__init__.py",
+          "CacheTestMixin.test_deepcopy",
+          599,
+          22
+        ]
+      ],
+      "window_hash": "9709c9a7aed2b4b5a9f8c4afff4ea8086d420dc0923614f73d7cd332a5b450cc",
+      "test_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_deepcopy_timer",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_deepcopy_timer"
+      ],
+      "guard_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "f80ef2d9293aec68466871010eca459a7b0d1dc6d4f2301c0a49f3b20fed6c59",
+      "prompt_hashes": [
+        "f80ef2d9293aec68466871010eca459a7b0d1dc6d4f2301c0a49f3b20fed6c59"
+      ],
+      "input_tokens": 2747,
+      "output_tokens": 158,
+      "initial_status": "invalid_edit",
+      "initial_error": "overlapping edits in src/cachetools/_cached.py",
+      "final_error": "overlapping edits in src/cachetools/_cached.py",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "repo": "cachetools",
+      "repeat": 1,
+      "arm": "test_and_execution",
+      "evidence_hash": "b97ab5f6c71bb0fff70351ee8f13d9ea1478335ec842b50c47bbe2dc42fa232b",
+      "read": [
+        [
+          "tests/__init__.py",
+          "CacheTestMixin.test_deepcopy",
+          599,
+          22
+        ]
+      ],
+      "window_hash": "9709c9a7aed2b4b5a9f8c4afff4ea8086d420dc0923614f73d7cd332a5b450cc",
+      "test_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_deepcopy_timer",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_deepcopy_timer"
+      ],
+      "guard_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "f80ef2d9293aec68466871010eca459a7b0d1dc6d4f2301c0a49f3b20fed6c59",
+      "prompt_hashes": [
+        "f80ef2d9293aec68466871010eca459a7b0d1dc6d4f2301c0a49f3b20fed6c59"
+      ],
+      "input_tokens": 2747,
+      "output_tokens": 158,
+      "initial_status": "invalid_edit",
+      "initial_error": "overlapping edits in src/cachetools/_cached.py",
+      "final_error": "overlapping edits in src/cachetools/_cached.py",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "repo": "cachetools",
+      "repeat": 1,
+      "arm": "historical_test",
+      "evidence_hash": "b97ab5f6c71bb0fff70351ee8f13d9ea1478335ec842b50c47bbe2dc42fa232b",
+      "read": [
+        [
+          "tests/__init__.py",
+          "CacheTestMixin.test_deepcopy",
+          599,
+          22
+        ]
+      ],
+      "window_hash": "9709c9a7aed2b4b5a9f8c4afff4ea8086d420dc0923614f73d7cd332a5b450cc",
+      "test_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_deepcopy_timer",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_deepcopy_timer"
+      ],
+      "guard_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "f80ef2d9293aec68466871010eca459a7b0d1dc6d4f2301c0a49f3b20fed6c59",
+      "prompt_hashes": [
+        "f80ef2d9293aec68466871010eca459a7b0d1dc6d4f2301c0a49f3b20fed6c59"
+      ],
+      "input_tokens": 2747,
+      "output_tokens": 158,
+      "initial_status": "invalid_edit",
+      "initial_error": "overlapping edits in src/cachetools/_cached.py",
+      "final_error": "overlapping edits in src/cachetools/_cached.py",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "repo": "cachetools",
+      "repeat": 0,
+      "arm": "historical_test",
+      "evidence_hash": "49325f1d23a86a4e3e00936209fb46bea39051df83b57861c1b28d8c96b21baf",
+      "read": [
+        [
+          "tests/__init__.py",
+          "CacheTestMixin.test_getsizeof_subclass",
+          401,
+          7
+        ]
+      ],
+      "window_hash": "5fa67829a6556e9a4859b96438a0a78fb5f92b2421157cca933de312c8c65136",
+      "test_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "tests/test_lru.py::LRUCacheTest::test_lru",
+        "tests/test_rr.py::RRCacheTest::test_rr_copy",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_copy"
+      ],
+      "guard_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "tests/test_lru.py::LRUCacheTest::test_lru_clear"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "d7bc9f697d74ff6b909c3e335ed646bfc4a446a46cf11a18f61e8f02f5b8ffc8",
+      "prompt_hashes": [
+        "d7bc9f697d74ff6b909c3e335ed646bfc4a446a46cf11a18f61e8f02f5b8ffc8"
+      ],
+      "input_tokens": 2583,
+      "output_tokens": 130,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: unexpected indent at line 53 in src/cachetools/__init__.py",
+      "final_error": "Python syntax: unexpected indent at line 53 in src/cachetools/__init__.py",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "repo": "cachetools",
+      "repeat": 0,
+      "arm": "test_and_execution",
+      "evidence_hash": "49325f1d23a86a4e3e00936209fb46bea39051df83b57861c1b28d8c96b21baf",
+      "read": [
+        [
+          "tests/__init__.py",
+          "CacheTestMixin.test_getsizeof_subclass",
+          401,
+          7
+        ],
+        [
+          "src/cachetools/__init__.py",
+          "RRCache.popitem",
+          382,
+          9
+        ]
+      ],
+      "window_hash": "1e9e656da6ebc57b8b1f70c5c2cb0e0f4026316889118c2aca050c5048e06e25",
+      "test_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "tests/test_lru.py::LRUCacheTest::test_lru",
+        "tests/test_rr.py::RRCacheTest::test_rr_copy",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_copy"
+      ],
+      "guard_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "tests/test_lru.py::LRUCacheTest::test_lru_clear"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "82f50cee81626e09f7f0c8c1b11d97d6e1a59ff78052e6655493e805635bc2d1",
+      "prompt_hashes": [
+        "82f50cee81626e09f7f0c8c1b11d97d6e1a59ff78052e6655493e805635bc2d1"
+      ],
+      "input_tokens": 2583,
+      "output_tokens": 122,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: unexpected indent at line 52 in src/cachetools/__init__.py",
+      "final_error": "Python syntax: unexpected indent at line 52 in src/cachetools/__init__.py",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "repo": "cachetools",
+      "repeat": 1,
+      "arm": "test_and_execution",
+      "evidence_hash": "49325f1d23a86a4e3e00936209fb46bea39051df83b57861c1b28d8c96b21baf",
+      "read": [
+        [
+          "tests/__init__.py",
+          "CacheTestMixin.test_getsizeof_subclass",
+          401,
+          7
+        ],
+        [
+          "src/cachetools/__init__.py",
+          "RRCache.popitem",
+          382,
+          9
+        ]
+      ],
+      "window_hash": "1e9e656da6ebc57b8b1f70c5c2cb0e0f4026316889118c2aca050c5048e06e25",
+      "test_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "tests/test_lru.py::LRUCacheTest::test_lru",
+        "tests/test_rr.py::RRCacheTest::test_rr_copy",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_copy"
+      ],
+      "guard_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "tests/test_lru.py::LRUCacheTest::test_lru_clear"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "82f50cee81626e09f7f0c8c1b11d97d6e1a59ff78052e6655493e805635bc2d1",
+      "prompt_hashes": [
+        "82f50cee81626e09f7f0c8c1b11d97d6e1a59ff78052e6655493e805635bc2d1"
+      ],
+      "input_tokens": 2583,
+      "output_tokens": 122,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: unexpected indent at line 52 in src/cachetools/__init__.py",
+      "final_error": "Python syntax: unexpected indent at line 52 in src/cachetools/__init__.py",
+      "edit_status": "invalid_edit"
+    },
+    {
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "repo": "cachetools",
+      "repeat": 1,
+      "arm": "historical_test",
+      "evidence_hash": "49325f1d23a86a4e3e00936209fb46bea39051df83b57861c1b28d8c96b21baf",
+      "read": [
+        [
+          "tests/__init__.py",
+          "CacheTestMixin.test_getsizeof_subclass",
+          401,
+          7
+        ]
+      ],
+      "window_hash": "5fa67829a6556e9a4859b96438a0a78fb5f92b2421157cca933de312c8c65136",
+      "test_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "tests/test_lru.py::LRUCacheTest::test_lru",
+        "tests/test_rr.py::RRCacheTest::test_rr_copy",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_copy"
+      ],
+      "guard_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "tests/test_lru.py::LRUCacheTest::test_lru_clear"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "d7bc9f697d74ff6b909c3e335ed646bfc4a446a46cf11a18f61e8f02f5b8ffc8",
+      "prompt_hashes": [
+        "d7bc9f697d74ff6b909c3e335ed646bfc4a446a46cf11a18f61e8f02f5b8ffc8"
+      ],
+      "input_tokens": 2583,
+      "output_tokens": 130,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: unexpected indent at line 53 in src/cachetools/__init__.py",
+      "final_error": "Python syntax: unexpected indent at line 53 in src/cachetools/__init__.py",
+      "edit_status": "invalid_edit"
+    }
+  ],
+  "pairs": {
+    "total": 8,
+    "rescued": 0,
+    "harmed": 0,
+    "unchanged": 8
+  }
+}

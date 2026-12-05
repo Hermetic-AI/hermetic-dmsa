@@ -1,5 +1,6 @@
 """可追溯 coding 证据记忆。."""
 
+from dmsa.memory.adapters.media import ImagePart, decode_image
 from dmsa.memory.coding.admission import (
     DEGRADED_EMBEDDING,
     DEGRADED_VECTOR_INDEX,
@@ -53,6 +54,7 @@ __all__ = [
     "HybridItem",
     "HybridPolicy",
     "HybridResult",
+    "ImagePart",
     "MemoryGovernance",
     "MemoryStat",
     "Procedure",
@@ -72,6 +74,7 @@ __all__ = [
     "VectorIndex",
     "WriteConflict",
     "apply_verdict",
+    "decode_image",
     "ensure_stats_table",
     "estimate_tokens",
     "scope_key",

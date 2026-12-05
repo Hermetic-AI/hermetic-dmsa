@@ -1,0 +1,174 @@
+{
+  "model": "768323a705a0f33cd38def5caecee770759987902659a3fb948458ce163a62fa",
+  "plan": "4cf8a0defe6f373ab49ef92b459856fed65cf019d5125958a53ab3cd49f43b10",
+  "captures": {
+    "sortedcontainers": {
+      "revision": "3ac358631f58c1347f1d6d2d92784117db0f38ed",
+      "files_sent": 21,
+      "source_counts": {
+        "copy.modified_copy": 4,
+        "copy.modified_original": 6
+      },
+      "stored_counts": {
+        "copy.modified_copy": 4,
+        "copy.modified_original": 6
+      },
+      "query": "SortedList: when the original changes, what happens to the copy?",
+      "note": "historical_expectation=tests/test_coverage_sortedlist.py::test_copy source_message=c462410e7d990f1b99299b244b99d67fdbe9fa03cf1edb9bd8cb26fea0e356dd\nchars=9050 beta = alpha.copy()\nchars=9074 alpha.add(100)\nchars=9122 assert len(beta) == 100",
+      "reverse": {
+        "query": "When a SortedList copy changes, what happens to the original SortedList?",
+        "delivered": false
+      },
+      "history_hash": "7252f08e2e83004764c82f28b61dae49632c0d75f711e767167c901d605e3059",
+      "replayed_test": {
+        "node": "tests/test_coverage_sortedlist.py::test_copy",
+        "exit": 0,
+        "log": ".                                                                        [100%]\r\n1 passed in 0.07s\r\n"
+      }
+    },
+    "bidict": {
+      "revision": "28e73228f2e22e4da11266b8fc6ef6d2a287a848",
+      "files_sent": 3,
+      "source_counts": {},
+      "stored_counts": {},
+      "query": "Keep a bidict in sync when replacing an object with an asymmetrically equal one",
+      "note": "",
+      "reverse": null,
+      "history_hash": "0c567a6403c68b3500713f66c38cdfd932d73fefd2e3cce2185d9d84c6878934"
+    }
+  },
+  "guards": [
+    "tests/test_bidict.py::test_abc_slots"
+  ],
+  "nodes": [
+    "tests/test_bidict.py::test_setitem_existing_is_noop_with_asymmetric_eq",
+    "tests/test_bidict.py::test_replacing_with_asymmetric_equal_object",
+    "tests/test_bidict.py::test_rolling_back_write_that_keeps_asymmetric_equal_object"
+  ],
+  "calibration": {
+    "status": "ready",
+    "gold": 0,
+    "gold_log": "........................................................................ [ 57%]\r\n......................................................                   [100%]\r\n126 passed in 0.26s\r\n",
+    "base": 1,
+    "base_log": "ict]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-UserBi]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-UserOrderedBi]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-UserBiNotOwnInv]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-UserBiBackedByDictSub]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-bidict]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-OrderedBidict]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-UserBi]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-UserOrderedBi]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-UserBiNotOwnInv]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-UserBiBackedByDictSub]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-bidict]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-OrderedBidict]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-UserBi]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-UserOrderedBi]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-UserBiNotOwnInv]\r\nFAILED ..\\tmpvdgcx693::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-UserBiBackedByDictSub]\r\n72 failed, 54 passed in 0.30s\r\n"
+  },
+  "rows": [
+    {
+      "arm": "baseline",
+      "repeat": 0,
+      "evidence_hash": "2acbac1177b823c1ad440ed919d3fe9949bd55ab9a826531531be9a6487d47b1",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "45a6b6a89c846bf9d2706be6cf5156308de667a1df44386b0e5222d34d6d57e3",
+      "prompt_hashes": [
+        "7174f096e14e6164216c6a0c9bd83fbc6c583d90056fe48782c0e9b025159bc6",
+        "45a6b6a89c846bf9d2706be6cf5156308de667a1df44386b0e5222d34d6d57e3"
+      ],
+      "input_tokens": 5512,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "assertions",
+      "repeat": 0,
+      "evidence_hash": "2acbac1177b823c1ad440ed919d3fe9949bd55ab9a826531531be9a6487d47b1",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "45a6b6a89c846bf9d2706be6cf5156308de667a1df44386b0e5222d34d6d57e3",
+      "prompt_hashes": [
+        "7174f096e14e6164216c6a0c9bd83fbc6c583d90056fe48782c0e9b025159bc6",
+        "45a6b6a89c846bf9d2706be6cf5156308de667a1df44386b0e5222d34d6d57e3"
+      ],
+      "input_tokens": 5512,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "assertions",
+      "repeat": 1,
+      "evidence_hash": "2acbac1177b823c1ad440ed919d3fe9949bd55ab9a826531531be9a6487d47b1",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "45a6b6a89c846bf9d2706be6cf5156308de667a1df44386b0e5222d34d6d57e3",
+      "prompt_hashes": [
+        "7174f096e14e6164216c6a0c9bd83fbc6c583d90056fe48782c0e9b025159bc6",
+        "45a6b6a89c846bf9d2706be6cf5156308de667a1df44386b0e5222d34d6d57e3"
+      ],
+      "input_tokens": 5512,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "baseline",
+      "repeat": 1,
+      "evidence_hash": "2acbac1177b823c1ad440ed919d3fe9949bd55ab9a826531531be9a6487d47b1",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "45a6b6a89c846bf9d2706be6cf5156308de667a1df44386b0e5222d34d6d57e3",
+      "prompt_hashes": [
+        "7174f096e14e6164216c6a0c9bd83fbc6c583d90056fe48782c0e9b025159bc6",
+        "45a6b6a89c846bf9d2706be6cf5156308de667a1df44386b0e5222d34d6d57e3"
+      ],
+      "input_tokens": 5512,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    }
+  ],
+  "memory_tokens": 256,
+  "output_limits": [
+    256,
+    256
+  ]
+}

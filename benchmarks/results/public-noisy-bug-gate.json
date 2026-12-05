@@ -1,0 +1,34 @@
+{
+  "status": "insufficient_support",
+  "chosen": "entry",
+  "slices": {
+    "bug/relevant": {
+      "rescued": 0,
+      "harmed": 0,
+      "unchanged": 2,
+      "paired": 2
+    },
+    "bug/noisy": {
+      "rescued": 0,
+      "harmed": 0,
+      "unchanged": 2,
+      "paired": 2
+    },
+    "feature/relevant": {
+      "rescued": 0,
+      "harmed": 0,
+      "unchanged": 4,
+      "paired": 4
+    },
+    "feature/noisy": {
+      "rescued": 0,
+      "harmed": 0,
+      "unchanged": 4,
+      "paired": 4
+    }
+  },
+  "missing_support": [
+    "bug/noisy"
+  ],
+  "trials_hash": "09183216a042dd01501209b5324dbcafc6e209375703c860763c22a0837c3b19"
+}

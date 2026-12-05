@@ -72,7 +72,8 @@ def run_replay(
     def execute(policy: RetrievalPolicy) -> tuple[CaseResult, ...]:
         output = []
         for case in cases:
-            hits = memory.search(case.query, case.user_id, top_k, policy.search)
+            user, _, repo = case.user_id.partition("#")
+            hits = memory.search(case.query, user, case.top_k or top_k, policy.search, repo=repo)
             chars = sum(len(hit.content) for hit in hits)
             tokens = sum(_count_tokens(hit.content) for hit in hits)
             if chars > max_chars or tokens > max_tokens:

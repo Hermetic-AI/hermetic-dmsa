@@ -1,0 +1,293 @@
+{
+  "task": "26cf754380dc603f913e9919ed4c3474f93104e5",
+  "revision": "28e73228f2e22e4da11266b8fc6ef6d2a287a848",
+  "previous_plan": "8ed776a21a6cb2c29fb0809f0a581e07ec5d7135181da14a451360d8b19bf93c",
+  "ingredients": {
+    "driver_sha256": "929cd56889b4d78ebf96314ca559558c47fc64ea240a5cd8e9385356d8742773",
+    "fixture_sha256": "5458563d0420f5c8a3ee147a1014ea6ef98bb1629eb2e6150d73b0cc1285564e",
+    "python": "3.12.11"
+  },
+  "source": "historical_test_doc=tests/test_bidict.py::test_setitem_existing_is_noop_with_asymmetric_eq source_message=c85b03868b6395f978a0091bdba568472f509344474ab39b29ed7a7da0e455c4",
+  "search_receipt": "historical_invariants=602/650 recipe=6b8136297b2f04f818103e9d06280004ea9a6743ae69f29b9f01304611ba9071 baseline=3b81315b3cd1ee36f77cdb84b51e1dd0451f5bdeae1cb7849d72aac1c9269ff9 rev=28e73228f2e22e4da11266b8fc6ef6d2a287a848 @2f53b7442cf28906556e1f0fb696041a071cfc8147a966f993dd2ccaa5323f04",
+  "search_examples": [
+    "parent_failed_check=ordered.forward.asymmetric.reversed.rollback.inverse",
+    "parent_passed_control=ordered.forward.asymmetric.asymmetric.rollback.inverse"
+  ],
+  "token_audit": {
+    "receipt_chars": 437,
+    "service_estimated_tokens": 110,
+    "new_model_calls": 0
+  },
+  "parent_tests": [
+    "tests/test_bidict.py::test_setitem_existing_is_noop_with_asymmetric_eq",
+    "tests/test_bidict.py::test_one_object_per_item_in_both_directions"
+  ],
+  "rows": {
+    "parent": {
+      "recipe": "6b8136297b2f04f818103e9d06280004ea9a6743ae69f29b9f01304611ba9071",
+      "sample": "979c9db2d55c7cdadebe2904b303a0a570337bd704994a50642e8963c8e09a1a",
+      "repeats": 2,
+      "local_probe_ms": [
+        126,
+        89
+      ],
+      "index_before": [
+        "first_value",
+        "last_value",
+        "oldvalue"
+      ],
+      "index_after": [
+        "first_value",
+        "last_value",
+        "oldvalue"
+      ],
+      "lost": [],
+      "gained": [],
+      "passed": 602,
+      "edit_status": "accepted_control",
+      "progress_and_preservation": false,
+      "parent_tests": {
+        "passed": 54
+      },
+      "independent_tests": {
+        "passed": 54,
+        "failed": 72
+      },
+      "recovered": [],
+      "regressed": []
+    },
+    "draft_0": {
+      "recipe": "6b8136297b2f04f818103e9d06280004ea9a6743ae69f29b9f01304611ba9071",
+      "sample": "979c9db2d55c7cdadebe2904b303a0a570337bd704994a50642e8963c8e09a1a",
+      "repeats": 2,
+      "local_probe_ms": [
+        134,
+        101
+      ],
+      "index_before": [
+        "first_value",
+        "last_value",
+        "oldvalue"
+      ],
+      "index_after": [
+        "first_value",
+        "last_value",
+        "oldvalue"
+      ],
+      "lost": [],
+      "gained": [],
+      "passed": 602,
+      "response_hash": "7520c5d11ccc697e60d99e85fc6085c334fbd2740f5a394b1730abe697a2bde2",
+      "edit_status": "edited",
+      "progress_and_preservation": false,
+      "parent_tests": {
+        "passed": 54
+      },
+      "independent_tests": {
+        "passed": 54,
+        "failed": 72
+      },
+      "recovered": [],
+      "regressed": []
+    },
+    "draft_1": {
+      "recipe": "6b8136297b2f04f818103e9d06280004ea9a6743ae69f29b9f01304611ba9071",
+      "sample": "0e3afda637832960a6b6edc4724697bebba6c4b995edd9895345aa8b83d75b6b",
+      "repeats": 2,
+      "local_probe_ms": [
+        126,
+        96
+      ],
+      "index_before": [
+        "first_value",
+        "last_value",
+        "oldvalue"
+      ],
+      "index_after": [
+        "first_value",
+        "last_value",
+        "oldvalue",
+        "unexpected"
+      ],
+      "lost": [
+        "ordered.inverse.fresh.asymmetric.rollback.order_index_keys",
+        "ordered.inverse.fresh.equal.rollback.order_index_keys",
+        "ordered.inverse.fresh.identical.rollback.order_index_keys",
+        "ordered.inverse.reversed.asymmetric.rollback.order_index_keys",
+        "ordered.inverse.reversed.equal.rollback.order_index_keys",
+        "ordered.inverse.reversed.identical.rollback.order_index_keys"
+      ],
+      "gained": [],
+      "passed": 596,
+      "response_hash": "86a52e4f71e5575cd732cc976fa111c7b5901291802519a656ab211ca04076ef",
+      "edit_status": "behavior_mismatch",
+      "progress_and_preservation": false,
+      "parent_tests": {
+        "passed": 54
+      },
+      "independent_tests": {
+        "passed": 52,
+        "failed": 74
+      },
+      "recovered": [],
+      "regressed": [
+        "test_rolling_back_write_that_keeps_asymmetric_equal_object[value-inv-OrderedBidict]",
+        "test_rolling_back_write_that_keeps_asymmetric_equal_object[value-inv-UserOrderedBi]"
+      ]
+    },
+    "upstream": {
+      "recipe": "6b8136297b2f04f818103e9d06280004ea9a6743ae69f29b9f01304611ba9071",
+      "sample": "628d30c7f4d4c6589a62e3030a4cfcfef2140022c452311c057db9322f0e55ab",
+      "repeats": 2,
+      "local_probe_ms": [
+        123,
+        94
+      ],
+      "index_before": [
+        "first_value",
+        "last_value",
+        "oldvalue"
+      ],
+      "index_after": [
+        "first_value",
+        "last_value",
+        "oldvalue"
+      ],
+      "lost": [],
+      "gained": [
+        "ordered.forward.asymmetric.reversed.rollback.inverse",
+        "ordered.forward.equal.reversed.rollback.inverse",
+        "ordered.forward.identical.reversed.rollback.inverse",
+        "ordered.forward.reversed.asymmetric.rollback.forward",
+        "ordered.forward.reversed.asymmetric.rollback.forward_order",
+        "ordered.forward.reversed.asymmetric.rollback.inverse",
+        "ordered.forward.reversed.asymmetric.rollback.inverse_order",
+        "ordered.forward.reversed.asymmetric.rollback.order_index_keys",
+        "ordered.forward.reversed.equal.rollback.forward",
+        "ordered.forward.reversed.equal.rollback.forward_order",
+        "ordered.forward.reversed.equal.rollback.inverse",
+        "ordered.forward.reversed.equal.rollback.inverse_order",
+        "ordered.forward.reversed.equal.rollback.order_index_keys",
+        "ordered.forward.reversed.identical.rollback.forward",
+        "ordered.forward.reversed.identical.rollback.forward_order",
+        "ordered.forward.reversed.identical.rollback.inverse",
+        "ordered.forward.reversed.identical.rollback.inverse_order",
+        "ordered.forward.reversed.identical.rollback.order_index_keys",
+        "ordered.inverse.asymmetric.reversed.rollback.forward",
+        "ordered.inverse.asymmetric.reversed.rollback.forward_order",
+        "ordered.inverse.asymmetric.reversed.rollback.inverse",
+        "ordered.inverse.asymmetric.reversed.rollback.inverse_order",
+        "ordered.inverse.asymmetric.reversed.rollback.order_index_keys",
+        "ordered.inverse.equal.reversed.rollback.forward",
+        "ordered.inverse.equal.reversed.rollback.forward_order",
+        "ordered.inverse.equal.reversed.rollback.inverse",
+        "ordered.inverse.equal.reversed.rollback.inverse_order",
+        "ordered.inverse.equal.reversed.rollback.order_index_keys",
+        "ordered.inverse.identical.reversed.rollback.forward",
+        "ordered.inverse.identical.reversed.rollback.forward_order",
+        "ordered.inverse.identical.reversed.rollback.inverse",
+        "ordered.inverse.identical.reversed.rollback.inverse_order",
+        "ordered.inverse.identical.reversed.rollback.order_index_keys",
+        "ordered.inverse.reversed.asymmetric.rollback.inverse",
+        "ordered.inverse.reversed.equal.rollback.inverse",
+        "ordered.inverse.reversed.identical.rollback.inverse",
+        "plain.forward.asymmetric.reversed.rollback.inverse",
+        "plain.forward.equal.reversed.rollback.inverse",
+        "plain.forward.identical.reversed.rollback.inverse",
+        "plain.forward.reversed.asymmetric.rollback.forward",
+        "plain.forward.reversed.equal.rollback.forward",
+        "plain.forward.reversed.identical.rollback.forward",
+        "plain.inverse.asymmetric.reversed.rollback.forward",
+        "plain.inverse.equal.reversed.rollback.forward",
+        "plain.inverse.identical.reversed.rollback.forward",
+        "plain.inverse.reversed.asymmetric.rollback.inverse",
+        "plain.inverse.reversed.equal.rollback.inverse",
+        "plain.inverse.reversed.identical.rollback.inverse"
+      ],
+      "passed": 650,
+      "edit_status": "accepted_control",
+      "progress_and_preservation": true,
+      "parent_tests": {
+        "passed": 54
+      },
+      "independent_tests": {
+        "passed": 126
+      },
+      "recovered": [
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-OrderedBidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-UserBiBackedByDictSub]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-UserBiNotOwnInv]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-UserBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-UserOrderedBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-bidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-OrderedBidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-UserBiBackedByDictSub]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-UserBiNotOwnInv]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-UserBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-UserOrderedBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-bidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-fwd-OrderedBidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-fwd-UserBiBackedByDictSub]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-fwd-UserBiNotOwnInv]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-fwd-UserBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-fwd-UserOrderedBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-fwd-bidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-OrderedBidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-UserBiBackedByDictSub]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-UserBiNotOwnInv]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-UserBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-UserOrderedBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-bidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-key-fwd-OrderedBidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-key-fwd-UserBiBackedByDictSub]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-key-fwd-UserBiNotOwnInv]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-key-fwd-UserBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-key-fwd-UserOrderedBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-key-fwd-bidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-key-inv-OrderedBidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-key-inv-UserBiBackedByDictSub]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-key-inv-UserBiNotOwnInv]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-key-inv-UserBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-key-inv-UserOrderedBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-key-inv-bidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-value-fwd-OrderedBidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-value-fwd-UserBiBackedByDictSub]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-value-fwd-UserBiNotOwnInv]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-value-fwd-UserBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-value-fwd-UserOrderedBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-value-fwd-bidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-value-inv-OrderedBidict]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-value-inv-UserBiBackedByDictSub]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-value-inv-UserBiNotOwnInv]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-value-inv-UserBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-value-inv-UserOrderedBi]",
+        "test_replacing_with_asymmetric_equal_object[rollback-no-free-slot-value-inv-bidict]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-key-fwd-OrderedBidict]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-key-fwd-UserBiBackedByDictSub]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-key-fwd-UserBiNotOwnInv]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-key-fwd-UserBi]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-key-fwd-UserOrderedBi]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-key-fwd-bidict]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-key-inv-OrderedBidict]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-key-inv-UserBiBackedByDictSub]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-key-inv-UserBiNotOwnInv]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-key-inv-UserBi]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-key-inv-UserOrderedBi]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-key-inv-bidict]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-value-fwd-OrderedBidict]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-value-fwd-UserBiBackedByDictSub]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-value-fwd-UserBiNotOwnInv]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-value-fwd-UserBi]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-value-fwd-UserOrderedBi]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-value-fwd-bidict]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-value-inv-OrderedBidict]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-value-inv-UserBiBackedByDictSub]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-value-inv-UserBiNotOwnInv]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-value-inv-UserBi]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-value-inv-UserOrderedBi]",
+        "test_replacing_with_asymmetric_equal_object[write-free-slot-value-inv-bidict]"
+      ],
+      "regressed": []
+    }
+  }
+}

@@ -42,6 +42,8 @@ CREATE TABLE IF NOT EXISTS requests(
               start INTEGER NOT NULL, end INTEGER NOT NULL, role TEXT NOT NULL,
               outcome TEXT NOT NULL, paths TEXT NOT NULL, symbols TEXT NOT NULL,
               text TEXT NOT NULL, scope TEXT NOT NULL);
+            CREATE INDEX IF NOT EXISTS session_episodes ON chunks(user_id,session_id)
+              WHERE role='episode' AND outcome='reported_success';
             CREATE INDEX IF NOT EXISTS chunks_scope ON chunks(user_id, id);
             CREATE INDEX IF NOT EXISTS chunks_neighbors ON chunks(user_id, message_id, ordinal);
             CREATE VIRTUAL TABLE IF NOT EXISTS chunk_fts USING fts5(
@@ -119,12 +121,43 @@ CREATE TABLE IF NOT EXISTS requests(
 """
     + STATS_SCHEMA
     + """
+            CREATE TABLE IF NOT EXISTS temporal_facts(
+              user_id TEXT, mid TEXT, subject TEXT, relation TEXT, value TEXT, valid_from TEXT,
+              valid_until TEXT, revision INTEGER, body TEXT, PRIMARY KEY(user_id,mid,body));
+            CREATE INDEX IF NOT EXISTS facts_lookup ON temporal_facts(
+                user_id,subject,relation,revision);
+            CREATE TABLE IF NOT EXISTS observation_sources(
+              user_id TEXT, session_id TEXT, mid TEXT, PRIMARY KEY(user_id,session_id,mid));
+            CREATE TABLE IF NOT EXISTS media_assets(
+              user_id TEXT, digest TEXT, mime TEXT, bits TEXT, bytes BLOB, boxes TEXT,
+              PRIMARY KEY(user_id,digest));
+            CREATE TABLE IF NOT EXISTS media_keys(
+              user_id TEXT, kind TEXT, term TEXT, digest TEXT,
+              PRIMARY KEY(user_id,kind,term,digest));
+            CREATE TABLE IF NOT EXISTS media_parts(
+              user_id TEXT, mid TEXT, ordinal INTEGER, text TEXT, digest TEXT,
+              PRIMARY KEY(user_id,mid,ordinal));
+            CREATE INDEX IF NOT EXISTS media_event ON media_parts(user_id,digest,mid);
+            CREATE TABLE IF NOT EXISTS episode_versions(
+              user_id TEXT, card TEXT, patch_key TEXT, topic TEXT, path TEXT, opened INTEGER,
+              closed INTEGER, closed_at INTEGER, PRIMARY KEY(user_id,card));
+            CREATE INDEX IF NOT EXISTS episode_patch ON episode_versions(user_id,patch_key,closed);
+            CREATE INDEX IF NOT EXISTS episode_topic ON episode_versions(user_id,topic,path,closed);
+            CREATE TABLE IF NOT EXISTS evidence_fields(
+              user_id TEXT, card TEXT, field TEXT, chunk TEXT, start INTEGER, end INTEGER,
+              PRIMARY KEY(user_id,card,field,chunk,start,end));
+            CREATE INDEX IF NOT EXISTS evidence_field_source ON evidence_fields(
+                user_id,chunk,field);
             CREATE TABLE IF NOT EXISTS memory_lineage(
               user_id TEXT NOT NULL, source_id TEXT NOT NULL, target_id TEXT NOT NULL,
               relation TEXT NOT NULL, created_at INTEGER NOT NULL,
               PRIMARY KEY(user_id, source_id, target_id, relation));
             CREATE INDEX IF NOT EXISTS lineage_target
               ON memory_lineage(user_id, relation, target_id);
+            CREATE TABLE IF NOT EXISTS test_contracts(
+              user_id TEXT, cid TEXT, mid TEXT, family TEXT, node TEXT, body TEXT,
+              PRIMARY KEY(user_id,cid,family,node,body));
+            CREATE INDEX IF NOT EXISTS test_contract_family ON test_contracts(user_id,family,cid);
             CREATE TABLE IF NOT EXISTS metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
 )

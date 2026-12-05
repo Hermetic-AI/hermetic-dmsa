@@ -1,0 +1,25 @@
+{
+  "plan": "255857049f8f40a738d3adb10e9dca4266a817d321e25eececad8625b1a0e161",
+  "rows": [
+    {
+      "original_child": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "kind": "bug",
+      "query": "Fix IPv6 server name parsing",
+      "scope": null,
+      "candidates": [],
+      "scan_ms": 161.39700000348967,
+      "baseline": "not_run",
+      "delta": null
+    },
+    {
+      "original_child": "89992954ec71b594b1b911f98977cdc8ad46a057",
+      "kind": "feature",
+      "query": "add app.query route decorator",
+      "scope": null,
+      "candidates": [],
+      "scan_ms": 161.5693000057945,
+      "baseline": "not_run",
+      "delta": null
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "partial: API rate limit; preflight may exclude cases",
+  "items": [
+    {
+      "repo": "flask",
+      "sha": "329c32b916938d33fec41f40eb7ed854bf0b3e2b",
+      "parents": [
+        "41cb747cd5a9b43da43bf809ad974722542603db"
+      ],
+      "subject": "fix dev",
+      "kind": "bug",
+      "test_files": [
+        "tests/test_testing.py"
+      ],
+      "status": "test_file_changed"
+    },
+    {
+      "repo": "flask",
+      "sha": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "parents": [
+        "de8429ffda8cfb54db175529e2bae72a24e1fa7e"
+      ],
+      "subject": "Fix IPv6 server name parsing",
+      "kind": "bug",
+      "test_files": [
+        "tests/test_basic.py"
+      ],
+      "status": "test_file_changed"
+    },
+    {
+      "repo": "flask",
+      "sha": "89992954ec71b594b1b911f98977cdc8ad46a057",
+      "parents": [
+        "3596b1ab61cea85edb8970e83ff61daa073facf8"
+      ],
+      "subject": "add app.query route decorator",
+      "kind": "feature",
+      "test_files": [
+        "tests/test_basic.py"
+      ],
+      "status": "test_file_changed"
+    }
+  ]
+}

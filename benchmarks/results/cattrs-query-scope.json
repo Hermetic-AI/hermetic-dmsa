@@ -1,0 +1,232 @@
+{
+  "plan": "178770f0e28248da889c9c5d30cb4d9fbaed1f764b5ac20c01651fbaa8006d93",
+  "rows": [
+    {
+      "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+      "repo": "cattrs",
+      "kind": "bug",
+      "noise": "relevant",
+      "baseline_pass": false,
+      "baseline_complete": false,
+      "baseline_edit_status": "invalid_edit",
+      "candidate": {
+        "scope": [
+          "src/cattrs/cols.py",
+          "namedtuple_dict_structure_factory"
+        ],
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "488102acb06b0db3813934d459fbb7b9f3115c9d45cb1209549e9c0617babd38",
+        "input_tokens": 2454,
+        "output_tokens": 140,
+        "edit_status": "invalid_edit",
+        "final_error": "invalid relative Python statement",
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+      "repo": "cattrs",
+      "kind": "bug",
+      "noise": "noisy",
+      "baseline_pass": false,
+      "baseline_complete": true,
+      "baseline_edit_status": "edited",
+      "candidate": {
+        "scope": [
+          "src/cattrs/cols.py",
+          "namedtuple_dict_structure_factory"
+        ],
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "1196a2ef9d2a8b80e777818f460b6c334dae7aa62577ae6f338f51c323d4b042",
+        "input_tokens": 2454,
+        "output_tokens": 91,
+        "edit_status": "invalid_edit",
+        "final_error": "unknown or repeated statement",
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+      "repo": "cattrs",
+      "kind": "bug",
+      "noise": "relevant",
+      "baseline_pass": false,
+      "baseline_complete": true,
+      "baseline_edit_status": "edited",
+      "candidate": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "14c3816a7c3e3a9dbe7d78433df775fd55d5dbd336f2f7db3f84f5b3c7051ec2",
+        "prompt_hashes": [
+          "14c3816a7c3e3a9dbe7d78433df775fd55d5dbd336f2f7db3f84f5b3c7051ec2"
+        ],
+        "input_tokens": 2193,
+        "output_tokens": 144,
+        "initial_status": "edited",
+        "initial_error": "",
+        "final_error": "",
+        "edit_status": "edited",
+        "scope": null,
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+      "repo": "cattrs",
+      "kind": "bug",
+      "noise": "noisy",
+      "baseline_pass": false,
+      "baseline_complete": true,
+      "baseline_edit_status": "invalid_edit",
+      "candidate": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "ff1370cfe180935226912424d84dedfcaa10151f473373d6395593b030203df7",
+        "prompt_hashes": [
+          "ff1370cfe180935226912424d84dedfcaa10151f473373d6395593b030203df7"
+        ],
+        "input_tokens": 2192,
+        "output_tokens": 109,
+        "initial_status": "invalid_edit",
+        "initial_error": "unknown or repeated statement",
+        "final_error": "unknown or repeated statement",
+        "edit_status": "invalid_edit",
+        "scope": null,
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+      "repo": "cattrs",
+      "kind": "feature",
+      "noise": "relevant",
+      "baseline_pass": false,
+      "baseline_complete": false,
+      "baseline_edit_status": "invalid_edit",
+      "candidate": {
+        "first_limit": 512,
+        "first_complete": false,
+        "final_complete": false,
+        "prompt_hash": "59c63776109c9f32637885c6ce973af266316aceb96e47dbb50b829a74736d31",
+        "prompt_hashes": [
+          "59c63776109c9f32637885c6ce973af266316aceb96e47dbb50b829a74736d31"
+        ],
+        "input_tokens": 2415,
+        "output_tokens": 512,
+        "initial_status": "invalid_edit",
+        "initial_error": "incomplete statement edits",
+        "final_error": "incomplete statement edits",
+        "edit_status": "invalid_edit",
+        "scope": null,
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+      "repo": "cattrs",
+      "kind": "feature",
+      "noise": "noisy",
+      "baseline_pass": false,
+      "baseline_complete": false,
+      "baseline_edit_status": "invalid_edit",
+      "candidate": {
+        "first_limit": 512,
+        "first_complete": false,
+        "final_complete": false,
+        "prompt_hash": "59c63776109c9f32637885c6ce973af266316aceb96e47dbb50b829a74736d31",
+        "prompt_hashes": [
+          "59c63776109c9f32637885c6ce973af266316aceb96e47dbb50b829a74736d31"
+        ],
+        "input_tokens": 2415,
+        "output_tokens": 512,
+        "initial_status": "invalid_edit",
+        "initial_error": "incomplete statement edits",
+        "final_error": "incomplete statement edits",
+        "edit_status": "invalid_edit",
+        "scope": null,
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+      "repo": "cattrs",
+      "kind": "feature",
+      "noise": "relevant",
+      "baseline_pass": false,
+      "baseline_complete": true,
+      "baseline_edit_status": "invalid_edit",
+      "candidate": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "f7ba27dc598840405182717dc6314d7aae964787651c9fd198ebc7be38af619c",
+        "prompt_hashes": [
+          "f7ba27dc598840405182717dc6314d7aae964787651c9fd198ebc7be38af619c"
+        ],
+        "input_tokens": 2285,
+        "output_tokens": 103,
+        "initial_status": "invalid_edit",
+        "initial_error": "invalid relative Python statement",
+        "final_error": "invalid relative Python statement",
+        "edit_status": "invalid_edit",
+        "scope": null,
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    },
+    {
+      "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+      "repo": "cattrs",
+      "kind": "feature",
+      "noise": "noisy",
+      "baseline_pass": false,
+      "baseline_complete": true,
+      "baseline_edit_status": "invalid_edit",
+      "candidate": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "f7ba27dc598840405182717dc6314d7aae964787651c9fd198ebc7be38af619c",
+        "prompt_hashes": [
+          "f7ba27dc598840405182717dc6314d7aae964787651c9fd198ebc7be38af619c"
+        ],
+        "input_tokens": 2285,
+        "output_tokens": 103,
+        "initial_status": "invalid_edit",
+        "initial_error": "invalid relative Python statement",
+        "final_error": "invalid relative Python statement",
+        "edit_status": "invalid_edit",
+        "scope": null,
+        "old_exit": 0,
+        "test_exit": 1,
+        "pass": false
+      },
+      "delta": 0
+    }
+  ],
+  "complete": true
+}

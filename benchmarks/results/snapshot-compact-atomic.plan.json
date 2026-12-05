@@ -1,0 +1,114 @@
+{
+  "prior": "b21d0728dba1b4d726554ea90211052b3498147cc6475fde3a6ec82e7085ca63",
+  "model": "768323a705a0f33cd38def5caecee770759987902659a3fb948458ce163a62fa",
+  "inputs": [
+    {
+      "item": {
+        "case": {
+          "repo": "flask",
+          "task": "cf743c61cad6e9079b8b38010f353427e7ea1a91",
+          "revision": "4d2fa0baeef7c0bf6e51785ab7b23bc33a154a57",
+          "kind": "bug",
+          "nodes": [
+            "tests/test_basic.py::test_run_from_config"
+          ],
+          "split": "holdout",
+          "query": "Fix IPv6 server name parsing"
+        },
+        "original_parent": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+        "original_child": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+        "parent_sha256": "7f4971e53a8ea24cef4e5baa3d156cb8f79ef026256382c6e301360a5cfcfe22",
+        "child_sha256": "1f9a2b7617ce0d9e86eaead3cc6310b4a0069f4976f8086a34c4d54bc31da5f5",
+        "synthetic_parent": "4d2fa0baeef7c0bf6e51785ab7b23bc33a154a57",
+        "synthetic_child": "cf743c61cad6e9079b8b38010f353427e7ea1a91",
+        "old_nodes": [
+          "tests/test_appctx.py::test_url_generation_requires_server_name",
+          "tests/test_basic.py::test_server_name_matching",
+          "tests/test_basic.py::test_server_name_subdomain"
+        ],
+        "source_hash": "1d539397c4c3356380928e1dd220010a46da548ac6e5ad383a9bb9acce867a90"
+      },
+      "level": "relevant",
+      "baseline": {
+        "task": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+        "kind": "bug",
+        "level": "relevant",
+        "arm": "fixed",
+        "answer": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "6b0d9b938624f6a93757943a11568a304562b2564afbfd96fcdba8d7e05007d4",
+          "prompt_hashes": [
+            "6b0d9b938624f6a93757943a11568a304562b2564afbfd96fcdba8d7e05007d4"
+          ],
+          "input_tokens": 2163,
+          "output_tokens": 375,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: expected an indented block after 'if' statement on line 556 at line 557 in src/flask/app.py",
+          "final_error": "Python syntax: expected an indented block after 'if' statement on line 556 at line 557 in src/flask/app.py",
+          "edit_status": "invalid_edit"
+        },
+        "old_exit": 0,
+        "target_exit": 1,
+        "pass": false
+      },
+      "compact": "[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e]\n--- a/src/flask/testing.py\n+++ b/src/flask/testing.py\n@@ -178,5 +178,5 @@\n-            ctx.request.host.partition(\":\")[0],\n+            urlsplit(ctx.request.host_url).hostname or \"localhost\",\n\n . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "item": {
+        "case": {
+          "repo": "flask",
+          "task": "cf743c61cad6e9079b8b38010f353427e7ea1a91",
+          "revision": "4d2fa0baeef7c0bf6e51785ab7b23bc33a154a57",
+          "kind": "bug",
+          "nodes": [
+            "tests/test_basic.py::test_run_from_config"
+          ],
+          "split": "holdout",
+          "query": "Fix IPv6 server name parsing"
+        },
+        "original_parent": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+        "original_child": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+        "parent_sha256": "7f4971e53a8ea24cef4e5baa3d156cb8f79ef026256382c6e301360a5cfcfe22",
+        "child_sha256": "1f9a2b7617ce0d9e86eaead3cc6310b4a0069f4976f8086a34c4d54bc31da5f5",
+        "synthetic_parent": "4d2fa0baeef7c0bf6e51785ab7b23bc33a154a57",
+        "synthetic_child": "cf743c61cad6e9079b8b38010f353427e7ea1a91",
+        "old_nodes": [
+          "tests/test_appctx.py::test_url_generation_requires_server_name",
+          "tests/test_basic.py::test_server_name_matching",
+          "tests/test_basic.py::test_server_name_subdomain"
+        ],
+        "source_hash": "1d539397c4c3356380928e1dd220010a46da548ac6e5ad383a9bb9acce867a90"
+      },
+      "level": "noisy",
+      "baseline": {
+        "task": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+        "kind": "bug",
+        "level": "noisy",
+        "arm": "fixed",
+        "answer": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "a2753b93b5bff83286e675bd68118ffd68add309e22a0133239cc197dcb24a19",
+          "prompt_hashes": [
+            "a2753b93b5bff83286e675bd68118ffd68add309e22a0133239cc197dcb24a19"
+          ],
+          "input_tokens": 2163,
+          "output_tokens": 99,
+          "initial_status": "edited",
+          "initial_error": "",
+          "final_error": "",
+          "edit_status": "edited"
+        },
+        "old_exit": 0,
+        "target_exit": 1,
+        "pass": false
+      },
+      "compact": "[request=954f5684e4841aad84a8eec7ace7b81a0d3f6831]\n--- a/src/flask/cli.py\n+++ b/src/flask/cli.py\n@@ -469,5 +469,5 @@\n-    source = ctx.get_parameter_source(param.name)  # type: ignore[arg-type]\n+    source = ctx.get_parameter_source(param.name)\n[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e]\n--- a/src/flask/testing.py\n+++ b/src/flask/testing.py\n@@ -178,5 +178,5 @@\n-            ctx.request.host.partition(\":\")[0],\n+            urlsplit(ctx.request.host_url).hostname or \"localhost\",\n\n . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+    }
+  ],
+  "history_tokens": 256,
+  "output_limit": 512
+}

@@ -235,9 +235,9 @@ def test_replay_detects_corpus_mutation(tmp_path, monkeypatch):
     original_search = memory.search
     mutated = False
 
-    def mutating_search(query, user_id, top_k, policy=None):
+    def mutating_search(query, user_id, top_k, policy=None, repo=""):
         nonlocal mutated
-        hits = original_search(query, user_id, top_k, policy)
+        hits = original_search(query, user_id, top_k, policy, repo=repo)
         if not mutated:
             mutated = True
             memory.add("mutation", user_id, "new-session", [SourceMessage("assistant", "changed")])

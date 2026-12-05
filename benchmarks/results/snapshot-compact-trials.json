@@ -1,0 +1,53 @@
+{
+  "plan": "b68cf97b8d510104c5eae6c7839099eb47f3d53d034de367c861080cc99a87fc",
+  "rows": [
+    {
+      "task": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "level": "relevant",
+      "baseline_pass": false,
+      "answer": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "91b19efd1b380f12e15271ef0099d3bf341c03d3d8ae6d610d703d3f0335dfc2",
+        "prompt_hashes": [
+          "91b19efd1b380f12e15271ef0099d3bf341c03d3d8ae6d610d703d3f0335dfc2"
+        ],
+        "input_tokens": 2162,
+        "output_tokens": 73,
+        "initial_status": "invalid_edit",
+        "initial_error": "unknown file or invalid inclusive range",
+        "final_error": "unknown file or invalid inclusive range",
+        "edit_status": "invalid_edit"
+      },
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false,
+      "delta": 0
+    },
+    {
+      "task": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "level": "noisy",
+      "baseline_pass": false,
+      "answer": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "5065c825c2d132b959e7c048aa87c7935ab32e7d238b84f83a8bd55209543b46",
+        "prompt_hashes": [
+          "5065c825c2d132b959e7c048aa87c7935ab32e7d238b84f83a8bd55209543b46"
+        ],
+        "input_tokens": 2162,
+        "output_tokens": 368,
+        "initial_status": "invalid_edit",
+        "initial_error": "Python syntax: unexpected indent at line 562 in src/flask/app.py",
+        "final_error": "Python syntax: unexpected indent at line 562 in src/flask/app.py",
+        "edit_status": "invalid_edit"
+      },
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false,
+      "delta": 0
+    }
+  ]
+}

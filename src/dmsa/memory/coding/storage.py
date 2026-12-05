@@ -8,12 +8,10 @@ import sqlite3
 import threading
 from collections.abc import Iterable, Sequence
 from pathlib import Path
+from typing import Any
 
-from dmsa.memory.coding.anchor_store import (
-    anchor_candidates,
-    anchors_by_ids,
-    relation_neighbors,
-)
+from dmsa.memory.adapters.test_contracts import backfill_contracts
+from dmsa.memory.coding.anchor_store import anchor_candidates, anchors_by_ids, relation_neighbors
 from dmsa.memory.coding.code_anchors import CodeAnchor
 from dmsa.memory.coding.extraction import Chunk
 from dmsa.memory.coding.ids import chunk_id, message_id
@@ -32,8 +30,10 @@ from dmsa.memory.coding.storage_queries import (
     sparse_candidates,
     substring_candidates,
 )
-from dmsa.memory.coding.storage_write import publish_request
-from dmsa.memory.coding.temporal import AsOf, as_of_filter
+from dmsa.memory.coding.storage_write import delete_scope, publish_request
+from dmsa.memory.coding.temporal import AsOf, as_of_filter, visible_outcome
+from dmsa.memory.kernel.observations import backfill_observations
+from dmsa.memory.kernel.provenance import migrate
 
 
 class CodingStore:
@@ -53,6 +53,9 @@ class CodingStore:
             self.db.execute("PRAGMA busy_timeout=30000")
             self.db.execute("PRAGMA journal_mode=WAL")
             initialize(self.db)
+            migrate(self.db)
+            backfill_observations(self.db)
+            backfill_contracts(self.db)
         except Exception:
             self.db.close()
             raise
@@ -60,7 +63,13 @@ class CodingStore:
     @staticmethod
     def payload_hash(session_id: str, messages: tuple[SourceMessage, ...]) -> str:
         """哈希 session 与有序原始字段."""
-        raw = json.dumps([session_id, [m.__dict__ for m in messages]], ensure_ascii=False)
+        rows = []
+        for m in messages:
+            row = {k: v for k, v in vars(m).items() if k != "parts"}
+            if m.parts:
+                row["parts"] = [p if isinstance(p, str) else {"image": p.digest} for p in m.parts]
+            rows.append(row)
+        raw = json.dumps([session_id, rows], ensure_ascii=False)
         return hashlib.sha256(raw.encode()).hexdigest()
 
     def existing_request(self, request_id: str, user_id: str, payload_hash: str) -> int | None:
@@ -95,6 +104,7 @@ class CodingStore:
         vectors: list[tuple[float, ...]],
         fingerprint: str | None,
         *,
+        prepared: dict[str, list[list[Any]]] | None = None,
         author: str = "",
         rival: tuple[str, float] | None = None,
     ) -> int:
@@ -118,6 +128,7 @@ class CodingStore:
                 fingerprint,
                 author=author,
                 rival=rival,
+                prepared=prepared,
             )
 
     def sparse_candidates(
@@ -190,12 +201,15 @@ class CodingStore:
             return []
         placeholders = ",".join("?" for _ in ids)
         clause, window = as_of_filter("c", as_of)
+        state, dates = visible_outcome(as_of)
         return list(
             self.db.execute(
-                "SELECT c.*, COALESCE(m.ordinal, c.ordinal) AS message_index FROM chunks c "
+                f"SELECT {state} AS outcome,c.*, COALESCE(m.ordinal,c.ordinal) AS message_index "
+                "FROM chunks c "
+                "LEFT JOIN episode_versions v ON v.user_id=c.user_id AND v.card=c.id "
                 "LEFT JOIN messages m ON m.id=c.message_id "
                 f"WHERE c.user_id=? AND c.id IN ({placeholders})" + clause,
-                (user_id, *ids, *window),
+                (*dates, user_id, *ids, *window),
             )
         )
 
@@ -279,34 +293,7 @@ class CodingStore:
     def delete_scope(self, user_id: str) -> None:
         """事务性删除 scope 原文、向量、索引和 revision."""
         with self.lock, self.db:
-            self.db.execute("BEGIN IMMEDIATE")
-            current = self.revision(user_id)
-            epoch = current + 1
-            for table in (
-                "chunks",
-                "vectors",
-                "exact_terms",
-                "code_anchors",
-                "code_relations",
-                "memory_lineage",
-                "repo_snapshots",
-                "procedures",
-                "procedure_terms",
-                "write_authors",
-                "write_conflicts",
-                "messages",
-                "requests",
-                "corpus",
-            ):
-                self.db.execute(f"DELETE FROM {table} WHERE user_id=?", (user_id,))
-            self.db.execute(
-                "INSERT INTO scope_epochs VALUES(?,?) ON CONFLICT(user_id) "
-                "DO UPDATE SET epoch=excluded.epoch",
-                (user_id, epoch),
-            )
-            self.db.execute(
-                "UPDATE metadata SET value=CAST(value AS INTEGER)+1 WHERE key='corpus_generation'"
-            )
+            delete_scope(self.db, user_id)
 
     def close(self) -> None:
         """关闭连接."""

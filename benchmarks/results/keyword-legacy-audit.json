@@ -1,0 +1,78 @@
+{
+  "cohort": "a344edabffd019fd7d889c1c9c47293f6479516127ffd0dc5afc00dbb7abfd17",
+  "status": "previously observed exploratory audit",
+  "rows": [
+    {
+      "repo": "markupsafe",
+      "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "kind": "bug",
+      "noise": "relevant",
+      "scope": null,
+      "candidates": [],
+      "scan_ms": 16.151000003446825
+    },
+    {
+      "repo": "markupsafe",
+      "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "kind": "bug",
+      "noise": "noisy",
+      "scope": null,
+      "candidates": [],
+      "scan_ms": 10.429399997519795
+    },
+    {
+      "repo": "markupsafe",
+      "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+      "kind": "feature",
+      "noise": "relevant",
+      "scope": null,
+      "candidates": [],
+      "scan_ms": 10.390700001153164
+    },
+    {
+      "repo": "markupsafe",
+      "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+      "kind": "feature",
+      "noise": "noisy",
+      "scope": null,
+      "candidates": [],
+      "scan_ms": 8.942199994635303
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+      "kind": "bug",
+      "noise": "relevant",
+      "scope": null,
+      "candidates": [],
+      "scan_ms": 46.88140000507701
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+      "kind": "bug",
+      "noise": "noisy",
+      "scope": null,
+      "candidates": [],
+      "scan_ms": 27.162300000782125
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "6c58e969a513646c8e37260417929770a4ab1b67",
+      "kind": "feature",
+      "noise": "relevant",
+      "scope": null,
+      "candidates": [],
+      "scan_ms": 58.08650000108173
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "6c58e969a513646c8e37260417929770a4ab1b67",
+      "kind": "feature",
+      "noise": "noisy",
+      "scope": null,
+      "candidates": [],
+      "scan_ms": 17.290499999944586
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "baseline": "c6ec0b5441a6fd2b62257913768806d7f8b2a25741557b2242503821d33d9d8b",
+  "history": "9c00c1f07ea8e3e45bea2e46e0c74d5fe2b68bf8d0f1835a47493d68879e2bd0",
+  "inputs": [
+    {
+      "item": {
+        "case": {
+          "repo": "flask",
+          "task": "cf743c61cad6e9079b8b38010f353427e7ea1a91",
+          "revision": "4d2fa0baeef7c0bf6e51785ab7b23bc33a154a57",
+          "kind": "bug",
+          "nodes": [
+            "tests/test_basic.py::test_run_from_config"
+          ],
+          "split": "holdout",
+          "query": "Fix IPv6 server name parsing"
+        },
+        "original_parent": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+        "original_child": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+        "parent_sha256": "7f4971e53a8ea24cef4e5baa3d156cb8f79ef026256382c6e301360a5cfcfe22",
+        "child_sha256": "1f9a2b7617ce0d9e86eaead3cc6310b4a0069f4976f8086a34c4d54bc31da5f5",
+        "synthetic_parent": "4d2fa0baeef7c0bf6e51785ab7b23bc33a154a57",
+        "synthetic_child": "cf743c61cad6e9079b8b38010f353427e7ea1a91",
+        "old_nodes": [
+          "tests/test_appctx.py::test_url_generation_requires_server_name",
+          "tests/test_basic.py::test_server_name_matching",
+          "tests/test_basic.py::test_server_name_subdomain"
+        ],
+        "source_hash": "1d539397c4c3356380928e1dd220010a46da548ac6e5ad383a9bb9acce867a90"
+      },
+      "level": "relevant",
+      "history": [
+        {
+          "order": 0,
+          "request_id": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+          "session_id": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix IPv6 session transactions"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/testing.py\n+++ b/src/flask/testing.py\n@@ -178,5 +178,5 @@\n \n         self._update_cookies_from_response(\n-            ctx.request.host.partition(\":\")[0],\n+            urlsplit(ctx.request.host_url).hostname or \"localhost\",\n             ctx.request.path,\n             resp.headers.getlist(\"Set-Cookie\"),\n"
+            }
+          ],
+          "proxy": 1
+        }
+      ],
+      "history_hash": "308623f0e31d9c7a0e68f5f38989d27527793266e3fa229243e91883af5df9fb",
+      "arms": {
+        "blank": {
+          "evidence": "\n . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+        },
+        "fixed": {
+          "evidence": "[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=d1eaa7fffefd46a1c67d60e3d2c61609db8fa5bdf69f7a5ca6de9c1b5e042acd chars=0:29 role=user outcome=unknown][symbol=IPv6]\nFix IPv6 session transactions\n[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=7648bae96a3fe580fb85d14074702fed63b13db9ff4",
+          "raw": "[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=d1eaa7fffefd46a1c67d60e3d2c61609db8fa5bdf69f7a5ca6de9c1b5e042acd chars=0:29 role=user outcome=unknown][symbol=IPv6]\nFix IPv6 session transactions\n[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=7648bae96a3fe580fb85d14074702fed63b13db9ff4230a9fc53e3826208eeba chars=0:319 role=assistant outcome=unknown][path=a/src/flask/testing.py b/src/flask/testing.py][symbol=host_url]\n[anchors] src/flask/testing.py\n--- a/src/flask/testing.py\n+++ b/src/flask/testing.py\n@@ -178,5 +178,5 @@\n \n         self._update_cookies_from_response(\n-            ctx.request.host.partition(\":\")[0],\n+            urlsplit(ctx.request.host_url).hostname or \"localhost\",\n             ctx.request.path,\n             resp.headers.getlist(\"Set-Cookie\"),\n",
+          "trace": {
+            "named": {
+              "triggered": false,
+              "notes": 0
+            },
+            "observed": {
+              "triggered": false,
+              "notes": 0
+            }
+          },
+          "add_ms": 5.432400001154747,
+          "search_ms": 21.967599997879006
+        },
+        "dmsa": {
+          "evidence": "[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=d1eaa7fffefd46a1c67d60e3d2c61609db8fa5bdf69f7a5ca6de9c1b5e042acd chars=0:29 role=user outcome=unknown][symbol=IPv6]\nFix IPv6 session transactions\n[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=7648bae96a3fe580fb85d14074702fed63b13db9ff4",
+          "raw": "[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=d1eaa7fffefd46a1c67d60e3d2c61609db8fa5bdf69f7a5ca6de9c1b5e042acd chars=0:29 role=user outcome=unknown][symbol=IPv6]\nFix IPv6 session transactions\n[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=7648bae96a3fe580fb85d14074702fed63b13db9ff4230a9fc53e3826208eeba chars=0:319 role=assistant outcome=unknown][path=a/src/flask/testing.py b/src/flask/testing.py][symbol=host_url]\n[anchors] src/flask/testing.py\n--- a/src/flask/testing.py\n+++ b/src/flask/testing.py\n@@ -178,5 +178,5 @@\n \n         self._update_cookies_from_response(\n-            ctx.request.host.partition(\":\")[0],\n+            urlsplit(ctx.request.host_url).hostname or \"localhost\",\n             ctx.request.path,\n             resp.headers.getlist(\"Set-Cookie\"),\n",
+          "trace": {
+            "named": {
+              "triggered": true,
+              "notes": 0
+            },
+            "observed": {
+              "triggered": true,
+              "notes": 0
+            }
+          },
+          "add_ms": 3.8746999998693354,
+          "search_ms": 20.554000002448447
+        }
+      }
+    },
+    {
+      "item": {
+        "case": {
+          "repo": "flask",
+          "task": "cf743c61cad6e9079b8b38010f353427e7ea1a91",
+          "revision": "4d2fa0baeef7c0bf6e51785ab7b23bc33a154a57",
+          "kind": "bug",
+          "nodes": [
+            "tests/test_basic.py::test_run_from_config"
+          ],
+          "split": "holdout",
+          "query": "Fix IPv6 server name parsing"
+        },
+        "original_parent": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+        "original_child": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+        "parent_sha256": "7f4971e53a8ea24cef4e5baa3d156cb8f79ef026256382c6e301360a5cfcfe22",
+        "child_sha256": "1f9a2b7617ce0d9e86eaead3cc6310b4a0069f4976f8086a34c4d54bc31da5f5",
+        "synthetic_parent": "4d2fa0baeef7c0bf6e51785ab7b23bc33a154a57",
+        "synthetic_child": "cf743c61cad6e9079b8b38010f353427e7ea1a91",
+        "old_nodes": [
+          "tests/test_appctx.py::test_url_generation_requires_server_name",
+          "tests/test_basic.py::test_server_name_matching",
+          "tests/test_basic.py::test_server_name_subdomain"
+        ],
+        "source_hash": "1d539397c4c3356380928e1dd220010a46da548ac6e5ad383a9bb9acce867a90"
+      },
+      "level": "noisy",
+      "history": [
+        {
+          "order": 9,
+          "request_id": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+          "session_id": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+          "messages": [
+            {
+              "role": "user",
+              "content": "separate copy per call"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/ctx.py\n+++ b/src/flask/ctx.py\n@@ -190,7 +190,8 @@\n     .. versionadded:: 0.10\n     \"\"\"\n-    ctx = _cv_app.get(None)\n-\n-    if ctx is None:\n+    # Store the context that was active when the decorator was applied.\n+    original = _cv_app.get(None)\n+\n+    if original is None:\n         raise RuntimeError(\n             \"'copy_current_request_context' can only be used when a\"\n@@ -198,8 +199,7 @@\n         )\n \n-    ctx = ctx.copy()\n-\n     def wrapper(*args: t.Any, **kwargs: t.Any) -> t.Any:\n-        with ctx:\n+        # Copy the context before pushing, so each worker acts independently.\n+        with original.copy() as ctx:\n             return ctx.app.ensure_sync(f)(*args, **kwargs)\n \n"
+            }
+          ],
+          "proxy": 0
+        },
+        {
+          "order": 5,
+          "request_id": "954f5684e4841aad84a8eec7ace7b81a0d3f6831",
+          "session_id": "954f5684e4841aad84a8eec7ace7b81a0d3f6831",
+          "messages": [
+            {
+              "role": "user",
+              "content": "update dev dependencies"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/cli.py\n+++ b/src/flask/cli.py\n@@ -469,5 +469,5 @@\n     # If the flag isn't provided, it will default to False. Don't use\n     # that, let debug be set by env in that case.\n-    source = ctx.get_parameter_source(param.name)  # type: ignore[arg-type]\n+    source = ctx.get_parameter_source(param.name)\n \n     if source is not None and source in (\n@@ -778,5 +778,5 @@\n \n \n-class CertParamType(click.ParamType):\n+class CertParamType(click.ParamType[str | os.PathLike[str] | ssl.SSLContext]):\n     \"\"\"Click option type for the ``--cert`` option. Allows either an\n     existing file, the string ``'adhoc'``, or an import for a\n@@ -804,5 +804,5 @@\n             return self.path_type(value, param, ctx)\n         except click.BadParameter:\n-            value = click.STRING(value, param, ctx).lower()\n+            value = click.STRING(value, param, ctx).lower()  # type: ignore[union-attr]\n \n             if value == \"adhoc\":\n"
+            }
+          ],
+          "proxy": 0
+        },
+        {
+          "order": 4,
+          "request_id": "36e4a824f340fdee7ed50937ba8e7f6bc7d17f81",
+          "session_id": "36e4a824f340fdee7ed50937ba8e7f6bc7d17f81",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Any for  CertParamType type"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/cli.py\n+++ b/src/flask/cli.py\n@@ -778,5 +778,5 @@\n \n \n-class CertParamType(click.ParamType[str | os.PathLike[str] | ssl.SSLContext]):\n+class CertParamType(click.ParamType[t.Any]):\n     \"\"\"Click option type for the ``--cert`` option. Allows either an\n     existing file, the string ``'adhoc'``, or an import for a\n"
+            }
+          ],
+          "proxy": 0
+        },
+        {
+          "order": 0,
+          "request_id": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+          "session_id": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix IPv6 session transactions"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/flask/testing.py\n+++ b/src/flask/testing.py\n@@ -178,5 +178,5 @@\n \n         self._update_cookies_from_response(\n-            ctx.request.host.partition(\":\")[0],\n+            urlsplit(ctx.request.host_url).hostname or \"localhost\",\n             ctx.request.path,\n             resp.headers.getlist(\"Set-Cookie\"),\n"
+            }
+          ],
+          "proxy": 1
+        }
+      ],
+      "history_hash": "ce6371687e8b049d9af682ef456c356052eca5b74bfcc708f648e18f6c61d37c",
+      "arms": {
+        "blank": {
+          "evidence": "\n . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+        },
+        "fixed": {
+          "evidence": "[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=d1eaa7fffefd46a1c67d60e3d2c61609db8fa5bdf69f7a5ca6de9c1b5e042acd chars=0:29 role=user outcome=unknown][symbol=IPv6]\nFix IPv6 session transactions\n[request=954f5684e4841aad84a8eec7ace7b81a0d3f6831 session=954f5684e4841aad84a8eec7ace7b81a0d3f6831 message=c7da25ade754c8c819f97984b5fed993ad08e5b85",
+          "raw": "[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=d1eaa7fffefd46a1c67d60e3d2c61609db8fa5bdf69f7a5ca6de9c1b5e042acd chars=0:29 role=user outcome=unknown][symbol=IPv6]\nFix IPv6 session transactions\n[request=954f5684e4841aad84a8eec7ace7b81a0d3f6831 session=954f5684e4841aad84a8eec7ace7b81a0d3f6831 message=c7da25ade754c8c819f97984b5fed993ad08e5b85d00e093b944c138cb89209e chars=0:933 role=assistant outcome=unknown][path=a/src/flask/cli.py b/src/flask/cli.py][symbol=get_parameter_source CertParamType ParamType PathLike path_type BadParameter]\n[anchors] src/flask/cli.py; CertParamType\n--- a/src/flask/cli.py\n+++ b/src/flask/cli.py\n@@ -469,5 +469,5 @@\n     # If the flag isn't provided, it will default to False. Don't use\n     # that, let debug be set by env in that case.\n-    source = ctx.get_parameter_source(param.name)  # type: ignore[arg-type]\n+    source = ctx.get_parameter_source(param.name)\n \n     if source is not None and source in (\n@@ -778,5 +778,5 @@\n \n \n-class CertParamType(click.ParamType):\n+class CertParamType(click.ParamType[str | os.PathLike[str] | ssl.SSLContext]):\n     \"\"\"Click option type for the ``--cert`` option. Allows either an\n     existing file, the string ``'adhoc'``, or an import for a\n@@ -804,5 +804,5 @@\n             return self.path_type(value, param, ctx)\n         except click.BadParameter:\n-            value = click.STRING(value, param, ctx).lower()\n+            value = click.STRING(value, param, ctx).lower()  # type: ignore[union-attr]\n \n             if value == \"adhoc\":\n\n[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=7648bae96a3fe580fb85d14074702fed63b13db9ff4230a9fc53e3826208eeba chars=0:319 role=assistant outcome=unknown][path=a/src/flask/testing.py b/src/flask/testing.py][symbol=host_url]\n[anchors] src/flask/testing.py\n--- a/src/flask/testing.py\n+++ b/src/flask/testing.py\n@@ -178,5 +178,5 @@\n \n         self._update_cookies_from_response(\n-            ctx.request.host.partition(\":\")[0],\n+            urlsplit(ctx.request.host_url).hostname or \"localhost\",\n             ctx.request.path,\n             resp.headers.getlist(\"Set-Cookie\"),\n",
+          "trace": {
+            "named": {
+              "triggered": false,
+              "notes": 0
+            },
+            "observed": {
+              "triggered": false,
+              "notes": 0
+            }
+          },
+          "add_ms": 3.6424250010895776,
+          "search_ms": 21.437600000353996
+        },
+        "dmsa": {
+          "evidence": "[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=d1eaa7fffefd46a1c67d60e3d2c61609db8fa5bdf69f7a5ca6de9c1b5e042acd chars=0:29 role=user outcome=unknown][symbol=IPv6]\nFix IPv6 session transactions\n[request=954f5684e4841aad84a8eec7ace7b81a0d3f6831 session=954f5684e4841aad84a8eec7ace7b81a0d3f6831 message=c7da25ade754c8c819f97984b5fed993ad08e5b85",
+          "raw": "[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=d1eaa7fffefd46a1c67d60e3d2c61609db8fa5bdf69f7a5ca6de9c1b5e042acd chars=0:29 role=user outcome=unknown][symbol=IPv6]\nFix IPv6 session transactions\n[request=954f5684e4841aad84a8eec7ace7b81a0d3f6831 session=954f5684e4841aad84a8eec7ace7b81a0d3f6831 message=c7da25ade754c8c819f97984b5fed993ad08e5b85d00e093b944c138cb89209e chars=0:933 role=assistant outcome=unknown][path=a/src/flask/cli.py b/src/flask/cli.py][symbol=get_parameter_source CertParamType ParamType PathLike path_type BadParameter]\n[anchors] src/flask/cli.py; CertParamType\n--- a/src/flask/cli.py\n+++ b/src/flask/cli.py\n@@ -469,5 +469,5 @@\n     # If the flag isn't provided, it will default to False. Don't use\n     # that, let debug be set by env in that case.\n-    source = ctx.get_parameter_source(param.name)  # type: ignore[arg-type]\n+    source = ctx.get_parameter_source(param.name)\n \n     if source is not None and source in (\n@@ -778,5 +778,5 @@\n \n \n-class CertParamType(click.ParamType):\n+class CertParamType(click.ParamType[str | os.PathLike[str] | ssl.SSLContext]):\n     \"\"\"Click option type for the ``--cert`` option. Allows either an\n     existing file, the string ``'adhoc'``, or an import for a\n@@ -804,5 +804,5 @@\n             return self.path_type(value, param, ctx)\n         except click.BadParameter:\n-            value = click.STRING(value, param, ctx).lower()\n+            value = click.STRING(value, param, ctx).lower()  # type: ignore[union-attr]\n \n             if value == \"adhoc\":\n\n[request=de8429ffda8cfb54db175529e2bae72a24e1fa7e session=de8429ffda8cfb54db175529e2bae72a24e1fa7e message=7648bae96a3fe580fb85d14074702fed63b13db9ff4230a9fc53e3826208eeba chars=0:319 role=assistant outcome=unknown][path=a/src/flask/testing.py b/src/flask/testing.py][symbol=host_url]\n[anchors] src/flask/testing.py\n--- a/src/flask/testing.py\n+++ b/src/flask/testing.py\n@@ -178,5 +178,5 @@\n \n         self._update_cookies_from_response(\n-            ctx.request.host.partition(\":\")[0],\n+            urlsplit(ctx.request.host_url).hostname or \"localhost\",\n             ctx.request.path,\n             resp.headers.getlist(\"Set-Cookie\"),\n",
+          "trace": {
+            "named": {
+              "triggered": true,
+              "notes": 0
+            },
+            "observed": {
+              "triggered": true,
+              "notes": 0
+            }
+          },
+          "add_ms": 3.767149999475805,
+          "search_ms": 21.382200000516605
+        }
+      }
+    }
+  ],
+  "model": "768323a705a0f33cd38def5caecee770759987902659a3fb948458ce163a62fa",
+  "memory_tokens": 256,
+  "output_limit": 512,
+  "labels": "title overlap proxy; noise is unrelated, not targeted"
+}

@@ -1,0 +1,134 @@
+{
+  "cohort": "supplementary observed ancestor calls",
+  "rows": [
+    {
+      "prompt_hash": "115899860789e2e2165ebc4d7a6c031bb5dcd172a10d34f15f6a4295f094f696",
+      "prompt_hashes": [
+        "115899860789e2e2165ebc4d7a6c031bb5dcd172a10d34f15f6a4295f094f696"
+      ],
+      "input_tokens": 2932,
+      "output_tokens": 89,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "model": "e50831eb2d919df6268f18bc3cec980d597ae27e98c3308f90a0ec4941b64f28",
+      "mode": 1,
+      "test_exit": 1,
+      "source_tokens": 256,
+      "history_tokens": 256,
+      "reads": [
+        {
+          "path": "src/humanize/number.py",
+          "first": 223,
+          "symbol": "intword"
+        }
+      ],
+      "history_revision": "ffdf407fdfe1a5738159b989eb2df190ed780448",
+      "history_trace": "[observed call stack]\n  File \"src/humanize/number.py\", line 291, in intword\n  File \"src/humanize/i18n.py\", line 128, in _ngettext\n[observed call stack]\n  File \"src/humanize/number.py\", line 292, in intword\n  File \"src/humanize/i18n.py\", line 204, in decimal_separator",
+      "returned_chain": "[history-chain]\nentry=src/humanize/number.py::intword @9432c442c48b6f60b9081c9600b17f092026650bab4f81e1ed462d8f0bc05dd9\n"
+    },
+    {
+      "prompt_hash": "fa04a09674cabb6c9af7730a7b4aee70db0190d6c3d7e4e5cc4f13d1146d789b",
+      "prompt_hashes": [
+        "c16bf0fb0f3cd7b66ad06e58ed96e105fb8c220b7e91eb1d64f5369941bfd2ce",
+        "fa04a09674cabb6c9af7730a7b4aee70db0190d6c3d7e4e5cc4f13d1146d789b"
+      ],
+      "input_tokens": 6153,
+      "output_tokens": 379,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "model": "e50831eb2d919df6268f18bc3cec980d597ae27e98c3308f90a0ec4941b64f28",
+      "mode": 2,
+      "test_exit": 1,
+      "source_tokens": 256,
+      "history_tokens": 256,
+      "reads": [
+        {
+          "path": "src/humanize/number.py",
+          "first": 223,
+          "symbol": "intword"
+        },
+        {
+          "path": "src/humanize/i18n.py",
+          "first": 128,
+          "symbol": "_ngettext"
+        }
+      ],
+      "history_revision": "ffdf407fdfe1a5738159b989eb2df190ed780448",
+      "history_trace": "[observed call stack]\n  File \"src/humanize/number.py\", line 291, in intword\n  File \"src/humanize/i18n.py\", line 128, in _ngettext\n[observed call stack]\n  File \"src/humanize/number.py\", line 292, in intword\n  File \"src/humanize/i18n.py\", line 204, in decimal_separator",
+      "returned_chain": "[history-chain]\nentry=src/humanize/number.py::intword @9432c442c48b6f60b9081c9600b17f092026650bab4f81e1ed462d8f0bc05dd9\nimplementation=src/humanize/i18n.py::_ngettext @9432c442c48b6f60b9081c9600b17f092026650bab4f81e1ed462d8f0bc05dd9\npatch_check=missing\n"
+    },
+    {
+      "prompt_hash": "c50a3c399823bd095cc650d59410ec8b215be64017b2957509b8aae1f9a537d3",
+      "prompt_hashes": [
+        "b863e9ca7c2d1a74cb1ce79c4753f6b399b449d071c450fd02a4bc2cc0df3f8b",
+        "c50a3c399823bd095cc650d59410ec8b215be64017b2957509b8aae1f9a537d3"
+      ],
+      "input_tokens": 6232,
+      "output_tokens": 331,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: expected 'except' or 'finally' block at line 170 in src/humanize/number.py",
+      "final_error": "Python syntax: expected 'except' or 'finally' block at line 170 in src/humanize/number.py",
+      "edit_status": "invalid_edit",
+      "repo": "humanize",
+      "task": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "model": "e50831eb2d919df6268f18bc3cec980d597ae27e98c3308f90a0ec4941b64f28",
+      "mode": 1,
+      "test_exit": 1,
+      "source_tokens": 256,
+      "history_tokens": 256,
+      "reads": [
+        {
+          "path": "src/humanize/number.py",
+          "first": 116,
+          "symbol": "intcomma"
+        }
+      ],
+      "history_revision": "57fbacc7c3b08d81456d41f8009b3f707ec6aab7",
+      "history_trace": "[observed call stack]\n  File \"src/humanize/number.py\", line 152, in intcomma\n  File \"src/humanize/i18n.py\", line 182, in thousands_separator\n[observed call stack]\n  File \"src/humanize/number.py\", line 153, in intcomma\n  File \"src/humanize/i18n.py\", line 191, in decimal_separator",
+      "returned_chain": "[history-chain]\nentry=src/humanize/number.py::intcomma @bd3028a346788107bbff9300c76803683fb10e32f5298f40caed5e542c82db7e\n"
+    },
+    {
+      "prompt_hash": "faec7235ee48566919ad6c8e3abb6b731d9a3a0ced2c64c80f0cc1643375fb57",
+      "prompt_hashes": [
+        "6680e82630c9bc7f0dc3f02807bc96dd1536fef0dd1560f3bd16d6267f38bd92",
+        "faec7235ee48566919ad6c8e3abb6b731d9a3a0ced2c64c80f0cc1643375fb57"
+      ],
+      "input_tokens": 6252,
+      "output_tokens": 357,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: expected 'except' or 'finally' block at line 173 in src/humanize/number.py",
+      "final_error": "Python syntax: expected 'except' or 'finally' block at line 170 in src/humanize/number.py",
+      "edit_status": "invalid_edit",
+      "repo": "humanize",
+      "task": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "model": "e50831eb2d919df6268f18bc3cec980d597ae27e98c3308f90a0ec4941b64f28",
+      "mode": 2,
+      "test_exit": 1,
+      "source_tokens": 256,
+      "history_tokens": 256,
+      "reads": [
+        {
+          "path": "src/humanize/number.py",
+          "first": 116,
+          "symbol": "intcomma"
+        },
+        {
+          "path": "src/humanize/i18n.py",
+          "first": 191,
+          "symbol": "decimal_separator"
+        }
+      ],
+      "history_revision": "57fbacc7c3b08d81456d41f8009b3f707ec6aab7",
+      "history_trace": "[observed call stack]\n  File \"src/humanize/number.py\", line 152, in intcomma\n  File \"src/humanize/i18n.py\", line 182, in thousands_separator\n[observed call stack]\n  File \"src/humanize/number.py\", line 153, in intcomma\n  File \"src/humanize/i18n.py\", line 191, in decimal_separator",
+      "returned_chain": "[history-chain]\nentry=src/humanize/number.py::intcomma @bd3028a346788107bbff9300c76803683fb10e32f5298f40caed5e542c82db7e\nimplementation=src/humanize/i18n.py::decimal_separator @bd3028a346788107bbff9300c76803683fb10e32f5298f40caed5e542c82db7e\npatch_check=missing\n"
+    }
+  ]
+}

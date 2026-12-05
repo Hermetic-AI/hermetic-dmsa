@@ -214,7 +214,7 @@ class RetrievalFeedbackStore:
         证据集合上配对检索。
         """
         rows = self.db.execute(
-            "SELECT t.id,t.query,f.relevant,f.kind,t.repo FROM rsi_traces t "
+            "SELECT t.id,t.query,f.relevant,f.kind,t.repo,t.top_k FROM rsi_traces t "
             "JOIN rsi_feedback f ON f.trace_id=t.id WHERE t.scope=? "
             "AND f.relevant!='[]' ORDER BY t.rowid DESC LIMIT 100",
             (scope,),
@@ -226,6 +226,7 @@ class RetrievalFeedbackStore:
                 str(r[1]),
                 tuple(json.loads(r[2])),
                 str(r[3]),
+                top_k=int(r[5]),
             )
             for r in rows
         )

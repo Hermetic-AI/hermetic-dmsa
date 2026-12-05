@@ -1,0 +1,25 @@
+{
+  "cohort_plan": "a903e7deccba9e090eac5273c5b2f22612520b2657d549170903a88304dcedfe",
+  "nodes": {
+    "304e3700198311c78a5c6993c0ac6f3307a2e28a": [
+      "tests/test_gen_dict.py::test_init_false_no_structure_hook",
+      "tests/test_gen_dict.py::test_omitting_structure",
+      "tests/test_structure_attrs.py::test_structure_simple_from_dict"
+    ],
+    "2ec13dd485b54f76bc00a204919c84d061b58a0a": [
+      "tests/test_generics.py::test_able_to_structure_deeply_nested_generics_gen",
+      "tests/test_generics.py::test_structure_nested_generics",
+      "tests/test_generics.py::test_structure_nested_generics_with_cols"
+    ],
+    "6bc4708fb9b2ac52d9a18997e923da6a58916102": [
+      "tests/strategies/test_include_subclasses.py::test_overrides",
+      "tests/test_converter.py::test_annotated_attrs",
+      "tests/test_converter.py::test_annotated_with_typing_extensions_attrs"
+    ],
+    "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d": [
+      "tests/test_converter.py::test_annotated_with_typing_extensions_attrs",
+      "tests/test_converter_inheritance.py::test_inherit_typing",
+      "tests/test_defaultdicts.py::test_typing_defaultdicts"
+    ]
+  }
+}

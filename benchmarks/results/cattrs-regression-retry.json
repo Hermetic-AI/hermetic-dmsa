@@ -1,0 +1,29 @@
+{
+  "plan": "34d7d5ad3beb92d083ad67191ae7ef9c10f5885271dd3d5ff7fde1ed6f0c0430",
+  "rows": {
+    "generic": {
+      "key": "3157e051f67d4f7b0eb1244bbbbdd5458d252deb7d7c55d272fb6d6c71248080",
+      "response": "{\n  \"edits\": [\n    {\n      \"at\": \"src/cattrs/gen/_lc.py:13\",\n      \"replacement\": \"linecache\"\n    },\n    {\n      \"at\": \"src/cattrs/gen/_lc.py:17\",\n      \"replacement\": \"linecache\"\n    },\n    {\n      \"at\": \"src/cattrs/gen/_lc.py:24\",\n      \"replacement\": \"linecache\"\n    }\n  ]\n}\n\n\t\t\t\t\t            \t\t\t",
+      "input_tokens": 2642,
+      "output_tokens": 100,
+      "complete": true,
+      "status": "edited",
+      "error": "",
+      "old_exit": 1,
+      "target_exit": 1,
+      "pass": false
+    },
+    "observed": {
+      "key": "8f3ed19403a11666066a5bb0c42ff6382ad0f2a9a7385ad225f32cd4d3b92cce",
+      "response": "{\n  \"edits\": [\n    {\n      \"at\": \"src/cattrs/gen/_lc.py:13\",\n      \"replacement\": \"linecache\"\n    },\n    {\n      \"at\": \"src/cattrs/gen/_lc.py:17\",\n      \"replacement\": \"linecache\"\n    },\n    {\n      \"at\": \"src/cattrs/gen/_lc.py:24\",\n      \"replacement\": \"linecache\"\n    }\n  ]\n}\n\t\t\t\t\t            \t\t ",
+      "input_tokens": 2642,
+      "output_tokens": 100,
+      "complete": true,
+      "status": "edited",
+      "error": "",
+      "old_exit": 1,
+      "target_exit": 1,
+      "pass": false
+    }
+  }
+}

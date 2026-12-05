@@ -16,10 +16,21 @@ from dmsa.errors import DMSAError, InvalidConfigValueError
 from dmsa.gradient.integrated import IntegratedRSI
 from dmsa.gradient.policy import OfflineRSIError
 from dmsa.mcp_server.coding_governance import status_payload
-from dmsa.mcp_server.http.contracts import AddContract, SearchContract, validate_message
+from dmsa.mcp_server.http.contracts import (
+    AddContract,
+    SearchContract,
+    parse_parts,
+    validate_message,
+)
 from dmsa.mcp_server.http.feedback import install_feedback
 from dmsa.mcp_server.http.middleware import install_request_logging
-from dmsa.memory import CodingMemory, CodingMemoryConflictError, CodingMemoryValidationError
+from dmsa.memory import (
+    AsOf,
+    CodingMemory,
+    CodingMemoryConflictError,
+    CodingMemoryValidationError,
+    ImagePart,
+)
 from dmsa.observability import get_logger, get_registry
 
 _logger = get_logger("dmsa.mcp_server.http.app")
@@ -119,7 +130,14 @@ def create_app(memory: CodingMemory, api_key: str, rsi: IntegratedRSI | None = N
         """验证并幂等耐久写入来源。"""
         try:
             request = AddContract.model_validate(payload)
-            messages = [validate_message(message) for message in request.messages]
+            messages = []
+            size = 0
+            for message in request.messages:
+                source = validate_message(message)
+                size += sum(len(p.data) for p in source.parts if isinstance(p, ImagePart))
+                if size > 30 * 1024 * 1024:
+                    raise CodingMemoryValidationError("image request too large")
+                messages.append(source)
             result = memory.add_guarded(
                 request.request_id,
                 request.user_id,
@@ -160,17 +178,50 @@ def create_app(memory: CodingMemory, api_key: str, rsi: IntegratedRSI | None = N
         """返回限定 user scope 的检索结果。"""
         try:
             request = SearchContract.model_validate(payload)
-            if rsi is not None:
-                return rsi.search(
-                    request.query,
+            query, parts = parse_parts(request.query)
+            if not query.strip():
+                raise CodingMemoryValidationError("empty query")
+            images = tuple(p for p in parts if isinstance(p, ImagePart))
+            views = memory.views.resolve(
+                query,
+                request.user_id,
+                request.repo,
+                request.top_k,
+                images,
+                request.valid_at,
+                request.known_at_revision,
+            )
+            if views is not None:
+                results = views
+            elif request.known_at_revision is not None:
+                results = list(
+                    memory.search_as_of(
+                        query,
+                        request.user_id,
+                        request.top_k,
+                        AsOf(revision=request.known_at_revision),
+                        repo=request.repo,
+                    ).hits
+                )
+            elif rsi is not None:
+                result = rsi.search(
+                    query,
                     request.user_id,
                     request.top_k,
                     task_id=request.task_id,
                     repo=request.repo,
                 )
-            results = memory.search(
-                request.query, request.user_id, request.top_k, repo=request.repo
-            )
+                memory.views.deliver(
+                    result["data"], request.user_id, request.repo, query, bool(parts)
+                )
+                return result
+            else:
+                results = memory.search(query, request.user_id, request.top_k, repo=request.repo)
+            response = [
+                {"id": hit.id, "content": hit.content, "score": hit.score} for hit in results
+            ]
+            memory.views.deliver(response, request.user_id, request.repo, query, bool(parts))
+            return {"data": response}
         except ValidationError as exc:
             _logger.warning("search rejected by schema", error_count=len(exc.errors()))
             raise HTTPException(status_code=422, detail="invalid request") from exc
@@ -180,9 +231,6 @@ def create_app(memory: CodingMemory, api_key: str, rsi: IntegratedRSI | None = N
         except DMSAError as exc:
             _logger.error("search failed", code=exc.code.value, reason=exc.message)
             raise HTTPException(status_code=503, detail="memory request failed") from exc
-        return {
-            "data": [{"id": hit.id, "content": hit.content, "score": hit.score} for hit in results]
-        }
 
     if rsi is not None:
         install_feedback(app, rsi, authenticate)

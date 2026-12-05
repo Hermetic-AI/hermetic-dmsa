@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
+from dmsa.memory.coding.applicability import qualify
 from dmsa.memory.coding.budget import estimate_tokens
 from dmsa.memory.coding.code_anchors import anchor_summary
 from dmsa.memory.coding.episode_store import REL_SUPERSEDED_BY
@@ -15,6 +16,10 @@ from dmsa.memory.coding.skeleton import extract_skeleton
 from dmsa.memory.coding.snapshot import RepoSnapshot, stale_anchors
 from dmsa.memory.coding.storage import CodingStore
 from dmsa.memory.coding.temporal import AsOf
+from dmsa.memory.coding.trust_store import evicted_ids
+from dmsa.memory.kernel.history_chain import history_chain
+from dmsa.memory.kernel.selector import BUG
+from dmsa.memory.kernel.slots import evidence_slots
 
 # 截断后的正文短于该值时直接放弃, 避免只有来源头没有内容的噪声条目。
 MIN_TRUNCATED_CHARS = 160
@@ -114,16 +119,20 @@ def build_hits(
     policy: SearchPolicy,
     snapshot: RepoSnapshot | None = None,
     as_of: AsOf | None = None,
+    *,
+    query: str = "",
+    notes: dict[str, str] | None = None,
 ) -> list[SearchHit]:
     """扩展后按限额、冗余与预算装包, 并附带结构化定位与骨架信息."""
     expanded = _expand(store, user_id, ordered, ranks, policy, as_of)
-    rows = store.rows_by_ids(user_id, tuple(expanded))
+    rows = store.rows_by_ids(user_id, tuple(expanded), as_of)
+    excluded = evicted_ids(store.db, user_id, tuple(expanded))
     by_id = {str(row["id"]): row for row in rows}
     expanded.sort(key=lambda cid: (-ranks[cid], cid))
     ranked: list[tuple[str, float, Mapping[str, object]]] = []
     for cid in expanded:
         row = by_id.get(cid)
-        if row is None:
+        if row is None or cid in excluded or row["outcome"] == "legacy_unverified":
             continue
         body = str(row["text"])
         # 历史整文件写入是旧快照, 直接注入会让当前仓库回退到过期版本。
@@ -134,40 +143,60 @@ def build_hits(
         if policy.lineage_window == 0 and str(row["outcome"]) == SUPERSEDED_OUTCOME:
             continue
         ranked.append((cid, ranks[cid], dict(row)))
-    selected = select_evidence(ranked, top_k, policy)
     # 整文件写入的旧快照只有首片带标记, 续接片看起来像普通代码;
     # 按来源消息整体判定, 避免把过期文件正文当成现行实现注入。
     stale_messages = {
         message_id
         for message_id, head in store.message_prefixes(
-            user_id, tuple(str(item[2]["message_id"]) for item in selected)
+            user_id, tuple(str(item[2]["message_id"]) for item in ranked)
         ).items()
         if is_stale_write(head)
     }
-    anchors = store.anchors_by_ids(user_id, tuple(item[0] for item in selected))
+    ranked = [entry for entry in ranked if str(entry[2]["message_id"]) not in stale_messages]
+    if policy.applicability and query:
+        ranked = qualify(query, ranked)
+    substantive = [item for item in ranked if not item[2].get("diagnostic_only")]
+    anchors = store.anchors_by_ids(user_id, tuple(item[0] for item in ranked))
     superseded = (
-        store.lineage_targets(user_id, tuple(item[0] for item in selected), REL_SUPERSEDED_BY)
+        store.lineage_targets(user_id, tuple(item[0] for item in ranked), REL_SUPERSEDED_BY)
         if policy.lineage_window > 0
         else {}
     )
     # 新旧卡文本近乎相同, 旧卡常被近重过滤掉; 因此同时在新卡上标注它取代了谁,
     # 让"这条经验已有更新版本"的信息确实能送到 Agent。
     supersedes = (
-        store.lineage_sources(user_id, tuple(item[0] for item in selected), REL_SUPERSEDED_BY)
+        store.lineage_sources(user_id, tuple(item[0] for item in ranked), REL_SUPERSEDED_BY)
         if policy.lineage_window > 0
         else {}
     )
+    if as_of and superseded:
+        targets = tuple({target for group in superseded.values() for target in group})
+        visible_targets = {r["id"] for r in store.rows_by_ids(user_id, targets, as_of)}
+        superseded = {
+            cid: tuple(t for t in group if t in visible_targets)
+            for cid, group in superseded.items()
+        }
     hits: list[SearchHit] = []
+    chain = (
+        history_chain(store, user_id, substantive, query, policy.history_chain, as_of)
+        if policy.history_chain
+        else ""
+    )
     char_budget, token_budget = policy.max_chars, policy.max_tokens
-    for cid, score, item in selected:
-        if str(item["message_id"]) in stale_messages:
-            continue
+
+    def deliver(cid: str, score: float, item: Mapping[str, object]) -> bool:
+        nonlocal char_budget, token_budget
+        if char_budget <= 0 or token_budget <= 0:
+            return False
+        diagnostic = bool(item.get("diagnostic_only"))
         source = _header(item)
+        if not diagnostic:
+            source = (chain if not hits else "") + source + (notes or {}).get(cid, "")
         if superseded.get(cid):
             source += "[superseded by " + " ".join(superseded[cid][:3]) + "]\n"
         if supersedes.get(cid):
             source += "[supersedes " + " ".join(supersedes[cid][:3]) + "]\n"
-        chunk_anchors = anchors.get(cid, ())
+        chunk_anchors = () if diagnostic else anchors.get(cid, ())
         summary = anchor_summary(chunk_anchors)
         if summary:
             stale = stale_anchors(snapshot, chunk_anchors) if snapshot else ()
@@ -181,13 +210,55 @@ def build_hits(
         content = source + body
         size = estimate_tokens(content)
         if len(content) > char_budget or size > token_budget:
+            important = [
+                line
+                for line in body.splitlines()
+                if any(t in line.lower() for t in ("assert", "failed", "passed", "验证"))
+            ]
+            if query and important:
+                focus = important[-1]
+                pos = body.rfind(focus)
+                if pos > 0:
+                    body = body[pos:] + "\n[…]\n" + body[:pos]
             truncated = fit_text(source, body, char_budget, token_budget)
+            if truncated is None and not hits and chain and not diagnostic:
+                lines = chain.splitlines()
+                compact = lines[1:5] if len(lines) >= 5 and lines[1].startswith("behavior=") else []
+                if len(lines) > 1 and lines[1].startswith("behavior_conflict="):
+                    compact = lines[1:2]
+                if compact:
+                    core = "\n".join(compact) + "\n"
+                    cited = compact[0].partition(" @")[2].split()[0]
+                    if (
+                        cited in ranks
+                        and len(core) <= char_budget
+                        and estimate_tokens(core) <= token_budget
+                    ):
+                        if cid != cited:
+                            return False
+                        hits.append(SearchHit(cid, core, score))
+                        char_budget -= len(core)
+                        token_budget -= estimate_tokens(core)
+                        return True
+                source = source.removeprefix(chain)
+                raw = source + body
+                truncated = (
+                    raw
+                    if len(raw) <= char_budget and estimate_tokens(raw) <= token_budget
+                    else fit_text(source, body, char_budget, token_budget)
+                )
             if truncated is None:
-                continue
+                return False
             content, size = truncated, estimate_tokens(truncated)
         hits.append(SearchHit(cid, content, score))
         char_budget -= len(content)
         token_budget -= size
-        if char_budget <= 0 or token_budget <= 0:
-            break
+        return True
+
+    slots = (
+        evidence_slots(store, user_id, substantive, as_of)
+        if policy.slot_packing and BUG.search(query)
+        else None
+    )
+    select_evidence(ranked, top_k, policy, deliver, slots=slots)
     return hits

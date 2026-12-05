@@ -1,0 +1,93 @@
+{
+  "ocr": "unavailable",
+  "images": {
+    "CODE41": {
+      "sha256": "3b7eaf84a89b8263fc6da0977b526f66aeb1cd3d751011d6773c1341860bb7a9",
+      "bytes": 7187
+    },
+    "CODE87": {
+      "sha256": "39c03c7c4415b667a3ca8ff457cf879c738974436de10358d29db40446920457",
+      "bytes": 7707
+    }
+  },
+  "rows": [
+    {
+      "value": "CODE41",
+      "mode": "ocr_crop",
+      "response_bytes": 2,
+      "image_bytes": 0,
+      "image_size": [],
+      "exact_original": false,
+      "exact_crop": false,
+      "returned_sha256": "",
+      "source_id": "",
+      "hit_count": 0
+    },
+    {
+      "value": "CODE41",
+      "mode": "ocr_full",
+      "response_bytes": 2,
+      "image_bytes": 0,
+      "image_size": [],
+      "exact_original": false,
+      "exact_crop": false,
+      "returned_sha256": "",
+      "source_id": "",
+      "hit_count": 0
+    },
+    {
+      "value": "CODE41",
+      "mode": "image_exact",
+      "response_bytes": 9957,
+      "image_bytes": 7187,
+      "image_size": [
+        480,
+        180
+      ],
+      "exact_original": true,
+      "exact_crop": false,
+      "returned_sha256": "3b7eaf84a89b8263fc6da0977b526f66aeb1cd3d751011d6773c1341860bb7a9",
+      "source_id": "3beb28bd6cc3e0f729dfe72a100dd19ecebef5d797c81b365422a824b9ef91d9",
+      "hit_count": 2
+    },
+    {
+      "value": "CODE87",
+      "mode": "ocr_crop",
+      "response_bytes": 2,
+      "image_bytes": 0,
+      "image_size": [],
+      "exact_original": false,
+      "exact_crop": false,
+      "returned_sha256": "",
+      "source_id": "",
+      "hit_count": 0
+    },
+    {
+      "value": "CODE87",
+      "mode": "ocr_full",
+      "response_bytes": 2,
+      "image_bytes": 0,
+      "image_size": [],
+      "exact_original": false,
+      "exact_crop": false,
+      "returned_sha256": "",
+      "source_id": "",
+      "hit_count": 0
+    },
+    {
+      "value": "CODE87",
+      "mode": "image_exact",
+      "response_bytes": 10649,
+      "image_bytes": 7707,
+      "image_size": [
+        480,
+        180
+      ],
+      "exact_original": true,
+      "exact_crop": false,
+      "returned_sha256": "39c03c7c4415b667a3ca8ff457cf879c738974436de10358d29db40446920457",
+      "source_id": "d023a384bf6bd3902426a7b588e70a5ecf456917370b451619de45ace9107bab",
+      "hit_count": 2
+    }
+  ]
+}

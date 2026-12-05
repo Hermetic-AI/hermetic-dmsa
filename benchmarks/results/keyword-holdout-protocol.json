@@ -1,0 +1,26 @@
+{
+  "policy": "candidate is accepted only after pre-existing parent tests pass; judge runs independently after patch",
+  "repositories": [
+    "https://github.com/pallets/flask.git",
+    "https://github.com/pallets/werkzeug.git"
+  ],
+  "repository_split": "both holdout; never use for tuning",
+  "selection": "in each repository inspect non-merge commit subjects in reverse chronological order; for each bug and feature take first two whose target tests are extractable and parent/gold preflight succeeds; record all attempted commits and exclusions",
+  "conditions": [
+    "relevant",
+    "noisy"
+  ],
+  "noise": "existing public_history baseline only; adversarial same-name, stale version and opposing-condition noise remain required before release",
+  "human_evidence": "missing, do not substitute automatic selection",
+  "source_sha256": {
+    "benchmarks/coding/keyword_candidate.py": "43744e9fcc4b9ae7a0e9180dcb09a10e12ca87a8a94fe0e0f30400dfab4e3b58",
+    "benchmarks/coding/query_scope.py": "5495a915caecc77f2bdbdd2bd40e4248805b679ea759e62bc409498bb88eec80",
+    "benchmarks/coding/keyword_candidate_trials.py": "9c4785ac1f2b5f4f065aa65b294faf7524a0faa63804936539452792d4e22e12"
+  },
+  "limits": {
+    "history_tokens": 256,
+    "model_output_tokens": 512,
+    "baseline": "frozen statement edit with old tests"
+  },
+  "decision": "do not release RSI without existing full four-slice gate; insufficient data means reject"
+}

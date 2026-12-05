@@ -1,0 +1,398 @@
+{
+  "plan": "010c6d4d7417a414f537836174d8915c96d15db3289fc337830df8769f2fa7ec",
+  "rows": [
+    {
+      "repo": "cattrs",
+      "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+      "revision": "573915b6b450c23eaf818370ac2e339dd9aee262",
+      "kind": "bug",
+      "split": "holdout",
+      "noise": "relevant",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "416820d4b208cbaa3944eca5e265d99368bb0199beb65c818ae24facec83fd5b",
+          "prompt_hashes": [
+            "416820d4b208cbaa3944eca5e265d99368bb0199beb65c818ae24facec83fd5b"
+          ],
+          "input_tokens": 2434,
+          "output_tokens": 96,
+          "initial_status": "invalid_edit",
+          "initial_error": "unknown file or invalid inclusive range",
+          "final_error": "unknown file or invalid inclusive range",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=456c7498eab10e1f480c23df004ef6aa98e0f78e session=456c7498eab10e1f480c23df004ef6aa98e0f78e message=8c93ce51b7b2b848741f5e9d91459db0a31b54ffd09f1fd853143010eed73705 chars=0:461 role=assistant outcome=unknown][path=a/src/cattrs/converters.py b/src/cattrs/converters.py][symbol=BaseConverter forbid_extra_keys type_overrides AttributeOverride unstruct_collection_overrides UnstructureHook]\n[anchors] src/cattrs/converters.py\n--- a/src/cattrs/converters.py\n+++ b/src/cattrs/converters.py\n@@ -1047,5 +1047,5 @@ class Converter(BaseConverter):\n         forbid_extra_keys: bool = False,\n         type_overrides: Mapping",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        },
+        "compact": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "add6172498d0d8bfddf0f36ef8d1e94badefd35b08c03bae134d4cb4f718516f",
+          "prompt_hashes": [
+            "add6172498d0d8bfddf0f36ef8d1e94badefd35b08c03bae134d4cb4f718516f"
+          ],
+          "input_tokens": 2433,
+          "output_tokens": 72,
+          "initial_status": "edited",
+          "initial_error": "",
+          "final_error": "",
+          "edit_status": "edited",
+          "evidence": "[request=456c7498eab10e1f480c23df004ef6aa98e0f78e]\n--- a/src/cattrs/converters.py\n+++ b/src/cattrs/converters.py\n@@ -1047,5 +1047,5 @@ class Converter(BaseConverter):\n-        unstruct_collection_overrides: Mapping[type, Callable] = {},\n+        unstruct_collection_overrides: Mapping[type, UnstructureHook] = {},\n[request=c1e93e909a0ba296435b92987df73f89c3b3a30b]\n--- a/src/cattrs/converters.py\n+++ b/src/cattrs/converters.py\n@@ -510,14 +510,10 @@ class BaseConverter:\n-            name = a.name\n-\n-                val = obj[name]\n+                val = obj[a.name]\n-            if name[0] == \"_\":\n-                name = name[1:]\n-\n\n . . . . . . . . . . . . . . . . . . . .",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "cattrs",
+      "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+      "revision": "573915b6b450c23eaf818370ac2e339dd9aee262",
+      "kind": "bug",
+      "split": "holdout",
+      "noise": "noisy",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "9735b3962337f12b7723f228dadc733ac4f320d479fe4b07d99c86824ed7929b",
+          "prompt_hashes": [
+            "9735b3962337f12b7723f228dadc733ac4f320d479fe4b07d99c86824ed7929b"
+          ],
+          "input_tokens": 2434,
+          "output_tokens": 136,
+          "initial_status": "invalid_edit",
+          "initial_error": "unknown file or invalid inclusive range",
+          "final_error": "unknown file or invalid inclusive range",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=fd887b7b268d5e2b550beafe0cbde5e6f514646b session=fd887b7b268d5e2b550beafe0cbde5e6f514646b message=6ac314058892f3b1e42f9c38b17e42cfec5f60932aa310b35bba49df847ce621 chars=0:1004 role=assistant outcome=reported_success][path=a/src/cattrs/gen/__init__.py b/src/cattrs/gen/__init__.py a/src/cattrs/preconf/tomlkit.py][symbol=make_dict_unstructure_fn_from_attrs configure_converter BaseConverter]\n[anchors] src/cattrs/gen/__init__.py; src/cattrs/preconf/tomlkit.py\n--- a/src/cattrs/gen/__init__.py\n+++ b/src/cattrs/gen/__init__.py\n@@ -100,8 +100,8 @@ def make_dict_un",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        },
+        "compact": {
+          "first_limit": 512,
+          "first_complete": false,
+          "final_complete": false,
+          "prompt_hash": "d9074432958b320d7168b68184c3f5bc657d9785785f437efb3743f117e44753",
+          "prompt_hashes": [
+            "d9074432958b320d7168b68184c3f5bc657d9785785f437efb3743f117e44753"
+          ],
+          "input_tokens": 2433,
+          "output_tokens": 512,
+          "initial_status": "invalid_edit",
+          "initial_error": "incomplete JSON or malformed edit",
+          "final_error": "incomplete JSON or malformed edit",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=fd887b7b268d5e2b550beafe0cbde5e6f514646b]\n--- a/src/cattrs/gen/__init__.py\n+++ b/src/cattrs/gen/__init__.py\n@@ -100,8 +100,8 @@ def make_dict_unstructure_fn_from_attrs(\n-    .. versionchanged:: NEXT\n+    .. versionchanged:: 26.1.0\n-    .. versionchanged:: NEXT\n+    .. versionchanged:: 26.1.0\n[request=573915b6b450c23eaf818370ac2e339dd9aee262]\n--- a/src/cattrs/strategies/_subclasses.py\n+++ b/src/cattrs/strategies/_subclasses.py\n@@ -192,4 +192,9 @@ def _include_subclasses_with_union_strategy(\n+\n+    original_working_set = None\n+    if hasattr(already_generating, \"working_set\"):\n+        original_working_set = already_generating.working_set.copy()\n+\n\n . . .",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "cattrs",
+      "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+      "revision": "29f3a4ecff1f375791c036493f67f38656c9d571",
+      "kind": "bug",
+      "split": "holdout",
+      "noise": "relevant",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "aa61939b673b62ead6ef2c1e2e5977f7516459a698e7b4078b7b5aed998f9ac2",
+          "prompt_hashes": [
+            "aa61939b673b62ead6ef2c1e2e5977f7516459a698e7b4078b7b5aed998f9ac2"
+          ],
+          "input_tokens": 2188,
+          "output_tokens": 96,
+          "initial_status": "edited",
+          "initial_error": "",
+          "final_error": "",
+          "edit_status": "edited",
+          "evidence": "[request=527291fc0c8885e4eac415223bab03e90c9f403e session=527291fc0c8885e4eac415223bab03e90c9f403e message=56132c3ed15f48c462f623437b95bd7fed91a24bdb9aef765c07f12e1b0d53f4 chars=0:1780 role=assistant outcome=unknown][path=a/src/cattrs/_compat.py b/src/cattrs/_compat.py a/src/cattrs/converters.py][symbol=is_typeddict is_type_alias get_type_alias_base make_dict_structure_fn make_typeddict_dict_struct make_dict_unstructure_fn]\n[anchors] src/cattrs/_compat.py; src/cattrs/converters.py; src/cattrs/gen/typeddicts.py; src/cattrs/typealiases.py; has\n--- a/src/cattrs/_compat.py\n+++ b/src/cattrs/_compat",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        },
+        "compact": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "921039eaaea3acba1d3922c2e862a7d776a7490048ee133c279117a493095ec4",
+          "prompt_hashes": [
+            "921039eaaea3acba1d3922c2e862a7d776a7490048ee133c279117a493095ec4"
+          ],
+          "input_tokens": 2187,
+          "output_tokens": 186,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: '(' was never closed at line 11 in src/cattrs/strategies/_class_methods.py",
+          "final_error": "Python syntax: '(' was never closed at line 11 in src/cattrs/strategies/_class_methods.py",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=527291fc0c8885e4eac415223bab03e90c9f403e]\n--- a/src/cattrs/_compat.py\n+++ b/src/cattrs/_compat.py\n@@ -113,18 +109,4 @@ def is_typeddict(cls: Any):\n-def is_type_alias(type: Any) -> bool:\n-    \"\"\"Is this a PEP 695 type alias?\"\"\"\n-    return False\n-\n-\n-def get_type_alias_base(type: Any) -> Any:\n[request=9e162683d836449d5d6df6fa99c6230a9fff7bc1]\n--- a/src/cattr/_compat.py\n+++ b/src/cattr/_compat.py\n@@ -203,4 +203,5 @@ else:\n+    from typing import Annotated\n--- a/src/cattr/converters.py\n+++ b/src/cattr/converters.py\n@@ -705,7 +705,5 @@ class GenConverter(Converter):\n\n . . . . . . .",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "cattrs",
+      "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+      "revision": "29f3a4ecff1f375791c036493f67f38656c9d571",
+      "kind": "bug",
+      "split": "holdout",
+      "noise": "noisy",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "7e19a0897e0030893a2a11ab88ded12c971db7701a859d74eff1f50e430114f2",
+          "prompt_hashes": [
+            "7e19a0897e0030893a2a11ab88ded12c971db7701a859d74eff1f50e430114f2"
+          ],
+          "input_tokens": 2187,
+          "output_tokens": 106,
+          "initial_status": "edited",
+          "initial_error": "",
+          "final_error": "",
+          "edit_status": "edited",
+          "evidence": "[request=88af007e5f601b54b50a0aca72c0d0f876ce02e2 session=88af007e5f601b54b50a0aca72c0d0f876ce02e2 message=7401a425161a626f8fdf1ae0257935f1b6cf98f38b5c57d1ae6e6ed093ac5148 chars=0:1760 role=assistant outcome=unknown][path=a/src/cattrs/_compat.py b/src/cattrs/_compat.py a/src/cattrs/_generics.py][symbol=get_args get_origin typing_extensions copy_with is_annotated is_generic]\n[anchors] src/cattrs/_compat.py; src/cattrs/_generics.py; src/cattrs/disambiguators.py; src/cattrs/strategies/_subclasses.py; src/cattrs/subclasses.py; subclasses\n--- a/src/cattrs/_compat.py\n+++ b/src/cattrs/_compat.py\n\n",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        },
+        "compact": {
+          "first_limit": 512,
+          "first_complete": false,
+          "final_complete": false,
+          "prompt_hash": "0efa66904ad6774487ae24a6da89269188a3466385b96b139e46c3526718dcaa",
+          "prompt_hashes": [
+            "0efa66904ad6774487ae24a6da89269188a3466385b96b139e46c3526718dcaa"
+          ],
+          "input_tokens": 2187,
+          "output_tokens": 512,
+          "initial_status": "invalid_edit",
+          "initial_error": "incomplete JSON or malformed edit",
+          "final_error": "incomplete JSON or malformed edit",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=88af007e5f601b54b50a0aca72c0d0f876ce02e2]\n--- a/src/cattrs/_compat.py\n+++ b/src/cattrs/_compat.py\n@@ -30,5 +30,4 @@ from typing import (\n-    _UnionGenericAlias,\n--- a/src/cattrs/_generics.py\n+++ b/src/cattrs/_generics.py\n@@ -1,9 +1,9 @@\n-from typing import Any\n+from typing import Any, get_args\n[request=527291fc0c8885e4eac415223bab03e90c9f403e]\n--- a/src/cattrs/_compat.py\n+++ b/src/cattrs/_compat.py\n@@ -113,18 +109,4 @@ def is_typeddict(cls: Any):\n-def is_type_alias(type: Any) -> bool:\n-    \"\"\"Is this a PEP 695 type alias?\"\"\"\n-    return False\n-\n-\n-def get_type_alias_base(type: Any) -> Any:\n\n . . .",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "cattrs",
+      "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+      "revision": "309e9d1413cfb0947b8ba4e704dd5dcd2652ae27",
+      "kind": "feature",
+      "split": "holdout",
+      "noise": "relevant",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": false,
+          "final_complete": false,
+          "prompt_hash": "ee0bbf1ac4c2f2838f9046aaa8162cbe42b136ece9505ec7a17182b77b2ec037",
+          "prompt_hashes": [
+            "ee0bbf1ac4c2f2838f9046aaa8162cbe42b136ece9505ec7a17182b77b2ec037"
+          ],
+          "input_tokens": 2410,
+          "output_tokens": 512,
+          "initial_status": "invalid_edit",
+          "initial_error": "incomplete JSON or malformed edit",
+          "final_error": "incomplete JSON or malformed edit",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=c95a0a596fc2d81024e6551761ebbd79d4a4fa95 session=c95a0a596fc2d81024e6551761ebbd79d4a4fa95 message=74bc5f5146721cfa4e0218b59d12b58dba3a57e4533fabc172c66ac039633cfb chars=0:1169 role=assistant outcome=unknown][path=a/src/cattrs/strategies/_unions.py b/src/cattrs/strategies/_unions.py un/structured][symbol=NothingType BaseConverter get_newtype_base is_literal is_subclass is_union_type]\n[anchors] src/cattrs/strategies/_unions.py\n--- a/src/cattrs/strategies/_unions.py\n+++ b/src/cattrs/strategies/_unions.py\n@@ -4,6 +4,7 @@ from typing import Any, Callable, Union\n from attrs import",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        },
+        "compact": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "3cca1ede2cc7e7f05230ab14db76ac740317f7c217cf8ec2dff514490d5dc909",
+          "prompt_hashes": [
+            "3cca1ede2cc7e7f05230ab14db76ac740317f7c217cf8ec2dff514490d5dc909"
+          ],
+          "input_tokens": 2409,
+          "output_tokens": 470,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: unmatched ')' at line 1298 in src/cattrs/converters.py",
+          "final_error": "Python syntax: unmatched ')' at line 1298 in src/cattrs/converters.py",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=c95a0a596fc2d81024e6551761ebbd79d4a4fa95]\n--- a/src/cattrs/strategies/_unions.py\n+++ b/src/cattrs/strategies/_unions.py\n@@ -4,6 +4,7 @@ from typing import Any, Callable, Union\n-from cattrs import BaseConverter\n-from cattrs._compat import get_newtype_base, is_literal, is_subclass, is_union_type\n+from .. import BaseConverter\n[request=527291fc0c8885e4eac415223bab03e90c9f403e]\n--- a/src/cattrs/_compat.py\n+++ b/src/cattrs/_compat.py\n@@ -113,18 +109,4 @@ def is_typeddict(cls: Any):\n-def is_type_alias(type: Any) -> bool:\n-    \"\"\"Is this a PEP 695 type alias?\"\"\"\n-    return False\n-\n-\n-def get_type_alias_base(type: Any) -> Any:\n\n . . . . . . . .",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "cattrs",
+      "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+      "revision": "309e9d1413cfb0947b8ba4e704dd5dcd2652ae27",
+      "kind": "feature",
+      "split": "holdout",
+      "noise": "noisy",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": false,
+          "final_complete": false,
+          "prompt_hash": "ee0bbf1ac4c2f2838f9046aaa8162cbe42b136ece9505ec7a17182b77b2ec037",
+          "prompt_hashes": [
+            "ee0bbf1ac4c2f2838f9046aaa8162cbe42b136ece9505ec7a17182b77b2ec037"
+          ],
+          "input_tokens": 2410,
+          "output_tokens": 512,
+          "initial_status": "invalid_edit",
+          "initial_error": "incomplete JSON or malformed edit",
+          "final_error": "incomplete JSON or malformed edit",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=c95a0a596fc2d81024e6551761ebbd79d4a4fa95 session=c95a0a596fc2d81024e6551761ebbd79d4a4fa95 message=74bc5f5146721cfa4e0218b59d12b58dba3a57e4533fabc172c66ac039633cfb chars=0:1169 role=assistant outcome=unknown][path=a/src/cattrs/strategies/_unions.py b/src/cattrs/strategies/_unions.py un/structured][symbol=NothingType BaseConverter get_newtype_base is_literal is_subclass is_union_type]\n[anchors] src/cattrs/strategies/_unions.py\n--- a/src/cattrs/strategies/_unions.py\n+++ b/src/cattrs/strategies/_unions.py\n@@ -4,6 +4,7 @@ from typing import Any, Callable, Union\n from attrs import",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        },
+        "compact": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "3cca1ede2cc7e7f05230ab14db76ac740317f7c217cf8ec2dff514490d5dc909",
+          "prompt_hashes": [
+            "3cca1ede2cc7e7f05230ab14db76ac740317f7c217cf8ec2dff514490d5dc909"
+          ],
+          "input_tokens": 2409,
+          "output_tokens": 470,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: unmatched ')' at line 1298 in src/cattrs/converters.py",
+          "final_error": "Python syntax: unmatched ')' at line 1298 in src/cattrs/converters.py",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=c95a0a596fc2d81024e6551761ebbd79d4a4fa95]\n--- a/src/cattrs/strategies/_unions.py\n+++ b/src/cattrs/strategies/_unions.py\n@@ -4,6 +4,7 @@ from typing import Any, Callable, Union\n-from cattrs import BaseConverter\n-from cattrs._compat import get_newtype_base, is_literal, is_subclass, is_union_type\n+from .. import BaseConverter\n[request=527291fc0c8885e4eac415223bab03e90c9f403e]\n--- a/src/cattrs/_compat.py\n+++ b/src/cattrs/_compat.py\n@@ -113,18 +109,4 @@ def is_typeddict(cls: Any):\n-def is_type_alias(type: Any) -> bool:\n-    \"\"\"Is this a PEP 695 type alias?\"\"\"\n-    return False\n-\n-\n-def get_type_alias_base(type: Any) -> Any:\n\n . . . . . . . .",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "cattrs",
+      "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+      "revision": "0b3b5f6c511021db656b002d9961789e53278c33",
+      "kind": "feature",
+      "split": "holdout",
+      "noise": "relevant",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": false,
+          "final_complete": false,
+          "prompt_hash": "c9395eb19fd25477784112f0c6b7854feba4d09a37773047990f9546daff4926",
+          "prompt_hashes": [
+            "c9395eb19fd25477784112f0c6b7854feba4d09a37773047990f9546daff4926"
+          ],
+          "input_tokens": 2280,
+          "output_tokens": 512,
+          "initial_status": "invalid_edit",
+          "initial_error": "incomplete JSON or malformed edit",
+          "final_error": "incomplete JSON or malformed edit",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=0ad5cae3f4d746b9e456ca0ac94b61d31f68c5e4 session=0ad5cae3f4d746b9e456ca0ac94b61d31f68c5e4 message=c616abd87b49bded8194721daa339bfd4783c3ac85c90fe3ef8e5d1009c9870a chars=0:1799 role=assistant outcome=unknown][path=a/src/cattrs/converters.py b/src/cattrs/converters.py a/src/cattrs/dispatch.py][symbol=inspect_signature TYPE_CHECKING TypeVar TypeAlias HeteroTupleUnstructureFn make_hetero_tuple_unstructure_fn]\n[anchors] src/cattrs/converters.py; src/cattrs/dispatch.py; src/cattrs/gen/__init__.py; src/cattrs/preconf/msgspec.py; src/cattrs/preconf/orjson.py; src/cattrs/preconf/pyyaml.py; +1\n--- a",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        },
+        "compact": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "7dda4b4ab8be1f46575769e42a078f1ab6398e8c91d3e05e9929b51d8c75f546",
+          "prompt_hashes": [
+            "7dda4b4ab8be1f46575769e42a078f1ab6398e8c91d3e05e9929b51d8c75f546"
+          ],
+          "input_tokens": 2279,
+          "output_tokens": 349,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: unexpected indent at line 329 in src/cattrs/converters.py",
+          "final_error": "Python syntax: unexpected indent at line 329 in src/cattrs/converters.py",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=0ad5cae3f4d746b9e456ca0ac94b61d31f68c5e4]\n--- a/src/cattrs/converters.py\n+++ b/src/cattrs/converters.py\n@@ -6,4 +6,5 @@ from dataclasses import Field\n+from inspect import signature as inspect_signature\n--- a/src/cattrs/dispatch.py\n+++ b/src/cattrs/dispatch.py\n[request=ae806749f02502be1a8c073fd81050c04aa56c96]\n--- a/src/cattrs/dispatch.py\n+++ b/src/cattrs/dispatch.py\n@@ -92,7 +92,7 @@ class MultiStrategyDispatch(Generic[Hook]):\n-    :param converter: A converter to be used for factories that require converters.\n+    :param converter: A converter to be used for factories that require converters.\n\n . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "cattrs",
+      "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+      "revision": "0b3b5f6c511021db656b002d9961789e53278c33",
+      "kind": "feature",
+      "split": "holdout",
+      "noise": "noisy",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": false,
+          "final_complete": false,
+          "prompt_hash": "c9395eb19fd25477784112f0c6b7854feba4d09a37773047990f9546daff4926",
+          "prompt_hashes": [
+            "c9395eb19fd25477784112f0c6b7854feba4d09a37773047990f9546daff4926"
+          ],
+          "input_tokens": 2280,
+          "output_tokens": 512,
+          "initial_status": "invalid_edit",
+          "initial_error": "incomplete JSON or malformed edit",
+          "final_error": "incomplete JSON or malformed edit",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=0ad5cae3f4d746b9e456ca0ac94b61d31f68c5e4 session=0ad5cae3f4d746b9e456ca0ac94b61d31f68c5e4 message=c616abd87b49bded8194721daa339bfd4783c3ac85c90fe3ef8e5d1009c9870a chars=0:1799 role=assistant outcome=unknown][path=a/src/cattrs/converters.py b/src/cattrs/converters.py a/src/cattrs/dispatch.py][symbol=inspect_signature TYPE_CHECKING TypeVar TypeAlias HeteroTupleUnstructureFn make_hetero_tuple_unstructure_fn]\n[anchors] src/cattrs/converters.py; src/cattrs/dispatch.py; src/cattrs/gen/__init__.py; src/cattrs/preconf/msgspec.py; src/cattrs/preconf/orjson.py; src/cattrs/preconf/pyyaml.py; +1\n--- a",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        },
+        "compact": {
+          "first_limit": 512,
+          "first_complete": false,
+          "final_complete": false,
+          "prompt_hash": "d8421cce28fcb32eaccb3270293fceeccd1323982ca474d797381d37acb2a6a2",
+          "prompt_hashes": [
+            "d8421cce28fcb32eaccb3270293fceeccd1323982ca474d797381d37acb2a6a2"
+          ],
+          "input_tokens": 2279,
+          "output_tokens": 512,
+          "initial_status": "invalid_edit",
+          "initial_error": "incomplete JSON or malformed edit",
+          "final_error": "incomplete JSON or malformed edit",
+          "edit_status": "invalid_edit",
+          "evidence": "[request=0ad5cae3f4d746b9e456ca0ac94b61d31f68c5e4]\n--- a/src/cattrs/converters.py\n+++ b/src/cattrs/converters.py\n@@ -6,4 +6,5 @@ from dataclasses import Field\n+from inspect import signature as inspect_signature\n--- a/src/cattrs/dispatch.py\n+++ b/src/cattrs/dispatch.py\n[request=d987382fba782fbe3fea012575cc3c8afbe45481]\n--- a/src/cattrs/_compat.py\n+++ b/src/cattrs/_compat.py\n@@ -43,5 +43,5 @@ from typing import Sequence as TypingSequence\n-from attrs import NOTHING, Attribute, Factory, resolve_types\n+from attrs import NOTHING, Attribute, Factory, NothingType, resolve_types\n--- a/src/cattrs/cols.py\n+++ b/src/cattrs/cols.py\n\n . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false
+        }
+      },
+      "delta": 0
+    }
+  ],
+  "complete": true
+}

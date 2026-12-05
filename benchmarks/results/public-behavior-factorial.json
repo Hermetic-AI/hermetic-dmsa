@@ -1,0 +1,1684 @@
+{
+  "model": "768323a705a0f33cd38def5caecee770759987902659a3fb948458ce163a62fa",
+  "prior_model": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+  "prior_plan": "70b46b899795e9485a0bc535c85d59e4cedbebfe665238249fa7dc458d258ffb",
+  "plan": "5e47d1e7484e98b656383f5770a82a9da6fd2311c35eeddf9ba42f3b5d11e06a",
+  "memory_tokens": 256,
+  "arms": [
+    "padding",
+    "location",
+    "behavior",
+    "combined"
+  ],
+  "source_tokens": 256,
+  "output_limits": [
+    256,
+    256
+  ],
+  "stages": [
+    {
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "parent": "e7a10d998c1b8f3cfaa30c26f32c6726cbc2e2b1",
+      "query": "Signal.connected_to should always disconnect the receiver",
+      "status": "no_matching_driver"
+    },
+    {
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "parent": "3f9f1c9dd560588c118d5b5e23bce2e47f8fbf9d",
+      "query": "restore identity handling for str and int senders",
+      "status": "delivered",
+      "discovery": {
+        "node": "tests/test_signals.py::test_int_sender",
+        "recipe_sha256": "e415118fb6e19580408fd369f2b257ca778f779e02d612e5c7532cea1d2c4809",
+        "samples": [
+          {
+            "depth": 0,
+            "revision": "3f9f1c9dd560588c118d5b5e23bce2e47f8fbf9d",
+            "status": "repeated",
+            "observation": {
+              "callbacks": {
+                "int.same": 1,
+                "int.equal_distinct": 0,
+                "int.unequal": 0,
+                "str.same": 1,
+                "str.equal_distinct": 0,
+                "str.unequal": 0,
+                "object.same": 1,
+                "object.unequal": 0
+              },
+              "examples": {
+                "int.equal_distinct": 987654321,
+                "str.equal_distinct": "sender-0"
+              },
+              "helper": "_utilities.py::make_id",
+              "keys": {
+                "int.same": "address",
+                "int.equal_distinct": "address",
+                "int.unequal": "address",
+                "str.same": "address",
+                "str.equal_distinct": "address",
+                "str.unequal": "address",
+                "object.same": "address",
+                "object.unequal": "address"
+              }
+            }
+          },
+          {
+            "depth": 1,
+            "revision": "456ba2d95453dc756ed100bc1011bc887ad31f97",
+            "status": "repeated",
+            "observation": {
+              "callbacks": {
+                "int.same": 1,
+                "int.equal_distinct": 0,
+                "int.unequal": 0,
+                "str.same": 1,
+                "str.equal_distinct": 0,
+                "str.unequal": 0,
+                "object.same": 1,
+                "object.unequal": 0
+              },
+              "examples": {
+                "int.equal_distinct": 987654321,
+                "str.equal_distinct": "sender-0"
+              },
+              "helper": "_utilities.py::make_id",
+              "keys": {
+                "int.same": "address",
+                "int.equal_distinct": "address",
+                "int.unequal": "address",
+                "str.same": "address",
+                "str.equal_distinct": "address",
+                "str.unequal": "address",
+                "object.same": "address",
+                "object.unequal": "address"
+              }
+            }
+          },
+          {
+            "depth": 2,
+            "revision": "b6a52b30923f0844fe5aa4a2fc6643541a72fd24",
+            "status": "repeated",
+            "observation": {
+              "callbacks": {
+                "int.same": 1,
+                "int.equal_distinct": 0,
+                "int.unequal": 0,
+                "str.same": 1,
+                "str.equal_distinct": 0,
+                "str.unequal": 0,
+                "object.same": 1,
+                "object.unequal": 0
+              },
+              "examples": {
+                "int.equal_distinct": 987654321,
+                "str.equal_distinct": "sender-0"
+              },
+              "helper": "_utilities.py::make_id",
+              "keys": {
+                "int.same": "address",
+                "int.equal_distinct": "address",
+                "int.unequal": "address",
+                "str.same": "address",
+                "str.equal_distinct": "address",
+                "str.unequal": "address",
+                "object.same": "address",
+                "object.unequal": "address"
+              }
+            }
+          },
+          {
+            "depth": 4,
+            "revision": "783c3384f07b5de235028c242ae2792bbd2b2f42",
+            "status": "repeated",
+            "observation": {
+              "callbacks": {
+                "int.same": 1,
+                "int.equal_distinct": 0,
+                "int.unequal": 0,
+                "str.same": 1,
+                "str.equal_distinct": 0,
+                "str.unequal": 0,
+                "object.same": 1,
+                "object.unequal": 0
+              },
+              "examples": {
+                "int.equal_distinct": 987654321,
+                "str.equal_distinct": "sender-0"
+              },
+              "helper": "_utilities.py::make_id",
+              "keys": {
+                "int.same": "address",
+                "int.equal_distinct": "address",
+                "int.unequal": "address",
+                "str.same": "address",
+                "str.equal_distinct": "address",
+                "str.unequal": "address",
+                "object.same": "address",
+                "object.unequal": "address"
+              }
+            }
+          },
+          {
+            "depth": 8,
+            "revision": "8a6693cf7c985ec67062399143c70aff156a2ed6",
+            "status": "repeated",
+            "observation": {
+              "callbacks": {
+                "int.same": 1,
+                "int.equal_distinct": 1,
+                "int.unequal": 0,
+                "str.same": 1,
+                "str.equal_distinct": 1,
+                "str.unequal": 0,
+                "object.same": 1,
+                "object.unequal": 0
+              },
+              "examples": {
+                "int.equal_distinct": 987654321,
+                "str.equal_distinct": "sender-0"
+              },
+              "helper": "_utilities.py::hashable_identity",
+              "keys": {
+                "int.same": "value",
+                "int.equal_distinct": "value",
+                "int.unequal": "value",
+                "str.same": "value",
+                "str.equal_distinct": "value",
+                "str.unequal": "value",
+                "object.same": "address",
+                "object.unequal": "address"
+              }
+            }
+          },
+          {
+            "depth": 16,
+            "revision": "200786de5a67c42d206217253d9f8e4a475ef2aa",
+            "status": "repeated",
+            "observation": {
+              "callbacks": {
+                "int.same": 1,
+                "int.equal_distinct": 1,
+                "int.unequal": 0,
+                "str.same": 1,
+                "str.equal_distinct": 1,
+                "str.unequal": 0,
+                "object.same": 1,
+                "object.unequal": 0
+              },
+              "examples": {
+                "int.equal_distinct": 987654321,
+                "str.equal_distinct": "sender-0"
+              },
+              "helper": "_utilities.py::hashable_identity",
+              "keys": {
+                "int.same": "value",
+                "int.equal_distinct": "value",
+                "int.unequal": "value",
+                "str.same": "value",
+                "str.equal_distinct": "value",
+                "str.unequal": "value",
+                "object.same": "address",
+                "object.unequal": "address"
+              }
+            }
+          },
+          {
+            "depth": 32,
+            "revision": "5212feb945bd81cbca340aaf78b030537f1cdd01",
+            "status": "repeated",
+            "observation": {
+              "callbacks": {
+                "int.same": 1,
+                "int.equal_distinct": 1,
+                "int.unequal": 0,
+                "str.same": 1,
+                "str.equal_distinct": 1,
+                "str.unequal": 0,
+                "object.same": 1,
+                "object.unequal": 0
+              },
+              "examples": {
+                "int.equal_distinct": 987654321,
+                "str.equal_distinct": "sender-0"
+              },
+              "helper": "_utilities.py::hashable_identity",
+              "keys": {
+                "int.same": "value",
+                "int.equal_distinct": "value",
+                "int.unequal": "value",
+                "str.same": "value",
+                "str.equal_distinct": "value",
+                "str.unequal": "value",
+                "object.same": "address",
+                "object.unequal": "address"
+              }
+            }
+          }
+        ],
+        "reference": "8a6693cf7c985ec67062399143c70aff156a2ed6",
+        "parent": "3f9f1c9dd560588c118d5b5e23bce2e47f8fbf9d"
+      },
+      "http": [
+        {
+          "tool_message": "[behavior-replay v1]\nsubject=sender identity\naction=Signal.connect+Signal.send\ntest=tests/test_signals.py::test_int_sender\nprobe=e415118fb6e19580408fd369f2b257ca778f779e02d612e5c7532cea1d2c4809\nreference=8a6693cf7c985ec67062399143c70aff156a2ed6\ncurrent=3f9f1c9dd560588c118d5b5e23bce2e47f8fbf9d\nexample=int.equal_distinct 987654321\nexample=str.equal_distinct sender-0\nint.same callbacks 1 1\nint.equal_distinct callbacks 1 0\nint.unequal callbacks 0 0\nstr.same callbacks 1 1\nstr.equal_distinct callbacks 1 0\nstr.unequal callbacks 0 0\nobject.same callbacks 1 1\nobject.unequal callbacks 0 0",
+          "request_id": "7520825f09f0d78baaf88ddb7bdbbbf6c6841061f972437b8b86ae6cba50c1a7",
+          "delivered": "behavior=Signal.connect+Signal.send reference=8a6693cf7c98 current=3f9f1c9dd560 @d77a2af59eb5171adc40bb2321ee9daf3f0bf4c2bcc3920f4cf8266824c38c6c\ntest=tests/test_signals.py::test_int_sender\nint,str equal_distinct callbacks: reference=1, current=0\nint,object,str same callbacks: reference=1, current=1\nint,object,str unequal callbacks: reference=0, current=0\nexample int.equal_distinct=987654321\nexample str.equal_distinct=sender-0\nequal_distinct means equal values held by different objects."
+        }
+      ]
+    },
+    {
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "parent": "498bd83c1938d9dd5d9aaf4dab3043fb15fb1e42",
+      "query": "Fix #481: Fix deep-copying timed caches whose timer defines __deepcopy__.",
+      "status": "no_matching_driver"
+    },
+    {
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "parent": "a14178f0cd3d03db5604e1518e0954cf4bd04645",
+      "query": "Fix #473: Fix shallow copies of caches deep-copying subclass attributes.",
+      "status": "no_matching_driver"
+    }
+  ],
+  "postsolve_calibration": [
+    {
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "parent": "int.equal_distinct expected 1 callback(s), got 0, str.equal_distinct expected 1 callback(s), got 0",
+      "upstream": ""
+    }
+  ],
+  "rows": [
+    {
+      "repo": "blinker",
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "repeat": 0,
+      "arm": "padding",
+      "evidence_hash": "e4e76199290bcb686342462085ada5369663de3ee8e6044ac3ce655ab7b9a69e",
+      "read_hash": "8e32b112779ed86a99c9b981ebf45ea298141842e0333e9b49abfc0bd1588d8c",
+      "test_nodes": [
+        "tests/test_context.py::test_temp_connection_failure"
+      ],
+      "guard_nodes": [
+        "tests/test_context.py::test_temp_connection",
+        "tests/test_context.py::test_temp_connection_for_sender"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "Signal.connect",
+      "editable_file": "src/blinker/base.py",
+      "editable_statements": [
+        150,
+        152,
+        154,
+        155,
+        160,
+        164,
+        165
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887",
+      "prompt_hashes": [
+        "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887"
+      ],
+      "input_tokens": 2517,
+      "output_tokens": 54,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/base.py\n+++ src/blinker/base.py\n@@ -162,7 +162,8 @@\n                 )\n             except TypeError as e:\n                 self.disconnect(receiver, sender)\n-                raise e\n+                self.disconnect(receiver, sender)\n+                # broadcast this connection.  if receivers raise, disconnect.\n         if receiver_connected.receivers and self is not receiver_connected:\n             try:\n                 receiver_connected.send(\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "repeat": 0,
+      "arm": "location",
+      "evidence_hash": "e4e76199290bcb686342462085ada5369663de3ee8e6044ac3ce655ab7b9a69e",
+      "read_hash": "8e32b112779ed86a99c9b981ebf45ea298141842e0333e9b49abfc0bd1588d8c",
+      "test_nodes": [
+        "tests/test_context.py::test_temp_connection_failure"
+      ],
+      "guard_nodes": [
+        "tests/test_context.py::test_temp_connection",
+        "tests/test_context.py::test_temp_connection_for_sender"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "Signal.connect",
+      "editable_file": "src/blinker/base.py",
+      "editable_statements": [
+        150,
+        152,
+        154,
+        155,
+        160,
+        164,
+        165
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887",
+      "prompt_hashes": [
+        "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887"
+      ],
+      "input_tokens": 2517,
+      "output_tokens": 54,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/base.py\n+++ src/blinker/base.py\n@@ -162,7 +162,8 @@\n                 )\n             except TypeError as e:\n                 self.disconnect(receiver, sender)\n-                raise e\n+                self.disconnect(receiver, sender)\n+                # broadcast this connection.  if receivers raise, disconnect.\n         if receiver_connected.receivers and self is not receiver_connected:\n             try:\n                 receiver_connected.send(\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "repeat": 0,
+      "arm": "behavior",
+      "evidence_hash": "e4e76199290bcb686342462085ada5369663de3ee8e6044ac3ce655ab7b9a69e",
+      "read_hash": "8e32b112779ed86a99c9b981ebf45ea298141842e0333e9b49abfc0bd1588d8c",
+      "test_nodes": [
+        "tests/test_context.py::test_temp_connection_failure"
+      ],
+      "guard_nodes": [
+        "tests/test_context.py::test_temp_connection",
+        "tests/test_context.py::test_temp_connection_for_sender"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "Signal.connect",
+      "editable_file": "src/blinker/base.py",
+      "editable_statements": [
+        150,
+        152,
+        154,
+        155,
+        160,
+        164,
+        165
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887",
+      "prompt_hashes": [
+        "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887"
+      ],
+      "input_tokens": 2517,
+      "output_tokens": 54,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/base.py\n+++ src/blinker/base.py\n@@ -162,7 +162,8 @@\n                 )\n             except TypeError as e:\n                 self.disconnect(receiver, sender)\n-                raise e\n+                self.disconnect(receiver, sender)\n+                # broadcast this connection.  if receivers raise, disconnect.\n         if receiver_connected.receivers and self is not receiver_connected:\n             try:\n                 receiver_connected.send(\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "repeat": 0,
+      "arm": "combined",
+      "evidence_hash": "e4e76199290bcb686342462085ada5369663de3ee8e6044ac3ce655ab7b9a69e",
+      "read_hash": "8e32b112779ed86a99c9b981ebf45ea298141842e0333e9b49abfc0bd1588d8c",
+      "test_nodes": [
+        "tests/test_context.py::test_temp_connection_failure"
+      ],
+      "guard_nodes": [
+        "tests/test_context.py::test_temp_connection",
+        "tests/test_context.py::test_temp_connection_for_sender"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "Signal.connect",
+      "editable_file": "src/blinker/base.py",
+      "editable_statements": [
+        150,
+        152,
+        154,
+        155,
+        160,
+        164,
+        165
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887",
+      "prompt_hashes": [
+        "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887"
+      ],
+      "input_tokens": 2517,
+      "output_tokens": 54,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/base.py\n+++ src/blinker/base.py\n@@ -162,7 +162,8 @@\n                 )\n             except TypeError as e:\n                 self.disconnect(receiver, sender)\n-                raise e\n+                self.disconnect(receiver, sender)\n+                # broadcast this connection.  if receivers raise, disconnect.\n         if receiver_connected.receivers and self is not receiver_connected:\n             try:\n                 receiver_connected.send(\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "repeat": 1,
+      "arm": "combined",
+      "evidence_hash": "e4e76199290bcb686342462085ada5369663de3ee8e6044ac3ce655ab7b9a69e",
+      "read_hash": "8e32b112779ed86a99c9b981ebf45ea298141842e0333e9b49abfc0bd1588d8c",
+      "test_nodes": [
+        "tests/test_context.py::test_temp_connection_failure"
+      ],
+      "guard_nodes": [
+        "tests/test_context.py::test_temp_connection",
+        "tests/test_context.py::test_temp_connection_for_sender"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "Signal.connect",
+      "editable_file": "src/blinker/base.py",
+      "editable_statements": [
+        150,
+        152,
+        154,
+        155,
+        160,
+        164,
+        165
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887",
+      "prompt_hashes": [
+        "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887"
+      ],
+      "input_tokens": 2517,
+      "output_tokens": 53,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/base.py\n+++ src/blinker/base.py\n@@ -162,7 +162,8 @@\n                 )\n             except TypeError as e:\n                 self.disconnect(receiver, sender)\n-                raise e\n+                self.disconnect(receiver, sender)\n+                # broadcast this connection.  if receivers raise, disconnect.\n         if receiver_connected.receivers and self is not receiver_connected:\n             try:\n                 receiver_connected.send(\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "repeat": 1,
+      "arm": "behavior",
+      "evidence_hash": "e4e76199290bcb686342462085ada5369663de3ee8e6044ac3ce655ab7b9a69e",
+      "read_hash": "8e32b112779ed86a99c9b981ebf45ea298141842e0333e9b49abfc0bd1588d8c",
+      "test_nodes": [
+        "tests/test_context.py::test_temp_connection_failure"
+      ],
+      "guard_nodes": [
+        "tests/test_context.py::test_temp_connection",
+        "tests/test_context.py::test_temp_connection_for_sender"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "Signal.connect",
+      "editable_file": "src/blinker/base.py",
+      "editable_statements": [
+        150,
+        152,
+        154,
+        155,
+        160,
+        164,
+        165
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887",
+      "prompt_hashes": [
+        "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887"
+      ],
+      "input_tokens": 2517,
+      "output_tokens": 53,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/base.py\n+++ src/blinker/base.py\n@@ -162,7 +162,8 @@\n                 )\n             except TypeError as e:\n                 self.disconnect(receiver, sender)\n-                raise e\n+                self.disconnect(receiver, sender)\n+                # broadcast this connection.  if receivers raise, disconnect.\n         if receiver_connected.receivers and self is not receiver_connected:\n             try:\n                 receiver_connected.send(\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "repeat": 1,
+      "arm": "location",
+      "evidence_hash": "e4e76199290bcb686342462085ada5369663de3ee8e6044ac3ce655ab7b9a69e",
+      "read_hash": "8e32b112779ed86a99c9b981ebf45ea298141842e0333e9b49abfc0bd1588d8c",
+      "test_nodes": [
+        "tests/test_context.py::test_temp_connection_failure"
+      ],
+      "guard_nodes": [
+        "tests/test_context.py::test_temp_connection",
+        "tests/test_context.py::test_temp_connection_for_sender"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "Signal.connect",
+      "editable_file": "src/blinker/base.py",
+      "editable_statements": [
+        150,
+        152,
+        154,
+        155,
+        160,
+        164,
+        165
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887",
+      "prompt_hashes": [
+        "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887"
+      ],
+      "input_tokens": 2517,
+      "output_tokens": 53,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/base.py\n+++ src/blinker/base.py\n@@ -162,7 +162,8 @@\n                 )\n             except TypeError as e:\n                 self.disconnect(receiver, sender)\n-                raise e\n+                self.disconnect(receiver, sender)\n+                # broadcast this connection.  if receivers raise, disconnect.\n         if receiver_connected.receivers and self is not receiver_connected:\n             try:\n                 receiver_connected.send(\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "repeat": 1,
+      "arm": "padding",
+      "evidence_hash": "e4e76199290bcb686342462085ada5369663de3ee8e6044ac3ce655ab7b9a69e",
+      "read_hash": "8e32b112779ed86a99c9b981ebf45ea298141842e0333e9b49abfc0bd1588d8c",
+      "test_nodes": [
+        "tests/test_context.py::test_temp_connection_failure"
+      ],
+      "guard_nodes": [
+        "tests/test_context.py::test_temp_connection",
+        "tests/test_context.py::test_temp_connection_for_sender"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "Signal.connect",
+      "editable_file": "src/blinker/base.py",
+      "editable_statements": [
+        150,
+        152,
+        154,
+        155,
+        160,
+        164,
+        165
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887",
+      "prompt_hashes": [
+        "aebc037564a012a97647e7d41be1b6841c6fb7d0d198f638bac45f4c5b976887"
+      ],
+      "input_tokens": 2517,
+      "output_tokens": 53,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/base.py\n+++ src/blinker/base.py\n@@ -162,7 +162,8 @@\n                 )\n             except TypeError as e:\n                 self.disconnect(receiver, sender)\n-                raise e\n+                self.disconnect(receiver, sender)\n+                # broadcast this connection.  if receivers raise, disconnect.\n         if receiver_connected.receivers and self is not receiver_connected:\n             try:\n                 receiver_connected.send(\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "repeat": 0,
+      "arm": "padding",
+      "evidence_hash": "865b810b67d2f1f899945847645056d7a289cbd39affd8582eccd875cd1a2a45",
+      "read_hash": "4ef78d8c2fd236dc2995fd20eb1f0af269d2fc043c345fc82e03e9335485c04e",
+      "test_nodes": [
+        "tests/test_signals.py::test_int_sender"
+      ],
+      "guard_nodes": [
+        "tests/test_signals.py::test_decorated_receiver",
+        "tests/test_signals.py::test_empty_bucket_growth",
+        "tests/test_signals.py::test_filtered_receiver"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "make_id",
+      "editable_file": "src/blinker/_utilities.py",
+      "editable_statements": [
+        43,
+        45
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "16cb0843bb00c873834bd6fced0c64988d0ee09a4e025f1bf3c3c18f5e353ffe",
+      "prompt_hashes": [
+        "16cb0843bb00c873834bd6fced0c64988d0ee09a4e025f1bf3c3c18f5e353ffe"
+      ],
+      "input_tokens": 2567,
+      "output_tokens": 51,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/_utilities.py\n+++ src/blinker/_utilities.py\n@@ -42,7 +42,7 @@\n     if inspect.ismethod(obj):\n         return id(obj.__func__), id(obj.__self__)\n \n-    return id(obj)\n+    return id(obj) if isinstance(obj, (int, str)) else id(obj)\n \n \n def make_ref(obj: T, callback: t.Callable[[ref[T]], None] | None = None) -> ref[T]:\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "repeat": 0,
+      "arm": "location",
+      "evidence_hash": "ce257f3648bf3c8b449204db465c25506bd6611107aadf0723735a52880c79da",
+      "read_hash": "4ef78d8c2fd236dc2995fd20eb1f0af269d2fc043c345fc82e03e9335485c04e",
+      "test_nodes": [
+        "tests/test_signals.py::test_int_sender"
+      ],
+      "guard_nodes": [
+        "tests/test_signals.py::test_decorated_receiver",
+        "tests/test_signals.py::test_empty_bucket_growth",
+        "tests/test_signals.py::test_filtered_receiver"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "make_id",
+      "editable_file": "src/blinker/_utilities.py",
+      "editable_statements": [
+        43,
+        45
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "6c83c5af269668a49c2e974bd4af643e7c4ff8d1e632113c6941ec5132fabe76",
+      "prompt_hashes": [
+        "6c83c5af269668a49c2e974bd4af643e7c4ff8d1e632113c6941ec5132fabe76"
+      ],
+      "input_tokens": 2568,
+      "output_tokens": 41,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/_utilities.py\n+++ src/blinker/_utilities.py\n@@ -42,7 +42,7 @@\n     if inspect.ismethod(obj):\n         return id(obj.__func__), id(obj.__self__)\n \n-    return id(obj)\n+    return id(obj) if isinstance(obj, (int, str)) else id(obj)\n \n \n def make_ref(obj: T, callback: t.Callable[[ref[T]], None] | None = None) -> ref[T]:\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "repeat": 0,
+      "arm": "behavior",
+      "evidence_hash": "12470a6e611988e2445aac651f37cc9b58c080809b9414ab793f120403452c69",
+      "read_hash": "4ef78d8c2fd236dc2995fd20eb1f0af269d2fc043c345fc82e03e9335485c04e",
+      "test_nodes": [
+        "tests/test_signals.py::test_int_sender"
+      ],
+      "guard_nodes": [
+        "tests/test_signals.py::test_decorated_receiver",
+        "tests/test_signals.py::test_empty_bucket_growth",
+        "tests/test_signals.py::test_filtered_receiver"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "make_id",
+      "editable_file": "src/blinker/_utilities.py",
+      "editable_statements": [
+        43,
+        45
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "40752cce587535894fb30883c5756e0c18e002e828cd61fa77f1a477314b1efb",
+      "prompt_hashes": [
+        "40752cce587535894fb30883c5756e0c18e002e828cd61fa77f1a477314b1efb"
+      ],
+      "input_tokens": 2568,
+      "output_tokens": 41,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/_utilities.py\n+++ src/blinker/_utilities.py\n@@ -42,7 +42,7 @@\n     if inspect.ismethod(obj):\n         return id(obj.__func__), id(obj.__self__)\n \n-    return id(obj)\n+    return id(obj) if isinstance(obj, (int, str)) else id(obj)\n \n \n def make_ref(obj: T, callback: t.Callable[[ref[T]], None] | None = None) -> ref[T]:\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "repeat": 0,
+      "arm": "combined",
+      "evidence_hash": "0649aa5e0da6ee2e3b04ce815f683097d45d47dc6770fbb70c5aff8ea82728f3",
+      "read_hash": "4ef78d8c2fd236dc2995fd20eb1f0af269d2fc043c345fc82e03e9335485c04e",
+      "test_nodes": [
+        "tests/test_signals.py::test_int_sender"
+      ],
+      "guard_nodes": [
+        "tests/test_signals.py::test_decorated_receiver",
+        "tests/test_signals.py::test_empty_bucket_growth",
+        "tests/test_signals.py::test_filtered_receiver"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "make_id",
+      "editable_file": "src/blinker/_utilities.py",
+      "editable_statements": [
+        43,
+        45
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "7f008b98c142da930967417c215fdb7ba99d5c8c53525074e38918839c5f385e",
+      "prompt_hashes": [
+        "7f008b98c142da930967417c215fdb7ba99d5c8c53525074e38918839c5f385e"
+      ],
+      "input_tokens": 2568,
+      "output_tokens": 41,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/_utilities.py\n+++ src/blinker/_utilities.py\n@@ -42,7 +42,7 @@\n     if inspect.ismethod(obj):\n         return id(obj.__func__), id(obj.__self__)\n \n-    return id(obj)\n+    return id(obj) if isinstance(obj, (int, str)) else id(obj)\n \n \n def make_ref(obj: T, callback: t.Callable[[ref[T]], None] | None = None) -> ref[T]:\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "repeat": 1,
+      "arm": "combined",
+      "evidence_hash": "0649aa5e0da6ee2e3b04ce815f683097d45d47dc6770fbb70c5aff8ea82728f3",
+      "read_hash": "4ef78d8c2fd236dc2995fd20eb1f0af269d2fc043c345fc82e03e9335485c04e",
+      "test_nodes": [
+        "tests/test_signals.py::test_int_sender"
+      ],
+      "guard_nodes": [
+        "tests/test_signals.py::test_decorated_receiver",
+        "tests/test_signals.py::test_empty_bucket_growth",
+        "tests/test_signals.py::test_filtered_receiver"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "make_id",
+      "editable_file": "src/blinker/_utilities.py",
+      "editable_statements": [
+        43,
+        45
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "7f008b98c142da930967417c215fdb7ba99d5c8c53525074e38918839c5f385e",
+      "prompt_hashes": [
+        "7f008b98c142da930967417c215fdb7ba99d5c8c53525074e38918839c5f385e"
+      ],
+      "input_tokens": 2568,
+      "output_tokens": 41,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/_utilities.py\n+++ src/blinker/_utilities.py\n@@ -42,7 +42,7 @@\n     if inspect.ismethod(obj):\n         return id(obj.__func__), id(obj.__self__)\n \n-    return id(obj)\n+    return id(obj) if isinstance(obj, (int, str)) else id(obj)\n \n \n def make_ref(obj: T, callback: t.Callable[[ref[T]], None] | None = None) -> ref[T]:\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "repeat": 1,
+      "arm": "behavior",
+      "evidence_hash": "12470a6e611988e2445aac651f37cc9b58c080809b9414ab793f120403452c69",
+      "read_hash": "4ef78d8c2fd236dc2995fd20eb1f0af269d2fc043c345fc82e03e9335485c04e",
+      "test_nodes": [
+        "tests/test_signals.py::test_int_sender"
+      ],
+      "guard_nodes": [
+        "tests/test_signals.py::test_decorated_receiver",
+        "tests/test_signals.py::test_empty_bucket_growth",
+        "tests/test_signals.py::test_filtered_receiver"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "make_id",
+      "editable_file": "src/blinker/_utilities.py",
+      "editable_statements": [
+        43,
+        45
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "40752cce587535894fb30883c5756e0c18e002e828cd61fa77f1a477314b1efb",
+      "prompt_hashes": [
+        "40752cce587535894fb30883c5756e0c18e002e828cd61fa77f1a477314b1efb"
+      ],
+      "input_tokens": 2568,
+      "output_tokens": 41,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/_utilities.py\n+++ src/blinker/_utilities.py\n@@ -42,7 +42,7 @@\n     if inspect.ismethod(obj):\n         return id(obj.__func__), id(obj.__self__)\n \n-    return id(obj)\n+    return id(obj) if isinstance(obj, (int, str)) else id(obj)\n \n \n def make_ref(obj: T, callback: t.Callable[[ref[T]], None] | None = None) -> ref[T]:\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "repeat": 1,
+      "arm": "location",
+      "evidence_hash": "ce257f3648bf3c8b449204db465c25506bd6611107aadf0723735a52880c79da",
+      "read_hash": "4ef78d8c2fd236dc2995fd20eb1f0af269d2fc043c345fc82e03e9335485c04e",
+      "test_nodes": [
+        "tests/test_signals.py::test_int_sender"
+      ],
+      "guard_nodes": [
+        "tests/test_signals.py::test_decorated_receiver",
+        "tests/test_signals.py::test_empty_bucket_growth",
+        "tests/test_signals.py::test_filtered_receiver"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "make_id",
+      "editable_file": "src/blinker/_utilities.py",
+      "editable_statements": [
+        43,
+        45
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "6c83c5af269668a49c2e974bd4af643e7c4ff8d1e632113c6941ec5132fabe76",
+      "prompt_hashes": [
+        "6c83c5af269668a49c2e974bd4af643e7c4ff8d1e632113c6941ec5132fabe76"
+      ],
+      "input_tokens": 2568,
+      "output_tokens": 41,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/_utilities.py\n+++ src/blinker/_utilities.py\n@@ -42,7 +42,7 @@\n     if inspect.ismethod(obj):\n         return id(obj.__func__), id(obj.__self__)\n \n-    return id(obj)\n+    return id(obj) if isinstance(obj, (int, str)) else id(obj)\n \n \n def make_ref(obj: T, callback: t.Callable[[ref[T]], None] | None = None) -> ref[T]:\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "blinker",
+      "task": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "repeat": 1,
+      "arm": "padding",
+      "evidence_hash": "865b810b67d2f1f899945847645056d7a289cbd39affd8582eccd875cd1a2a45",
+      "read_hash": "4ef78d8c2fd236dc2995fd20eb1f0af269d2fc043c345fc82e03e9335485c04e",
+      "test_nodes": [
+        "tests/test_signals.py::test_int_sender"
+      ],
+      "guard_nodes": [
+        "tests/test_signals.py::test_decorated_receiver",
+        "tests/test_signals.py::test_empty_bucket_growth",
+        "tests/test_signals.py::test_filtered_receiver"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "make_id",
+      "editable_file": "src/blinker/_utilities.py",
+      "editable_statements": [
+        43,
+        45
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "16cb0843bb00c873834bd6fced0c64988d0ee09a4e025f1bf3c3c18f5e353ffe",
+      "prompt_hashes": [
+        "16cb0843bb00c873834bd6fced0c64988d0ee09a4e025f1bf3c3c18f5e353ffe"
+      ],
+      "input_tokens": 2567,
+      "output_tokens": 51,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/blinker/_utilities.py\n+++ src/blinker/_utilities.py\n@@ -42,7 +42,7 @@\n     if inspect.ismethod(obj):\n         return id(obj.__func__), id(obj.__self__)\n \n-    return id(obj)\n+    return id(obj) if isinstance(obj, (int, str)) else id(obj)\n \n \n def make_ref(obj: T, callback: t.Callable[[ref[T]], None] | None = None) -> ref[T]:\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "repeat": 0,
+      "arm": "padding",
+      "evidence_hash": "a28668e351c65da30543b0b947199976b1aa4add1aca8caf5520c6943e817c37",
+      "read_hash": "bc2ec3c12d24eaf5a0632574d0d3547163e5c86b0e227fcb3d6c48594855a623",
+      "test_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_deepcopy_timer",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_deepcopy_timer"
+      ],
+      "guard_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "TTLCache.__setstate__",
+      "editable_file": "src/cachetools/__init__.py",
+      "editable_statements": [
+        622,
+        623,
+        624,
+        626,
+        627
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59",
+      "prompt_hashes": [
+        "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59"
+      ],
+      "input_tokens": 2823,
+      "output_tokens": 58,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/cachetools/__init__.py\n+++ src/cachetools/__init__.py\n@@ -624,7 +624,9 @@\n         root.prev = root.next = root\n         for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n             link.insert(root)\n-        self.expire(self.timer())\n+        for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n+            link.insert(root)\n+            self._update_order(link)\n \n     @property\n     def ttl(self):\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "repeat": 0,
+      "arm": "location",
+      "evidence_hash": "a28668e351c65da30543b0b947199976b1aa4add1aca8caf5520c6943e817c37",
+      "read_hash": "bc2ec3c12d24eaf5a0632574d0d3547163e5c86b0e227fcb3d6c48594855a623",
+      "test_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_deepcopy_timer",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_deepcopy_timer"
+      ],
+      "guard_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "TTLCache.__setstate__",
+      "editable_file": "src/cachetools/__init__.py",
+      "editable_statements": [
+        622,
+        623,
+        624,
+        626,
+        627
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59",
+      "prompt_hashes": [
+        "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59"
+      ],
+      "input_tokens": 2823,
+      "output_tokens": 58,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/cachetools/__init__.py\n+++ src/cachetools/__init__.py\n@@ -624,7 +624,9 @@\n         root.prev = root.next = root\n         for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n             link.insert(root)\n-        self.expire(self.timer())\n+        for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n+            link.insert(root)\n+            self._update_order(link)\n \n     @property\n     def ttl(self):\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "repeat": 0,
+      "arm": "behavior",
+      "evidence_hash": "a28668e351c65da30543b0b947199976b1aa4add1aca8caf5520c6943e817c37",
+      "read_hash": "bc2ec3c12d24eaf5a0632574d0d3547163e5c86b0e227fcb3d6c48594855a623",
+      "test_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_deepcopy_timer",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_deepcopy_timer"
+      ],
+      "guard_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "TTLCache.__setstate__",
+      "editable_file": "src/cachetools/__init__.py",
+      "editable_statements": [
+        622,
+        623,
+        624,
+        626,
+        627
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59",
+      "prompt_hashes": [
+        "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59"
+      ],
+      "input_tokens": 2823,
+      "output_tokens": 58,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/cachetools/__init__.py\n+++ src/cachetools/__init__.py\n@@ -624,7 +624,9 @@\n         root.prev = root.next = root\n         for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n             link.insert(root)\n-        self.expire(self.timer())\n+        for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n+            link.insert(root)\n+            self._update_order(link)\n \n     @property\n     def ttl(self):\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "repeat": 0,
+      "arm": "combined",
+      "evidence_hash": "a28668e351c65da30543b0b947199976b1aa4add1aca8caf5520c6943e817c37",
+      "read_hash": "bc2ec3c12d24eaf5a0632574d0d3547163e5c86b0e227fcb3d6c48594855a623",
+      "test_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_deepcopy_timer",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_deepcopy_timer"
+      ],
+      "guard_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "TTLCache.__setstate__",
+      "editable_file": "src/cachetools/__init__.py",
+      "editable_statements": [
+        622,
+        623,
+        624,
+        626,
+        627
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59",
+      "prompt_hashes": [
+        "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59"
+      ],
+      "input_tokens": 2823,
+      "output_tokens": 58,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/cachetools/__init__.py\n+++ src/cachetools/__init__.py\n@@ -624,7 +624,9 @@\n         root.prev = root.next = root\n         for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n             link.insert(root)\n-        self.expire(self.timer())\n+        for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n+            link.insert(root)\n+            self._update_order(link)\n \n     @property\n     def ttl(self):\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "repeat": 1,
+      "arm": "combined",
+      "evidence_hash": "a28668e351c65da30543b0b947199976b1aa4add1aca8caf5520c6943e817c37",
+      "read_hash": "bc2ec3c12d24eaf5a0632574d0d3547163e5c86b0e227fcb3d6c48594855a623",
+      "test_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_deepcopy_timer",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_deepcopy_timer"
+      ],
+      "guard_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "TTLCache.__setstate__",
+      "editable_file": "src/cachetools/__init__.py",
+      "editable_statements": [
+        622,
+        623,
+        624,
+        626,
+        627
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59",
+      "prompt_hashes": [
+        "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59"
+      ],
+      "input_tokens": 2823,
+      "output_tokens": 57,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/cachetools/__init__.py\n+++ src/cachetools/__init__.py\n@@ -624,7 +624,9 @@\n         root.prev = root.next = root\n         for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n             link.insert(root)\n-        self.expire(self.timer())\n+        for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n+            link.insert(root)\n+            self._update_order(link)\n \n     @property\n     def ttl(self):\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "repeat": 1,
+      "arm": "behavior",
+      "evidence_hash": "a28668e351c65da30543b0b947199976b1aa4add1aca8caf5520c6943e817c37",
+      "read_hash": "bc2ec3c12d24eaf5a0632574d0d3547163e5c86b0e227fcb3d6c48594855a623",
+      "test_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_deepcopy_timer",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_deepcopy_timer"
+      ],
+      "guard_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "TTLCache.__setstate__",
+      "editable_file": "src/cachetools/__init__.py",
+      "editable_statements": [
+        622,
+        623,
+        624,
+        626,
+        627
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59",
+      "prompt_hashes": [
+        "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59"
+      ],
+      "input_tokens": 2823,
+      "output_tokens": 57,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/cachetools/__init__.py\n+++ src/cachetools/__init__.py\n@@ -624,7 +624,9 @@\n         root.prev = root.next = root\n         for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n             link.insert(root)\n-        self.expire(self.timer())\n+        for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n+            link.insert(root)\n+            self._update_order(link)\n \n     @property\n     def ttl(self):\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "repeat": 1,
+      "arm": "location",
+      "evidence_hash": "a28668e351c65da30543b0b947199976b1aa4add1aca8caf5520c6943e817c37",
+      "read_hash": "bc2ec3c12d24eaf5a0632574d0d3547163e5c86b0e227fcb3d6c48594855a623",
+      "test_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_deepcopy_timer",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_deepcopy_timer"
+      ],
+      "guard_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "TTLCache.__setstate__",
+      "editable_file": "src/cachetools/__init__.py",
+      "editable_statements": [
+        622,
+        623,
+        624,
+        626,
+        627
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59",
+      "prompt_hashes": [
+        "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59"
+      ],
+      "input_tokens": 2823,
+      "output_tokens": 57,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/cachetools/__init__.py\n+++ src/cachetools/__init__.py\n@@ -624,7 +624,9 @@\n         root.prev = root.next = root\n         for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n             link.insert(root)\n-        self.expire(self.timer())\n+        for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n+            link.insert(root)\n+            self._update_order(link)\n \n     @property\n     def ttl(self):\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "5af4208d6c182176b7d620ec04632664ec6e30a2",
+      "repeat": 1,
+      "arm": "padding",
+      "evidence_hash": "a28668e351c65da30543b0b947199976b1aa4add1aca8caf5520c6943e817c37",
+      "read_hash": "bc2ec3c12d24eaf5a0632574d0d3547163e5c86b0e227fcb3d6c48594855a623",
+      "test_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_deepcopy_timer",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_deepcopy_timer"
+      ],
+      "guard_nodes": [
+        "tests/test_tlru.py::TLRUCacheTest::test_overwrite_existing_with_expired",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_clear",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": "TTLCache.__setstate__",
+      "editable_file": "src/cachetools/__init__.py",
+      "editable_statements": [
+        622,
+        623,
+        624,
+        626,
+        627
+      ],
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59",
+      "prompt_hashes": [
+        "8675129569d222e3d598f3d643c0c31ea66483525d692c880ba005131b900e59"
+      ],
+      "input_tokens": 2823,
+      "output_tokens": 57,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "patch": "--- src/cachetools/__init__.py\n+++ src/cachetools/__init__.py\n@@ -624,7 +624,9 @@\n         root.prev = root.next = root\n         for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n             link.insert(root)\n-        self.expire(self.timer())\n+        for link in sorted(self.__links.values(), key=lambda obj: obj.expires):\n+            link.insert(root)\n+            self._update_order(link)\n \n     @property\n     def ttl(self):\n",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "repeat": 0,
+      "arm": "padding",
+      "evidence_hash": "8fe51e42f6b3a4f13bdefddd300d8f073c03999bd9606ef57ae75d622c843302",
+      "read_hash": "e143e696f226d812e19cf92a0225b2479741b80d61a00fd58e5f84b25373d6f1",
+      "test_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "tests/test_lru.py::LRUCacheTest::test_lru",
+        "tests/test_rr.py::RRCacheTest::test_rr_copy",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_copy"
+      ],
+      "guard_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "tests/test_lru.py::LRUCacheTest::test_lru_clear"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63",
+      "prompt_hashes": [
+        "0de7dfb8f6f634301053aadaa4ef7ad51e614b82ce082041c488bc4357380828",
+        "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63"
+      ],
+      "input_tokens": 5455,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "repeat": 0,
+      "arm": "location",
+      "evidence_hash": "8fe51e42f6b3a4f13bdefddd300d8f073c03999bd9606ef57ae75d622c843302",
+      "read_hash": "e143e696f226d812e19cf92a0225b2479741b80d61a00fd58e5f84b25373d6f1",
+      "test_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "tests/test_lru.py::LRUCacheTest::test_lru",
+        "tests/test_rr.py::RRCacheTest::test_rr_copy",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_copy"
+      ],
+      "guard_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "tests/test_lru.py::LRUCacheTest::test_lru_clear"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63",
+      "prompt_hashes": [
+        "0de7dfb8f6f634301053aadaa4ef7ad51e614b82ce082041c488bc4357380828",
+        "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63"
+      ],
+      "input_tokens": 5455,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "repeat": 0,
+      "arm": "behavior",
+      "evidence_hash": "8fe51e42f6b3a4f13bdefddd300d8f073c03999bd9606ef57ae75d622c843302",
+      "read_hash": "e143e696f226d812e19cf92a0225b2479741b80d61a00fd58e5f84b25373d6f1",
+      "test_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "tests/test_lru.py::LRUCacheTest::test_lru",
+        "tests/test_rr.py::RRCacheTest::test_rr_copy",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_copy"
+      ],
+      "guard_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "tests/test_lru.py::LRUCacheTest::test_lru_clear"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63",
+      "prompt_hashes": [
+        "0de7dfb8f6f634301053aadaa4ef7ad51e614b82ce082041c488bc4357380828",
+        "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63"
+      ],
+      "input_tokens": 5455,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "repeat": 0,
+      "arm": "combined",
+      "evidence_hash": "8fe51e42f6b3a4f13bdefddd300d8f073c03999bd9606ef57ae75d622c843302",
+      "read_hash": "e143e696f226d812e19cf92a0225b2479741b80d61a00fd58e5f84b25373d6f1",
+      "test_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "tests/test_lru.py::LRUCacheTest::test_lru",
+        "tests/test_rr.py::RRCacheTest::test_rr_copy",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_copy"
+      ],
+      "guard_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "tests/test_lru.py::LRUCacheTest::test_lru_clear"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63",
+      "prompt_hashes": [
+        "0de7dfb8f6f634301053aadaa4ef7ad51e614b82ce082041c488bc4357380828",
+        "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63"
+      ],
+      "input_tokens": 5455,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "repeat": 1,
+      "arm": "combined",
+      "evidence_hash": "8fe51e42f6b3a4f13bdefddd300d8f073c03999bd9606ef57ae75d622c843302",
+      "read_hash": "e143e696f226d812e19cf92a0225b2479741b80d61a00fd58e5f84b25373d6f1",
+      "test_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "tests/test_lru.py::LRUCacheTest::test_lru",
+        "tests/test_rr.py::RRCacheTest::test_rr_copy",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_copy"
+      ],
+      "guard_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "tests/test_lru.py::LRUCacheTest::test_lru_clear"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63",
+      "prompt_hashes": [
+        "0de7dfb8f6f634301053aadaa4ef7ad51e614b82ce082041c488bc4357380828",
+        "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63"
+      ],
+      "input_tokens": 5455,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "repeat": 1,
+      "arm": "behavior",
+      "evidence_hash": "8fe51e42f6b3a4f13bdefddd300d8f073c03999bd9606ef57ae75d622c843302",
+      "read_hash": "e143e696f226d812e19cf92a0225b2479741b80d61a00fd58e5f84b25373d6f1",
+      "test_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "tests/test_lru.py::LRUCacheTest::test_lru",
+        "tests/test_rr.py::RRCacheTest::test_rr_copy",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_copy"
+      ],
+      "guard_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "tests/test_lru.py::LRUCacheTest::test_lru_clear"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63",
+      "prompt_hashes": [
+        "0de7dfb8f6f634301053aadaa4ef7ad51e614b82ce082041c488bc4357380828",
+        "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63"
+      ],
+      "input_tokens": 5455,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "repeat": 1,
+      "arm": "location",
+      "evidence_hash": "8fe51e42f6b3a4f13bdefddd300d8f073c03999bd9606ef57ae75d622c843302",
+      "read_hash": "e143e696f226d812e19cf92a0225b2479741b80d61a00fd58e5f84b25373d6f1",
+      "test_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "tests/test_lru.py::LRUCacheTest::test_lru",
+        "tests/test_rr.py::RRCacheTest::test_rr_copy",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_copy"
+      ],
+      "guard_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "tests/test_lru.py::LRUCacheTest::test_lru_clear"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63",
+      "prompt_hashes": [
+        "0de7dfb8f6f634301053aadaa4ef7ad51e614b82ce082041c488bc4357380828",
+        "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63"
+      ],
+      "input_tokens": 5455,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "repo": "cachetools",
+      "task": "01eba78f12fd6d1ca598ae8de60405f0e28bc305",
+      "repeat": 1,
+      "arm": "padding",
+      "evidence_hash": "8fe51e42f6b3a4f13bdefddd300d8f073c03999bd9606ef57ae75d622c843302",
+      "read_hash": "e143e696f226d812e19cf92a0225b2479741b80d61a00fd58e5f84b25373d6f1",
+      "test_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo",
+        "tests/test_lru.py::LRUCacheTest::test_lru",
+        "tests/test_rr.py::RRCacheTest::test_rr_copy",
+        "tests/test_tlru.py::TLRUCacheTest::test_tlru_copy",
+        "tests/test_ttl.py::TTLCacheTest::test_ttl_copy"
+      ],
+      "guard_nodes": [
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_getsizeof",
+        "tests/test_fifo.py::FIFOCacheTest::test_fifo_update_existing",
+        "tests/test_lru.py::LRUCacheTest::test_lru_clear"
+      ],
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63",
+      "prompt_hashes": [
+        "0de7dfb8f6f634301053aadaa4ef7ad51e614b82ce082041c488bc4357380828",
+        "d730f915d6f8e956e46721604e30aa9b662316c551523843d0543a5abce47e63"
+      ],
+      "input_tokens": 5455,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    }
+  ]
+}

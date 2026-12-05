@@ -1,0 +1,428 @@
+{
+  "model": "768323a705a0f33cd38def5caecee770759987902659a3fb948458ce163a62fa",
+  "plan": "3bac5717278a989e7cd7ee9391faec666af700f70c2a91df3d9d0d7520ba81c4",
+  "captures": {
+    "sortedcontainers": {
+      "revision": "3ac358631f58c1347f1d6d2d92784117db0f38ed",
+      "files_sent": 21,
+      "source_counts": {
+        "copy.modified_copy": 4,
+        "copy.modified_original": 6
+      },
+      "stored_counts": {
+        "copy.modified_copy": 4,
+        "copy.modified_original": 6
+      },
+      "query": "SortedList: when the original changes, what happens to the copy?",
+      "note": "historical_expectation=tests/test_coverage_sortedlist.py::test_copy source_message=c462410e7d990f1b99299b244b99d67fdbe9fa03cf1edb9bd8cb26fea0e356dd\nchars=9050 beta = alpha.copy()\nchars=9074 alpha.add(100)\nchars=9122 assert len(beta) == 100",
+      "reverse": {
+        "query": "When a SortedList copy changes, what happens to the original SortedList?",
+        "delivered": false
+      },
+      "history_hash": "7252f08e2e83004764c82f28b61dae49632c0d75f711e767167c901d605e3059",
+      "replayed_test": {
+        "node": "tests/test_coverage_sortedlist.py::test_copy",
+        "exit": 0,
+        "log": ".                                                                        [100%]\r\n1 passed in 0.07s\r\n"
+      }
+    },
+    "bidict": {
+      "revision": "28e73228f2e22e4da11266b8fc6ef6d2a287a848",
+      "files_sent": 3,
+      "source_counts": {
+        "ordered.doc": 1
+      },
+      "stored_counts": {
+        "ordered.doc": 1
+      },
+      "query": "Keep a bidict in sync when replacing an object with an asymmetrically equal one",
+      "note": "historical_test_doc=tests/test_bidict.py::test_setitem_existing_is_noop_with_asymmetric_eq source_message=c85b03868b6395f978a0091bdba568472f509344474ab39b29ed7a7da0e455c4\nchars=63970 dict lookup compares stored == lookup, so a lookup key that a stored key compares equal to\nchars=64065 hits the stored key's item even when lookup == stored is False.",
+      "reverse": null,
+      "history_hash": "0c567a6403c68b3500713f66c38cdfd932d73fefd2e3cce2185d9d84c6878934",
+      "replayed_test": {
+        "node": "tests/test_bidict.py::test_setitem_existing_is_noop_with_asymmetric_eq",
+        "exit": 0,
+        "log": "......                                                                   [100%]\r\n6 passed in 0.19s\r\n"
+      }
+    }
+  },
+  "guards": [
+    "tests/test_bidict.py::test_abc_slots"
+  ],
+  "nodes": [
+    "tests/test_bidict.py::test_setitem_existing_is_noop_with_asymmetric_eq",
+    "tests/test_bidict.py::test_replacing_with_asymmetric_equal_object",
+    "tests/test_bidict.py::test_rolling_back_write_that_keeps_asymmetric_equal_object"
+  ],
+  "calibration": {
+    "status": "ready",
+    "gold": 0,
+    "gold_log": "........................................................................ [ 57%]\r\n......................................................                   [100%]\r\n126 passed in 0.26s\r\n",
+    "base": 1,
+    "base_log": "ict]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-UserBi]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-UserOrderedBi]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-UserBiNotOwnInv]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-value-inv-UserBiBackedByDictSub]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-bidict]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-OrderedBidict]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-UserBi]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-UserOrderedBi]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-UserBiNotOwnInv]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-fwd-UserBiBackedByDictSub]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-bidict]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-OrderedBidict]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-UserBi]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-UserOrderedBi]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-UserBiNotOwnInv]\r\nFAILED ..\\tmplbf83eha::test_replacing_with_asymmetric_equal_object[rollback-free-slot-key-inv-UserBiBackedByDictSub]\r\n72 failed, 54 passed in 0.33s\r\n"
+  },
+  "rows": [
+    {
+      "arm": "baseline",
+      "repeat": 0,
+      "evidence_hash": "12560cb42cd993a989e8692aeba41116aa9923aa5cb18f6c6beac416f43dbac1",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "802847b5e242549f20d029ac23a53f5a36e3a3dd931f4c0e8264313a5588c00c",
+      "prompt_hashes": [
+        "23ede24ce9449e5e269205462d88c724085ab44d7411d0848bded3a33bbc237f",
+        "802847b5e242549f20d029ac23a53f5a36e3a3dd931f4c0e8264313a5588c00c"
+      ],
+      "input_tokens": 5507,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "test_doc",
+      "repeat": 0,
+      "evidence_hash": "cb74044945dfc6fafaddbef0b5078120f149d0b3549f3abc56aaeee52f23c2ad",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "ece5cf2e8636eda46d71b2a37d902328838bf32875b201c72f321f7d4914773e",
+      "prompt_hashes": [
+        "9a753f81d754e0099fa84f679e3f28574b698d60bc8cdffabe5ab8c6ebaa1470",
+        "ece5cf2e8636eda46d71b2a37d902328838bf32875b201c72f321f7d4914773e"
+      ],
+      "input_tokens": 5513,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "baseline",
+      "repeat": 0,
+      "evidence_hash": "12560cb42cd993a989e8692aeba41116aa9923aa5cb18f6c6beac416f43dbac1",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 384,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "d5136452d6a696b3d193fb6b3a8ffb04b39edd79c33cdeace0119ebe0f62cb7f",
+      "prompt_hashes": [
+        "65b0a467a7400db52d8ff80771f440b359858cc6e9a149a060d8f2a1c393b539",
+        "d5136452d6a696b3d193fb6b3a8ffb04b39edd79c33cdeace0119ebe0f62cb7f"
+      ],
+      "input_tokens": 5635,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "test_doc",
+      "repeat": 0,
+      "evidence_hash": "cb74044945dfc6fafaddbef0b5078120f149d0b3549f3abc56aaeee52f23c2ad",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 384,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "c828378a4a4c6516b5a779ec608434a1784e8ccb9cd3e9816b6dc3203112b661",
+      "prompt_hashes": [
+        "69f19331c88670f283a6c3b21caf43f66dd556fbb00dd72c134e4bf9055f730d",
+        "c828378a4a4c6516b5a779ec608434a1784e8ccb9cd3e9816b6dc3203112b661"
+      ],
+      "input_tokens": 5640,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "baseline",
+      "repeat": 0,
+      "evidence_hash": "12560cb42cd993a989e8692aeba41116aa9923aa5cb18f6c6beac416f43dbac1",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "90a06a3c4a83084bc726325ccdbd13cc1b676d325a93dfa6c35cd7ac3fc0b851",
+      "prompt_hashes": [
+        "90a06a3c4a83084bc726325ccdbd13cc1b676d325a93dfa6c35cd7ac3fc0b851"
+      ],
+      "input_tokens": 2611,
+      "output_tokens": 354,
+      "initial_status": "invalid_edit",
+      "initial_error": "overlapping edits in bidict/_base.py",
+      "final_error": "overlapping edits in bidict/_base.py",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "test_doc",
+      "repeat": 0,
+      "evidence_hash": "cb74044945dfc6fafaddbef0b5078120f149d0b3549f3abc56aaeee52f23c2ad",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 512,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "d5dea02fed5d330f33981bdc048ae788c75fc48815f47acf2332ab88abd9e1b6",
+      "prompt_hashes": [
+        "d5dea02fed5d330f33981bdc048ae788c75fc48815f47acf2332ab88abd9e1b6"
+      ],
+      "input_tokens": 2612,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "test_doc",
+      "repeat": 1,
+      "evidence_hash": "cb74044945dfc6fafaddbef0b5078120f149d0b3549f3abc56aaeee52f23c2ad",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 512,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "d5dea02fed5d330f33981bdc048ae788c75fc48815f47acf2332ab88abd9e1b6",
+      "prompt_hashes": [
+        "d5dea02fed5d330f33981bdc048ae788c75fc48815f47acf2332ab88abd9e1b6"
+      ],
+      "input_tokens": 2612,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "baseline",
+      "repeat": 1,
+      "evidence_hash": "12560cb42cd993a989e8692aeba41116aa9923aa5cb18f6c6beac416f43dbac1",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 512,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "90a06a3c4a83084bc726325ccdbd13cc1b676d325a93dfa6c35cd7ac3fc0b851",
+      "prompt_hashes": [
+        "90a06a3c4a83084bc726325ccdbd13cc1b676d325a93dfa6c35cd7ac3fc0b851"
+      ],
+      "input_tokens": 2611,
+      "output_tokens": 354,
+      "initial_status": "invalid_edit",
+      "initial_error": "overlapping edits in bidict/_base.py",
+      "final_error": "overlapping edits in bidict/_base.py",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "test_doc",
+      "repeat": 1,
+      "evidence_hash": "cb74044945dfc6fafaddbef0b5078120f149d0b3549f3abc56aaeee52f23c2ad",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 384,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "c828378a4a4c6516b5a779ec608434a1784e8ccb9cd3e9816b6dc3203112b661",
+      "prompt_hashes": [
+        "69f19331c88670f283a6c3b21caf43f66dd556fbb00dd72c134e4bf9055f730d",
+        "c828378a4a4c6516b5a779ec608434a1784e8ccb9cd3e9816b6dc3203112b661"
+      ],
+      "input_tokens": 5640,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "baseline",
+      "repeat": 1,
+      "evidence_hash": "12560cb42cd993a989e8692aeba41116aa9923aa5cb18f6c6beac416f43dbac1",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 384,
+      "first_complete": true,
+      "final_complete": false,
+      "prompt_hash": "46f5c61b18fad7c2da05dd54d3c647e40dc10bf6a3fb8ac9e73d6ed4e60dfbab",
+      "prompt_hashes": [
+        "65b0a467a7400db52d8ff80771f440b359858cc6e9a149a060d8f2a1c393b539",
+        "46f5c61b18fad7c2da05dd54d3c647e40dc10bf6a3fb8ac9e73d6ed4e60dfbab"
+      ],
+      "input_tokens": 5596,
+      "output_tokens": 482,
+      "initial_status": "invalid_edit",
+      "initial_error": "overlapping edits in bidict/_base.py",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "test_doc",
+      "repeat": 1,
+      "evidence_hash": "cb74044945dfc6fafaddbef0b5078120f149d0b3549f3abc56aaeee52f23c2ad",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "ece5cf2e8636eda46d71b2a37d902328838bf32875b201c72f321f7d4914773e",
+      "prompt_hashes": [
+        "9a753f81d754e0099fa84f679e3f28574b698d60bc8cdffabe5ab8c6ebaa1470",
+        "ece5cf2e8636eda46d71b2a37d902328838bf32875b201c72f321f7d4914773e"
+      ],
+      "input_tokens": 5513,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    },
+    {
+      "arm": "baseline",
+      "repeat": 1,
+      "evidence_hash": "12560cb42cd993a989e8692aeba41116aa9923aa5cb18f6c6beac416f43dbac1",
+      "test_exit": 1,
+      "guard_raw": 0,
+      "guard_exit": 0,
+      "passed": false,
+      "editable_function": null,
+      "editable_file": null,
+      "editable_statements": [],
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "802847b5e242549f20d029ac23a53f5a36e3a3dd931f4c0e8264313a5588c00c",
+      "prompt_hashes": [
+        "23ede24ce9449e5e269205462d88c724085ab44d7411d0848bded3a33bbc237f",
+        "802847b5e242549f20d029ac23a53f5a36e3a3dd931f4c0e8264313a5588c00c"
+      ],
+      "input_tokens": 5507,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "patch": "",
+      "full_parent_exit": null
+    }
+  ],
+  "memory_tokens": 256,
+  "output_schedules": [
+    [
+      256,
+      256
+    ],
+    [
+      384,
+      128
+    ],
+    [
+      512,
+      0
+    ]
+  ],
+  "postsolve_fixture_audit": {
+    "revision": "28e73228f2e22e4da11266b8fc6ef6d2a287a848",
+    "recipe_hash": "e279ebd063fba3cc180804fdb925620f8f725f536bbeac278a6bc12decead23f",
+    "observed": {
+      "stored_eq_lookup": true,
+      "lookup_eq_stored": false,
+      "stored_dict_hit": true,
+      "lookup_dict_hit": false
+    }
+  },
+  "postsolve_source_visibility": {
+    "gold_hunks": 5,
+    "visible_hunks": 2,
+    "touched_file_visible": true
+  }
+}

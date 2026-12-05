@@ -1,0 +1,83 @@
+{
+  "rows": [
+    {
+      "original_parent": "41cb747cd5a9b43da43bf809ad974722542603db",
+      "original_child": "329c32b916938d33fec41f40eb7ed854bf0b3e2b",
+      "parent_sha256": "df595d05bda6a4318a18d34341212edbfe4ae88cab0b0f8252fda756bf02091c",
+      "child_sha256": "6371428a75daf3e12d32283c0cc4c87094e56e8be4bd5a95aea23cd2e0d8214d",
+      "synthetic_parent": "91230cefb0bf0238100953ce957944c85dfa6e7c",
+      "synthetic_child": "e3e6f2f7293dac18e0c42b4a1bbb57f5c003ee2c",
+      "case": {
+        "repo": "flask",
+        "task": "e3e6f2f7293dac18e0c42b4a1bbb57f5c003ee2c",
+        "revision": "91230cefb0bf0238100953ce957944c85dfa6e7c",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_testing.py::test_environ_base_default",
+          "tests/test_testing.py::test_environ_base_modified"
+        ],
+        "split": "holdout",
+        "query": "fix dev"
+      },
+      "preflight": {
+        "status": "invalid",
+        "gold": 2,
+        "gold_log": "ImportError while loading conftest 'C:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpezyuvjyv\\tests\\conftest.py'.\r\ntests\\conftest.py:6: in <module>\r\n    from flask import Flask\r\nsrc\\flask\\__init__.py:1: in <module>\r\n    from . import json as json\r\nsrc\\flask\\json\\__init__.py:6: in <module>\r\n    from ..globals import current_app\r\nsrc\\flask\\globals.py:6: in <module>\r\n    from werkzeug.local import LocalProxy\r\nE   ModuleNotFoundError: No module named 'werkzeug'\r\n",
+        "base": 2,
+        "base_log": "ImportError while loading conftest 'C:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmplhnf267p\\tests\\conftest.py'.\r\ntests\\conftest.py:6: in <module>\r\n    from flask import Flask\r\nsrc\\flask\\__init__.py:1: in <module>\r\n    from . import json as json\r\nsrc\\flask\\json\\__init__.py:6: in <module>\r\n    from ..globals import current_app\r\nsrc\\flask\\globals.py:6: in <module>\r\n    from werkzeug.local import LocalProxy\r\nE   ModuleNotFoundError: No module named 'werkzeug'\r\n"
+      }
+    },
+    {
+      "original_parent": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "original_child": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "parent_sha256": "7f4971e53a8ea24cef4e5baa3d156cb8f79ef026256382c6e301360a5cfcfe22",
+      "child_sha256": "1f9a2b7617ce0d9e86eaead3cc6310b4a0069f4976f8086a34c4d54bc31da5f5",
+      "synthetic_parent": "4d2fa0baeef7c0bf6e51785ab7b23bc33a154a57",
+      "synthetic_child": "cf743c61cad6e9079b8b38010f353427e7ea1a91",
+      "case": {
+        "repo": "flask",
+        "task": "cf743c61cad6e9079b8b38010f353427e7ea1a91",
+        "revision": "4d2fa0baeef7c0bf6e51785ab7b23bc33a154a57",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_basic.py::test_run_from_config"
+        ],
+        "split": "holdout",
+        "query": "Fix IPv6 server name parsing"
+      },
+      "preflight": {
+        "status": "invalid",
+        "gold": 2,
+        "gold_log": "ImportError while loading conftest 'C:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp6n6usm5o\\tests\\conftest.py'.\r\ntests\\conftest.py:6: in <module>\r\n    from flask import Flask\r\nsrc\\flask\\__init__.py:1: in <module>\r\n    from . import json as json\r\nsrc\\flask\\json\\__init__.py:6: in <module>\r\n    from ..globals import current_app\r\nsrc\\flask\\globals.py:6: in <module>\r\n    from werkzeug.local import LocalProxy\r\nE   ModuleNotFoundError: No module named 'werkzeug'\r\n",
+        "base": 2,
+        "base_log": "ImportError while loading conftest 'C:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpl3ad_w18\\tests\\conftest.py'.\r\ntests\\conftest.py:6: in <module>\r\n    from flask import Flask\r\nsrc\\flask\\__init__.py:1: in <module>\r\n    from . import json as json\r\nsrc\\flask\\json\\__init__.py:6: in <module>\r\n    from ..globals import current_app\r\nsrc\\flask\\globals.py:6: in <module>\r\n    from werkzeug.local import LocalProxy\r\nE   ModuleNotFoundError: No module named 'werkzeug'\r\n"
+      }
+    },
+    {
+      "original_parent": "3596b1ab61cea85edb8970e83ff61daa073facf8",
+      "original_child": "89992954ec71b594b1b911f98977cdc8ad46a057",
+      "parent_sha256": "7473c8c2fb375962033160efeb3031f48193fc981a93c7237141a92535788af5",
+      "child_sha256": "e02a685f69160f7814149ea0698dff5b4450c9cab5b0579e6840bf029129d13f",
+      "synthetic_parent": "b636b237db63b00a200fcf05c4dbc79cea857b90",
+      "synthetic_child": "ded2eb9fc5d4dccbcfc353aef025f5c7b02b0caa",
+      "case": {
+        "repo": "flask",
+        "task": "ded2eb9fc5d4dccbcfc353aef025f5c7b02b0caa",
+        "revision": "b636b237db63b00a200fcf05c4dbc79cea857b90",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_basic.py::test_method_route"
+        ],
+        "split": "holdout",
+        "query": "add app.query route decorator"
+      },
+      "preflight": {
+        "status": "invalid",
+        "gold": 2,
+        "gold_log": "ImportError while loading conftest 'C:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpnkjbtnzq\\tests\\conftest.py'.\r\ntests\\conftest.py:6: in <module>\r\n    from flask import Flask\r\nsrc\\flask\\__init__.py:1: in <module>\r\n    from . import json as json\r\nsrc\\flask\\json\\__init__.py:6: in <module>\r\n    from ..globals import current_app\r\nsrc\\flask\\globals.py:6: in <module>\r\n    from werkzeug.local import LocalProxy\r\nE   ModuleNotFoundError: No module named 'werkzeug'\r\n",
+        "base": 2,
+        "base_log": "ImportError while loading conftest 'C:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp0rdslr57\\tests\\conftest.py'.\r\ntests\\conftest.py:6: in <module>\r\n    from flask import Flask\r\nsrc\\flask\\__init__.py:1: in <module>\r\n    from . import json as json\r\nsrc\\flask\\json\\__init__.py:6: in <module>\r\n    from ..globals import current_app\r\nsrc\\flask\\globals.py:6: in <module>\r\n    from werkzeug.local import LocalProxy\r\nE   ModuleNotFoundError: No module named 'werkzeug'\r\n"
+      }
+    }
+  ]
+}

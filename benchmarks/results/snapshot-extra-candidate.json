@@ -1,0 +1,30 @@
+{
+  "plan": "f0d0ed5f5af7be13d026f227475de8013faf7be05ab2500c5fe5fb3b4f7e5fed",
+  "rows": [
+    {
+      "original_child": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "repo": "flask",
+      "query": "Fix IPv6 session transactions",
+      "kind": "bug",
+      "scope": null,
+      "candidates": [],
+      "baseline_pass": false,
+      "candidate_pass": false,
+      "delta": 0,
+      "status": "fallback"
+    },
+    {
+      "original_child": "01ff541b12763934057941937f0fbd8fa46db21c",
+      "repo": "werkzeug",
+      "query": "add ETag structured header class",
+      "kind": "feature",
+      "scope": null,
+      "candidates": [],
+      "baseline_pass": false,
+      "candidate_pass": false,
+      "delta": 0,
+      "status": "fallback"
+    }
+  ],
+  "limitation": "blank history only; no relevant/noisy comparison"
+}

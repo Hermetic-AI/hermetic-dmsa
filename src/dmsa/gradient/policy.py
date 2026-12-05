@@ -18,6 +18,7 @@ class RetrievalPolicy:
     """不可变策略包装, 沿用 L1 SearchPolicy 校验。."""
 
     search: SearchPolicy = field(default_factory=SearchPolicy)
+    artifact_version: str | None = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         """仅接受已验证的 L1 策略。."""

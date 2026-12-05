@@ -12,6 +12,15 @@
 
 from __future__ import annotations
 
+from dmsa.memory.adapters.dispatch_build import dispatch_receipts
+from dmsa.memory.adapters.invariant import (
+    InvariantBaseline,
+    invariant_baseline,
+    invariant_delta,
+    invariant_witness,
+)
+from dmsa.memory.adapters.invariant_examples import invariant_examples
+from dmsa.memory.adapters.source_witness import snapshot_witnesses
 from dmsa.memory.coding import (
     DEGRADED_EMBEDDING,
     DEGRADED_VECTOR_INDEX,
@@ -29,6 +38,7 @@ from dmsa.memory.coding import (
     HybridItem,
     HybridPolicy,
     HybridResult,
+    ImagePart,
     Procedure,
     ProcedureMatch,
     QdrantVectorIndex,
@@ -46,11 +56,15 @@ from dmsa.memory.coding import (
     VectorIndex,
     WriteConflict,
     apply_verdict,
+    decode_image,
     ensure_stats_table,
     estimate_tokens,
     scope_key,
     team_scope,
 )
+from dmsa.memory.coding.dispatch_branches import read_dispatch_branches
+from dmsa.memory.coding.dispatch_read import read_dispatch
+from dmsa.memory.coding.source_read import SourceRead, SourceReader
 from dmsa.memory.layer import MemoryLayer
 from dmsa.memory.lineage_query import LineageDirection, LineageQuery
 from dmsa.memory.prompt_context import (
@@ -76,6 +90,8 @@ __all__ = [
     "HybridItem",
     "HybridPolicy",
     "HybridResult",
+    "ImagePart",
+    "InvariantBaseline",
     "LineageDirection",
     "LineageQuery",
     "MemoryLayer",
@@ -91,6 +107,8 @@ __all__ = [
     "SearchHit",
     "SearchPolicy",
     "SourceMessage",
+    "SourceRead",
+    "SourceReader",
     "TemporalResult",
     "TransferRecord",
     "TransferReport",
@@ -98,10 +116,19 @@ __all__ = [
     "WriteConflict",
     "apply_verdict",
     "create_prompt_context",
+    "decode_image",
+    "dispatch_receipts",
     "ensure_stats_table",
     "estimate_tokens",
     "from_dict",
+    "invariant_baseline",
+    "invariant_delta",
+    "invariant_examples",
+    "invariant_witness",
+    "read_dispatch",
+    "read_dispatch_branches",
     "scope_key",
+    "snapshot_witnesses",
     "team_scope",
     "to_dict",
 ]

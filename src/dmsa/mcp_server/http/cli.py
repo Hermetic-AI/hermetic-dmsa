@@ -10,6 +10,8 @@ from typing import Any, NoReturn
 from dmsa.errors import ConfigError
 from dmsa.gradient.feedback import RetrievalFeedbackStore
 from dmsa.gradient.integrated import IntegratedRSI
+from dmsa.gradient.policy import RetrievalPolicy
+from dmsa.gradient.release import load_frozen
 from dmsa.mcp_server.http.app import create_app
 from dmsa.mcp_server.http.runtime import QWEN_MODELS, load_settings
 from dmsa.memory import CodingMemory
@@ -26,6 +28,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--storage", default="./dmsa-coding.sqlite3")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--candidate-chain", action="store_true", help="在本地验收历史证据链候选")
     parser.add_argument("--api-key-env", default="DMSA_MEMORY_API_KEY")
     parser.add_argument("--endpoint-env", default="DMSA_EMBEDDING_BASE_URL")
     parser.add_argument(
@@ -94,7 +97,22 @@ def main(argv: list[str] | None = None) -> int:
             except Exception:
                 _logger.error("vector index init failed")
                 _fatal("cannot initialize configured Qdrant vector index")
-        memory = CodingMemory(args.storage, embedder=embedder, vector_index=vector_index)
+        release_path = os.environ.get("DMSA_FROZEN_POLICY")
+        frozen = None
+        if release_path:
+            if args.candidate_chain:
+                _fatal("a frozen policy and --candidate-chain cannot be combined")
+            frozen = load_frozen(release_path)
+        elif args.candidate_chain:
+            frozen = RetrievalPolicy().changed(diagnostic_weight=0.0, history_chain=2)
+        elif args.profile == "competition":
+            frozen = RetrievalPolicy().changed(diagnostic_weight=0.0)
+        memory = CodingMemory(
+            args.storage,
+            embedder=embedder,
+            vector_index=vector_index,
+            policy=frozen.search if frozen else None,
+        )
         audit = RetrievalFeedbackStore(args.storage)
         try:
             audit.event(
@@ -115,7 +133,9 @@ def main(argv: list[str] | None = None) -> int:
                 memory,
                 settings.api_key,
                 IntegratedRSI(
-                    memory, models=os.environ.get("DMSA_RSI_MODELS", "false").lower() == "true"
+                    memory,
+                    frozen=frozen,
+                    models=os.environ.get("DMSA_RSI_MODELS", "false").lower() == "true",
                 )
                 if os.environ.get("DMSA_RSI_ENABLED", "true").lower() == "true"
                 else None,

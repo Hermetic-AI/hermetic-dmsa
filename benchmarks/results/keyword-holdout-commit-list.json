@@ -1,0 +1,1470 @@
+{
+  "flask": [
+    {
+      "sha": "49943b5a94413a530761350f04e896f76e8d620e",
+      "parents": [
+        "d04a0c15a83c78186cf31dc5d226b3110321b9e5",
+        "bfc8f983871dcadf0492578d9ab72d951b34c19c"
+      ],
+      "subject": "add `versionchanged` for ctx signature change (#6176)"
+    },
+    {
+      "sha": "bfc8f983871dcadf0492578d9ab72d951b34c19c",
+      "parents": [
+        "d04a0c15a83c78186cf31dc5d226b3110321b9e5"
+      ],
+      "subject": "add `versionchanged` for ctx signature change"
+    },
+    {
+      "sha": "d04a0c15a83c78186cf31dc5d226b3110321b9e5",
+      "parents": [
+        "f2ef7a553e800989f5e7c4ed4487dfd011c6dd40"
+      ],
+      "subject": "fix example typo"
+    },
+    {
+      "sha": "f2ef7a553e800989f5e7c4ed4487dfd011c6dd40",
+      "parents": [
+        "d086db856be187255b8ec61ef409357393020f32"
+      ],
+      "subject": "werkzeug 3.2 compat"
+    },
+    {
+      "sha": "d086db856be187255b8ec61ef409357393020f32",
+      "parents": [
+        "329c32b916938d33fec41f40eb7ed854bf0b3e2b"
+      ],
+      "subject": "fix typing"
+    },
+    {
+      "sha": "329c32b916938d33fec41f40eb7ed854bf0b3e2b",
+      "parents": [
+        "41cb747cd5a9b43da43bf809ad974722542603db"
+      ],
+      "subject": "fix dev"
+    },
+    {
+      "sha": "41cb747cd5a9b43da43bf809ad974722542603db",
+      "parents": [
+        "728c5e440af704a786384159184f695cf04ecbe7"
+      ],
+      "subject": "fix link"
+    },
+    {
+      "sha": "728c5e440af704a786384159184f695cf04ecbe7",
+      "parents": [
+        "d73fa1cdcbd8b1465c151db8924ba58b1dd14e35",
+        "7689f98403e2c0b0bc8d1031e60f8cff2620e86a"
+      ],
+      "subject": "drop support for Python 3.10 (#6168)"
+    },
+    {
+      "sha": "7689f98403e2c0b0bc8d1031e60f8cff2620e86a",
+      "parents": [
+        "d73fa1cdcbd8b1465c151db8924ba58b1dd14e35"
+      ],
+      "subject": "drop support for Python 3.10"
+    },
+    {
+      "sha": "d73fa1cdcbd8b1465c151db8924ba58b1dd14e35",
+      "parents": [
+        "d318b683471101618febed18996405ad26462110"
+      ],
+      "subject": "fix docs ref"
+    },
+    {
+      "sha": "d318b683471101618febed18996405ad26462110",
+      "parents": [
+        "2a8a38b051fc248865730bf3511bf2e2ea325e81"
+      ],
+      "subject": "explain seek"
+    },
+    {
+      "sha": "2a8a38b051fc248865730bf3511bf2e2ea325e81",
+      "parents": [
+        "d8eaaba824655046958d1a97f11780de460c3271"
+      ],
+      "subject": "support query in methodview"
+    },
+    {
+      "sha": "d8eaaba824655046958d1a97f11780de460c3271",
+      "parents": [
+        "3596b1ab61cea85edb8970e83ff61daa073facf8",
+        "89992954ec71b594b1b911f98977cdc8ad46a057"
+      ],
+      "subject": "add `app.query` route decorator (#6133)"
+    },
+    {
+      "sha": "89992954ec71b594b1b911f98977cdc8ad46a057",
+      "parents": [
+        "3596b1ab61cea85edb8970e83ff61daa073facf8"
+      ],
+      "subject": "add app.query route decorator"
+    },
+    {
+      "sha": "3596b1ab61cea85edb8970e83ff61daa073facf8",
+      "parents": [
+        "05e9c6bd630ecf4ec0ec884b1fc7901663737bc7"
+      ],
+      "subject": "add entry"
+    },
+    {
+      "sha": "05e9c6bd630ecf4ec0ec884b1fc7901663737bc7",
+      "parents": [
+        "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b",
+        "7203feabf723edae0286ae5dc64fec8ac4c91735"
+      ],
+      "subject": "Fix `.partition(\":\")` usage on potential IPv6 addresses (#6096)"
+    },
+    {
+      "sha": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "parents": [
+        "de8429ffda8cfb54db175529e2bae72a24e1fa7e"
+      ],
+      "subject": "Fix IPv6 server name parsing"
+    },
+    {
+      "sha": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "parents": [
+        "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b"
+      ],
+      "subject": "Fix IPv6 session transactions"
+    },
+    {
+      "sha": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b",
+      "parents": [
+        "8b4fd5d18611e63080b826ecfefe8659dba7d2e4",
+        "81798b406f97ffe4795d2c9fc18db7db744a96dc"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "81798b406f97ffe4795d2c9fc18db7db744a96dc",
+      "parents": [
+        "30d1c5d6fcbd62d9e902209d7a207f7510e9f5dc"
+      ],
+      "subject": "fix typos"
+    },
+    {
+      "sha": "8b4fd5d18611e63080b826ecfefe8659dba7d2e4",
+      "parents": [
+        "6a2f545bfd8ed31e19066a299296917e034aca58"
+      ],
+      "subject": "use header properties"
+    },
+    {
+      "sha": "6a2f545bfd8ed31e19066a299296917e034aca58",
+      "parents": [
+        "36e4a824f340fdee7ed50937ba8e7f6bc7d17f81",
+        "30d1c5d6fcbd62d9e902209d7a207f7510e9f5dc"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "30d1c5d6fcbd62d9e902209d7a207f7510e9f5dc",
+      "parents": [
+        "ff6fa22f4d961a28567db11430208b964620f511"
+      ],
+      "subject": "test Python 3.15"
+    },
+    {
+      "sha": "ff6fa22f4d961a28567db11430208b964620f511",
+      "parents": [
+        "548994ea0c61465574cbfdd636a894a692f54b94"
+      ],
+      "subject": "update dependencies"
+    },
+    {
+      "sha": "548994ea0c61465574cbfdd636a894a692f54b94",
+      "parents": [
+        "8285adf5a4f572dbf7a0a3b8f3a96ca0b19c50a4",
+        "5ce121dd841e2dc2594d0ed3954278f4101d3521"
+      ],
+      "subject": "Replace the use of private `monkeypatch` fixture API (#6095)"
+    },
+    {
+      "sha": "5ce121dd841e2dc2594d0ed3954278f4101d3521",
+      "parents": [
+        "8285adf5a4f572dbf7a0a3b8f3a96ca0b19c50a4"
+      ],
+      "subject": "Replace the use of private `monkeypatch` fixture API"
+    },
+    {
+      "sha": "8285adf5a4f572dbf7a0a3b8f3a96ca0b19c50a4",
+      "parents": [
+        "1d49747264554dee31f5627d4249d09aaaeced39"
+      ],
+      "subject": "update dev dependencies"
+    },
+    {
+      "sha": "36e4a824f340fdee7ed50937ba8e7f6bc7d17f81",
+      "parents": [
+        "954f5684e4841aad84a8eec7ace7b81a0d3f6831"
+      ],
+      "subject": "Any for  CertParamType type"
+    },
+    {
+      "sha": "954f5684e4841aad84a8eec7ace7b81a0d3f6831",
+      "parents": [
+        "9fcd34c9f3065640bd1cd86234216ca068633fb9"
+      ],
+      "subject": "update dev dependencies"
+    },
+    {
+      "sha": "9fcd34c9f3065640bd1cd86234216ca068633fb9",
+      "parents": [
+        "7374c85ddefc3f4b177a698ab9f0cbb6a5c0b392",
+        "1d49747264554dee31f5627d4249d09aaaeced39"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "1d49747264554dee31f5627d4249d09aaaeced39",
+      "parents": [
+        "689362089edd09b6d68f7cfe99075e1345e0fede"
+      ],
+      "subject": "update flask-mongoengine link"
+    },
+    {
+      "sha": "7374c85ddefc3f4b177a698ab9f0cbb6a5c0b392",
+      "parents": [
+        "dcbede0cb00df32e7f1895e19e37d5f40a75d1f6"
+      ],
+      "subject": "remove leftover setuptools"
+    },
+    {
+      "sha": "dcbede0cb00df32e7f1895e19e37d5f40a75d1f6",
+      "parents": [
+        "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+        "9368fb3f3c52d74534d14c1bef03c79c103356cd"
+      ],
+      "subject": "autoescape selection uses case-insensitive comparison (#6013)"
+    },
+    {
+      "sha": "9368fb3f3c52d74534d14c1bef03c79c103356cd",
+      "parents": [
+        "06ea505ce2b2042af26e96d35ebf159af7c0869d"
+      ],
+      "subject": "case-insensitive comparison"
+    },
+    {
+      "sha": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+      "parents": [
+        "2ac89889f4cc330eabd50f295dcef02828522c69"
+      ],
+      "subject": "separate copy per call"
+    },
+    {
+      "sha": "2ac89889f4cc330eabd50f295dcef02828522c69",
+      "parents": [
+        "258d68b6ff5e2244386540f48b48bab90d6ab827",
+        "689362089edd09b6d68f7cfe99075e1345e0fede"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "689362089edd09b6d68f7cfe99075e1345e0fede",
+      "parents": [
+        "a31e6b73469cb2bf7eb8f70b5ff21f710fd2e23c"
+      ],
+      "subject": "fix typo"
+    },
+    {
+      "sha": "258d68b6ff5e2244386540f48b48bab90d6ab827",
+      "parents": [
+        "e4e4bf6543ac1f132afddb1ffd0bf02bea4c93f7",
+        "a31e6b73469cb2bf7eb8f70b5ff21f710fd2e23c"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "a31e6b73469cb2bf7eb8f70b5ff21f710fd2e23c",
+      "parents": [
+        "b21425d6df207fec0c47e9563faa10a2819984ca"
+      ],
+      "subject": "remove werkzeug host tests"
+    },
+    {
+      "sha": "e4e4bf6543ac1f132afddb1ffd0bf02bea4c93f7",
+      "parents": [
+        "7ef2946fb5151b745df30201b8c27790cac53875",
+        "b21425d6df207fec0c47e9563faa10a2819984ca"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "b21425d6df207fec0c47e9563faa10a2819984ca",
+      "parents": [
+        "83dbcb222a65a87741c9d96bb183f34528149269"
+      ],
+      "subject": "reduce venv size"
+    },
+    {
+      "sha": "83dbcb222a65a87741c9d96bb183f34528149269",
+      "parents": [
+        "a197702e2cbcdd43c0d09296b3cea02efe16e407"
+      ],
+      "subject": "update dev dependencies"
+    },
+    {
+      "sha": "7ef2946fb5151b745df30201b8c27790cac53875",
+      "parents": [
+        "4cae5d8e411b1e69949d8fae669afeacbd3e5908",
+        "91c6b3fecf36b1f04554e57cc4060ccb737a445d"
+      ],
+      "subject": "remove unicode host test (#5962)"
+    },
+    {
+      "sha": "91c6b3fecf36b1f04554e57cc4060ccb737a445d",
+      "parents": [
+        "4cae5d8e411b1e69949d8fae669afeacbd3e5908"
+      ],
+      "subject": "remove unicode host test"
+    },
+    {
+      "sha": "4cae5d8e411b1e69949d8fae669afeacbd3e5908",
+      "parents": [
+        "3a9d54f3da1de540adfdf6f1e2dea6fc0006e15d",
+        "a197702e2cbcdd43c0d09296b3cea02efe16e407"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "a197702e2cbcdd43c0d09296b3cea02efe16e407",
+      "parents": [
+        "4774385abdc04d3b0d02dcbed6543bc100f23f6e"
+      ],
+      "subject": "update dev dependencies"
+    },
+    {
+      "sha": "4774385abdc04d3b0d02dcbed6543bc100f23f6e",
+      "parents": [
+        "a29f88ce6f2f9843bd6fcbbfce1390a2071965d6",
+        "560c119e3dc33b35b9c57172fae521d99c2a1421"
+      ],
+      "subject": "add zizmor to scan workflows (#5945)"
+    },
+    {
+      "sha": "560c119e3dc33b35b9c57172fae521d99c2a1421",
+      "parents": [
+        "a29f88ce6f2f9843bd6fcbbfce1390a2071965d6"
+      ],
+      "subject": "add zizmor to scan workflows"
+    },
+    {
+      "sha": "3a9d54f3da1de540adfdf6f1e2dea6fc0006e15d",
+      "parents": [
+        "c34d6e81fd8e405e6d4178bf24b364918811ef17",
+        "a29f88ce6f2f9843bd6fcbbfce1390a2071965d6"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "a29f88ce6f2f9843bd6fcbbfce1390a2071965d6",
+      "parents": [
+        "f00ad424ee3b050d382cc5b4aabb18afbb5e4ae7"
+      ],
+      "subject": "document that headers must be set before streaming"
+    },
+    {
+      "sha": "c34d6e81fd8e405e6d4178bf24b364918811ef17",
+      "parents": [
+        "7b0088693ece1bd3a9238a6fdf56ed8df7a4d43b",
+        "fbb6f0bc4c60a0bada0e03c3480d0ccf30a3c1df"
+      ],
+      "subject": "all teardown callbacks are called despite errors (#5928)"
+    },
+    {
+      "sha": "fbb6f0bc4c60a0bada0e03c3480d0ccf30a3c1df",
+      "parents": [
+        "7b0088693ece1bd3a9238a6fdf56ed8df7a4d43b"
+      ],
+      "subject": "all teardown callbacks are called despite errors"
+    },
+    {
+      "sha": "7b0088693ece1bd3a9238a6fdf56ed8df7a4d43b",
+      "parents": [
+        "a411a2434b09d9cbaa4074232b2c247d591bb655"
+      ],
+      "subject": "fix typing"
+    },
+    {
+      "sha": "a411a2434b09d9cbaa4074232b2c247d591bb655",
+      "parents": [
+        "daca74d93a0edc458e618136de7d14803f06bc28"
+      ],
+      "subject": "add back opening session on context push"
+    },
+    {
+      "sha": "daca74d93a0edc458e618136de7d14803f06bc28",
+      "parents": [
+        "d98eb69a354158252854ed4a5c9778e03d089191",
+        "f00ad424ee3b050d382cc5b4aabb18afbb5e4ae7"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "f00ad424ee3b050d382cc5b4aabb18afbb5e4ae7",
+      "parents": [
+        "089cb86dd22bff589a4eafb7ab8e42dc357623b4",
+        "22d924701a6ae2e4cd01e9a15bbaf3946094af65"
+      ],
+      "subject": "release version 3.1.3 (#5924)"
+    },
+    {
+      "sha": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "parents": [
+        "089cb86dd22bff589a4eafb7ab8e42dc357623b4"
+      ],
+      "subject": "release version 3.1.3"
+    },
+    {
+      "sha": "089cb86dd22bff589a4eafb7ab8e42dc357623b4",
+      "parents": [
+        "27be9338405382445a7cb01151e084559b98d602",
+        "c17f379390731543eea33a570a47bd4ef76a54fa"
+      ],
+      "subject": "Merge commit from fork"
+    },
+    {
+      "sha": "c17f379390731543eea33a570a47bd4ef76a54fa",
+      "parents": [
+        "27be9338405382445a7cb01151e084559b98d602"
+      ],
+      "subject": "request context tracks session access"
+    },
+    {
+      "sha": "27be9338405382445a7cb01151e084559b98d602",
+      "parents": [
+        "4e652d3f68b90d50aa2301d3b7e68c3fafd9251d"
+      ],
+      "subject": "start version 3.1.3"
+    },
+    {
+      "sha": "d98eb69a354158252854ed4a5c9778e03d089191",
+      "parents": [
+        "12e95c93b488725f80753f34b2e0d24838ca4646"
+      ],
+      "subject": "revert cli test change"
+    },
+    {
+      "sha": "12e95c93b488725f80753f34b2e0d24838ca4646",
+      "parents": [
+        "d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9",
+        "e82db2ca3a22c9614c1987392c9cfaa8c6ce99ad"
+      ],
+      "subject": "fix provide_automatic_options override (#5917)"
+    },
+    {
+      "sha": "e82db2ca3a22c9614c1987392c9cfaa8c6ce99ad",
+      "parents": [
+        "d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9"
+      ],
+      "subject": "fix provide_automatic_options override"
+    },
+    {
+      "sha": "d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9",
+      "parents": [
+        "663198d7b453ffdbe86d0e0238b1feafde6ce569",
+        "4e652d3f68b90d50aa2301d3b7e68c3fafd9251d"
+      ],
+      "subject": "Merge remote-tracking branch 'origin/stable'"
+    },
+    {
+      "sha": "663198d7b453ffdbe86d0e0238b1feafde6ce569",
+      "parents": [
+        "976459f7cb35c8c3abc3a6e6a2728d76d1a0a5f2"
+      ],
+      "subject": "update dev dependencies"
+    },
+    {
+      "sha": "976459f7cb35c8c3abc3a6e6a2728d76d1a0a5f2",
+      "parents": [
+        "5e621a2801daf95be6d208da9dcc287bb251f63c"
+      ],
+      "subject": "fix editable werkzeug"
+    },
+    {
+      "sha": "5e621a2801daf95be6d208da9dcc287bb251f63c",
+      "parents": [
+        "798e006f435887adceb6aab9b57cde8e20276793"
+      ],
+      "subject": "update domain matching tests for Werkzeug 3.2"
+    },
+    {
+      "sha": "4e652d3f68b90d50aa2301d3b7e68c3fafd9251d",
+      "parents": [
+        "407eb76b27884848383a37c7274654f0271e4bc4",
+        "3d03098a97ddc6a908aa4a50c2ef7381f8297d0a"
+      ],
+      "subject": "Abort if the instance folder cannot be created (#5903)"
+    },
+    {
+      "sha": "3d03098a97ddc6a908aa4a50c2ef7381f8297d0a",
+      "parents": [
+        "407eb76b27884848383a37c7274654f0271e4bc4"
+      ],
+      "subject": "Abort if the instance folder cannot be created"
+    },
+    {
+      "sha": "798e006f435887adceb6aab9b57cde8e20276793",
+      "parents": [
+        "23df07d799f0bed3feb5beb9e5633651687da92b",
+        "407eb76b27884848383a37c7274654f0271e4bc4"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "407eb76b27884848383a37c7274654f0271e4bc4",
+      "parents": [
+        "4f79d5b59a56bc4356a97f2e81a35f98cb18d7b3",
+        "ac5664d2281533eacafd64f5cc7d5edcdaccab60"
+      ],
+      "subject": "document using gevent for async (#5900)"
+    },
+    {
+      "sha": "ac5664d2281533eacafd64f5cc7d5edcdaccab60",
+      "parents": [
+        "4f79d5b59a56bc4356a97f2e81a35f98cb18d7b3"
+      ],
+      "subject": "document using gevent for async"
+    },
+    {
+      "sha": "23df07d799f0bed3feb5beb9e5633651687da92b",
+      "parents": [
+        "4b8bde97d4fa3486e18dce21c3c5f75570d50164",
+        "4f79d5b59a56bc4356a97f2e81a35f98cb18d7b3"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "4b8bde97d4fa3486e18dce21c3c5f75570d50164",
+      "parents": [
+        "0292047b22c82921dcf165322d93a0b988328c2e",
+        "c77a5203438fe772d41f6a47303ad3f57a4efe6d"
+      ],
+      "subject": "deprecate `should_ignore_error` (#5899)"
+    },
+    {
+      "sha": "0292047b22c82921dcf165322d93a0b988328c2e",
+      "parents": [
+        "9b74a90dd3c47f792734823e8793ac36f38bc4dd"
+      ],
+      "subject": "remove unused ruff check rule"
+    },
+    {
+      "sha": "c77a5203438fe772d41f6a47303ad3f57a4efe6d",
+      "parents": [
+        "9b74a90dd3c47f792734823e8793ac36f38bc4dd"
+      ],
+      "subject": "deprecate should_ignore_error"
+    },
+    {
+      "sha": "9b74a90dd3c47f792734823e8793ac36f38bc4dd",
+      "parents": [
+        "5880befcd22490c40f3c63d6178427f7753672c1"
+      ],
+      "subject": "fix codespell findings"
+    },
+    {
+      "sha": "5880befcd22490c40f3c63d6178427f7753672c1",
+      "parents": [
+        "809d5a8869d4ffe8656680b2438b10f7c8845613",
+        "5559ef42b5334075cbde82b2870ca725ac606fa4"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "4f79d5b59a56bc4356a97f2e81a35f98cb18d7b3",
+      "parents": [
+        "5559ef42b5334075cbde82b2870ca725ac606fa4",
+        "fe3b215d3ade4db68262dae1a3cdc464a1fc524f"
+      ],
+      "subject": "Increase required flit_core version to 3.11 (#5865)"
+    },
+    {
+      "sha": "fe3b215d3ade4db68262dae1a3cdc464a1fc524f",
+      "parents": [
+        "5559ef42b5334075cbde82b2870ca725ac606fa4"
+      ],
+      "subject": "Increase required flit_core version to 3.11"
+    },
+    {
+      "sha": "5559ef42b5334075cbde82b2870ca725ac606fa4",
+      "parents": [
+        "30da640ffe23b6e461fa91d387ffea6b9d9fa847",
+        "3709c4a9a87e6ce8c26dc4a951e1df52ac9ecad0"
+      ],
+      "subject": "pre-commit: Add codespell (#5844)"
+    },
+    {
+      "sha": "3709c4a9a87e6ce8c26dc4a951e1df52ac9ecad0",
+      "parents": [
+        "709f83f6a32da8cdaec196d7b785ab6827322008"
+      ],
+      "subject": "update ruff hook and noqa"
+    },
+    {
+      "sha": "709f83f6a32da8cdaec196d7b785ab6827322008",
+      "parents": [
+        "30da640ffe23b6e461fa91d387ffea6b9d9fa847"
+      ],
+      "subject": "pre-commit: Add codespell"
+    },
+    {
+      "sha": "30da640ffe23b6e461fa91d387ffea6b9d9fa847",
+      "parents": [
+        "25642fd1fd65985fc98f95e64bc2c7ff353d6c2b"
+      ],
+      "subject": "clarify 415 vs 400 errors for request.json (#5827)"
+    },
+    {
+      "sha": "25642fd1fd65985fc98f95e64bc2c7ff353d6c2b",
+      "parents": [
+        "64dd0809c2fc732ed30539235232a268f9bd96ac",
+        "dbd4c2882593f6118103120aa96fa9acdf7deedb"
+      ],
+      "subject": "fix annotation for select_jinja_autoescape (#5808)"
+    },
+    {
+      "sha": "809d5a8869d4ffe8656680b2438b10f7c8845613",
+      "parents": [
+        "eb58d862cc4a8f31a369b6e9ad1724e9e642f13f",
+        "eca5fd1dfdc614c2df876cc32018a7d71f84ea82"
+      ],
+      "subject": "redirect defaults to 303 (#5898)"
+    },
+    {
+      "sha": "eca5fd1dfdc614c2df876cc32018a7d71f84ea82",
+      "parents": [
+        "eb58d862cc4a8f31a369b6e9ad1724e9e642f13f"
+      ],
+      "subject": "redirect defaults to 303"
+    },
+    {
+      "sha": "eb58d862cc4a8f31a369b6e9ad1724e9e642f13f",
+      "parents": [
+        "2579ce9f18e67ec3213c6eceb5240310ccd46af8",
+        "64dd0809c2fc732ed30539235232a268f9bd96ac"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "64dd0809c2fc732ed30539235232a268f9bd96ac",
+      "parents": [
+        "97bddc1f61a59522386d36ec37b2b220a01de262"
+      ],
+      "subject": "update dev dependencies"
+    },
+    {
+      "sha": "97bddc1f61a59522386d36ec37b2b220a01de262",
+      "parents": [
+        "ad68a12645d96fe51558da13e18544ba458d7af0"
+      ],
+      "subject": "update dev dependencies"
+    },
+    {
+      "sha": "ad68a12645d96fe51558da13e18544ba458d7af0",
+      "parents": [
+        "607d1948b8747776f4a45d5b7c7eaeb57b6b9f80"
+      ],
+      "subject": "drop experimental 3.13t test env"
+    },
+    {
+      "sha": "2579ce9f18e67ec3213c6eceb5240310ccd46af8",
+      "parents": [
+        "218880c7fdedee139ac09caaf93da469b4dba14c",
+        "607d1948b8747776f4a45d5b7c7eaeb57b6b9f80"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "607d1948b8747776f4a45d5b7c7eaeb57b6b9f80",
+      "parents": [
+        "917000097fc17875104176e2c71318ab25c508c3"
+      ],
+      "subject": "split free threading envs"
+    },
+    {
+      "sha": "218880c7fdedee139ac09caaf93da469b4dba14c",
+      "parents": [
+        "96a01e420b741c59af59301f15612fde39bfb39d",
+        "917000097fc17875104176e2c71318ab25c508c3"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "917000097fc17875104176e2c71318ab25c508c3",
+      "parents": [
+        "da6d075dfde71b2e2a64f39b29ba957d5ffb00b0"
+      ],
+      "subject": "test py3.14"
+    },
+    {
+      "sha": "96a01e420b741c59af59301f15612fde39bfb39d",
+      "parents": [
+        "70d04b5a2620705011e65f79ccfd52caa86f5d6a",
+        "da6d075dfde71b2e2a64f39b29ba957d5ffb00b0"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "da6d075dfde71b2e2a64f39b29ba957d5ffb00b0",
+      "parents": [
+        "85793d6c223dd845e8f218403a5ced83041d37e1"
+      ],
+      "subject": "update dev dependencies"
+    },
+    {
+      "sha": "70d04b5a2620705011e65f79ccfd52caa86f5d6a",
+      "parents": [
+        "88a65bb374e87a18816a780dbd4ae69d307aa85c",
+        "6a64969009bf1898bd302e6a9633f71942523f7f"
+      ],
+      "subject": "pass context through dispatch methods (#5818)"
+    },
+    {
+      "sha": "88a65bb374e87a18816a780dbd4ae69d307aa85c",
+      "parents": [
+        "adf363679da2d9a5ddc564bb2da563c7ca083916"
+      ],
+      "subject": "Docs typo/markup fixes (#5829)"
+    },
+    {
+      "sha": "6a64969009bf1898bd302e6a9633f71942523f7f",
+      "parents": [
+        "adf363679da2d9a5ddc564bb2da563c7ca083916"
+      ],
+      "subject": "pass context through dispatch methods"
+    }
+  ],
+  "werkzeug": [
+    {
+      "sha": "0f43c6ebd426039e4b99ec22535c2c8a2ec2f69f",
+      "parents": [
+        "16ba8750921c8464a92b91b3d29f420e89320e36",
+        "6950811f03f188b5815420870c336de9bf36e272"
+      ],
+      "subject": "enable import conventions lint rule (#3349)"
+    },
+    {
+      "sha": "6950811f03f188b5815420870c336de9bf36e272",
+      "parents": [
+        "16ba8750921c8464a92b91b3d29f420e89320e36"
+      ],
+      "subject": "enable import conventions lint rule"
+    },
+    {
+      "sha": "16ba8750921c8464a92b91b3d29f420e89320e36",
+      "parents": [
+        "6c2eee2c23fefa270fab76e0a1dcd169571c5e85",
+        "bf09200ef65bf9f4be5f0222b44e51980b7db6aa"
+      ],
+      "subject": "`FileStorage.save` uses `open` as a context manager (#3348)"
+    },
+    {
+      "sha": "bf09200ef65bf9f4be5f0222b44e51980b7db6aa",
+      "parents": [
+        "6c2eee2c23fefa270fab76e0a1dcd169571c5e85"
+      ],
+      "subject": "open as context manager"
+    },
+    {
+      "sha": "6c2eee2c23fefa270fab76e0a1dcd169571c5e85",
+      "parents": [
+        "284d15b0f1f9659da5882c1e62c40c9ce77cd5fd",
+        "e7090bf4a8ee0f00c55e5d3f85f11890be4c8f30"
+      ],
+      "subject": "test client writes multipart data to `BytesIO` (#3345)"
+    },
+    {
+      "sha": "e7090bf4a8ee0f00c55e5d3f85f11890be4c8f30",
+      "parents": [
+        "284d15b0f1f9659da5882c1e62c40c9ce77cd5fd"
+      ],
+      "subject": "client writes multipart to bytesio"
+    },
+    {
+      "sha": "284d15b0f1f9659da5882c1e62c40c9ce77cd5fd",
+      "parents": [
+        "67851024f747d71bc6614fc2d8ca4d7a8d558290",
+        "143dae88a4125c5b7893d233f5ff97ae970bf084"
+      ],
+      "subject": "require watchdog>=7 (#3347)"
+    },
+    {
+      "sha": "143dae88a4125c5b7893d233f5ff97ae970bf084",
+      "parents": [
+        "af48e0ff10e799507c329bad23ac4b96ed9fd364"
+      ],
+      "subject": "require watchdog>=7"
+    },
+    {
+      "sha": "67851024f747d71bc6614fc2d8ca4d7a8d558290",
+      "parents": [
+        "af48e0ff10e799507c329bad23ac4b96ed9fd364"
+      ],
+      "subject": "update dependencies"
+    },
+    {
+      "sha": "af48e0ff10e799507c329bad23ac4b96ed9fd364",
+      "parents": [
+        "5f11cd39b40ac03296ab7db446bfb0a737d77590",
+        "d34f01614a2dafba9967a531770ddc0021680d5f"
+      ],
+      "subject": "update macos image (#3346)"
+    },
+    {
+      "sha": "d34f01614a2dafba9967a531770ddc0021680d5f",
+      "parents": [
+        "9a1b400db2062ee821db6917c7849bd615eec960"
+      ],
+      "subject": "remove unneeded skip"
+    },
+    {
+      "sha": "9a1b400db2062ee821db6917c7849bd615eec960",
+      "parents": [
+        "436908b8f263146cd3af4fe76a9dc4467cce3ba8"
+      ],
+      "subject": "skip dev server tests on macOS CI"
+    },
+    {
+      "sha": "436908b8f263146cd3af4fe76a9dc4467cce3ba8",
+      "parents": [
+        "5f11cd39b40ac03296ab7db446bfb0a737d77590"
+      ],
+      "subject": "update macos image"
+    },
+    {
+      "sha": "5f11cd39b40ac03296ab7db446bfb0a737d77590",
+      "parents": [
+        "2adaad1ab68312fa46efb07ff072b15b720e2444",
+        "1e15a0322ff951e4bdcb7a74ee6c5c99d584caa1"
+      ],
+      "subject": "move `TestResponse.text` to `Response` (#3341)"
+    },
+    {
+      "sha": "1e15a0322ff951e4bdcb7a74ee6c5c99d584caa1",
+      "parents": [
+        "1d6839a2661257bb425c3f4f35dde3a64b6a0725"
+      ],
+      "subject": "use `response.text`"
+    },
+    {
+      "sha": "1d6839a2661257bb425c3f4f35dde3a64b6a0725",
+      "parents": [
+        "2adaad1ab68312fa46efb07ff072b15b720e2444"
+      ],
+      "subject": "move `TestResponse.text` to `Response`"
+    },
+    {
+      "sha": "2adaad1ab68312fa46efb07ff072b15b720e2444",
+      "parents": [
+        "b73dce5a2ce14f7c7fd645699d1d878de48d2948",
+        "0d35bad79a9fe713cca19be480286e203adfa499"
+      ],
+      "subject": "more WSGI environ cleanup (#3339)"
+    },
+    {
+      "sha": "0d35bad79a9fe713cca19be480286e203adfa499",
+      "parents": [
+        "eaa4f58181d0a1b18fb6336d72405e3eec9cfc17"
+      ],
+      "subject": "base `HTTPException.code` is `None`"
+    },
+    {
+      "sha": "eaa4f58181d0a1b18fb6336d72405e3eec9cfc17",
+      "parents": [
+        "76d289ca3028f6e33a7623f7e8085e2dc7de0099"
+      ],
+      "subject": "revert client cookie method signatures"
+    },
+    {
+      "sha": "76d289ca3028f6e33a7623f7e8085e2dc7de0099",
+      "parents": [
+        "5b70befce7ac6d3a010dc270201a8630a23e1ada"
+      ],
+      "subject": "fix types and docs for `run_wsgi_app`"
+    },
+    {
+      "sha": "5b70befce7ac6d3a010dc270201a8630a23e1ada",
+      "parents": [
+        "c993048614a7fcf66e5341d4e7b8521671c6cf43"
+      ],
+      "subject": "remove `_get_environ`"
+    },
+    {
+      "sha": "c993048614a7fcf66e5341d4e7b8521671c6cf43",
+      "parents": [
+        "b73dce5a2ce14f7c7fd645699d1d878de48d2948"
+      ],
+      "subject": "remove environ annotations"
+    },
+    {
+      "sha": "b73dce5a2ce14f7c7fd645699d1d878de48d2948",
+      "parents": [
+        "ec95ee993a7975460c2e6468ebeccdd7c67386ba",
+        "4f03444db604edec0e818182fe6988b72d943a8e"
+      ],
+      "subject": "improve parsing performance (#3338)"
+    },
+    {
+      "sha": "4f03444db604edec0e818182fe6988b72d943a8e",
+      "parents": [
+        "89e6975ad98654dc5e5f3c8f53a50739dd6dfd03"
+      ],
+      "subject": "improve `MIMEAccept` performance"
+    },
+    {
+      "sha": "89e6975ad98654dc5e5f3c8f53a50739dd6dfd03",
+      "parents": [
+        "ec95ee993a7975460c2e6468ebeccdd7c67386ba"
+      ],
+      "subject": "improve `parse_cookie` performance"
+    },
+    {
+      "sha": "ec95ee993a7975460c2e6468ebeccdd7c67386ba",
+      "parents": [
+        "242a7380abcc325c7f0bc8f44eaf51377d6b5d8f",
+        "c2bc20f67343e8997c6582c57a0cc6c5f4f45556"
+      ],
+      "subject": "deprecate passing WSGI environment to `parse_cookie` (#3337)"
+    },
+    {
+      "sha": "c2bc20f67343e8997c6582c57a0cc6c5f4f45556",
+      "parents": [
+        "242a7380abcc325c7f0bc8f44eaf51377d6b5d8f"
+      ],
+      "subject": "deprecate environ to `parse_cookie`"
+    },
+    {
+      "sha": "242a7380abcc325c7f0bc8f44eaf51377d6b5d8f",
+      "parents": [
+        "6c4c680f5392342a68065114987f39160388064c",
+        "5cc9af729ff838790b6729c5d6a23a37345165a7"
+      ],
+      "subject": "deprecate `Map.bind_to_environ` (#3336)"
+    },
+    {
+      "sha": "5cc9af729ff838790b6729c5d6a23a37345165a7",
+      "parents": [
+        "6c4c680f5392342a68065114987f39160388064c"
+      ],
+      "subject": "deprecate `Map.bind_to_environ`"
+    },
+    {
+      "sha": "6c4c680f5392342a68065114987f39160388064c",
+      "parents": [
+        "009eb5242652216fcdbe3e20eca08c7c0ce6c5da"
+      ],
+      "subject": "don't prefix default_exceptions"
+    },
+    {
+      "sha": "009eb5242652216fcdbe3e20eca08c7c0ce6c5da",
+      "parents": [
+        "ef9c58f4ec28d43505da989fb6867af675930b41"
+      ],
+      "subject": "update dependencies"
+    },
+    {
+      "sha": "ef9c58f4ec28d43505da989fb6867af675930b41",
+      "parents": [
+        "665e760ca6325a348ce03e5cf780b17e4be01848",
+        "5b68c736ff07163c84454d305d67d9e1f473481f"
+      ],
+      "subject": "modify headers and body in place (#3335)"
+    },
+    {
+      "sha": "5b68c736ff07163c84454d305d67d9e1f473481f",
+      "parents": [
+        "21b45dbd33501e9dc576292f7ff1afe3e1559a97"
+      ],
+      "subject": "modify headers and body in place"
+    },
+    {
+      "sha": "21b45dbd33501e9dc576292f7ff1afe3e1559a97",
+      "parents": [
+        "665e760ca6325a348ce03e5cf780b17e4be01848"
+      ],
+      "subject": "deprecate `Response.freeze`"
+    },
+    {
+      "sha": "665e760ca6325a348ce03e5cf780b17e4be01848",
+      "parents": [
+        "ce52388246d936600a0de36de221eb4e2b8bf232",
+        "864cde89a2f5ad2ae2f03453ec1c8b41a434f44f"
+      ],
+      "subject": "refactor exceptions (#3333)"
+    },
+    {
+      "sha": "864cde89a2f5ad2ae2f03453ec1c8b41a434f44f",
+      "parents": [
+        "ce52388246d936600a0de36de221eb4e2b8bf232"
+      ],
+      "subject": "refactor exceptions"
+    },
+    {
+      "sha": "ce52388246d936600a0de36de221eb4e2b8bf232",
+      "parents": [
+        "ac7d7dd8a4dc0755ada16f7105afd14f736da831",
+        "e49785c25326ae73269c4363331b9a788f702be2"
+      ],
+      "subject": "deprecate `wrap_file` (#3332)"
+    },
+    {
+      "sha": "e49785c25326ae73269c4363331b9a788f702be2",
+      "parents": [
+        "ac7d7dd8a4dc0755ada16f7105afd14f736da831"
+      ],
+      "subject": "deprecate `wrap_file`"
+    },
+    {
+      "sha": "ac7d7dd8a4dc0755ada16f7105afd14f736da831",
+      "parents": [
+        "92229dc4167511fd75055002acc49bd7e297ce81",
+        "5ab01003c364a41a5a49bbe03ecc8869f6c9ec6c"
+      ],
+      "subject": "remove colorama (#3331)"
+    },
+    {
+      "sha": "5ab01003c364a41a5a49bbe03ecc8869f6c9ec6c",
+      "parents": [
+        "92229dc4167511fd75055002acc49bd7e297ce81"
+      ],
+      "subject": "remove colorama"
+    },
+    {
+      "sha": "92229dc4167511fd75055002acc49bd7e297ce81",
+      "parents": [
+        "e734a078b1bd1b6ef298d837c04e231daff594db"
+      ],
+      "subject": "fix type_checking deprecation guard"
+    },
+    {
+      "sha": "e734a078b1bd1b6ef298d837c04e231daff594db",
+      "parents": [
+        "23496a7290fc3ca468a1ec558adf518ef225fc86",
+        "e86e99c678d15e8e7ef4a3f3a8b025d4f2397110"
+      ],
+      "subject": "use `wsgiref.types` (#3330)"
+    },
+    {
+      "sha": "e86e99c678d15e8e7ef4a3f3a8b025d4f2397110",
+      "parents": [
+        "23496a7290fc3ca468a1ec558adf518ef225fc86"
+      ],
+      "subject": "use `wsgiref.types`"
+    },
+    {
+      "sha": "23496a7290fc3ca468a1ec558adf518ef225fc86",
+      "parents": [
+        "456407ae4201661b14f726e1409db185418b6df7",
+        "b71ddc615fb5ac2248cb4e7df20d6eedd8f77b2b"
+      ],
+      "subject": "clean up on client disconnect (#3329)"
+    },
+    {
+      "sha": "b71ddc615fb5ac2248cb4e7df20d6eedd8f77b2b",
+      "parents": [
+        "456407ae4201661b14f726e1409db185418b6df7"
+      ],
+      "subject": "clean up on client disconnect"
+    },
+    {
+      "sha": "456407ae4201661b14f726e1409db185418b6df7",
+      "parents": [
+        "0819a2a9b262aceab39d19ef30f3824d6048daf4",
+        "3d27209c27b14cf2a2b0796767cb34f1a4c3e94e"
+      ],
+      "subject": "deprecate correcting location from iri (#3327)"
+    },
+    {
+      "sha": "3d27209c27b14cf2a2b0796767cb34f1a4c3e94e",
+      "parents": [
+        "0819a2a9b262aceab39d19ef30f3824d6048daf4"
+      ],
+      "subject": "deprecate correcting location from iri"
+    },
+    {
+      "sha": "0819a2a9b262aceab39d19ef30f3824d6048daf4",
+      "parents": [
+        "4179e9ec5733ae5dbb0964652d0f218d995c673f",
+        "9c8790261f3d1a6d077a56548f75b76bf9eac678"
+      ],
+      "subject": "remove typing_extensions (#3326)"
+    },
+    {
+      "sha": "9c8790261f3d1a6d077a56548f75b76bf9eac678",
+      "parents": [
+        "4179e9ec5733ae5dbb0964652d0f218d995c673f"
+      ],
+      "subject": "remove typing_extensions"
+    },
+    {
+      "sha": "4179e9ec5733ae5dbb0964652d0f218d995c673f",
+      "parents": [
+        "d58d5e81ba3aa340daff5e387c3619190e7175dc"
+      ],
+      "subject": "update dependencies"
+    },
+    {
+      "sha": "d58d5e81ba3aa340daff5e387c3619190e7175dc",
+      "parents": [
+        "28360ef872ae984cc08209cb333db5649ce977bc"
+      ],
+      "subject": "test Python 3.15t"
+    },
+    {
+      "sha": "28360ef872ae984cc08209cb333db5649ce977bc",
+      "parents": [
+        "15fc22b699ecacd04824092453c0cd2a8c4a3a67",
+        "e43d440cb9ff6e7f24246047add8d7a36e5523f8"
+      ],
+      "subject": "clean up `Response.response` handling and docs (#3325)"
+    },
+    {
+      "sha": "e43d440cb9ff6e7f24246047add8d7a36e5523f8",
+      "parents": [
+        "b945e28aa80035c3c2651156f539d2e0af0fa344"
+      ],
+      "subject": "deprecate `automatically_set_content_length`"
+    },
+    {
+      "sha": "b945e28aa80035c3c2651156f539d2e0af0fa344",
+      "parents": [
+        "12564c24acffd633ab811759764fb19c5c8523c1"
+      ],
+      "subject": "update annotations"
+    },
+    {
+      "sha": "12564c24acffd633ab811759764fb19c5c8523c1",
+      "parents": [
+        "60f87e24068854357a10948cf809f70a7c365836"
+      ],
+      "subject": "rewrite docstrings"
+    },
+    {
+      "sha": "60f87e24068854357a10948cf809f70a7c365836",
+      "parents": [
+        "818568f4e5e00ef85c48bf9078a81a2ee865bd9e"
+      ],
+      "subject": "use `calculate_content_length`"
+    },
+    {
+      "sha": "818568f4e5e00ef85c48bf9078a81a2ee865bd9e",
+      "parents": [
+        "9527d1318cefc6ea1891c7c2dbf87220f6daf609"
+      ],
+      "subject": "close iterable immediately"
+    },
+    {
+      "sha": "9527d1318cefc6ea1891c7c2dbf87220f6daf609",
+      "parents": [
+        "2e1d359cdc510d7103180c51fade31888e136d1c"
+      ],
+      "subject": "`is_sequence` checks `Sequence`"
+    },
+    {
+      "sha": "2e1d359cdc510d7103180c51fade31888e136d1c",
+      "parents": [
+        "037a232edc9c8f99f4693455f58536291b08ab43"
+      ],
+      "subject": "deprecate `Response.stream`"
+    },
+    {
+      "sha": "037a232edc9c8f99f4693455f58536291b08ab43",
+      "parents": [
+        "24b07cc56164eefa4d04725b1f1a17fa554f9635"
+      ],
+      "subject": "rewrite `get/set_data` docstrings"
+    },
+    {
+      "sha": "24b07cc56164eefa4d04725b1f1a17fa554f9635",
+      "parents": [
+        "15fc22b699ecacd04824092453c0cd2a8c4a3a67"
+      ],
+      "subject": "deprecate mixed str/bytes"
+    },
+    {
+      "sha": "15fc22b699ecacd04824092453c0cd2a8c4a3a67",
+      "parents": [
+        "3e430f68900f2ffd89906137526a722eb4f6ebbb"
+      ],
+      "subject": "fix entity header refactor"
+    },
+    {
+      "sha": "3e430f68900f2ffd89906137526a722eb4f6ebbb",
+      "parents": [
+        "ed82ed5e8c37f34b04a5910d58200c40b866605f",
+        "ff60e6990185b878c795a19b164f4b8a4345f913"
+      ],
+      "subject": "increase `wrap_file` `buffer_size` (#3322)"
+    },
+    {
+      "sha": "ff60e6990185b878c795a19b164f4b8a4345f913",
+      "parents": [
+        "ed82ed5e8c37f34b04a5910d58200c40b866605f"
+      ],
+      "subject": "increase wrap_file buffer_size"
+    },
+    {
+      "sha": "ed82ed5e8c37f34b04a5910d58200c40b866605f",
+      "parents": [
+        "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+        "411ba540d7c59b20b172970ed1d844d6e19fc26a"
+      ],
+      "subject": "deprecate separate low API functions (#3321)"
+    },
+    {
+      "sha": "411ba540d7c59b20b172970ed1d844d6e19fc26a",
+      "parents": [
+        "5b0e3209ad5d81b0015c277c0521d6d956d7f688"
+      ],
+      "subject": "deprecate `remove_entity_headers` and `is_entity_header`"
+    },
+    {
+      "sha": "5b0e3209ad5d81b0015c277c0521d6d956d7f688",
+      "parents": [
+        "50f5cfb31b39f8c10c12dda5ef8176fd2c1aeaf7"
+      ],
+      "subject": "deprecate `remove_hop_by_hop_headers`"
+    },
+    {
+      "sha": "50f5cfb31b39f8c10c12dda5ef8176fd2c1aeaf7",
+      "parents": [
+        "40d4b497104db492273057c19425a6d47442bd29"
+      ],
+      "subject": "private `parse_age` and `dump_age`"
+    },
+    {
+      "sha": "40d4b497104db492273057c19425a6d47442bd29",
+      "parents": [
+        "afd45a357ecd8bb12cf7710c25916cbb0359a424"
+      ],
+      "subject": "deprecate `generate_etag`"
+    },
+    {
+      "sha": "afd45a357ecd8bb12cf7710c25916cbb0359a424",
+      "parents": [
+        "6b495d0d7e9f5fdce019ef30cc8bde77ac992306"
+      ],
+      "subject": "deprecate `FormDataParser`"
+    },
+    {
+      "sha": "6b495d0d7e9f5fdce019ef30cc8bde77ac992306",
+      "parents": [
+        "97d9f22ac3c78f4a197826b5ddbcb261ff540383"
+      ],
+      "subject": "deprecate `parse_form_data`"
+    },
+    {
+      "sha": "97d9f22ac3c78f4a197826b5ddbcb261ff540383",
+      "parents": [
+        "4980420c9bb7b4aab6f155a5cc5ef8a9e2ef094c"
+      ],
+      "subject": "deprecate `append_slash_redirect`"
+    },
+    {
+      "sha": "4980420c9bb7b4aab6f155a5cc5ef8a9e2ef094c",
+      "parents": [
+        "ff1e99327c3553dc197856ec7e208647e6627c86"
+      ],
+      "subject": "deprecate `get_content_type`"
+    },
+    {
+      "sha": "ff1e99327c3553dc197856ec7e208647e6627c86",
+      "parents": [
+        "06bf011ee0e9eb7919fb9e769112887bb6335f67"
+      ],
+      "subject": "deemphasize `ClosingIterator`"
+    },
+    {
+      "sha": "06bf011ee0e9eb7919fb9e769112887bb6335f67",
+      "parents": [
+        "0743179b5d010eb851c66e40d69c52244ed99aea"
+      ],
+      "subject": "deemphasize `wrap_file`"
+    },
+    {
+      "sha": "0743179b5d010eb851c66e40d69c52244ed99aea",
+      "parents": [
+        "4576839553881c3ff45a0ac7376b470d758aacec"
+      ],
+      "subject": "deprecate `get_host` and `host_is_trusted`"
+    },
+    {
+      "sha": "4576839553881c3ff45a0ac7376b470d758aacec",
+      "parents": [
+        "dc1993492efbdf2fd61b04971e4b9db575d61a7c"
+      ],
+      "subject": "deprecate `get_current_url`"
+    },
+    {
+      "sha": "dc1993492efbdf2fd61b04971e4b9db575d61a7c",
+      "parents": [
+        "f359a67ed75112cb8633d8edf589a1e58d035d37"
+      ],
+      "subject": "deprecate `get_path_info`"
+    },
+    {
+      "sha": "f359a67ed75112cb8633d8edf589a1e58d035d37",
+      "parents": [
+        "4aa0024efc288742911787d59939c9f7d8c8a035"
+      ],
+      "subject": "deprecate `get_input_stream`"
+    },
+    {
+      "sha": "4aa0024efc288742911787d59939c9f7d8c8a035",
+      "parents": [
+        "56de456226ba5e3356d59a6b31c3e224f09cf47c"
+      ],
+      "subject": "deprecate `get_content_length`"
+    },
+    {
+      "sha": "56de456226ba5e3356d59a6b31c3e224f09cf47c",
+      "parents": [
+        "594452f6a4fe4de38a544962fbf04bfc9d37fbc2"
+      ],
+      "subject": "remove levels page"
+    },
+    {
+      "sha": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+      "parents": [
+        "f7e37f0bf510fa355fdac3e922cc2078916b021f"
+      ],
+      "subject": "put sign in correct place for small negative float"
+    },
+    {
+      "sha": "f7e37f0bf510fa355fdac3e922cc2078916b021f",
+      "parents": [
+        "7ad32e85d0500f3c961534350369a0eb3c39daf9",
+        "2f60c2039d67868bbd98e32f9e006ea40806ddc3"
+      ],
+      "subject": "drop python 3.10 (#3311)"
+    },
+    {
+      "sha": "2f60c2039d67868bbd98e32f9e006ea40806ddc3",
+      "parents": [
+        "7ad32e85d0500f3c961534350369a0eb3c39daf9"
+      ],
+      "subject": "drop python 3.10"
+    },
+    {
+      "sha": "7ad32e85d0500f3c961534350369a0eb3c39daf9",
+      "parents": [
+        "830d4b3957e9532be5f510e499dd797964d064d6",
+        "85dd69bda8f7591089ded638b67d57cf496676fb"
+      ],
+      "subject": "Merge branch 'stable'"
+    },
+    {
+      "sha": "85dd69bda8f7591089ded638b67d57cf496676fb",
+      "parents": [
+        "a78b30ac0cafe53a4f252ffbf827bf6da7591341",
+        "6604c3b8784ecc7cf5ac0b7412d916989b4c7d45"
+      ],
+      "subject": "release version 3.1.9 (#3310)"
+    },
+    {
+      "sha": "6604c3b8784ecc7cf5ac0b7412d916989b4c7d45",
+      "parents": [
+        "a78b30ac0cafe53a4f252ffbf827bf6da7591341"
+      ],
+      "subject": "release version 3.1.9"
+    },
+    {
+      "sha": "a78b30ac0cafe53a4f252ffbf827bf6da7591341",
+      "parents": [
+        "8d77320bcdf3a34941ec06dcf16b03c065cd21b6"
+      ],
+      "subject": "update dependencies"
+    },
+    {
+      "sha": "8d77320bcdf3a34941ec06dcf16b03c065cd21b6",
+      "parents": [
+        "4efac9df7ebabe13f82ab0823d5ca0109db20bc3",
+        "b2a2c09730086ab2d375f0b069c821d4edf526b7"
+      ],
+      "subject": "disallow special name with ads (#3309)"
+    },
+    {
+      "sha": "b2a2c09730086ab2d375f0b069c821d4edf526b7",
+      "parents": [
+        "4efac9df7ebabe13f82ab0823d5ca0109db20bc3"
+      ],
+      "subject": "disallow special name with ads"
+    },
+    {
+      "sha": "4efac9df7ebabe13f82ab0823d5ca0109db20bc3",
+      "parents": [
+        "400c23e01953311bb0959586f7194191732b18bc"
+      ],
+      "subject": "add links"
+    },
+    {
+      "sha": "830d4b3957e9532be5f510e499dd797964d064d6",
+      "parents": [
+        "671537e0e5c7dcec4ac61ffc755dbd8936cefcfb",
+        "6b4134a972fd3a4a57928d50c5ff7e1a37bc9c75"
+      ],
+      "subject": "split `make_conditional` into `apply_conditions` and `apply_range` (#3308)"
+    },
+    {
+      "sha": "6b4134a972fd3a4a57928d50c5ff7e1a37bc9c75",
+      "parents": [
+        "655b5daa016564a5bd4748e347c0a123ba4e900c"
+      ],
+      "subject": "deprecated `is_resource_modified` and `is_byte_range_valid`"
+    },
+    {
+      "sha": "655b5daa016564a5bd4748e347c0a123ba4e900c",
+      "parents": [
+        "d441b0c73b4baad5a07e9d1c564beaf54e2a2753"
+      ],
+      "subject": "`SharedDataMiddleware` uses `send_file`"
+    },
+    {
+      "sha": "d441b0c73b4baad5a07e9d1c564beaf54e2a2753",
+      "parents": [
+        "34e4c1c3cc6732dee9e04f46a0eca9ac006e49b0"
+      ],
+      "subject": "improve `send_file`"
+    },
+    {
+      "sha": "34e4c1c3cc6732dee9e04f46a0eca9ac006e49b0",
+      "parents": [
+        "fbbbf74573ddd05ac7c19854f9a1c0ea2ed4180b"
+      ],
+      "subject": "split `make_conditional`"
+    },
+    {
+      "sha": "fbbbf74573ddd05ac7c19854f9a1c0ea2ed4180b",
+      "parents": [
+        "eba2c4c83fbfea4590cfc5ac42b25b322fc24f7d"
+      ],
+      "subject": "clamp too large start or suffix"
+    },
+    {
+      "sha": "eba2c4c83fbfea4590cfc5ac42b25b322fc24f7d",
+      "parents": [
+        "671537e0e5c7dcec4ac61ffc755dbd8936cefcfb"
+      ],
+      "subject": "add `IfMatch.check`"
+    },
+    {
+      "sha": "671537e0e5c7dcec4ac61ffc755dbd8936cefcfb",
+      "parents": [
+        "4eabe333c6b359979664cc313c3241b5a770ee84",
+        "4a7ead7be5fc3c35ea81c7348daea5831288c350"
+      ],
+      "subject": "deprecate `FileWrapper` (#3306)"
+    },
+    {
+      "sha": "4a7ead7be5fc3c35ea81c7348daea5831288c350",
+      "parents": [
+        "4eabe333c6b359979664cc313c3241b5a770ee84"
+      ],
+      "subject": "deprecate `FileWrapper`"
+    }
+  ]
+}

@@ -22,16 +22,21 @@ from dmsa.memory import CodingMemory, scope_key
 class IntegratedRSI:
     """按 scope 隔离活动策略，只激活经过真实回放门禁的候选。"""
 
-    def __init__(self, memory: CodingMemory, *, models: bool = False) -> None:
+    def __init__(
+        self, memory: CodingMemory, *, models: bool = False, frozen: RetrievalPolicy | None = None
+    ) -> None:
         """绑定记忆与显式模型开关。"""
         self.memory = memory
         if memory.store.path == ":memory:":
             raise OfflineRSIError("integrated RSI requires persistent SQLite storage")
+        self.frozen = frozen
         self.models = models
         self.lock = threading.RLock()
 
     def policy(self, store: RetrievalFeedbackStore, scope: str) -> RetrievalPolicy:
         """读取持久化活动策略，首次使用默认策略。"""
+        if self.frozen is not None:
+            return self.frozen
         row = store.db.execute(
             "SELECT v.policy FROM rsi_active a JOIN rsi_versions v "
             "ON a.scope=v.scope AND a.version=v.version WHERE a.scope=?",
@@ -60,17 +65,23 @@ class IntegratedRSI:
             effective = policy.search if dense else replace(policy.search, dense_weight=0.0)
             hits = self.memory.search(query, scope, top_k, effective, repo=repo)
             corpus_hash = self.memory.corpus_state((scope_key(scope, repo),)).fingerprint
+            version = policy.artifact_version or digest(asdict(policy.search))
             trace = store.trace(
                 scope,
                 query,
                 top_k,
                 [h.id for h in hits],
-                digest(asdict(policy.search)),
+                version,
                 task_id=task_id,
                 corpus_hash=corpus_hash,
                 repo=repo,
             )
-            return {"trace_id": trace, "repo": repo, "data": [asdict(h) for h in hits]}
+            return {
+                "trace_id": trace,
+                "policy_version": version,
+                "repo": repo,
+                "data": [asdict(h) for h in hits],
+            }
         finally:
             store.close()
 
@@ -126,6 +137,8 @@ class IntegratedRSI:
 
     def evolve(self, scope: str) -> dict[str, Any]:
         """按真实反馈生成候选，经固定预算回放后原子激活。"""
+        if self.frozen is not None:
+            return {"status": "frozen"}
         with self.lock:
             store = RetrievalFeedbackStore(self.memory.store.path)
             proposer = None
@@ -172,7 +185,7 @@ class IntegratedRSI:
                         baseline,
                         candidate,
                         cases,
-                        top_k=5,
+                        top_k=100,
                         max_chars=baseline.search.max_chars,
                         max_tokens=baseline.search.max_tokens,
                         development_only=True,
@@ -221,19 +234,19 @@ class IntegratedRSI:
         """用已记录的任务结果与已确认证据复核候选策略."""
         traces = store.traces(scope)
         labels = store.labels(scope)
-        outcomes = {item.task_id: item.outcome for item in self._task_results(scope)}
-        cases = task_cases(scope, traces, labels, outcomes)
-        if not cases:
-            return TaskGateReport(0, 0, 0, (), ())
-        return run_task_gate(self.memory, baseline, candidate, cases)
-
-    def _task_results(self, scope: str) -> tuple[TaskResult, ...]:
-        """读取 scope 内已记录的任务结果."""
-        store = TaskResultStore(self.memory.store.path)
+        results = TaskResultStore(self.memory.store.path)
         try:
-            return store.list(scope)
+            checked = {item.trace_id: item for item in results.list(scope)}
         finally:
-            store.close()
+            results.close()
+        traces = tuple(
+            t
+            for t in traces
+            if t["trace_id"] in checked and checked[t["trace_id"]].task_id == t["task_id"]
+        )
+        outcomes = {item.task_id: item.outcome for item in checked.values()}
+        cases = task_cases(scope, traces, labels, outcomes)
+        return run_task_gate(self.memory, baseline, candidate, cases)
 
     def _activate(
         self,
@@ -245,11 +258,7 @@ class IntegratedRSI:
         *,
         partitions: tuple[str, ...] = (),
     ) -> None:
-        """用写锁复核基线，避免旧回放覆盖并发新策略。
-
-        `partitions` 是回放样本覆盖的完整分区键（可能含仓库子域）；缺省时退回
-        scope 本身，与单仓库场景保持一致。
-        """
+        """用写锁复核基线和所有参与回放的仓库分区。"""
         observed = partitions or (scope,)
         with store.db:
             store.db.execute("BEGIN IMMEDIATE")
@@ -271,6 +280,8 @@ class IntegratedRSI:
 
     def rollback(self, scope: str, version: str) -> None:
         """仅允许回滚至当前 scope 已存储的基线或通过策略。"""
+        if self.frozen is not None:
+            raise OfflineRSIError("replace the frozen release to roll back")
         with self.lock:
             store = RetrievalFeedbackStore(self.memory.store.path)
             try:

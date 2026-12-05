@@ -1,0 +1,309 @@
+{
+  "plan": "a344edabffd019fd7d889c1c9c47293f6479516127ffd0dc5afc00dbb7abfd17",
+  "source_report": "815aea7d7ee86c7554350b90605b48d8525f77ccfebbdcec34735cb915926a94",
+  "label_note": "subject overlap is a retrieval proxy, not a human relevance label",
+  "rows": [
+    {
+      "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "repo": "markupsafe",
+      "kind": "bug",
+      "noise": "relevant",
+      "oracle": "missing_human_label",
+      "arms": {
+        "baseline": {
+          "proxy_relevant_total": 1,
+          "proxy_relevant_retrieved": 1,
+          "proxy_relevant_delivered": 1,
+          "noise_retrieved": 0,
+          "noise_delivered": 0,
+          "retrieved_ids": [
+            "e49d257126d09937b1bf5e2b2173238df729fb13"
+          ],
+          "delivered_ids": [
+            "e49d257126d09937b1bf5e2b2173238df729fb13"
+          ],
+          "task_passed": false
+        },
+        "dmsa": {
+          "proxy_relevant_total": 1,
+          "proxy_relevant_retrieved": 1,
+          "proxy_relevant_delivered": 1,
+          "noise_retrieved": 0,
+          "noise_delivered": 0,
+          "retrieved_ids": [
+            "e49d257126d09937b1bf5e2b2173238df729fb13"
+          ],
+          "delivered_ids": [
+            "e49d257126d09937b1bf5e2b2173238df729fb13"
+          ],
+          "task_passed": false
+        }
+      }
+    },
+    {
+      "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "repo": "markupsafe",
+      "kind": "bug",
+      "noise": "noisy",
+      "oracle": "missing_human_label",
+      "arms": {
+        "baseline": {
+          "proxy_relevant_total": 1,
+          "proxy_relevant_retrieved": 1,
+          "proxy_relevant_delivered": 0,
+          "noise_retrieved": 1,
+          "noise_delivered": 1,
+          "retrieved_ids": [
+            "750e22b453480bced197396b03779d62e9ac209b",
+            "e49d257126d09937b1bf5e2b2173238df729fb13"
+          ],
+          "delivered_ids": [
+            "750e22b453480bced197396b03779d62e9ac209b"
+          ],
+          "task_passed": false
+        },
+        "dmsa": {
+          "proxy_relevant_total": 1,
+          "proxy_relevant_retrieved": 1,
+          "proxy_relevant_delivered": 0,
+          "noise_retrieved": 1,
+          "noise_delivered": 1,
+          "retrieved_ids": [
+            "750e22b453480bced197396b03779d62e9ac209b",
+            "e49d257126d09937b1bf5e2b2173238df729fb13"
+          ],
+          "delivered_ids": [
+            "750e22b453480bced197396b03779d62e9ac209b"
+          ],
+          "task_passed": false
+        }
+      }
+    },
+    {
+      "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+      "repo": "markupsafe",
+      "kind": "feature",
+      "noise": "relevant",
+      "oracle": "missing_human_label",
+      "arms": {
+        "baseline": {
+          "proxy_relevant_total": 1,
+          "proxy_relevant_retrieved": 0,
+          "proxy_relevant_delivered": 0,
+          "noise_retrieved": 0,
+          "noise_delivered": 0,
+          "retrieved_ids": [],
+          "delivered_ids": [],
+          "task_passed": false
+        },
+        "dmsa": {
+          "proxy_relevant_total": 1,
+          "proxy_relevant_retrieved": 0,
+          "proxy_relevant_delivered": 0,
+          "noise_retrieved": 0,
+          "noise_delivered": 0,
+          "retrieved_ids": [],
+          "delivered_ids": [],
+          "task_passed": false
+        }
+      }
+    },
+    {
+      "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+      "repo": "markupsafe",
+      "kind": "feature",
+      "noise": "noisy",
+      "oracle": "missing_human_label",
+      "arms": {
+        "baseline": {
+          "proxy_relevant_total": 1,
+          "proxy_relevant_retrieved": 0,
+          "proxy_relevant_delivered": 0,
+          "noise_retrieved": 0,
+          "noise_delivered": 0,
+          "retrieved_ids": [],
+          "delivered_ids": [],
+          "task_passed": false
+        },
+        "dmsa": {
+          "proxy_relevant_total": 1,
+          "proxy_relevant_retrieved": 0,
+          "proxy_relevant_delivered": 0,
+          "noise_retrieved": 0,
+          "noise_delivered": 0,
+          "retrieved_ids": [],
+          "delivered_ids": [],
+          "task_passed": false
+        }
+      }
+    },
+    {
+      "task": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+      "repo": "itsdangerous",
+      "kind": "bug",
+      "noise": "relevant",
+      "oracle": "missing_human_label",
+      "arms": {
+        "baseline": {
+          "proxy_relevant_total": 1,
+          "proxy_relevant_retrieved": 1,
+          "proxy_relevant_delivered": 1,
+          "noise_retrieved": 0,
+          "noise_delivered": 0,
+          "retrieved_ids": [
+            "37f09970fa32a330a6660ded3abdb264086531b5"
+          ],
+          "delivered_ids": [
+            "37f09970fa32a330a6660ded3abdb264086531b5"
+          ],
+          "task_passed": false
+        },
+        "dmsa": {
+          "proxy_relevant_total": 1,
+          "proxy_relevant_retrieved": 1,
+          "proxy_relevant_delivered": 1,
+          "noise_retrieved": 0,
+          "noise_delivered": 0,
+          "retrieved_ids": [
+            "37f09970fa32a330a6660ded3abdb264086531b5"
+          ],
+          "delivered_ids": [
+            "37f09970fa32a330a6660ded3abdb264086531b5"
+          ],
+          "task_passed": false
+        }
+      }
+    },
+    {
+      "task": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+      "repo": "itsdangerous",
+      "kind": "bug",
+      "noise": "noisy",
+      "oracle": "missing_human_label",
+      "arms": {
+        "baseline": {
+          "proxy_relevant_total": 1,
+          "proxy_relevant_retrieved": 1,
+          "proxy_relevant_delivered": 1,
+          "noise_retrieved": 3,
+          "noise_delivered": 0,
+          "retrieved_ids": [
+            "37f09970fa32a330a6660ded3abdb264086531b5",
+            "3b762645dab2250933311f8612989a4075100659",
+            "506ca21d8cc1d16313270c37b6990c9e7762f68e",
+            "5b7c2d6d3bda0afcba89ffeb17a9c696681baf89"
+          ],
+          "delivered_ids": [
+            "37f09970fa32a330a6660ded3abdb264086531b5"
+          ],
+          "task_passed": false
+        },
+        "dmsa": {
+          "proxy_relevant_total": 1,
+          "proxy_relevant_retrieved": 1,
+          "proxy_relevant_delivered": 1,
+          "noise_retrieved": 3,
+          "noise_delivered": 0,
+          "retrieved_ids": [
+            "37f09970fa32a330a6660ded3abdb264086531b5",
+            "3b762645dab2250933311f8612989a4075100659",
+            "506ca21d8cc1d16313270c37b6990c9e7762f68e",
+            "5b7c2d6d3bda0afcba89ffeb17a9c696681baf89"
+          ],
+          "delivered_ids": [
+            "37f09970fa32a330a6660ded3abdb264086531b5"
+          ],
+          "task_passed": false
+        }
+      }
+    },
+    {
+      "task": "6c58e969a513646c8e37260417929770a4ab1b67",
+      "repo": "itsdangerous",
+      "kind": "feature",
+      "noise": "relevant",
+      "oracle": "missing_human_label",
+      "arms": {
+        "baseline": {
+          "proxy_relevant_total": 4,
+          "proxy_relevant_retrieved": 4,
+          "proxy_relevant_delivered": 1,
+          "noise_retrieved": 0,
+          "noise_delivered": 0,
+          "retrieved_ids": [
+            "098b4b043730badf4734fc0c5578a17944312d64",
+            "0b6975b570cea81ff4dd7d5f78fe2052001663c6",
+            "8b06e134dbd6e8e6995c6adf025f5692dece9bf0",
+            "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+          ],
+          "delivered_ids": [
+            "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+          ],
+          "task_passed": false
+        },
+        "dmsa": {
+          "proxy_relevant_total": 4,
+          "proxy_relevant_retrieved": 4,
+          "proxy_relevant_delivered": 1,
+          "noise_retrieved": 0,
+          "noise_delivered": 0,
+          "retrieved_ids": [
+            "098b4b043730badf4734fc0c5578a17944312d64",
+            "0b6975b570cea81ff4dd7d5f78fe2052001663c6",
+            "8b06e134dbd6e8e6995c6adf025f5692dece9bf0",
+            "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+          ],
+          "delivered_ids": [
+            "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+          ],
+          "task_passed": false
+        }
+      }
+    },
+    {
+      "task": "6c58e969a513646c8e37260417929770a4ab1b67",
+      "repo": "itsdangerous",
+      "kind": "feature",
+      "noise": "noisy",
+      "oracle": "missing_human_label",
+      "arms": {
+        "baseline": {
+          "proxy_relevant_total": 4,
+          "proxy_relevant_retrieved": 4,
+          "proxy_relevant_delivered": 0,
+          "noise_retrieved": 1,
+          "noise_delivered": 1,
+          "retrieved_ids": [
+            "098b4b043730badf4734fc0c5578a17944312d64",
+            "0b6975b570cea81ff4dd7d5f78fe2052001663c6",
+            "8b06e134dbd6e8e6995c6adf025f5692dece9bf0",
+            "ccc67a137fb912eb65c6959107d0d5bc69db3890",
+            "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+          ],
+          "delivered_ids": [
+            "ccc67a137fb912eb65c6959107d0d5bc69db3890"
+          ],
+          "task_passed": false
+        },
+        "dmsa": {
+          "proxy_relevant_total": 4,
+          "proxy_relevant_retrieved": 4,
+          "proxy_relevant_delivered": 0,
+          "noise_retrieved": 1,
+          "noise_delivered": 1,
+          "retrieved_ids": [
+            "098b4b043730badf4734fc0c5578a17944312d64",
+            "0b6975b570cea81ff4dd7d5f78fe2052001663c6",
+            "8b06e134dbd6e8e6995c6adf025f5692dece9bf0",
+            "ccc67a137fb912eb65c6959107d0d5bc69db3890",
+            "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+          ],
+          "delivered_ids": [
+            "ccc67a137fb912eb65c6959107d0d5bc69db3890"
+          ],
+          "task_passed": false
+        }
+      }
+    }
+  ]
+}

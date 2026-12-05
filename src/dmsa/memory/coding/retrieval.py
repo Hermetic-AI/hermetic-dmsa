@@ -4,8 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 
-from dmsa.memory.coding.code_anchors import KIND_TEST, extract_anchors
-from dmsa.memory.coding.episode_store import REL_DERIVED_FROM, REL_SUPERSEDED_BY
+from dmsa.memory.coding.episode_store import superseded_map
 from dmsa.memory.coding.evidence_pack import build_hits
 from dmsa.memory.coding.experiences import applicability_adjustment, extract_experience_card
 from dmsa.memory.coding.extraction import Chunk
@@ -27,11 +26,13 @@ from dmsa.memory.coding.recall import (
 )
 from dmsa.memory.coding.snapshot import RepoSnapshot, stale_anchors
 from dmsa.memory.coding.storage import CodingStore
-from dmsa.memory.coding.temporal import AsOf
+from dmsa.memory.coding.temporal import AsOf, as_of_filter, visible_outcome
 from dmsa.memory.coding.trust import BASE_TRUST, trust_multiplier
 from dmsa.memory.coding.trust_store import evicted_ids, trust_map
 from dmsa.memory.coding.vector_codec import text_hash
 from dmsa.memory.coding.vector_index import VectorIndex
+from dmsa.memory.kernel.observations import condition_notes
+from dmsa.memory.kernel.selector import BUG, CHECK, discriminate
 
 # 显式结果标签是排序先验: 声称成功的来源优先, 已观测失败的来源降权。
 # 幅度与通道 RRF 分数同量级, 才能在通道排名接近时改变先后。
@@ -39,37 +40,6 @@ _OUTCOME_BONUS = {"reported_success": 0.02, "observed_failure": -0.008}
 # lineage/验证强度先验的单步幅度: 与 RRF 相邻名次差 (~0.0025) 同量级,
 # 只在同分附近改变先后, 不允许整体压过通道排名。
 _VERIFICATION_DELTA = 0.01
-
-
-def _test_paths(text: str) -> set[str]:
-    """取文本中显式测试锚点的路径; 纯词面匹配, 不推断测试覆盖范围."""
-    return {
-        anchor.path for anchor in extract_anchors(text) if anchor.kind == KIND_TEST and anchor.path
-    }
-
-
-def _superseded_map(
-    store: CodingStore, user_id: str, ids: tuple[str, ...], hops: int
-) -> dict[str, tuple[str, ...]]:
-    """有限跳数地追踪后继经验卡, 返回每个原始候选的后继集合."""
-    collected: dict[str, set[str]] = {}
-    current = ids
-    visited: set[str] = set(ids)
-    for _ in range(hops):
-        found = store.lineage_targets(user_id, current, REL_SUPERSEDED_BY)
-        if not found:
-            break
-        for source, targets in found.items():
-            collected.setdefault(source, set()).update(targets)
-        current = tuple(
-            dict.fromkeys(
-                target for targets in found.values() for target in targets if target not in visited
-            )
-        )
-        visited.update(current)
-        if not current:
-            break
-    return {key: tuple(sorted(values)) for key, values in collected.items()}
 
 
 class CodingRetriever:
@@ -175,26 +145,32 @@ class CodingRetriever:
         ranks: dict[str, float],
         features: QueryFeatures,
         snapshot: RepoSnapshot | None,
+        as_of: AsOf | None = None,
     ) -> None:
         """在基础分上叠加经验、结果、证据质量与信任调整; 就地更新 ranks."""
-        card_rows = self.store.rows_by_ids(user_id, tuple(ranks))
+        card_rows = self.store.rows_by_ids(user_id, tuple(ranks), as_of)
         anchors_map = self.store.anchors_by_ids(user_id, tuple(ranks))
         superseded = (
-            _superseded_map(self.store, user_id, tuple(ranks), policy.lineage_window)
+            superseded_map(self.store, user_id, tuple(ranks), policy.lineage_window, as_of)
             if policy.lineage_window > 0
             else {}
         )
-        derived = (
-            self.store.lineage_sources(user_id, tuple(ranks), REL_DERIVED_FROM)
-            if policy.verification_weight > 0
-            else {}
-        )
-        derived_rows: dict[str, sqlite3.Row] = {}
-        if derived:
-            card_ids = tuple(dict.fromkeys(cid for group in derived.values() for cid in group))
-            derived_rows = {
-                str(row["id"]): row for row in self.store.rows_by_ids(user_id, card_ids)
+        checked: set[str] = set()
+        if policy.verification_weight and ranks:
+            slots = ",".join("?" for _ in ranks)
+            clause, params = as_of_filter("c", as_of)
+            state, dates = visible_outcome(as_of)
+            checked = {
+                r[0]
+                for r in self.store.db.execute(
+                    "SELECT DISTINCT f.chunk FROM evidence_fields f JOIN chunks c ON c.id=f.card "
+                    "LEFT JOIN episode_versions v ON v.user_id=c.user_id AND v.card=c.id "
+                    f"WHERE f.user_id=? AND {state}='reported_success' "
+                    f"AND f.field IN ('patch','validation') AND f.chunk IN ({slots}) " + clause,
+                    (user_id, *dates, *ranks, *params),
+                )
             }
+        bug_query = BUG.search(query) is not None
         for row in card_rows:
             text = str(row["text"])
             card = extract_experience_card(
@@ -213,7 +189,9 @@ class CodingRetriever:
                 applicability_adjustment(query, card)
             )
             ranks[key] = ranks.get(key, 0.0) + policy.experience_weight * (
-                _OUTCOME_BONUS.get(str(row["outcome"]), 0.0)
+                0.008
+                if bug_query and row["outcome"] == "observed_failure" and CHECK.search(text)
+                else _OUTCOME_BONUS.get(str(row["outcome"]), 0.0)
             )
             # 证据质量调分按 adjustment_weight 缩放: 未缩放时调分项的量级远大于
             # 通道 RRF 分数在相邻名次之间的差, 会整体压过通道排名。
@@ -228,19 +206,8 @@ class CodingRetriever:
             if key in superseded:
                 # 有同源后继时降权, 幅度是验证加成的两倍; 默认关闭时不触发。
                 ranks[key] = ranks.get(key, 0.0) - 2 * unit
-            if derived.get(key) and policy.verification_weight > 0:
-                # 验证强度只在"测试锚点路径"与"证据路径"重合时加成:
-                # 测试声称通过不等于它验证了整条经验, 只认显式锚点。
-                tests = _test_paths(text)
-                paths = {path for path in str(row["paths"]).split() if path}
-                for card_id in derived[key]:
-                    card_row = derived_rows.get(card_id)
-                    if card_row is None:
-                        continue
-                    tests |= _test_paths(str(card_row["text"]))
-                    paths |= {path for path in str(card_row["paths"]).split() if path}
-                if tests & paths:
-                    ranks[key] = ranks.get(key, 0.0) + policy.verification_weight * unit
+            if key in checked:
+                ranks[key] += policy.verification_weight * unit
         # 信任度参与调分: 已被观测证明有用的条目上调, 已被判定无用的条目下调;
         # 已淘汰的条目不再进入结果, 但原文仍可按 ID 追溯。
         evicted = evicted_ids(self.store.db, user_id, tuple(ranks))
@@ -259,10 +226,24 @@ class CodingRetriever:
         ranks: dict[str, float],
         snapshot: RepoSnapshot | None,
         as_of: AsOf | None = None,
+        *,
+        query: str = "",
+        notes: dict[str, str] | None = None,
     ) -> list[SearchHit]:
         """按分数排序并装包, 返回带来源引用与定位信息的证据."""
         ordered = sorted(ranks, key=lambda key: (-ranks[key], key))
-        return build_hits(self.store, user_id, ordered, ranks, top_k, policy, snapshot, as_of)
+        return build_hits(
+            self.store,
+            user_id,
+            ordered,
+            ranks,
+            top_k,
+            policy,
+            snapshot,
+            as_of,
+            query=query,
+            notes=notes,
+        )
 
     def assemble(
         self,
@@ -281,5 +262,11 @@ class CodingRetriever:
         if dense_rows:
             add_channel(ranks, policy.dense_weight, dense_rows)
         snapshot = self.store.load_snapshot(user_id)
-        self.score_candidates(query, user_id, policy, ranks, features, snapshot)
-        return self.pack_hits(user_id, top_k, policy, ranks, snapshot, as_of)
+        self.score_candidates(query, user_id, policy, ranks, features, snapshot, as_of)
+        notes = discriminate(self.store, user_id, query, ranks, policy, as_of)
+        if policy.observation_weight and BUG.search(query):
+            observed = condition_notes(self.store, user_id, ranks, as_of, policy.observation_weight)
+            notes.update(observed)
+        return self.pack_hits(
+            user_id, top_k, policy, ranks, snapshot, as_of, query=query, notes=notes
+        )

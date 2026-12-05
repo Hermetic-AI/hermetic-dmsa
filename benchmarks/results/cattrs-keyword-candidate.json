@@ -1,0 +1,93 @@
+{
+  "plan": "a2c02568323991dda73a5e939328249ff710cabac7f9b283a80b49dc93157ce0",
+  "rows": [
+    {
+      "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+      "kind": "bug",
+      "noise": "relevant",
+      "candidate_count": 1,
+      "baseline_pass": false,
+      "status": "edited",
+      "error": "",
+      "old_base": 0,
+      "old_exit": 0,
+      "target_exit": 0,
+      "pass": true,
+      "delta": 1
+    },
+    {
+      "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+      "kind": "bug",
+      "noise": "noisy",
+      "candidate_count": 1,
+      "baseline_pass": false,
+      "status": "edited",
+      "error": "",
+      "old_base": 0,
+      "old_exit": 0,
+      "target_exit": 0,
+      "pass": true,
+      "delta": 1
+    },
+    {
+      "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+      "kind": "bug",
+      "noise": "relevant",
+      "candidate_count": 0,
+      "baseline_pass": false,
+      "status": "fallback",
+      "pass": false,
+      "delta": 0
+    },
+    {
+      "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+      "kind": "bug",
+      "noise": "noisy",
+      "candidate_count": 0,
+      "baseline_pass": false,
+      "status": "fallback",
+      "pass": false,
+      "delta": 0
+    },
+    {
+      "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+      "kind": "feature",
+      "noise": "relevant",
+      "candidate_count": 0,
+      "baseline_pass": false,
+      "status": "fallback",
+      "pass": false,
+      "delta": 0
+    },
+    {
+      "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+      "kind": "feature",
+      "noise": "noisy",
+      "candidate_count": 0,
+      "baseline_pass": false,
+      "status": "fallback",
+      "pass": false,
+      "delta": 0
+    },
+    {
+      "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+      "kind": "feature",
+      "noise": "relevant",
+      "candidate_count": 0,
+      "baseline_pass": false,
+      "status": "fallback",
+      "pass": false,
+      "delta": 0
+    },
+    {
+      "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+      "kind": "feature",
+      "noise": "noisy",
+      "candidate_count": 0,
+      "baseline_pass": false,
+      "status": "fallback",
+      "pass": false,
+      "delta": 0
+    }
+  ]
+}

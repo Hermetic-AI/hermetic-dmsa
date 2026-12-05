@@ -1,0 +1,177 @@
+{
+  "ocr": "production OCR fallback",
+  "production_ocr_changed": true,
+  "language": "zh-Hans-CN",
+  "add_ms": [
+    606.2219000014011,
+    596.1640999958036
+  ],
+  "boxes": {
+    "CODE41": [
+      [
+        "T",
+        26,
+        42,
+        21,
+        26
+      ],
+      [
+        "℃",
+        50,
+        42,
+        32,
+        26
+      ],
+      [
+        "KET",
+        85,
+        42,
+        68,
+        26
+      ],
+      [
+        "CODE41",
+        246,
+        42,
+        137,
+        26
+      ],
+      [
+        "STATUS",
+        26,
+        117,
+        139,
+        26
+      ],
+      [
+        "READY",
+        180,
+        117,
+        121,
+        26
+      ]
+    ],
+    "CODE87": [
+      [
+        "T",
+        26,
+        42,
+        21,
+        26
+      ],
+      [
+        "℃",
+        50,
+        42,
+        32,
+        26
+      ],
+      [
+        "KET",
+        85,
+        42,
+        68,
+        26
+      ],
+      [
+        "CODE87",
+        246,
+        42,
+        142,
+        26
+      ],
+      [
+        "STATUS",
+        26,
+        117,
+        139,
+        26
+      ],
+      [
+        "READY",
+        180,
+        117,
+        121,
+        26
+      ]
+    ]
+  },
+  "images": {
+    "CODE41": {
+      "sha256": "3b7eaf84a89b8263fc6da0977b526f66aeb1cd3d751011d6773c1341860bb7a9",
+      "bytes": 7187
+    },
+    "CODE87": {
+      "sha256": "39c03c7c4415b667a3ca8ff457cf879c738974436de10358d29db40446920457",
+      "bytes": 7707
+    }
+  },
+  "rows": [
+    {
+      "value": "CODE41",
+      "mode": "ocr_crop",
+      "hit_count": 1,
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": true,
+      "image_bytes": 2832,
+      "response_bytes": 3950,
+      "source_id": "c9a3da9d22db4435ff6116c8a8fd64957cf1e777f053ef6a3d8529011ee8b806"
+    },
+    {
+      "value": "CODE41",
+      "mode": "ocr_full",
+      "hit_count": 1,
+      "ocr_value_found": true,
+      "exact_original": true,
+      "exact_detected_crop": false,
+      "image_bytes": 7187,
+      "response_bytes": 9774,
+      "source_id": "c9a3da9d22db4435ff6116c8a8fd64957cf1e777f053ef6a3d8529011ee8b806"
+    },
+    {
+      "value": "CODE41",
+      "mode": "image_exact",
+      "hit_count": 2,
+      "ocr_value_found": true,
+      "exact_original": true,
+      "exact_detected_crop": false,
+      "image_bytes": 7187,
+      "response_bytes": 9957,
+      "source_id": "c9a3da9d22db4435ff6116c8a8fd64957cf1e777f053ef6a3d8529011ee8b806"
+    },
+    {
+      "value": "CODE87",
+      "mode": "ocr_crop",
+      "hit_count": 1,
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": true,
+      "image_bytes": 3428,
+      "response_bytes": 4746,
+      "source_id": "edd2db85101a1ac3a00230a9a3158ef7ccf0737c5a1fdf839bb098ae2b2525ee"
+    },
+    {
+      "value": "CODE87",
+      "mode": "ocr_full",
+      "hit_count": 1,
+      "ocr_value_found": true,
+      "exact_original": true,
+      "exact_detected_crop": false,
+      "image_bytes": 7707,
+      "response_bytes": 10466,
+      "source_id": "edd2db85101a1ac3a00230a9a3158ef7ccf0737c5a1fdf839bb098ae2b2525ee"
+    },
+    {
+      "value": "CODE87",
+      "mode": "image_exact",
+      "hit_count": 2,
+      "ocr_value_found": true,
+      "exact_original": true,
+      "exact_detected_crop": false,
+      "image_bytes": 7707,
+      "response_bytes": 10649,
+      "source_id": "edd2db85101a1ac3a00230a9a3158ef7ccf0737c5a1fdf839bb098ae2b2525ee"
+    }
+  ]
+}

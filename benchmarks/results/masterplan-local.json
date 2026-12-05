@@ -1,0 +1,162 @@
+{
+  "synthetic_selftest": {
+    "baseline_analogy": {
+      "runs": 6,
+      "resolved_rate": 1.0,
+      "evidence_recall": 0.0,
+      "answer_present_rate": 0.0,
+      "analogy_present_rate": 1.0,
+      "mean_hits": 7.3333,
+      "mean_evidence_tokens": 1656.8333,
+      "runs_with_truncation": 0,
+      "failed_attempts": 0,
+      "wrong_path_attempts": 0,
+      "mean_search_ms": 11.7708,
+      "mean_solve_ms": 259.0355
+    },
+    "baseline_none": {
+      "runs": 6,
+      "resolved_rate": 0.0,
+      "evidence_recall": 0.0,
+      "answer_present_rate": 0.0,
+      "analogy_present_rate": 0.0,
+      "mean_hits": 0.0,
+      "mean_evidence_tokens": 0.0,
+      "runs_with_truncation": 0,
+      "failed_attempts": 0,
+      "wrong_path_attempts": 0,
+      "mean_search_ms": 0.6668,
+      "mean_solve_ms": 0.0032
+    },
+    "candidate_analogy": {
+      "runs": 6,
+      "resolved_rate": 1.0,
+      "evidence_recall": 0.0,
+      "answer_present_rate": 0.0,
+      "analogy_present_rate": 1.0,
+      "mean_hits": 7.1667,
+      "mean_evidence_tokens": 1502.0,
+      "runs_with_truncation": 0,
+      "failed_attempts": 0,
+      "wrong_path_attempts": 0,
+      "mean_search_ms": 12.144,
+      "mean_solve_ms": 263.914
+    },
+    "candidate_none": {
+      "runs": 6,
+      "resolved_rate": 0.0,
+      "evidence_recall": 0.0,
+      "answer_present_rate": 0.0,
+      "analogy_present_rate": 0.0,
+      "mean_hits": 0.0,
+      "mean_evidence_tokens": 0.0,
+      "runs_with_truncation": 0,
+      "failed_attempts": 0,
+      "wrong_path_attempts": 0,
+      "mean_search_ms": 0.6862,
+      "mean_solve_ms": 0.0042
+    }
+  },
+  "baseline_commit": "b286a20",
+  "fixture": "synthetic diagnostic; sparse CPU; one warm-up",
+  "query": "fix stale price in src/cache.py when two tenants reuse an id",
+  "no_memory": {
+    "evidence": [],
+    "tokens": 0,
+    "resolved": null
+  },
+  "arms": {
+    "baseline_write_baseline_read": {
+      "answer_prefix": "[request=4 session=s message=4a19b1c33b4f89bf1a5f194885aa68a835e028f55c12beef1766845a095b1a19 chars=0:39 role=tool outcome=reported_success][path=tests/test_cache.py][symbol=test_cache test_tenant]\n[anchors] tests/test_cache.py::tests/test_cache.py::test_tenant\ntests/test_cache.py::test_tenant PASSED\n[request=1 session=s message=8cb5aa754ca66e95a75934e07a5c7aba445dc3d3bd70f2de63a69d98d4bb4514 chars=0:41 role=assistant outcome=unknown][path=src/cache.py]\nMaybe because TTL expired in src/cache.py\n[request=3 session=s message=32eee362326cc02f5b6fe1d2f06e6612256cb04160331ee72322ea509c85c09e chars=0:77 role=assistant outcome=unknown][path=a/src/cache.py b/src/cache.py]\n[anchors] src/cache.py\n--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1 +1 @@\n-key = id\n+key = tenant, id\n[request=2 session=s message=5df1cd1455e2cc9f2aa7cafec8353ad815264eb878ad24a550689e1e00e260ac chars=0:45 role=assistant outcome=unknown]\nRoot cause: tenant missing from the cache key\n[request=0 session=s message=d0d9834bf4ee8d85d3833bf9dd109b2a2b323b",
+      "answer_prefix_tokens": 256,
+      "ids": [
+        "a4f1420f1e0cf0bbee83e8d54c238f4b503f1f774e740bd803ef2f963d059ef4",
+        "e156ef9fc7306263c715d751662c176bd67b48ddc86ddaca0b97e4588ee9d6f2",
+        "b8c2107ee6b06b8bd91a17d484bc1d75a65168be5636fa4f0bbc2d73a36dfcd8",
+        "f43896fe1711d083fcc9cc1f1f1775e6af70f85339649876268d7cd80510eb4e",
+        "cc0961384155baa06c31d2ac7972a1df5bbcde98b119ae1db12d2c770991cc2c"
+      ],
+      "evidence": [
+        "[request=4 session=s message=4a19b1c33b4f89bf1a5f194885aa68a835e028f55c12beef1766845a095b1a19 chars=0:39 role=tool outcome=reported_success][path=tests/test_cache.py][symbol=test_cache test_tenant]\n[anchors] tests/test_cache.py::tests/test_cache.py::test_tenant\ntests/test_cache.py::test_tenant PASSED",
+        "[request=1 session=s message=8cb5aa754ca66e95a75934e07a5c7aba445dc3d3bd70f2de63a69d98d4bb4514 chars=0:41 role=assistant outcome=unknown][path=src/cache.py]\nMaybe because TTL expired in src/cache.py",
+        "[request=3 session=s message=32eee362326cc02f5b6fe1d2f06e6612256cb04160331ee72322ea509c85c09e chars=0:77 role=assistant outcome=unknown][path=a/src/cache.py b/src/cache.py]\n[anchors] src/cache.py\n--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1 +1 @@\n-key = id\n+key = tenant, id",
+        "[request=2 session=s message=5df1cd1455e2cc9f2aa7cafec8353ad815264eb878ad24a550689e1e00e260ac chars=0:45 role=assistant outcome=unknown]\nRoot cause: tenant missing from the cache key",
+        "[request=0 session=s message=d0d9834bf4ee8d85d3833bf9dd109b2a2b323b9f35d748d40fc3c96def2fcd32 chars=0:32 role=user outcome=unknown][path=src/cache.py]\nsrc/cache.py serves stale prices"
+      ],
+      "tokens": 287,
+      "verified_card_in_prefix": false,
+      "resolved": null
+    },
+    "baseline_write_candidate_read": {
+      "answer_prefix": "[request=4 session=s message=4a19b1c33b4f89bf1a5f194885aa68a835e028f55c12beef1766845a095b1a19 chars=0:39 role=tool outcome=reported_success][path=tests/test_cache.py][symbol=test_cache test_tenant]\n[anchors] tests/test_cache.py::tests/test_cache.py::test_tenant\ntests/test_cache.py::test_tenant PASSED\n[request=1 session=s message=8cb5aa754ca66e95a75934e07a5c7aba445dc3d3bd70f2de63a69d98d4bb4514 chars=0:41 role=assistant outcome=unknown][path=src/cache.py]\nMaybe because TTL expired in src/cache.py\n[request=3 session=s message=32eee362326cc02f5b6fe1d2f06e6612256cb04160331ee72322ea509c85c09e chars=0:77 role=assistant outcome=unknown][path=a/src/cache.py b/src/cache.py]\n[anchors] src/cache.py\n--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1 +1 @@\n-key = id\n+key = tenant, id\n[request=2 session=s message=5df1cd1455e2cc9f2aa7cafec8353ad815264eb878ad24a550689e1e00e260ac chars=0:45 role=assistant outcome=unknown]\nRoot cause: tenant missing from the cache key\n[request=0 session=s message=d0d9834bf4ee8d85d3833bf9dd109b2a2b323b",
+      "answer_prefix_tokens": 256,
+      "ids": [
+        "a4f1420f1e0cf0bbee83e8d54c238f4b503f1f774e740bd803ef2f963d059ef4",
+        "e156ef9fc7306263c715d751662c176bd67b48ddc86ddaca0b97e4588ee9d6f2",
+        "b8c2107ee6b06b8bd91a17d484bc1d75a65168be5636fa4f0bbc2d73a36dfcd8",
+        "f43896fe1711d083fcc9cc1f1f1775e6af70f85339649876268d7cd80510eb4e",
+        "cc0961384155baa06c31d2ac7972a1df5bbcde98b119ae1db12d2c770991cc2c"
+      ],
+      "evidence": [
+        "[request=4 session=s message=4a19b1c33b4f89bf1a5f194885aa68a835e028f55c12beef1766845a095b1a19 chars=0:39 role=tool outcome=reported_success][path=tests/test_cache.py][symbol=test_cache test_tenant]\n[anchors] tests/test_cache.py::tests/test_cache.py::test_tenant\ntests/test_cache.py::test_tenant PASSED",
+        "[request=1 session=s message=8cb5aa754ca66e95a75934e07a5c7aba445dc3d3bd70f2de63a69d98d4bb4514 chars=0:41 role=assistant outcome=unknown][path=src/cache.py]\nMaybe because TTL expired in src/cache.py",
+        "[request=3 session=s message=32eee362326cc02f5b6fe1d2f06e6612256cb04160331ee72322ea509c85c09e chars=0:77 role=assistant outcome=unknown][path=a/src/cache.py b/src/cache.py]\n[anchors] src/cache.py\n--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1 +1 @@\n-key = id\n+key = tenant, id",
+        "[request=2 session=s message=5df1cd1455e2cc9f2aa7cafec8353ad815264eb878ad24a550689e1e00e260ac chars=0:45 role=assistant outcome=unknown]\nRoot cause: tenant missing from the cache key",
+        "[request=0 session=s message=d0d9834bf4ee8d85d3833bf9dd109b2a2b323b9f35d748d40fc3c96def2fcd32 chars=0:32 role=user outcome=unknown][path=src/cache.py]\nsrc/cache.py serves stale prices"
+      ],
+      "tokens": 287,
+      "verified_card_in_prefix": false,
+      "resolved": null
+    },
+    "candidate_write_baseline_read": {
+      "answer_prefix": "[request=4 session=s message=8ec4e57a1f5c772d6cb74e4b2f6807f765aed2146a764764d5fd32b54f804ccb.episode2 chars=0:229 role=episode outcome=reported_success][path=src/cache.py]\n[episode] 症状: src/cache.py serves stale prices\n根因: Root cause: tenant missing from the cache key\n修复文件: src/cache.py\n验证: tests/test_cache.py::test_tenant PASSED\n```diff path=src/cache.py\n@@ -1 +1 @@\n-key = id\n+key = tenant, id\n```\n[request=4 session=s message=4a19b1c33b4f89bf1a5f194885aa68a835e028f55c12beef1766845a095b1a19 chars=0:39 role=tool outcome=reported_success][path=tests/test_cache.py][symbol=test_cache test_tenant]\n[anchors] tests/test_cache.py::tests/test_cache.py::test_tenant\ntests/test_cache.py::test_tenant PASSED\n[request=1 session=s message=8cb5aa754ca66e95a75934e07a5c7aba445dc3d3bd70f2de63a69d98d4bb4514 chars=0:41 role=assistant outcome=unknown][path=src/cache.py]\nMaybe because TTL expired in src/cache.py\n[request=3 session=s message=32eee362326cc02f5b6fe1d2f06e6612256cb04160331ee72322ea509c85c0",
+      "answer_prefix_tokens": 256,
+      "ids": [
+        "d172bef49168ddc0585bdf48436046559734d4eb36d84b48a56dd1760167be38",
+        "a4f1420f1e0cf0bbee83e8d54c238f4b503f1f774e740bd803ef2f963d059ef4",
+        "e156ef9fc7306263c715d751662c176bd67b48ddc86ddaca0b97e4588ee9d6f2",
+        "b8c2107ee6b06b8bd91a17d484bc1d75a65168be5636fa4f0bbc2d73a36dfcd8"
+      ],
+      "evidence": [
+        "[request=4 session=s message=8ec4e57a1f5c772d6cb74e4b2f6807f765aed2146a764764d5fd32b54f804ccb.episode2 chars=0:229 role=episode outcome=reported_success][path=src/cache.py]\n[episode] 症状: src/cache.py serves stale prices\n根因: Root cause: tenant missing from the cache key\n修复文件: src/cache.py\n验证: tests/test_cache.py::test_tenant PASSED\n```diff path=src/cache.py\n@@ -1 +1 @@\n-key = id\n+key = tenant, id\n```",
+        "[request=4 session=s message=4a19b1c33b4f89bf1a5f194885aa68a835e028f55c12beef1766845a095b1a19 chars=0:39 role=tool outcome=reported_success][path=tests/test_cache.py][symbol=test_cache test_tenant]\n[anchors] tests/test_cache.py::tests/test_cache.py::test_tenant\ntests/test_cache.py::test_tenant PASSED",
+        "[request=1 session=s message=8cb5aa754ca66e95a75934e07a5c7aba445dc3d3bd70f2de63a69d98d4bb4514 chars=0:41 role=assistant outcome=unknown][path=src/cache.py]\nMaybe because TTL expired in src/cache.py",
+        "[request=3 session=s message=32eee362326cc02f5b6fe1d2f06e6612256cb04160331ee72322ea509c85c09e chars=0:77 role=assistant outcome=unknown][path=a/src/cache.py b/src/cache.py]\n[anchors] src/cache.py\n--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1 +1 @@\n-key = id\n+key = tenant, id"
+      ],
+      "tokens": 303,
+      "verified_card_in_prefix": true,
+      "resolved": null
+    },
+    "candidate_write_candidate_read": {
+      "answer_prefix": "[request=4 session=s message=8ec4e57a1f5c772d6cb74e4b2f6807f765aed2146a764764d5fd32b54f804ccb.episode2 chars=0:229 role=episode outcome=reported_success][path=src/cache.py]\n[episode] 症状: src/cache.py serves stale prices\n根因: Root cause: tenant missing from the cache key\n修复文件: src/cache.py\n验证: tests/test_cache.py::test_tenant PASSED\n```diff path=src/cache.py\n@@ -1 +1 @@\n-key = id\n+key = tenant, id\n```\n[request=4 session=s message=4a19b1c33b4f89bf1a5f194885aa68a835e028f55c12beef1766845a095b1a19 chars=0:39 role=tool outcome=reported_success][path=tests/test_cache.py][symbol=test_cache test_tenant]\n[anchors] tests/test_cache.py::tests/test_cache.py::test_tenant\ntests/test_cache.py::test_tenant PASSED\n[request=1 session=s message=8cb5aa754ca66e95a75934e07a5c7aba445dc3d3bd70f2de63a69d98d4bb4514 chars=0:41 role=assistant outcome=unknown][path=src/cache.py]\nMaybe because TTL expired in src/cache.py\n[request=3 session=s message=32eee362326cc02f5b6fe1d2f06e6612256cb04160331ee72322ea509c85c0",
+      "answer_prefix_tokens": 256,
+      "ids": [
+        "d172bef49168ddc0585bdf48436046559734d4eb36d84b48a56dd1760167be38",
+        "a4f1420f1e0cf0bbee83e8d54c238f4b503f1f774e740bd803ef2f963d059ef4",
+        "e156ef9fc7306263c715d751662c176bd67b48ddc86ddaca0b97e4588ee9d6f2",
+        "b8c2107ee6b06b8bd91a17d484bc1d75a65168be5636fa4f0bbc2d73a36dfcd8"
+      ],
+      "evidence": [
+        "[request=4 session=s message=8ec4e57a1f5c772d6cb74e4b2f6807f765aed2146a764764d5fd32b54f804ccb.episode2 chars=0:229 role=episode outcome=reported_success][path=src/cache.py]\n[episode] 症状: src/cache.py serves stale prices\n根因: Root cause: tenant missing from the cache key\n修复文件: src/cache.py\n验证: tests/test_cache.py::test_tenant PASSED\n```diff path=src/cache.py\n@@ -1 +1 @@\n-key = id\n+key = tenant, id\n```",
+        "[request=4 session=s message=4a19b1c33b4f89bf1a5f194885aa68a835e028f55c12beef1766845a095b1a19 chars=0:39 role=tool outcome=reported_success][path=tests/test_cache.py][symbol=test_cache test_tenant]\n[anchors] tests/test_cache.py::tests/test_cache.py::test_tenant\ntests/test_cache.py::test_tenant PASSED",
+        "[request=1 session=s message=8cb5aa754ca66e95a75934e07a5c7aba445dc3d3bd70f2de63a69d98d4bb4514 chars=0:41 role=assistant outcome=unknown][path=src/cache.py]\nMaybe because TTL expired in src/cache.py",
+        "[request=3 session=s message=32eee362326cc02f5b6fe1d2f06e6612256cb04160331ee72322ea509c85c09e chars=0:77 role=assistant outcome=unknown][path=a/src/cache.py b/src/cache.py]\n[anchors] src/cache.py\n--- a/src/cache.py\n+++ b/src/cache.py\n@@ -1 +1 @@\n-key = id\n+key = tenant, id"
+      ],
+      "tokens": 303,
+      "verified_card_in_prefix": true,
+      "resolved": null
+    }
+  },
+  "timings": {
+    "baseline": {
+      "samples": 21,
+      "add_100_p95_ms": 9.399,
+      "search_p95_ms": 7.23
+    },
+    "candidate": {
+      "samples": 21,
+      "add_100_p95_ms": 9.665,
+      "search_p95_ms": 7.522
+    }
+  }
+}

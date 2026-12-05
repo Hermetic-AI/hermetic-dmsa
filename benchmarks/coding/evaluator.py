@@ -6,6 +6,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import time
 from collections.abc import Callable
 from dataclasses import asdict
 from pathlib import Path
@@ -13,7 +14,7 @@ from typing import Any
 
 from benchmarks.coding.adapters import AgentResult
 from benchmarks.coding.dataset import LEVEL_COUNTS, LEVELS, ndcg, task_objects
-from dmsa.memory import CodingMemory, SearchPolicy, SourceMessage
+from dmsa.memory import CodingMemory, SearchPolicy, SourceMessage, estimate_tokens
 from dmsa.memory.coding.models import Embedder
 from dmsa.memory.coding.vector_index import VectorIndex
 
@@ -80,6 +81,7 @@ def evaluate_fixture(
     config_hash = hashlib.sha256(
         json.dumps(
             {
+                "runner_schema": 2,
                 "manifest": manifest_hash,
                 "seed": seed,
                 "arms": selected_arms,
@@ -131,6 +133,7 @@ def evaluate_fixture(
                 if result_key in cached:
                     level_results[level].append(cached[result_key])
                     continue
+                started = time.perf_counter()
                 if arm == "no_memory":
                     hits = []
                 else:
@@ -138,7 +141,8 @@ def evaluate_fixture(
                         dense_weight=0 if arm == "sparse" else 1,
                         experience_weight=1 if arm == "full" else 0,
                     )
-                    hits = memory.search(task.query, scope, 5, policy)
+                    hits = memory.search(task.query, scope, 100, policy)
+                search_ms = (time.perf_counter() - started) * 1000
                 evidence_ids = [hit.id for hit in hits]
                 hit_classes = ["gold" if hit.id in gold_ids else "noise" for hit in hits]
                 agent_result: AgentResult | None = None
@@ -171,6 +175,10 @@ def evaluate_fixture(
                     "kind": task.kind,
                     "arm": arm,
                     "evidence_ids": evidence_ids,
+                    "evidence": [hit.content for hit in hits],
+                    "estimated_evidence_tokens": sum(estimate_tokens(hit.content) for hit in hits),
+                    "search_ms": search_ms,
+                    "seed": seed,
                     "evidence_classes": hit_classes,
                     "evidence_recall": float(any(value == "gold" for value in hit_classes)),
                     "ndcg": ndcg(hit_classes, {"gold"}),

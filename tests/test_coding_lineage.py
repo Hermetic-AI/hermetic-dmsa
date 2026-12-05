@@ -36,7 +36,18 @@ def test_episode_records_derivation_and_supersession_edges(tmp_path) -> None:
     assert sources
     assert set(sources) <= {str(row["id"]) for row in memory.store.rows("u")}
 
-    memory.add("r2", "u", "s", [SourceMessage("assistant", "补充：再覆盖一次边界用例。")])
+    memory.add(
+        "r2",
+        "u",
+        "s",
+        [
+            SourceMessage("tool", "tests/test_cache.py::test_load FAILED"),
+            SourceMessage(
+                "assistant",
+                _TURN[-1].content.replace("assert load_cache()", "assert load_cache(1)"),
+            ),
+        ],
+    )
     cards = [row for row in memory.store.rows("u") if row["role"] == "episode"]
     assert len(cards) == 2
     old = [row for row in cards if row["outcome"] == SUPERSEDED_OUTCOME]
@@ -50,7 +61,18 @@ def test_superseded_hidden_by_default_and_marked_when_enabled(tmp_path) -> None:
     """默认行为不变; 打开 lineage 通道后旧卡带标记返回并排在后面."""
     memory = CodingMemory(tmp_path / "lineage.db")
     memory.add("r1", "u", "s", list(_TURN))
-    memory.add("r2", "u", "s", [SourceMessage("assistant", "补充：再覆盖一次边界用例。")])
+    memory.add(
+        "r2",
+        "u",
+        "s",
+        [
+            SourceMessage("tool", "tests/test_cache.py::test_load FAILED"),
+            SourceMessage(
+                "assistant",
+                _TURN[-1].content.replace("assert load_cache()", "assert load_cache(1)"),
+            ),
+        ],
+    )
     # 用卡片独有字段查询, 避免被近重过滤当成原文切片的副本。
     query = "失败尝试 修复文件 test_cache.py"
     default_hits = memory.search(query, "u", 10)
@@ -81,10 +103,32 @@ def test_supersession_walks_bounded_hops(tmp_path) -> None:
     """lineage_window 支持有限跳数, 旧卡能追踪到两级后继."""
     memory = CodingMemory(tmp_path / "lineage.db")
     memory.add("r1", "u", "s", list(_TURN))
-    memory.add("r2", "u", "s", [SourceMessage("assistant", "第二次补充。")])
-    memory.add("r3", "u", "s", [SourceMessage("assistant", "第三次补充。")])
+    memory.add(
+        "r2",
+        "u",
+        "s",
+        [
+            SourceMessage("tool", "tests/test_cache.py::test_load FAILED"),
+            SourceMessage(
+                "assistant",
+                _TURN[-1].content.replace("assert load_cache()", "assert load_cache(2)"),
+            ),
+        ],
+    )
+    memory.add(
+        "r3",
+        "u",
+        "s",
+        [
+            SourceMessage("tool", "tests/test_cache.py::test_load FAILED"),
+            SourceMessage(
+                "assistant",
+                _TURN[-1].content.replace("assert load_cache()", "assert load_cache(3)"),
+            ),
+        ],
+    )
     cards = [row for row in memory.store.rows("u") if row["role"] == "episode"]
-    oldest = min(cards, key=lambda row: str(row["id"]))
+    oldest = next(row for row in cards if row["request_id"] == "r1")
     chain = memory.store.lineage_targets("u", (str(oldest["id"]),), REL_SUPERSEDED_BY)
     assert chain[str(oldest["id"])]
     # 多跳查询不应抛错, 且后继数量不超过配置窗口内的可达节点。

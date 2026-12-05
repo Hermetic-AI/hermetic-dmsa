@@ -9,6 +9,11 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
+from dmsa.memory.adapters.invariant import PREFIX as INVARIANT_PREFIX
+from dmsa.memory.adapters.invariant_examples import PREFIX as EXAMPLES_PREFIX
+from dmsa.memory.adapters.ordered_equality import ordered_query
+from dmsa.memory.adapters.sequence_examples import sequence_families
+from dmsa.memory.coding.dispatch_store import invariant_origin
 from dmsa.memory.coding.models import (
     CodingMemoryError,
     CodingMemoryValidationError,
@@ -20,7 +25,7 @@ from dmsa.memory.coding.packing import token_set as _tokens
 from dmsa.memory.coding.ranking import QueryFeatures, query_features
 from dmsa.memory.coding.storage import CodingStore
 from dmsa.memory.coding.storage_queries import dense_candidates as dense_candidates_query
-from dmsa.memory.coding.temporal import AsOf
+from dmsa.memory.coding.temporal import AsOf, as_of_filter
 from dmsa.memory.coding.tokenize import query_terms
 from dmsa.memory.coding.vector_index import VectorIndex
 from dmsa.observability import observe_count, timed
@@ -102,6 +107,40 @@ def collect_channels(
         name: ChannelRecall(name=name, weight=weight, ids=tuple(str(row["id"]) for row in rows))
         for name, weight, rows in raw
     }
+    if (
+        policy.history_chain == 2
+        and not any(channel.ids for channel in channels.values())
+        and ordered_query(query)
+    ):
+        # 中英文可能毫无词面交集。只有一个可见来源时才补回，多来源沿用原排序。
+        clause, params = as_of_filter("c", as_of)
+        matches = store.db.execute(
+            "SELECT DISTINCT t.cid FROM test_contracts t JOIN chunks c "
+            "ON c.user_id=t.user_id AND c.id=t.cid WHERE t.user_id=? AND c.role='tool' "
+            "AND t.family IN ('ordered.doc','ordered.assert')" + clause + " LIMIT 2",
+            (user_id, *params),
+        ).fetchall()
+        if len(matches) == 1:
+            channels["ordered"] = ChannelRecall("ordered", policy.exact_weight, (matches[0][0],))
+    elif policy.history_chain == 2:
+        receipts = tuple(
+            dict.fromkeys(
+                str(row["id"])
+                for _, weight, rows in raw
+                if weight
+                for row in rows
+                if str(row["text"]).startswith((INVARIANT_PREFIX, EXAMPLES_PREFIX))
+            )
+        )
+        if receipts:
+            families = sequence_families(query)
+            if ordered_query(query):
+                families.update(("ordered.doc", "ordered.assert"))
+            origin = invariant_origin(store.db, user_id, receipts, as_of, tuple(sorted(families)))
+            if origin and not any(origin in c.ids for c in channels.values()):
+                channels["observed_test"] = ChannelRecall(
+                    "observed_test", policy.exact_weight, (origin,)
+                )
     return channels, query_features(query)
 
 

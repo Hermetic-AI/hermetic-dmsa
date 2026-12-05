@@ -1,0 +1,61 @@
+{
+  "plan": "f0d0ed5f5af7be13d026f227475de8013faf7be05ab2500c5fe5fb3b4f7e5fed",
+  "rows": [
+    {
+      "original_child": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "kind": "bug",
+      "query": "Fix IPv6 session transactions",
+      "old_nodes": [
+        "tests/test_testing.py::test_session_transactions",
+        "tests/test_testing.py::test_session_transactions_keep_context",
+        "tests/test_testing.py::test_session_transactions_no_null_sessions"
+      ],
+      "answer": {
+        "first_limit": 512,
+        "first_complete": true,
+        "final_complete": true,
+        "prompt_hash": "5aef0dc0cdfc4b2f682d964da199e8b9d9b55aedc060a639743ccae409aa560e",
+        "prompt_hashes": [
+          "5aef0dc0cdfc4b2f682d964da199e8b9d9b55aedc060a639743ccae409aa560e"
+        ],
+        "input_tokens": 1871,
+        "output_tokens": 317,
+        "initial_status": "invalid_edit",
+        "initial_error": "range outside shown lines or invalid replacement in src/flask/globals.py: 30-37",
+        "final_error": "range outside shown lines or invalid replacement in src/flask/globals.py: 30-37",
+        "edit_status": "invalid_edit"
+      },
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false
+    },
+    {
+      "original_child": "01ff541b12763934057941937f0fbd8fa46db21c",
+      "kind": "feature",
+      "query": "add ETag structured header class",
+      "old_nodes": [
+        "tests/test_datastructures.py::test_range_to_header",
+        "tests/test_exceptions.py::test_response_header_content_type_should_contain_charset",
+        "tests/test_http.py::TestHTTPUtility::test_authorization_header"
+      ],
+      "answer": {
+        "first_limit": 512,
+        "first_complete": false,
+        "final_complete": false,
+        "prompt_hash": "6805688688bdc0a4779a8a51651e8334cf7dac49d3630c74bc8a067c2fe548fb",
+        "prompt_hashes": [
+          "6805688688bdc0a4779a8a51651e8334cf7dac49d3630c74bc8a067c2fe548fb"
+        ],
+        "input_tokens": 2276,
+        "output_tokens": 512,
+        "initial_status": "invalid_edit",
+        "initial_error": "incomplete JSON or malformed edit",
+        "final_error": "incomplete JSON or malformed edit",
+        "edit_status": "invalid_edit"
+      },
+      "old_exit": 0,
+      "target_exit": 1,
+      "pass": false
+    }
+  ]
+}

@@ -27,6 +27,7 @@ class TaskCase:
     relevant_ids: tuple[str, ...]
     outcome: str
     trace_id: str = ""
+    top_k: int | None = None
 
     def __post_init__(self) -> None:
         """拒绝空标识、未知终态与空证据标签."""
@@ -63,7 +64,7 @@ class TaskGateReport:
     @property
     def passed(self) -> bool:
         """返回门禁是否通过: 成功任务不得丢失已确认证据."""
-        return not self.lost_tasks
+        return self.checked > 0 and not self.lost_tasks
 
     def to_dict(self) -> dict[str, Any]:
         """返回可持久化的规范字段."""
@@ -107,6 +108,7 @@ def task_cases(
                 relevant_ids=tuple(relevant),
                 outcome=outcome,
                 trace_id=str(trace["trace_id"]),
+                top_k=trace.get("top_k"),
             )
         )
     return tuple(cases)
@@ -131,8 +133,9 @@ def run_task_gate(
     failed: list[str] = []
     for case in cases:
         scope = case.scope or case.task_id
-        before = memory.search(case.query, scope, top_k, baseline.search)
-        after = memory.search(case.query, scope, top_k, candidate.search)
+        user, _, repo = scope.partition("#")
+        before = memory.search(case.query, user, case.top_k or top_k, baseline.search, repo=repo)
+        after = memory.search(case.query, user, case.top_k or top_k, candidate.search, repo=repo)
         before_ids = {hit.id for hit in before}
         after_ids = {hit.id for hit in after}
         needed = set(case.relevant_ids)

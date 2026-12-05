@@ -1,0 +1,604 @@
+{
+  "items": [
+    {
+      "case": {
+        "repo": "markupsafe",
+        "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+        "revision": "73e6a4886564a554c4a19983d29c97f9fc95457d",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_markupsafe.py::test_escaping"
+        ],
+        "split": "dev",
+        "query": "collapse spaces after stripping tags"
+      },
+      "noise": "relevant",
+      "history": [
+        {
+          "order": 12,
+          "request_id": "e49d257126d09937b1bf5e2b2173238df729fb13",
+          "session_id": "e49d257126d09937b1bf5e2b2173238df729fb13",
+          "messages": [
+            {
+              "role": "user",
+              "content": "match newlines when stripping tags"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -14,6 +14,6 @@ if t.TYPE_CHECKING:\n __version__ = \"2.1.2.dev0\"\n \n-_strip_comments_re = re.compile(r\"<!--.*?-->\")\n-_strip_tags_re = re.compile(r\"<.*?>\")\n+_strip_comments_re = re.compile(r\"<!--.*?-->\", re.DOTALL)\n+_strip_tags_re = re.compile(r\"<.*?>\", re.DOTALL)\n \n \n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "077ca9015c2a252447fad0d589e7366a4288f1b3c59cb321495773fe80eb098b",
+      "reference_status": "missing_human_label",
+      "calibration": {
+        "base": 1,
+        "gold": 0
+      }
+    },
+    {
+      "case": {
+        "repo": "markupsafe",
+        "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+        "revision": "73e6a4886564a554c4a19983d29c97f9fc95457d",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_markupsafe.py::test_escaping"
+        ],
+        "split": "dev",
+        "query": "collapse spaces after stripping tags"
+      },
+      "noise": "noisy",
+      "history": [
+        {
+          "order": 12,
+          "request_id": "e49d257126d09937b1bf5e2b2173238df729fb13",
+          "session_id": "e49d257126d09937b1bf5e2b2173238df729fb13",
+          "messages": [
+            {
+              "role": "user",
+              "content": "match newlines when stripping tags"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -14,6 +14,6 @@ if t.TYPE_CHECKING:\n __version__ = \"2.1.2.dev0\"\n \n-_strip_comments_re = re.compile(r\"<!--.*?-->\")\n-_strip_tags_re = re.compile(r\"<.*?>\")\n+_strip_comments_re = re.compile(r\"<!--.*?-->\", re.DOTALL)\n+_strip_tags_re = re.compile(r\"<.*?>\", re.DOTALL)\n \n \n"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "request_id": "4c397ef60cd2c8b3bac3c596b60b3df82e965ca6",
+          "session_id": "4c397ef60cd2c8b3bac3c596b60b3df82e965ca6",
+          "messages": [
+            {
+              "role": "user",
+              "content": "start version 2.1.4"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -15,5 +15,5 @@ if t.TYPE_CHECKING:\n \n \n-__version__ = \"2.1.3\"\n+__version__ = \"2.1.4.dev\"\n \n _strip_comments_re = re.compile(r\"<!--.*?-->\", re.DOTALL)\n"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "request_id": "750e22b453480bced197396b03779d62e9ac209b",
+          "session_id": "750e22b453480bced197396b03779d62e9ac209b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "improve striptags performance"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -1,4 +1,3 @@\n import functools\n-import re\n import string\n import sys\n@@ -17,7 +16,4 @@ if t.TYPE_CHECKING:\n __version__ = \"2.1.4.dev\"\n \n-_strip_comments_re = re.compile(r\"<!--.*?-->\", re.DOTALL)\n-_strip_tags_re = re.compile(r\"<.*?>\", re.DOTALL)\n-\n \n def _simple_escaping_wrapper(func: \"t.Callable[_P, str]\") -> \"t.Callable[_P, Markup]\":\n@@ -163,8 +159,39 @@ class Markup(str):\n         'Main » About'\n         \"\"\"\n-        # Use two regexes to avoid ambiguous matches.\n-        value = _strip_comments_re.sub(\"\", self)\n-        value = _strip_tags_re.sub(\"\", value)\n-        value = \" \".join(value.split())\n+        # collapse spaces\n+        value = \" \".join(self.split())\n+\n+        # Look for comments then tags separately. Otherwise, a comment that\n+        # contains a tag would end early, leaving some of the comment behind.\n+\n+        while True:\n+            # keep finding comment start marks\n+            start = value.find(\"<!--\")\n+\n+            if start == -1:\n+                break\n+\n+            # find a comment end mark beyond the start, otherwise stop\n+            end = value.find(\"-->\", start)\n+\n+            if end == -1:\n+                break\n+\n+            value = f\"{value[:start]}{value[end + 3:]}\"\n+\n+        # remove tags using the same method\n+        while True:\n+            start = value.find(\"<\")\n+\n+            if start == -1:\n+                break\n+\n+            end = value.find(\">\", start)\n+\n+            if end == -1:\n+                break\n+\n+            value = f\"{value[:start]}{value[end + 1:]}\"\n+\n         return self.__class__(value).unescape()\n \n"
+            }
+          ]
+        },
+        {
+          "order": 1,
+          "request_id": "b7cd6523579ea5a08d89799f2a64ec2c2bc45eca",
+          "session_id": "b7cd6523579ea5a08d89799f2a64ec2c2bc45eca",
+          "messages": [
+            {
+              "role": "user",
+              "content": "release version 2.1.4"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -14,5 +14,5 @@ if t.TYPE_CHECKING:\n \n \n-__version__ = \"2.1.4.dev\"\n+__version__ = \"2.1.4\"\n \n \n"
+            }
+          ]
+        },
+        {
+          "order": 0,
+          "request_id": "73e6a4886564a554c4a19983d29c97f9fc95457d",
+          "session_id": "73e6a4886564a554c4a19983d29c97f9fc95457d",
+          "messages": [
+            {
+              "role": "user",
+              "content": "start version 2.1.5"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -14,5 +14,5 @@ if t.TYPE_CHECKING:\n \n \n-__version__ = \"2.1.4\"\n+__version__ = \"2.1.5.dev\"\n \n \n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "55c78cbfc175c76ea9fa9375c2668bdc804637c49c4517378740d8942b241f4f",
+      "reference_status": "missing_human_label",
+      "calibration": {
+        "base": 1,
+        "gold": 0
+      }
+    },
+    {
+      "case": {
+        "repo": "markupsafe",
+        "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+        "revision": "60e7eb97e65947a83fa290010f3dde71be8fed84",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_markupsafe.py::test_format_map"
+        ],
+        "split": "dev",
+        "query": "implement `format_map`"
+      },
+      "noise": "relevant",
+      "history": [
+        {
+          "order": 1,
+          "request_id": "910ffffbcc991f5bc38345bb7134844700504db5",
+          "session_id": "910ffffbcc991f5bc38345bb7134844700504db5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "start version 2.1.3"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -12,5 +12,5 @@ if t.TYPE_CHECKING:\n \n \n-__version__ = \"2.1.2\"\n+__version__ = \"2.1.3.dev\"\n \n _strip_comments_re = re.compile(r\"<!--.*?-->\", re.DOTALL)\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "c2d891984362efe99d4f45f3dbe547a86e8f68320e162e149cfb365c8cb3afa5",
+      "reference_status": "missing_human_label",
+      "calibration": {
+        "base": 1,
+        "gold": 0
+      }
+    },
+    {
+      "case": {
+        "repo": "markupsafe",
+        "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+        "revision": "60e7eb97e65947a83fa290010f3dde71be8fed84",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_markupsafe.py::test_format_map"
+        ],
+        "split": "dev",
+        "query": "implement `format_map`"
+      },
+      "noise": "noisy",
+      "history": [
+        {
+          "order": 5,
+          "request_id": "0e366be90424816156802b41997b37b5dadd0851",
+          "session_id": "0e366be90424816156802b41997b37b5dadd0851",
+          "messages": [
+            {
+              "role": "user",
+              "content": "start version 2.1.2"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -12,5 +12,5 @@ if t.TYPE_CHECKING:\n \n \n-__version__ = \"2.1.1\"\n+__version__ = \"2.1.2.dev0\"\n \n _strip_comments_re = re.compile(r\"<!--.*?-->\")\n"
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "request_id": "e49d257126d09937b1bf5e2b2173238df729fb13",
+          "session_id": "e49d257126d09937b1bf5e2b2173238df729fb13",
+          "messages": [
+            {
+              "role": "user",
+              "content": "match newlines when stripping tags"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -14,6 +14,6 @@ if t.TYPE_CHECKING:\n __version__ = \"2.1.2.dev0\"\n \n-_strip_comments_re = re.compile(r\"<!--.*?-->\")\n-_strip_tags_re = re.compile(r\"<.*?>\")\n+_strip_comments_re = re.compile(r\"<!--.*?-->\", re.DOTALL)\n+_strip_tags_re = re.compile(r\"<.*?>\", re.DOTALL)\n \n \n"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "request_id": "c0254f0cfe51720ecc9e72e8896022af29af5b44",
+          "session_id": "c0254f0cfe51720ecc9e72e8896022af29af5b44",
+          "messages": [
+            {
+              "role": "user",
+              "content": "release version 2.1.2"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -12,5 +12,5 @@ if t.TYPE_CHECKING:\n \n \n-__version__ = \"2.1.2.dev0\"\n+__version__ = \"2.1.2\"\n \n _strip_comments_re = re.compile(r\"<!--.*?-->\", re.DOTALL)\n"
+            }
+          ]
+        },
+        {
+          "order": 1,
+          "request_id": "910ffffbcc991f5bc38345bb7134844700504db5",
+          "session_id": "910ffffbcc991f5bc38345bb7134844700504db5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "start version 2.1.3"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -12,5 +12,5 @@ if t.TYPE_CHECKING:\n \n \n-__version__ = \"2.1.2\"\n+__version__ = \"2.1.3.dev\"\n \n _strip_comments_re = re.compile(r\"<!--.*?-->\", re.DOTALL)\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "96d34fe969f76703d2260f0ccd5e3f080c2d5944838ca25488b69e5fa16b38a1",
+      "reference_status": "missing_human_label",
+      "calibration": {
+        "base": 1,
+        "gold": 0
+      }
+    },
+    {
+      "case": {
+        "repo": "itsdangerous",
+        "task": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+        "revision": "37f09970fa32a330a6660ded3abdb264086531b5",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_malformed_future_timestamp"
+        ],
+        "split": "holdout",
+        "query": "catch OSError on Windows"
+      },
+      "noise": "relevant",
+      "history": [
+        {
+          "order": 0,
+          "request_id": "37f09970fa32a330a6660ded3abdb264086531b5",
+          "session_id": "37f09970fa32a330a6660ded3abdb264086531b5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "catching year overflow ValueError"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/itsdangerous/timed.py\n+++ b/src/itsdangerous/timed.py\n@@ -39,5 +39,6 @@ class TimestampSigner(Signer):\n     def timestamp_to_datetime(self, ts: int) -> datetime:\n         \"\"\"Convert the timestamp from :meth:`get_timestamp` into an\n-        aware :class`datetime.datetime` in UTC.\n+        aware :class`datetime.datetime` in UTC. Raises :exc:`.ValueError`\n+        if the timestamp is too far in the past or future for Python.\n \n         .. versionchanged:: 2.0\n@@ -125,5 +126,10 @@ class TimestampSigner(Signer):\n         if sig_error is not None:\n             if ts_int is not None:\n-                ts_dt = self.timestamp_to_datetime(ts_int)\n+                try:\n+                    ts_dt = self.timestamp_to_datetime(ts_int)\n+                except ValueError as exc:\n+                    raise BadTimeSignature(\n+                        \"Malformed timestamp\", payload=value\n+                    ) from exc\n \n             raise BadTimeSignature(str(sig_error), payload=value, date_signed=ts_dt)\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "f0a1bcd0ed54446ec036675bc93c99cb81636841bb794be13736e1097df03bdf",
+      "reference_status": "missing_human_label",
+      "calibration": {
+        "base": 1,
+        "gold": 0
+      }
+    },
+    {
+      "case": {
+        "repo": "itsdangerous",
+        "task": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+        "revision": "37f09970fa32a330a6660ded3abdb264086531b5",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_malformed_future_timestamp"
+        ],
+        "split": "holdout",
+        "query": "catch OSError on Windows"
+      },
+      "noise": "noisy",
+      "history": [
+        {
+          "order": 4,
+          "request_id": "506ca21d8cc1d16313270c37b6990c9e7762f68e",
+          "session_id": "506ca21d8cc1d16313270c37b6990c9e7762f68e",
+          "messages": [
+            {
+              "role": "user",
+              "content": "remove deprecated code"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/itsdangerous/__init__.py\n+++ b/src/itsdangerous/__init__.py\n@@ -1,3 +1,2 @@\n-from ._json import json\n from .encoding import base64_decode as base64_decode\n from .encoding import base64_encode as base64_encode\n--- a/src/itsdangerous/_json.py\n+++ b/src/itsdangerous/_json.py\n@@ -1,5 +1,4 @@\n import json as _json\n import typing as _t\n-from types import ModuleType\n \n \n--- a/src/itsdangerous/jws.py\n+++ /dev/null\n@@ -1,259 +0,0 @@\n-import hashlib\n-import time\n-import warnings\n-from datetime import datetime\n-from datetime import timezone\n-from decimal import Decimal\n-from numbers import Real\n-\n-from ._json import _CompactJSON\n-from .encoding import base64_decode\n-from .encoding import base64_encode\n-from .encoding import want_bytes\n-from .exc import BadData\n-from .exc import BadHeader\n-from .exc import BadPayload\n-from .exc import BadSignature\n-from .exc import SignatureExpired\n-from .serializer import Serializer\n-from .signer import HMACAlgorithm\n-from .signer import NoneAlgorithm\n-\n-\n-class JSONWebSignatureSerializer(Serializer):\n-    \"\"\"This serializer implements JSON Web Signature (JWS) support. Only\n-    supports the JWS Compact Serialization.\n-\n-    .. deprecated:: 2.0\n-        Will be removed in ItsDangerous 2.1. Use a dedicated library\n-        such as authlib.\n-    \"\"\"\n-\n-    jws_algorithms = {\n-        \"HS256\": HMACAlgorithm(hashlib.sha256),\n-        \"HS384\": HMACAlgorithm(hashlib.sha384),\n-        \"HS512\": HMACAlgorithm(hashlib.sha512),\n-        \"none\": NoneAlgorithm(),\n-    }\n-\n-    #: The default algorithm to use for signature generation\n-    default_algorithm = \"HS512\"\n-\n-    default_serializer = _CompactJSON\n-\n-    def __init__(\n-        self,\n-        secret_key,\n-        salt=None,\n-        serializer=None,\n-        serializer_kwargs=None,\n"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "request_id": "5b7c2d6d3bda0afcba89ffeb17a9c696681baf89",
+          "session_id": "5b7c2d6d3bda0afcba89ffeb17a9c696681baf89",
+          "messages": [
+            {
+              "role": "user",
+              "content": "release version 2.1.0"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/itsdangerous/__init__.py\n+++ b/src/itsdangerous/__init__.py\n@@ -17,3 +17,3 @@ from .url_safe import URLSafeSerializer as URLSafeSerializer\n from .url_safe import URLSafeTimedSerializer as URLSafeTimedSerializer\n \n-__version__ = \"2.1.0.dev0\"\n+__version__ = \"2.1.0\"\n"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "request_id": "3b762645dab2250933311f8612989a4075100659",
+          "session_id": "3b762645dab2250933311f8612989a4075100659",
+          "messages": [
+            {
+              "role": "user",
+              "content": "start version 2.1.1"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/itsdangerous/__init__.py\n+++ b/src/itsdangerous/__init__.py\n@@ -17,3 +17,3 @@ from .url_safe import URLSafeSerializer as URLSafeSerializer\n from .url_safe import URLSafeTimedSerializer as URLSafeTimedSerializer\n \n-__version__ = \"2.1.0\"\n+__version__ = \"2.1.1.dev0\"\n"
+            }
+          ]
+        },
+        {
+          "order": 0,
+          "request_id": "37f09970fa32a330a6660ded3abdb264086531b5",
+          "session_id": "37f09970fa32a330a6660ded3abdb264086531b5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "catching year overflow ValueError"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/itsdangerous/timed.py\n+++ b/src/itsdangerous/timed.py\n@@ -39,5 +39,6 @@ class TimestampSigner(Signer):\n     def timestamp_to_datetime(self, ts: int) -> datetime:\n         \"\"\"Convert the timestamp from :meth:`get_timestamp` into an\n-        aware :class`datetime.datetime` in UTC.\n+        aware :class`datetime.datetime` in UTC. Raises :exc:`.ValueError`\n+        if the timestamp is too far in the past or future for Python.\n \n         .. versionchanged:: 2.0\n@@ -125,5 +126,10 @@ class TimestampSigner(Signer):\n         if sig_error is not None:\n             if ts_int is not None:\n-                ts_dt = self.timestamp_to_datetime(ts_int)\n+                try:\n+                    ts_dt = self.timestamp_to_datetime(ts_int)\n+                except ValueError as exc:\n+                    raise BadTimeSignature(\n+                        \"Malformed timestamp\", payload=value\n+                    ) from exc\n \n             raise BadTimeSignature(str(sig_error), payload=value, date_signed=ts_dt)\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "2ddb73c61281025299900b5921c444bde17e8a1f27fb8eb41688c85ec1b23acd",
+      "reference_status": "missing_human_label",
+      "calibration": {
+        "base": 1,
+        "gold": 0
+      }
+    },
+    {
+      "case": {
+        "repo": "itsdangerous",
+        "task": "6c58e969a513646c8e37260417929770a4ab1b67",
+        "revision": "f966a62e4c0031b885566b529cc33fe9f6ae9f18",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_fallback_signers"
+        ],
+        "split": "holdout",
+        "query": "Added fallback signer support to timed serializer"
+      },
+      "noise": "relevant",
+      "history": [
+        {
+          "order": 86,
+          "request_id": "098b4b043730badf4734fc0c5578a17944312d64",
+          "session_id": "098b4b043730badf4734fc0c5578a17944312d64",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Added support for unicode values passed to load_payload"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/itsdangerous.py\n+++ b/itsdangerous.py\n@@ -136,4 +136,6 @@ def base64_encode(string):\n def base64_decode(string):\n     \"\"\"base64 decodes a single string.\"\"\"\n+    if isinstance(string, unicode):\n+        string = string.encode('ascii', 'ignore')\n     return base64.urlsafe_b64decode(string + '=' * (-len(string) % 4))\n \n@@ -391,4 +393,6 @@ class Serializer(object):\n         \"\"\"\n         try:\n+            if isinstance(payload, unicode):\n+                payload = payload.encode('utf-8')\n             return self.serializer.loads(payload)\n         except Exception, e:\n"
+            }
+          ]
+        },
+        {
+          "order": 79,
+          "request_id": "8b06e134dbd6e8e6995c6adf025f5692dece9bf0",
+          "session_id": "8b06e134dbd6e8e6995c6adf025f5692dece9bf0",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Added alg back to the header and added support for loads_unsafe"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/itsdangerous.py\n+++ b/itsdangerous.py\n@@ -495,20 +495,28 @@ class Serializer(object):\n         .. versionadded:: 0.15\n         \"\"\"\n+        return self._loads_unsafe_impl(s, salt)\n+\n+    def _loads_unsafe_impl(self, s, salt, load_kwargs=None,\n+                           load_payload_kwargs=None):\n+        \"\"\"Lowlevel helper function to implement :meth:`loads_unsafe` in\n+        serializer subclasses.\n+        \"\"\"\n         try:\n-            return True, self.loads(s, salt=salt)\n+            return True, self.loads(s, salt=salt, **(load_kwargs or {}))\n         except BadSignature, e:\n             if e.payload is None:\n                 return False, None\n             try:\n-                return False, self.load_payload(e.payload)\n+                return False, self.load_payload(e.payload,\n+                    **(load_payload_kwargs or {}))\n             except BadPayload:\n                 return False, None\n \n-    def load_unsafe(self, f, salt=None):\n+    def load_unsafe(self, f, *args, **kwargs):\n         \"\"\"Like :meth:`loads_unsafe` but loads from a file.\n \n         .. versionadded:: 0.15\n         \"\"\"\n-        return self.loads_unsafe(f.read(), salt=salt)\n+        return self.loads_unsafe(f.read(), *args, **kwargs)\n \n \n--- a/tests.py\n+++ b/tests.py\n@@ -159,8 +159,11 @@ class JSONWebSignatureSerializerTestCase(SerializerTestCase):\n \n         s = self.make_serializer(secret_key)\n+        full_header = header.copy()\n+        full_header['alg'] = s.algorithm_name\n+\n         ts = s.dumps(value, header_fields=header)\n         loaded, loaded_header = s.loads(ts, return_header=True)\n         self.assertEqual(loaded, value)\n-        self.assertEqual(loaded_header, header)\n+        self.assertEqual(loaded_header, full_header)\n \n     def test_hmac_algorithms(self):\n"
+            }
+          ]
+        },
+        {
+          "order": 21,
+          "request_id": "0b6975b570cea81ff4dd7d5f78fe2052001663c6",
+          "session_id": "0b6975b570cea81ff4dd7d5f78fe2052001663c6",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Revert \"JWT Serializer sets default media type header\""
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/itsdangerous.py\n+++ b/itsdangerous.py\n@@ -670,5 +670,4 @@ class JSONWebSignatureSerializer(Serializer):\n     #: The default algorithm to use for signature generation\n     default_algorithm = 'HS256'\n-    default_media_type = 'JWT'\n \n     default_serializer = _CompactJSON\n--- a/tests.py\n+++ b/tests.py\n@@ -193,10 +193,9 @@ class JSONWebSignatureSerializerTestCase(SerializerTestCase):\n         secret_key = 'predictable-key'\n         value = u'hello'\n-        header = {\"cty\": \"dummy\"}\n+        header = {\"typ\": \"dummy\"}\n \n         s = self.make_serializer(secret_key)\n         full_header = header.copy()\n         full_header['alg'] = s.algorithm_name\n-        full_header['typ'] = s.media_type\n \n         ts = s.dumps(value, header_fields=header)\n"
+            }
+          ]
+        },
+        {
+          "order": 0,
+          "request_id": "f966a62e4c0031b885566b529cc33fe9f6ae9f18",
+          "session_id": "f966a62e4c0031b885566b529cc33fe9f6ae9f18",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Added fallback signers and switch back to sha1"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/itsdangerous/serializer.py\n+++ b/src/itsdangerous/serializer.py\n@@ -33,7 +33,27 @@ class Serializer(object):\n         s = Serializer(signer_kwargs={'key_derivation': 'hmac'})\n \n+    Additionally as of 1.1 fallback signers can be defined by providing\n+    a list as `fallback_signers`.  These are used for deserialization as a\n+    fallback.  Each item can be one of the following:\n+    a signer class (which is instanciated with `signer_kwargs`, salt and\n+    secret key), a tuple `(signer_class, signer_kwargs)` or just `signer_kwargs`.\n+    If kwargs are provided they need to be a dict.\n+\n+    For instance this is a serializer that supports deserialization that\n+    supports both SHA1 and SHA512:\n+\n+    .. code-block:: python3\n+\n+        s = Serializer(\n+            signer_kwargs={'digest_method': hashlib.sha512},\n+            fallback_signers=[{'digest_method': hashlib.sha1}]\n+        )\n+\n     .. versionchanged:: 0.14:\n         The ``signer`` and ``signer_kwargs`` parameters were added to\n         the constructor.\n+\n+    .. versionchanged:: 1.1:\n+        Added support for `fallback_signers`.\n     \"\"\"\n \n--- a/src/itsdangerous/signer.py\n+++ b/src/itsdangerous/signer.py\n@@ -41,8 +41,5 @@ class HMACAlgorithm(SigningAlgorithm):\n     #: SHA-512, but can be changed to any other function in the hashlib\n     #: module.\n-    #:\n-    #: .. versionchanged:: 1.0\n-    #:     The default was changed from SHA-1 to SHA-512.\n-    default_digest_method = staticmethod(hashlib.sha512)\n+    default_digest_method = staticmethod(hashlib.sha1)\n \n     def __init__(self, digest_method=None):\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "d6f068c1138a87c3fd023227d74b46111f57f4624f2a4b2cbe687efde57a91f3",
+      "reference_status": "missing_human_label",
+      "calibration": {
+        "base": 1,
+        "gold": 0
+      }
+    },
+    {
+      "case": {
+        "repo": "itsdangerous",
+        "task": "6c58e969a513646c8e37260417929770a4ab1b67",
+        "revision": "f966a62e4c0031b885566b529cc33fe9f6ae9f18",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_fallback_signers"
+        ],
+        "split": "holdout",
+        "query": "Added fallback signer support to timed serializer"
+      },
+      "noise": "noisy",
+      "history": [
+        {
+          "order": 86,
+          "request_id": "098b4b043730badf4734fc0c5578a17944312d64",
+          "session_id": "098b4b043730badf4734fc0c5578a17944312d64",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Added support for unicode values passed to load_payload"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/itsdangerous.py\n+++ b/itsdangerous.py\n@@ -136,4 +136,6 @@ def base64_encode(string):\n def base64_decode(string):\n     \"\"\"base64 decodes a single string.\"\"\"\n+    if isinstance(string, unicode):\n+        string = string.encode('ascii', 'ignore')\n     return base64.urlsafe_b64decode(string + '=' * (-len(string) % 4))\n \n@@ -391,4 +393,6 @@ class Serializer(object):\n         \"\"\"\n         try:\n+            if isinstance(payload, unicode):\n+                payload = payload.encode('utf-8')\n             return self.serializer.loads(payload)\n         except Exception, e:\n"
+            }
+          ]
+        },
+        {
+          "order": 79,
+          "request_id": "8b06e134dbd6e8e6995c6adf025f5692dece9bf0",
+          "session_id": "8b06e134dbd6e8e6995c6adf025f5692dece9bf0",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Added alg back to the header and added support for loads_unsafe"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/itsdangerous.py\n+++ b/itsdangerous.py\n@@ -495,20 +495,28 @@ class Serializer(object):\n         .. versionadded:: 0.15\n         \"\"\"\n+        return self._loads_unsafe_impl(s, salt)\n+\n+    def _loads_unsafe_impl(self, s, salt, load_kwargs=None,\n+                           load_payload_kwargs=None):\n+        \"\"\"Lowlevel helper function to implement :meth:`loads_unsafe` in\n+        serializer subclasses.\n+        \"\"\"\n         try:\n-            return True, self.loads(s, salt=salt)\n+            return True, self.loads(s, salt=salt, **(load_kwargs or {}))\n         except BadSignature, e:\n             if e.payload is None:\n                 return False, None\n             try:\n-                return False, self.load_payload(e.payload)\n+                return False, self.load_payload(e.payload,\n+                    **(load_payload_kwargs or {}))\n             except BadPayload:\n                 return False, None\n \n-    def load_unsafe(self, f, salt=None):\n+    def load_unsafe(self, f, *args, **kwargs):\n         \"\"\"Like :meth:`loads_unsafe` but loads from a file.\n \n         .. versionadded:: 0.15\n         \"\"\"\n-        return self.loads_unsafe(f.read(), salt=salt)\n+        return self.loads_unsafe(f.read(), *args, **kwargs)\n \n \n--- a/tests.py\n+++ b/tests.py\n@@ -159,8 +159,11 @@ class JSONWebSignatureSerializerTestCase(SerializerTestCase):\n \n         s = self.make_serializer(secret_key)\n+        full_header = header.copy()\n+        full_header['alg'] = s.algorithm_name\n+\n         ts = s.dumps(value, header_fields=header)\n         loaded, loaded_header = s.loads(ts, return_header=True)\n         self.assertEqual(loaded, value)\n-        self.assertEqual(loaded_header, header)\n+        self.assertEqual(loaded_header, full_header)\n \n     def test_hmac_algorithms(self):\n"
+            }
+          ]
+        },
+        {
+          "order": 21,
+          "request_id": "0b6975b570cea81ff4dd7d5f78fe2052001663c6",
+          "session_id": "0b6975b570cea81ff4dd7d5f78fe2052001663c6",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Revert \"JWT Serializer sets default media type header\""
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/itsdangerous.py\n+++ b/itsdangerous.py\n@@ -670,5 +670,4 @@ class JSONWebSignatureSerializer(Serializer):\n     #: The default algorithm to use for signature generation\n     default_algorithm = 'HS256'\n-    default_media_type = 'JWT'\n \n     default_serializer = _CompactJSON\n--- a/tests.py\n+++ b/tests.py\n@@ -193,10 +193,9 @@ class JSONWebSignatureSerializerTestCase(SerializerTestCase):\n         secret_key = 'predictable-key'\n         value = u'hello'\n-        header = {\"cty\": \"dummy\"}\n+        header = {\"typ\": \"dummy\"}\n \n         s = self.make_serializer(secret_key)\n         full_header = header.copy()\n         full_header['alg'] = s.algorithm_name\n-        full_header['typ'] = s.media_type\n \n         ts = s.dumps(value, header_fields=header)\n"
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "request_id": "0635526a8291da42aa0055a8207d7afe85154830",
+          "session_id": "0635526a8291da42aa0055a8207d7afe85154830",
+          "messages": [
+            {
+              "role": "user",
+              "content": "split into modules"
+            },
+            {
+              "role": "assistant",
+              "content": "--- /dev/null\n+++ b/src/itsdangerous/_compat.py\n@@ -0,0 +1,46 @@\n+import decimal\n+import hmac\n+import numbers\n+import sys\n+\n+PY2 = sys.version_info[0] == 2\n+\n+if PY2:\n+    from itertools import izip\n--- /dev/null\n+++ b/src/itsdangerous/_json.py\n@@ -0,0 +1,18 @@\n+try:\n+    import simplejson as json\n+except ImportError:\n+    import json\n+\n+\n+class _CompactJSON(object):\n+    \"\"\"Wrapper around json module that strips whitespace.\"\"\"\n+\n--- /dev/null\n+++ b/src/itsdangerous/encoding.py\n@@ -0,0 +1,49 @@\n+import base64\n+import string\n+import struct\n+\n+from ._compat import text_type\n+from .exc import BadData\n+\n+\n+def want_bytes(s, encoding=\"utf-8\", errors=\"strict\"):\n--- /dev/null\n+++ b/src/itsdangerous/exc.py\n@@ -0,0 +1,98 @@\n+from ._compat import PY2\n+from ._compat import text_type\n+\n+\n+class BadData(Exception):\n+    \"\"\"Raised if bad data of any sort was encountered. This is the base\n+    for all exceptions that itsdangerous defines.\n+\n+    .. versionadded:: 0.15\n--- /dev/null\n+++ b/src/itsdangerous/jws.py\n@@ -0,0 +1,218 @@\n+import hashlib\n+import time\n+from datetime import datetime\n+\n+from ._compat import number_types\n+from ._json import _CompactJSON\n+from ._json import json\n+from .encoding import base64_decode\n--- /dev/null\n+++ b/src/itsdangerous/timed.py\n@@ -0,0 +1,139 @@\n+import time\n+from datetime import datetime\n+\n+from ._compat import text_type\n+from .encoding import base64_decode\n+from .encoding import base64_encode\n+from .encoding import bytes_to_int\n+from .encoding import int_to_bytes\n--- /dev/null\n+++ b/src/itsdangerous/url_safe.py\n@@ -0,0 +1,65 @@\n+import zlib\n+\n+from ._json import _CompactJSON\n+from .encoding import base64_decode\n+from .encoding import base64_encode\n+from .exc import BadPayload\n+from .serializer import Serializer\n+from .timed import TimedSerializer\n"
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "request_id": "ccc67a137fb912eb65c6959107d0d5bc69db3890",
+          "session_id": "ccc67a137fb912eb65c6959107d0d5bc69db3890",
+          "messages": [
+            {
+              "role": "user",
+              "content": "split docs into pages"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/itsdangerous/jws.py\n+++ b/src/itsdangerous/jws.py\n@@ -128,5 +128,5 @@ class JSONWebSignatureSerializer(Serializer):\n \n     def dumps(self, obj, salt=None, header_fields=None):\n-        \"\"\"Like :meth:`~Serializer.dumps` but creates a JSON Web\n+        \"\"\"Like :meth:`.Serializer.dumps` but creates a JSON Web\n         Signature. It also allows for specifying additional fields to be\n         included in the JWS header.\n--- a/src/itsdangerous/serializer.py\n+++ b/src/itsdangerous/serializer.py\n@@ -25,15 +25,15 @@ class Serializer(object):\n \n     You do not need to subclass this class in order to switch out or\n-    customize the :class:`Signer`. You can instead also pass a different\n+    customize the :class:`.Signer`. You can instead pass a different\n     class to the constructor as well as keyword arguments as a dict that\n-    should be forwarded\n+    should be forwarded.\n \n-    .. code-block:: python\n--- a/src/itsdangerous/timed.py\n+++ b/src/itsdangerous/timed.py\n@@ -16,9 +16,8 @@ from .signer import Signer\n \n class TimestampSigner(Signer):\n-    \"\"\"Works like the regular :class:`Signer` but also records the time\n+    \"\"\"Works like the regular :class:`.Signer` but also records the time\n     of the signing and can be used to expire signatures. The\n-    :meth:`unsign` method can raise :exc:`SignatureExpired` if the\n--- a/src/itsdangerous/url_safe.py\n+++ b/src/itsdangerous/url_safe.py\n@@ -53,5 +53,5 @@ class URLSafeSerializerMixin(object):\n \n class URLSafeSerializer(URLSafeSerializerMixin, Serializer):\n-    \"\"\"Works like :class:`Serializer` but dumps and loads into a URL\n+    \"\"\"Works like :class:`.Serializer` but dumps and loads into a URL\n     safe string consisting of the upper and lowercase character of the\n     alphabet as well as ``'_'``, ``'-'`` and ``'.'``.\n"
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "request_id": "a8c7d1b9737fda3b3092d5950a021398f06955b5",
+          "session_id": "a8c7d1b9737fda3b3092d5950a021398f06955b5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "split tests into modules, use pytest, 100% coverage"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/itsdangerous/_compat.py\n+++ b/src/itsdangerous/_compat.py\n@@ -17,5 +17,5 @@ number_types = (numbers.Real, decimal.Decimal)\n \n \n-def constant_time_compare(val1, val2):\n+def _constant_time_compare(val1, val2):\n     \"\"\"Return ``True`` if the two strings are equal, ``False``\n     otherwise.\n@@ -44,3 +44,3 @@ def constant_time_compare(val1, val2):\n # Starting with 2.7/3.3 the standard library has a c-implementation for\n # constant time string compares.\n-constant_time_compare = getattr(hmac, \"compare_digest\", constant_time_compare)\n+constant_time_compare = getattr(hmac, \"compare_digest\", _constant_time_compare)\n--- a/src/itsdangerous/jws.py\n+++ b/src/itsdangerous/jws.py\n@@ -191,11 +191,11 @@ class TimedJSONWebSignatureSerializer(JSONWebSignatureSerializer):\n             raise BadSignature(\"Missing expiry date\", payload=payload)\n \n+        int_date_error = BadHeader(\"Expiry date is not an IntDate\", payload=payload)\n         try:\n             header[\"exp\"] = int(header[\"exp\"])\n         except ValueError:\n-            raise BadHeader(\"Expiry date is not valid timestamp\", payload=payload)\n-\n-        if not (isinstance(header[\"exp\"], number_types) and header[\"exp\"] > 0):\n-            raise BadSignature(\"expiry date is not an IntDate\", payload=payload)\n+            raise int_date_error\n+        if header[\"exp\"] < 0:\n+            raise int_date_error\n \n         if header[\"exp\"] < self.now():\n"
+            }
+          ]
+        },
+        {
+          "order": 1,
+          "request_id": "2ef8fe08c159de9f1232dbab86f8606aecd6392b",
+          "session_id": "2ef8fe08c159de9f1232dbab86f8606aecd6392b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "release 1.0.0"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/setup.py\n+++ b/setup.py\n@@ -35,5 +35,6 @@ setup(\n         \"Intended Audience :: Developers\",\n         \"License :: OSI Approved :: BSD License\",\n-        \"Operating System :: OS Independent\" \"Programming Language :: Python\",\n+        \"Operating System :: OS Independent\",\n+        \"Programming Language :: Python\",\n         \"Programming Language :: Python :: 2\",\n         \"Programming Language :: Python :: 2.7\",\n--- a/src/itsdangerous/__init__.py\n+++ b/src/itsdangerous/__init__.py\n@@ -19,3 +19,3 @@ from .url_safe import URLSafeSerializer\n from .url_safe import URLSafeTimedSerializer\n \n-__version__ = \"1.0.dev\"\n+__version__ = \"1.0.0\"\n"
+            }
+          ]
+        },
+        {
+          "order": 0,
+          "request_id": "f966a62e4c0031b885566b529cc33fe9f6ae9f18",
+          "session_id": "f966a62e4c0031b885566b529cc33fe9f6ae9f18",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Added fallback signers and switch back to sha1"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/itsdangerous/serializer.py\n+++ b/src/itsdangerous/serializer.py\n@@ -33,7 +33,27 @@ class Serializer(object):\n         s = Serializer(signer_kwargs={'key_derivation': 'hmac'})\n \n+    Additionally as of 1.1 fallback signers can be defined by providing\n+    a list as `fallback_signers`.  These are used for deserialization as a\n+    fallback.  Each item can be one of the following:\n+    a signer class (which is instanciated with `signer_kwargs`, salt and\n+    secret key), a tuple `(signer_class, signer_kwargs)` or just `signer_kwargs`.\n+    If kwargs are provided they need to be a dict.\n+\n+    For instance this is a serializer that supports deserialization that\n+    supports both SHA1 and SHA512:\n+\n+    .. code-block:: python3\n+\n+        s = Serializer(\n+            signer_kwargs={'digest_method': hashlib.sha512},\n+            fallback_signers=[{'digest_method': hashlib.sha1}]\n+        )\n+\n     .. versionchanged:: 0.14:\n         The ``signer`` and ``signer_kwargs`` parameters were added to\n         the constructor.\n+\n+    .. versionchanged:: 1.1:\n+        Added support for `fallback_signers`.\n     \"\"\"\n \n--- a/src/itsdangerous/signer.py\n+++ b/src/itsdangerous/signer.py\n@@ -41,8 +41,5 @@ class HMACAlgorithm(SigningAlgorithm):\n     #: SHA-512, but can be changed to any other function in the hashlib\n     #: module.\n-    #:\n-    #: .. versionchanged:: 1.0\n-    #:     The default was changed from SHA-1 to SHA-512.\n-    default_digest_method = staticmethod(hashlib.sha512)\n+    default_digest_method = staticmethod(hashlib.sha1)\n \n     def __init__(self, digest_method=None):\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "06301debb2205cc787b3024190224dd9fcb12137a51e757996c8b14455e5cc13",
+      "reference_status": "missing_human_label",
+      "calibration": {
+        "base": 1,
+        "gold": 0
+      }
+    }
+  ],
+  "memory_token_budget": 256,
+  "output_token_budget": 512,
+  "model": "768323a705a0f33cd38def5caecee770759987902659a3fb948458ce163a62fa",
+  "selection": "public commit subjects before any solver output"
+}

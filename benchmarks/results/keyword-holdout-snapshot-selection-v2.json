@@ -1,0 +1,36 @@
+{
+  "selection": "next candidates in previously frozen order after preflight exclusions",
+  "items": [
+    {
+      "repo": "flask",
+      "sha": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "parents": [
+        "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b"
+      ],
+      "subject": "Fix IPv6 session transactions",
+      "kind": "bug",
+      "test_files": [
+        "tests/test_testing.py"
+      ],
+      "status": "test_file_changed"
+    },
+    {
+      "repo": "werkzeug",
+      "sha": "01ff541b12763934057941937f0fbd8fa46db21c",
+      "parents": [
+        "c44a19af54fb33cd5cbb4e654ffa28b824923449"
+      ],
+      "subject": "add ETag structured header class",
+      "kind": "feature",
+      "test_files": [
+        "tests/test_http.py",
+        "tests/test_wrappers.py"
+      ],
+      "status": "test_file_changed"
+    }
+  ],
+  "limitations": [
+    "Flask commit previously exposed as history, not blind",
+    "Werkzeug one feature only"
+  ]
+}

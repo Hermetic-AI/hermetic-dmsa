@@ -1,0 +1,530 @@
+{
+  "plan": "916dcdee9658f4acf0b8d72e355154c920d2dc63a06a77ecf7316d59d9686b7d",
+  "complete": true,
+  "rescued": 0,
+  "harmed": 0,
+  "net": 0,
+  "retrieval_note": "Source visibility is a proxy for retrieval errors, not proof of model use.",
+  "results": [
+    {
+      "repo": "click",
+      "task": "c53d3732b98c764932e146c007146ad402acb229",
+      "revision": "bb695aaecdef95832d167fc1d508921745aa824e",
+      "noise": "relevant",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "bfd825b113071c0e324ba9273eb2d2412f351b62c362f026f6bdd75007849efa",
+          "prompt_hashes": [
+            "bfd825b113071c0e324ba9273eb2d2412f351b62c362f026f6bdd75007849efa"
+          ],
+          "input_tokens": 2220,
+          "output_tokens": 222,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: unmatched ')' at line 2776 in src/click/core.py",
+          "final_error": "Python syntax: unmatched ')' at line 2776 in src/click/core.py",
+          "edit_status": "invalid_edit",
+          "visible_hash": "f7dcce7cd736094878eda704d3bf78f21abece4296adc5f14182801273299ece",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "399919f740bfd26cb30d544877fafd03cfcd9091"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 3,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 5.7351000141352415,
+          "search_ms": 26.655300054699183,
+          "solve_ms_including_cache": 97.93170006014407
+        },
+        "applicability": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "bfd825b113071c0e324ba9273eb2d2412f351b62c362f026f6bdd75007849efa",
+          "prompt_hashes": [
+            "bfd825b113071c0e324ba9273eb2d2412f351b62c362f026f6bdd75007849efa"
+          ],
+          "input_tokens": 2220,
+          "output_tokens": 222,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: unmatched ')' at line 2776 in src/click/core.py",
+          "final_error": "Python syntax: unmatched ')' at line 2776 in src/click/core.py",
+          "edit_status": "invalid_edit",
+          "visible_hash": "f7dcce7cd736094878eda704d3bf78f21abece4296adc5f14182801273299ece",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "399919f740bfd26cb30d544877fafd03cfcd9091"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 3,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 5.193549994146451,
+          "search_ms": 38.14249997958541,
+          "solve_ms_including_cache": 123.61890007741749
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "click",
+      "task": "c53d3732b98c764932e146c007146ad402acb229",
+      "revision": "bb695aaecdef95832d167fc1d508921745aa824e",
+      "noise": "noisy",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "bfd825b113071c0e324ba9273eb2d2412f351b62c362f026f6bdd75007849efa",
+          "prompt_hashes": [
+            "bfd825b113071c0e324ba9273eb2d2412f351b62c362f026f6bdd75007849efa"
+          ],
+          "input_tokens": 2220,
+          "output_tokens": 222,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: unmatched ')' at line 2776 in src/click/core.py",
+          "final_error": "Python syntax: unmatched ')' at line 2776 in src/click/core.py",
+          "edit_status": "invalid_edit",
+          "visible_hash": "f7dcce7cd736094878eda704d3bf78f21abece4296adc5f14182801273299ece",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "399919f740bfd26cb30d544877fafd03cfcd9091"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 3,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 5.515937504242174,
+          "search_ms": 32.13900001719594,
+          "solve_ms_including_cache": 113.31139993853867
+        },
+        "applicability": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "bfd825b113071c0e324ba9273eb2d2412f351b62c362f026f6bdd75007849efa",
+          "prompt_hashes": [
+            "bfd825b113071c0e324ba9273eb2d2412f351b62c362f026f6bdd75007849efa"
+          ],
+          "input_tokens": 2220,
+          "output_tokens": 222,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: unmatched ')' at line 2776 in src/click/core.py",
+          "final_error": "Python syntax: unmatched ')' at line 2776 in src/click/core.py",
+          "edit_status": "invalid_edit",
+          "visible_hash": "f7dcce7cd736094878eda704d3bf78f21abece4296adc5f14182801273299ece",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "399919f740bfd26cb30d544877fafd03cfcd9091"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 3,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 5.544687490328215,
+          "search_ms": 39.75410002749413,
+          "solve_ms_including_cache": 99.69169995747507
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "revision": "d08471b17880c62b789971ada638707a11d3f8d4",
+      "noise": "relevant",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "b4b21f7f50108570a8fa211c62639c4989f03b59b3486b8db040c3af74520536",
+          "prompt_hashes": [
+            "b4b21f7f50108570a8fa211c62639c4989f03b59b3486b8db040c3af74520536"
+          ],
+          "input_tokens": 2330,
+          "output_tokens": 332,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: invalid syntax at line 733 in src/marshmallow/fields.py",
+          "final_error": "Python syntax: invalid syntax at line 733 in src/marshmallow/fields.py",
+          "edit_status": "invalid_edit",
+          "visible_hash": "507328557f933e44ba3b8805920d0195f368f79dda04021edb0744a2d59e1314",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "252090c7c707166cf4fcfcdc73eb4376b7bbc4b7"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 2,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 5.233766666303079,
+          "search_ms": 24.950599996373057,
+          "solve_ms_including_cache": 40.10010010097176
+        },
+        "applicability": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "b4b21f7f50108570a8fa211c62639c4989f03b59b3486b8db040c3af74520536",
+          "prompt_hashes": [
+            "b4b21f7f50108570a8fa211c62639c4989f03b59b3486b8db040c3af74520536"
+          ],
+          "input_tokens": 2330,
+          "output_tokens": 332,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: invalid syntax at line 733 in src/marshmallow/fields.py",
+          "final_error": "Python syntax: invalid syntax at line 733 in src/marshmallow/fields.py",
+          "edit_status": "invalid_edit",
+          "visible_hash": "507328557f933e44ba3b8805920d0195f368f79dda04021edb0744a2d59e1314",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "252090c7c707166cf4fcfcdc73eb4376b7bbc4b7"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 2,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 5.363566684536636,
+          "search_ms": 25.542199960909784,
+          "solve_ms_including_cache": 35.34509998280555
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "revision": "d08471b17880c62b789971ada638707a11d3f8d4",
+      "noise": "noisy",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "b4b21f7f50108570a8fa211c62639c4989f03b59b3486b8db040c3af74520536",
+          "prompt_hashes": [
+            "b4b21f7f50108570a8fa211c62639c4989f03b59b3486b8db040c3af74520536"
+          ],
+          "input_tokens": 2330,
+          "output_tokens": 332,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: invalid syntax at line 733 in src/marshmallow/fields.py",
+          "final_error": "Python syntax: invalid syntax at line 733 in src/marshmallow/fields.py",
+          "edit_status": "invalid_edit",
+          "visible_hash": "507328557f933e44ba3b8805920d0195f368f79dda04021edb0744a2d59e1314",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "252090c7c707166cf4fcfcdc73eb4376b7bbc4b7"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 2,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 5.50331428114857,
+          "search_ms": 25.084699969738722,
+          "solve_ms_including_cache": 39.56780000589788
+        },
+        "applicability": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "b4b21f7f50108570a8fa211c62639c4989f03b59b3486b8db040c3af74520536",
+          "prompt_hashes": [
+            "b4b21f7f50108570a8fa211c62639c4989f03b59b3486b8db040c3af74520536"
+          ],
+          "input_tokens": 2330,
+          "output_tokens": 332,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: invalid syntax at line 733 in src/marshmallow/fields.py",
+          "final_error": "Python syntax: invalid syntax at line 733 in src/marshmallow/fields.py",
+          "edit_status": "invalid_edit",
+          "visible_hash": "507328557f933e44ba3b8805920d0195f368f79dda04021edb0744a2d59e1314",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "252090c7c707166cf4fcfcdc73eb4376b7bbc4b7"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 2,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 5.159042858784752,
+          "search_ms": 32.82840002793819,
+          "solve_ms_including_cache": 35.584500059485435
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "tenacity",
+      "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+      "revision": "d4e868d6b8368c00b5a1fad54de36c2c8c3a0fb3",
+      "noise": "relevant",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "c3c2ead99197812d62e2c23b070540cad014eebdccbcb26c5d2632cd632cf4fb",
+          "prompt_hashes": [
+            "c3c2ead99197812d62e2c23b070540cad014eebdccbcb26c5d2632cd632cf4fb"
+          ],
+          "input_tokens": 2409,
+          "output_tokens": 191,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: 'return' outside function at line 42 in tenacity/_utils.py",
+          "final_error": "Python syntax: 'return' outside function at line 42 in tenacity/_utils.py",
+          "edit_status": "invalid_edit",
+          "visible_hash": "db0f4beaa5fa1b1acaf9fc961bf5f7014be0ef05933c1d06447b47c30ff87c3d",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "2aa46b3ab5c36d377fdf7108fbdf2bc882c9bd74"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 2,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 4.485033336095512,
+          "search_ms": 32.764900010079145,
+          "solve_ms_including_cache": 16.604800010100007
+        },
+        "applicability": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "c3c2ead99197812d62e2c23b070540cad014eebdccbcb26c5d2632cd632cf4fb",
+          "prompt_hashes": [
+            "c3c2ead99197812d62e2c23b070540cad014eebdccbcb26c5d2632cd632cf4fb"
+          ],
+          "input_tokens": 2409,
+          "output_tokens": 191,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: 'return' outside function at line 42 in tenacity/_utils.py",
+          "final_error": "Python syntax: 'return' outside function at line 42 in tenacity/_utils.py",
+          "edit_status": "invalid_edit",
+          "visible_hash": "db0f4beaa5fa1b1acaf9fc961bf5f7014be0ef05933c1d06447b47c30ff87c3d",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "2aa46b3ab5c36d377fdf7108fbdf2bc882c9bd74"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 2,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 6.009800010360777,
+          "search_ms": 31.96140006184578,
+          "solve_ms_including_cache": 23.909799987450242
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "tenacity",
+      "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+      "revision": "d4e868d6b8368c00b5a1fad54de36c2c8c3a0fb3",
+      "noise": "noisy",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "a19702cb2321db43c44e3a512c4d899a57ce11cb4a05c774cc7c21440c77401c",
+          "prompt_hashes": [
+            "a19702cb2321db43c44e3a512c4d899a57ce11cb4a05c774cc7c21440c77401c"
+          ],
+          "input_tokens": 2409,
+          "output_tokens": 134,
+          "initial_status": "edited",
+          "initial_error": "",
+          "final_error": "",
+          "edit_status": "edited",
+          "visible_hash": "46f6eb29e4dd5327b2ce3c2b2649e6433b0e119bd173f0c8466fe0544d585216",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6"
+          ],
+          "noise_retrieved": 1,
+          "relevant_not_retrieved": 3,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 6.764785719237158,
+          "search_ms": 29.546399950049818,
+          "solve_ms_including_cache": 19.328099908307195
+        },
+        "applicability": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "a19702cb2321db43c44e3a512c4d899a57ce11cb4a05c774cc7c21440c77401c",
+          "prompt_hashes": [
+            "a19702cb2321db43c44e3a512c4d899a57ce11cb4a05c774cc7c21440c77401c"
+          ],
+          "input_tokens": 2409,
+          "output_tokens": 134,
+          "initial_status": "edited",
+          "initial_error": "",
+          "final_error": "",
+          "edit_status": "edited",
+          "visible_hash": "46f6eb29e4dd5327b2ce3c2b2649e6433b0e119bd173f0c8466fe0544d585216",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6"
+          ],
+          "noise_retrieved": 1,
+          "relevant_not_retrieved": 3,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 6.138314293431384,
+          "search_ms": 30.485900002531707,
+          "solve_ms_including_cache": 31.1758000170812
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "revision": "d6e57dd1bd6eb1971bbe57169f98cd9c4f7aae6c",
+      "noise": "relevant",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "66fbdcb10db455f39baf7426ed44dd89cdf8149e2e07b23cf01396aa5b821000",
+          "prompt_hashes": [
+            "66fbdcb10db455f39baf7426ed44dd89cdf8149e2e07b23cf01396aa5b821000"
+          ],
+          "input_tokens": 2298,
+          "output_tokens": 388,
+          "initial_status": "edited",
+          "initial_error": "",
+          "final_error": "",
+          "edit_status": "edited",
+          "visible_hash": "f6780992127ab945ba11f756e69202130a3d67573031d077d69173badee45f21",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "da1bfc9cfdf259b5f28c0f89408065b03afb9894"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 3,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 4.87225002143532,
+          "search_ms": 25.002999929711223,
+          "solve_ms_including_cache": 20.766899921000004
+        },
+        "applicability": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "66fbdcb10db455f39baf7426ed44dd89cdf8149e2e07b23cf01396aa5b821000",
+          "prompt_hashes": [
+            "66fbdcb10db455f39baf7426ed44dd89cdf8149e2e07b23cf01396aa5b821000"
+          ],
+          "input_tokens": 2298,
+          "output_tokens": 388,
+          "initial_status": "edited",
+          "initial_error": "",
+          "final_error": "",
+          "edit_status": "edited",
+          "visible_hash": "f6780992127ab945ba11f756e69202130a3d67573031d077d69173badee45f21",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "da1bfc9cfdf259b5f28c0f89408065b03afb9894"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 3,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 4.9266999994870275,
+          "search_ms": 29.14490003604442,
+          "solve_ms_including_cache": 17.743300064466894
+        }
+      },
+      "delta": 0
+    },
+    {
+      "repo": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "revision": "d6e57dd1bd6eb1971bbe57169f98cd9c4f7aae6c",
+      "noise": "noisy",
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "1a9a41f544abd90effcb28e4c8c1e33531a2bdf00f34d59267967bbb5689e09d",
+          "prompt_hashes": [
+            "1a9a41f544abd90effcb28e4c8c1e33531a2bdf00f34d59267967bbb5689e09d"
+          ],
+          "input_tokens": 2298,
+          "output_tokens": 387,
+          "initial_status": "edited",
+          "initial_error": "",
+          "final_error": "",
+          "edit_status": "edited",
+          "visible_hash": "485458e5b17f3bca44d14354fd3d9565524dba3538651c7354653ac466618936",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "014b8e6c39d0052d9bb80ad85bae9a390d1aad09"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 3,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 4.427862499142066,
+          "search_ms": 26.40209998935461,
+          "solve_ms_including_cache": 15.478900051675737
+        },
+        "applicability": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "1a9a41f544abd90effcb28e4c8c1e33531a2bdf00f34d59267967bbb5689e09d",
+          "prompt_hashes": [
+            "1a9a41f544abd90effcb28e4c8c1e33531a2bdf00f34d59267967bbb5689e09d"
+          ],
+          "input_tokens": 2298,
+          "output_tokens": 387,
+          "initial_status": "edited",
+          "initial_error": "",
+          "final_error": "",
+          "edit_status": "edited",
+          "visible_hash": "485458e5b17f3bca44d14354fd3d9565524dba3538651c7354653ac466618936",
+          "memory_tokens": 257,
+          "visible_requests": [
+            "014b8e6c39d0052d9bb80ad85bae9a390d1aad09"
+          ],
+          "noise_retrieved": 0,
+          "relevant_not_retrieved": 3,
+          "old_exit": 0,
+          "test_exit": 1,
+          "pass": false,
+          "mean_add_ms": 4.54913750581909,
+          "search_ms": 25.906300055794418,
+          "solve_ms_including_cache": 21.523999981582165
+        }
+      },
+      "delta": 0
+    }
+  ]
+}

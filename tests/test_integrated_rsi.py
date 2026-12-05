@@ -30,8 +30,11 @@ def test_feedback_replay_activation_restart_and_rollback(tmp_path):
     headers = {"Authorization": "Bearer test"}
     for _ in range(2):
         trace = client.post(
-            "/search", headers=headers, json={"query": "anchor", "user_id": "u"}
+            "/search",
+            headers=headers,
+            json={"query": "anchor", "user_id": "u", "task_id": f"checked-{_}"},
         ).json()
+        rsi.record_task_result("u", f"checked-{_}", trace["trace_id"], "failure")
         response = client.post(
             "/feedback",
             headers=headers,
@@ -62,9 +65,10 @@ def test_model_pipeline_records_calls_and_preserves_feedback_on_error(tmp_path, 
     rsi.models = True
     store = RetrievalFeedbackStore(memory.store.path)
     for _ in range(2):
-        store.feedback(
-            "u", rsi.search("anchor", "u", 5)["trace_id"], "failure", "missing_context", [relevant]
-        )
+        tid = f"case-{_}"
+        trace = rsi.search("anchor", "u", 5, task_id=tid)["trace_id"]
+        rsi.record_task_result("u", tid, trace, "failure")
+        store.feedback("u", trace, "failure", "missing_context", [relevant])
 
     class FakeProposer:
         decision_model = "test-decision"
@@ -106,9 +110,10 @@ def test_model_outage_keeps_the_replay_gate_and_feedback(tmp_path, monkeypatch):
     rsi.models = True
     store = RetrievalFeedbackStore(memory.store.path)
     for _ in range(2):
-        store.feedback(
-            "u", rsi.search("anchor", "u", 5)["trace_id"], "failure", "missing_context", [relevant]
-        )
+        tid = f"case-{_}"
+        trace = rsi.search("anchor", "u", 5, task_id=tid)["trace_id"]
+        rsi.record_task_result("u", tid, trace, "failure")
+        store.feedback("u", trace, "failure", "missing_context", [relevant])
 
     def unavailable():
         raise OfflineRSIError("provider unavailable")
