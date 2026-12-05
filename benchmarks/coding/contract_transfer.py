@@ -1,4 +1,4 @@
-"""在两个新仓的冻结历史核对可提取断言、HTTP 交付与一次真实修题对照。"""
+﻿"""在两个新仓的冻结历史核对可提取断言、HTTP 交付与一次真实修题对照。"""
 
 import argparse
 import json
@@ -12,6 +12,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from benchmarks.coding.chain_trials import _budget
+from benchmarks.coding.history_judge import solve_and_judge
 from benchmarks.coding.public_cases import (
     candidate,
     checkout,
@@ -24,7 +25,6 @@ from benchmarks.coding.public_localization import source_visibility
 from benchmarks.coding.public_replay import codec, digest
 from benchmarks.coding.public_solver import version
 from benchmarks.coding.source_read_trials import read_window, write
-from benchmarks.coding.test_history_trials import solve_and_judge
 from dmsa.errors import DMSAError
 from dmsa.gradient.integrated import IntegratedRSI
 from dmsa.gradient.policy import RetrievalPolicy

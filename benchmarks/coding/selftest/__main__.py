@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 
 from benchmarks.coding.selftest.cases import NOISE_LEVELS
-from benchmarks.coding.selftest.runner import HISTORY_MODES, render_markdown, run_selftest
+from benchmarks.coding.selftest.report import render_markdown
+from benchmarks.coding.selftest.runner import HISTORY_MODES, run_selftest
 from dmsa.observability.logging import get_logger
 
 

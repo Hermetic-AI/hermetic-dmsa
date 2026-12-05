@@ -1,4 +1,4 @@
-"""固定四题和源码预算，分别开关类型化历史检索与单函数语句编辑。"""
+﻿"""固定四题和源码预算，分别开关类型化历史检索与单函数语句编辑。"""
 
 import argparse
 import json
@@ -11,12 +11,13 @@ from benchmarks.coding.chain_http import _http
 from benchmarks.coding.chain_read import targeted
 from benchmarks.coding.chain_trials import _budget
 from benchmarks.coding.execution_read_trials import freeze, locations
+from benchmarks.coding.history_judge import solve_and_judge
 from benchmarks.coding.public_cases import checkout
 from benchmarks.coding.public_replay import BUDGET, codec, digest
 from benchmarks.coding.public_solver import package_files, version
 from benchmarks.coding.source_read_trials import read_window, write
 from benchmarks.coding.test_execution_read import pointer, probe, traced_reads
-from benchmarks.coding.test_history_trials import old_suite, solve_and_judge
+from benchmarks.coding.test_history_trials import old_suite
 from dmsa.errors import DMSAError
 from dmsa.memory import SourceRead
 from dmsa.memory.kernel.historical_test import copy_subject, matching_call, requested_copy

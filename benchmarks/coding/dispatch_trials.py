@@ -1,4 +1,4 @@
-"""在冻结的 bidict 父版上分别改变补读位置和编辑格式，用独立裁判测量作用。"""
+﻿"""在冻结的 bidict 父版上分别改变补读位置和编辑格式，用独立裁判测量作用。"""
 
 import argparse
 import json
@@ -8,6 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from benchmarks.coding.contract_transfer import capture
+from benchmarks.coding.history_judge import solve_and_judge
 from benchmarks.coding.operation_edit_trials import RESULTS
 from benchmarks.coding.public_cases import checkout, independent_tests, verify
 from benchmarks.coding.public_localization import gold_spans
@@ -15,7 +16,6 @@ from benchmarks.coding.public_replay import codec, digest
 from benchmarks.coding.public_solver import excerpts, package_files, version
 from benchmarks.coding.source_read_trials import read_window, write
 from benchmarks.coding.test_execution_read import probe_family
-from benchmarks.coding.test_history_trials import solve_and_judge
 from dmsa.errors import DMSAError
 from dmsa.memory import dispatch_receipts, read_dispatch, read_dispatch_branches
 

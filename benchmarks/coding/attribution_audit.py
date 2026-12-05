@@ -17,7 +17,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from benchmarks.coding.attribution_cases import CASES, EXTRA_CASES, Case
+from benchmarks.coding.attribution_cases import CASES, Case
+from benchmarks.coding.attribution_extra_cases import EXTRA_CASES
 
 NODEID = re.compile(r"[\w./-]+\.py::[\w.\[\]-]+(?:::[\w.\[\]-]+)*")
 SCOPE = "audit"

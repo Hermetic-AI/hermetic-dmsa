@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from benchmarks.coding import public_solver
+from benchmarks.coding import generation_cache, public_solver
 from dmsa.memory import CodingMemoryValidationError, SourceRead, SourceReader
 
 
@@ -72,7 +72,7 @@ def test_solver_edits_extra_line_only_if_exposed_in_current_checkout(tmp_path, m
             ).encode()
         )
 
-    monkeypatch.setattr(public_solver, "urlopen", response)
+    monkeypatch.setattr(generation_cache, "urlopen", response)
     args = (tmp_path, "value", "config", "", "model", tmp_path / "cache")
     assert public_solver.solve(*args)["edit_status"] == "invalid_edit"
     assert public_solver.solve(*args, extra=extra, read_window=str)["edit_status"] == "edited"

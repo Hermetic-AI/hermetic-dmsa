@@ -1,4 +1,4 @@
-"""固定历史、解题器和窗口，对照只读旧测试与沿旧测试读实现。"""
+﻿"""固定历史、解题器和窗口，对照只读旧测试与沿旧测试读实现。"""
 
 import argparse
 import json
@@ -11,13 +11,14 @@ from time import perf_counter
 from benchmarks.coding.chain_http import _http
 from benchmarks.coding.chain_read import targeted
 from benchmarks.coding.chain_trials import _budget
+from benchmarks.coding.history_judge import solve_and_judge
 from benchmarks.coding.public_cases import checkout
 from benchmarks.coding.public_localization import gold_spans
 from benchmarks.coding.public_replay import BUDGET, codec, digest
 from benchmarks.coding.public_solver import excerpts, version
 from benchmarks.coding.source_read_trials import read_window, write
 from benchmarks.coding.test_execution_read import traced_reads
-from benchmarks.coding.test_history_trials import plan, solve_and_judge
+from benchmarks.coding.test_history_trials import plan
 from dmsa.errors import DMSAError
 from dmsa.memory import SourceRead
 from dmsa.observability.logging import get_logger

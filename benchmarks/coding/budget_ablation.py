@@ -19,11 +19,17 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from benchmarks.coding.chain_trials import _http
+from benchmarks.coding.budget_inputs import (
+    HISTORY,
+    item_inputs,
+    raw_evidence,
+    receipt_path,
+    window_at,
+)
+from benchmarks.coding.budget_summary import summarize
 from benchmarks.coding.frozen_ablation import (
     FACTORIAL,
     POLICIES,
-    RESULTS,
     build_plan,
     frozen_reads,
     load,
@@ -40,87 +46,17 @@ from dmsa.errors import DMSAError
 from dmsa.observability.logging import get_logger
 
 LOG = get_logger(__name__)
-ARMS: dict[str, tuple[int, int]] = {
-    "base": (BUDGET, 256),
-    "out512": (BUDGET, 512),
-    "out768": (BUDGET, 768),
-    "ev512": (512, 256),
-    "ev768": (768, 256),
-    "ev512_out512": (512, 512),
-    "ev768_out512": (768, 512),
+ARMS: dict[str, tuple[int, int, str]] = {
+    "base": (BUDGET, 256, "keep"),
+    "out512": (BUDGET, 512, "keep"),
+    "out768": (BUDGET, 768, "keep"),
+    "ev512": (512, 256, "keep"),
+    "ev768": (768, 256, "keep"),
+    "ev512_out512": (512, 512, "keep"),
+    "ev768_out512": (768, 512, "keep"),
+    "ev512_out512_window": (512, 512, "augment"),
+    "ev512_out512_prune": (512, 512, "prune"),
 }
-HISTORY = RESULTS / "public-frozen-fresh.json"
-
-
-def window_at(tokenizer: Any, text: str, budget: int) -> str:
-    """截断到 budget 个 token，再按历史口径用占位补齐到恰好 budget 个 token。"""
-    ids = tokenizer.encode(text).ids
-    body = text if len(ids) <= budget else tokenizer.decode(ids[:budget]).rstrip("\ufffd")
-    size = len(tokenizer.encode(body).ids)
-    if size > budget:
-        raise DMSAError("evidence window exceeded its budget")
-    padded = body + "\n" + " ." * max(0, budget - len(tokenizer.encode(body + "\n").ids))
-    for candidate in (padded, body + " ." * (budget - size)):
-        if candidate.startswith(body) and len(tokenizer.encode(candidate).ids) == budget:
-            return candidate
-    raise DMSAError("could not pad evidence without changing the visible text")
-
-
-def item_inputs(item: dict[str, Any], labs: list[Path]) -> tuple[Path, dict[str, Any], list[dict]]:
-    """取回某道题的仓库、冻结题面与历史回合。"""
-    lab = labs[int(item["split"] == "holdout")]
-    repo = lab / "sources" / item["project"]
-    name = repo.name + "-" + item["task"][:7] + ".json"
-    case = load(lab / "verified" / name)
-    good, bad = load(lab / "history" / name)
-    turns = sorted(good + (bad if item["noise"] == "noisy" else []), key=lambda t: -t["order"])
-    if digest(turns) != item["history_hash"] or case["nodes"] != item["tests"]:
-        raise DMSAError("frozen inputs changed during the budget ablation")
-    return repo, case, turns
-
-
-def raw_evidence(
-    item: dict[str, Any], labs: list[Path], tokenizer: Any, exp: Path
-) -> dict[str, Any]:
-    """重建一次检索证据，并核对 256 预算下的窗口是否与历史逐字一致。"""
-    path = exp / "evidence" / f"{item['project']}-{item['task'][:7]}-{item['noise']}.json"
-    if path.exists():
-        return json.loads(path.read_text("utf8"))
-    _, case, turns = item_inputs(item, labs)
-    with tempfile.TemporaryDirectory() as tmp:
-        raw, add_ms, search_ms = _http(turns, case, 1, Path(tmp))
-    history = load(HISTORY)
-    expected = next(
-        (
-            row["visible_hash"]
-            for row in history["rows"]
-            if row["arm"] == "fixed"
-            and row["repo"] == item["project"]
-            and row["task"] == item["task"]
-            and row["noise"] == item["noise"]
-        ),
-        None,
-    )
-    payload = {
-        "project": item["project"],
-        "task": item["task"],
-        "noise": item["noise"],
-        "raw": raw,
-        "raw_tokens": len(tokenizer.encode(raw).ids),
-        "window256_digest": digest(window_at(tokenizer, raw, BUDGET)),
-        "historical_visible_hash": expected,
-        "reproduces_history": digest(window_at(tokenizer, raw, BUDGET)) == expected,
-        "add_ms": add_ms,
-        "search_ms": search_ms,
-    }
-    write(path, payload)
-    return payload
-
-
-def receipt_path(exp: Path, item: dict[str, Any], arm: str, repeat: int) -> Path:
-    """单个臂、单个重复的回执路径。"""
-    name = f"{item['project']}-{item['task'][:7]}"
-    return exp / "receipts" / name / item["noise"] / f"{arm}-r{repeat}.json"
 
 
 def execute(
@@ -134,11 +70,25 @@ def execute(
     flush_mode: str,
 ) -> dict[str, Any]:
     """跑一个臂的一次重复：重建提示窗口、生成、应用编辑并按需判分。"""
-    evidence_budget, first_limit = ARMS[arm]
+    evidence_budget, first_limit, evidence_mode = ARMS[arm]
     repo, case, _ = item_inputs(item, labs)
     raw = raw_evidence(item, labs, tokenizer, exp)["raw"]
     evidence = window_at(tokenizer, raw, evidence_budget)
     cache = exp / "cache" / f"r{repeat}"
+    base = {
+        "project": item["project"],
+        "task": item["task"],
+        "noise": item["noise"],
+        "split": item["split"],
+        "arm": arm,
+        "repeat": repeat,
+        "evidence_budget": evidence_budget,
+        "first_limit": first_limit,
+        "evidence_mode": evidence_mode,
+        "flush": flush_mode,
+        "model": model,
+        "evidence_digest": digest(evidence),
+    }
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         checkout(repo, case["revision"], root)
@@ -146,19 +96,44 @@ def execute(
         if flush_mode:
             tag = f"{item['project']}-{item['task'][:7]}-{item['noise']}-{arm}-r{repeat}"
             flush(tag, flush_mode)
-        result = solve(
-            root,
-            case["query"],
-            item["project"],
-            evidence,
-            model,
-            cache,
-            extra=reads[0],
-            second=reads[1],
-            read_window=lambda text: read_window(tokenizer, text),
-            repair=True,
-            first_limit=first_limit,
-        )
+        try:
+            result = solve(
+                root,
+                case["query"],
+                item["project"],
+                evidence,
+                model,
+                cache,
+                extra=reads[0],
+                second=reads[1],
+                read_window=lambda text: read_window(tokenizer, text),
+                repair=True,
+                first_limit=first_limit,
+                evidence_mode=evidence_mode,
+            )
+        except DMSAError as exc:
+            # Ollama 在 schema 约束 + 长提示 + 长输出时会返回 done=false 且没有 usage 统计的载荷，
+            # 重试无效（实测三次都一样），如实记一行而不是让整轮崩掉。
+            return {
+                **base,
+                "status": "incomplete_generation",
+                "error": str(exc),
+                "first_complete": False,
+                "final_complete": False,
+                "initial_status": "incomplete_generation",
+                "initial_error": str(exc),
+                "edit_status": "incomplete_generation",
+                "final_error": str(exc),
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "judged": False,
+                "test_exit": None,
+                "unscorable": False,
+                "old_exit": None,
+                "pass": False,
+                "attempts": [],
+                "test_log": "",
+            }
         judged = result["edit_status"] == "edited"
         code, detail = judge(repo, case, root, result["edit_status"]) if judged else (None, "")
         old_exit = None
@@ -189,17 +164,8 @@ def execute(
             }
         )
     return {
-        "project": item["project"],
-        "task": item["task"],
-        "noise": item["noise"],
-        "split": item["split"],
-        "arm": arm,
-        "repeat": repeat,
-        "evidence_budget": evidence_budget,
-        "first_limit": first_limit,
-        "flush": flush_mode,
-        "model": model,
-        "evidence_digest": digest(evidence),
+        **base,
+        "status": "ok",
         "first_complete": result["first_complete"],
         "final_complete": result["final_complete"],
         "initial_status": result["initial_status"],
@@ -267,26 +233,7 @@ def main() -> None:
         json.loads(path.read_text("utf8"))
         for path in sorted((exp / "receipts").rglob("*.json"))
     ]
-    by_arm: dict[str, dict[str, Any]] = {}
-    for row in rows:
-        bucket = by_arm.setdefault(row["arm"], {"rows": 0, "first_complete": 0})
-        bucket["rows"] += 1
-        bucket["first_complete"] += int(row["first_complete"])
-        bucket["applicable"] = bucket.get("applicable", 0) + int(row["edit_status"] == "edited")
-        bucket["passed"] = bucket.get("passed", 0) + int(row["pass"])
-        bucket["unscorable"] = bucket.get("unscorable", 0) + int(row["unscorable"])
-        bucket["prompt_truncated"] = bucket.get("prompt_truncated", 0) + sum(
-            1 for attempt in row["attempts"] if attempt["prompt_truncated"]
-        )
-        final = row["attempts"][-1] if row["attempts"] else None
-        if final:
-            bucket.setdefault("categories", {})
-            bucket["categories"][final["category"]] = (
-                bucket["categories"].get(final["category"], 0) + 1
-            )
-            bucket["evidence_truncated"] = bucket.get("evidence_truncated", 0) + int(
-                final["evidence_truncated"]
-            )
+    by_arm = summarize(rows)
     write(
         args.output,
         {
@@ -296,8 +243,12 @@ def main() -> None:
             "num_ctx": NUM_CTX,
             "flush": args.flush,
             "arms": {
-                name: {"evidence_budget": evidence, "first_limit": limit}
-                for name, (evidence, limit) in ARMS.items()
+                name: {
+                    "evidence_budget": evidence,
+                    "first_limit": limit,
+                    "evidence_mode": mode,
+                }
+                for name, (evidence, limit, mode) in ARMS.items()
             },
             "items": args.items,
             "plan_verification": {

@@ -1,4 +1,4 @@
-"""复用第十轮冻结的模型输入，对无检查、行为检查、分支解释与局部修补逐题判分。"""
+﻿"""复用第十轮冻结的模型输入，对无检查、行为检查、分支解释与局部修补逐题判分。"""
 
 import argparse
 import json
@@ -7,11 +7,11 @@ from time import perf_counter
 
 from benchmarks.coding.behavior_check import BehaviorCheck
 from benchmarks.coding.behavior_history import check_outcome
+from benchmarks.coding.history_judge import solve_and_judge
 from benchmarks.coding.operation_edit_trials import RESULTS
 from benchmarks.coding.public_replay import codec, digest
 from benchmarks.coding.public_solver import version
 from benchmarks.coding.source_read_trials import write
-from benchmarks.coding.test_history_trials import solve_and_judge
 from dmsa.errors import DMSAError
 from dmsa.memory import SourceRead
 

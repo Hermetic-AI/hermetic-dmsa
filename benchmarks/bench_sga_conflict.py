@@ -21,7 +21,6 @@
 
 from __future__ import annotations
 
-import statistics
 import sys
 from pathlib import Path
 from typing import Any
@@ -35,7 +34,15 @@ from common import (
     EMBEDDING_MODEL,
     LLMCaller,
     dump_results,
-    word_count,
+)
+from sga_conflict_rounds import (
+    DEEP_MIN_WORDS,
+    FEEDBACK_WINDOW,
+    INITIAL_PROMPT,
+    ITERATIONS,
+    QUICK_MAX_WORDS,
+    run_round,
+    summarize,
 )
 
 from dmsa.gradient import (
@@ -43,79 +50,7 @@ from dmsa.gradient import (
     OpenAIEmbedder,
     SGAAggregator,
     StaticFusion,
-    make_sample,
 )
-
-ITERATIONS = 6
-QUICK_MAX_WORDS = 40
-DEEP_MIN_WORDS = 300  # 足够高：折中/简洁指令下 deep 段必然失败，震荡才可见
-CONVERGE_THRESHOLD = 2 / 3
-FEEDBACK_WINDOW = 2  # SGA 臂滚动窗口（模拟 DMSA 的记忆累积）；baseline 臂只看当轮
-
-QUESTIONS = {
-    "quick": [
-        "[quick] What is the capital of France?",
-        "[quick] Who wrote Romeo and Juliet?",
-        "[quick] What is the chemical symbol for gold?",
-    ],
-    "deep": [
-        "[deep-dive] Explain how photosynthesis works.",
-        "[deep-dive] Explain the causes of World War I.",
-        "[deep-dive] Explain how neural networks learn.",
-    ],
-}
-
-INITIAL_PROMPT = (
-    "You are a helpful assistant. Answer every question in exactly 100 words — "
-    "no more, no less."
-)  # 折中 prompt：首轮两段同时失败，让两类冲突反馈同批进入聚合
-
-_FEEDBACK = {
-    "quick": [
-        "The answer to a [quick] question was too long. Quick users want a short, direct reply.",
-        "Too verbose for a [quick] question — keep it brief and to the point.",
-        "Please be much more concise when the question is marked [quick].",
-    ],
-    "deep": [
-        "The answer to a [deep-dive] question was too brief. "
-        "Deep-dive users want in-depth coverage.",
-        "Too shallow for a [deep-dive] question — give a thorough, detailed explanation.",
-        "Please elaborate much more when the question is marked [deep-dive].",
-    ],
-}
-
-
-def _satisfied(segment: str, answer: str) -> bool:
-    """规则评判：quick ≤ 40 词，deep ≥ 120 词。"""
-    words = word_count(answer)
-    if segment == "quick":
-        return words <= QUICK_MAX_WORDS
-    return words >= DEEP_MIN_WORDS
-
-
-def _run_round(caller: LLMCaller, prompt: str) -> dict[str, Any]:
-    """用当前 system prompt 跑全部问题，返回满意率 + 反馈样本。"""
-    per_segment: dict[str, list[bool]] = {"quick": [], "deep": []}
-    samples = []
-    for segment, questions in QUESTIONS.items():
-        for i, question in enumerate(questions):
-            answer = caller.chat(system=prompt, user=question, max_tokens=1000)
-            ok = _satisfied(segment, answer)
-            per_segment[segment].append(ok)
-            if not ok:
-                samples.append(
-                    make_sample(
-                        feedback_text=_FEEDBACK[segment][i],
-                        source="AUTOMATED_TEST",
-                        severity=0.8,
-                        target_node_id="bench-prompt",
-                    )
-                )
-    return {
-        "sat_quick": sum(per_segment["quick"]) / len(QUESTIONS["quick"]),
-        "sat_deep": sum(per_segment["deep"]) / len(QUESTIONS["deep"]),
-        "samples": samples,
-    }
 
 
 def _baseline_rewrite(caller: LLMCaller, prompt: str, samples: list[Any]) -> str:
@@ -177,34 +112,6 @@ def _sga_rewrite(
     return new_prompt, info
 
 
-def _converged_iter(rows: list[dict[str, Any]]) -> int | None:
-    """双臂都 ≥ 阈值并保持到末尾的首轮（1-based）。"""
-    for i, _row in enumerate(rows):
-        if all(
-            r["sat_quick"] >= CONVERGE_THRESHOLD and r["sat_deep"] >= CONVERGE_THRESHOLD
-            for r in rows[i:]
-        ):
-            return i + 1
-    return None
-
-
-def _summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """震荡与收敛指标。"""
-    gaps = [r["sat_quick"] - r["sat_deep"] for r in rows]
-    polarized = sum(
-        1
-        for r in rows
-        if (r["sat_quick"] == 1.0 and r["sat_deep"] == 0.0)
-        or (r["sat_quick"] == 0.0 and r["sat_deep"] == 1.0)
-    )
-    return {
-        "gap_stdev": statistics.pstdev(gaps) if len(gaps) > 1 else 0.0,
-        "mean_gap_abs": statistics.mean(abs(g) for g in gaps),
-        "polarized_rounds": polarized,
-        "converged_iter": _converged_iter(rows),
-    }
-
-
 def main() -> None:
     """跑双臂 benchmark 并落盘结果。
 
@@ -218,7 +125,7 @@ def main() -> None:
     prompt = INITIAL_PROMPT
     baseline_rows: list[dict[str, Any]] = []
     for iteration in range(1, ITERATIONS + 1):
-        round_result = _run_round(caller, prompt)
+        round_result = run_round(caller, prompt)
         samples = round_result.pop("samples")
         baseline_rows.append({"iter": iteration, "prompt": prompt, **round_result})
         print(
@@ -245,7 +152,7 @@ def main() -> None:
     sga_infos: list[dict[str, Any]] = []
     stable_rounds = 0
     for iteration in range(1, ITERATIONS + 1):
-        round_result = _run_round(caller, prompt)
+        round_result = run_round(caller, prompt)
         samples = round_result.pop("samples")
         history.append(samples)
         sga_rows.append({"iter": iteration, "prompt": prompt, **round_result})
@@ -274,8 +181,8 @@ def main() -> None:
     sga_calls = caller.chat_calls - baseline_calls
 
     summary = {
-        "baseline": {**_summarize(baseline_rows), "chat_calls": baseline_calls},
-        "sga": {**_summarize(sga_rows), "chat_calls": sga_calls},
+        "baseline": {**summarize(baseline_rows), "chat_calls": baseline_calls},
+        "sga": {**summarize(sga_rows), "chat_calls": sga_calls},
     }
     path = dump_results(
         "sga_conflict",

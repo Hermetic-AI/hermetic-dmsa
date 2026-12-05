@@ -3,23 +3,26 @@
 from __future__ import annotations
 
 import ast
-import hashlib
 import json
 import os
 import re
-import tempfile
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
-from urllib.request import Request, urlopen
+from urllib.request import urlopen
 
 from benchmarks.coding.behavior_check import BehaviorCheck
 from benchmarks.coding.edit_application import apply_edits as _apply
 from benchmarks.coding.edit_application import json_complete
+from benchmarks.coding.evidence_packaging import apply_mode
 from benchmarks.coding.function_edit import editable_function
+from benchmarks.coding.generation_cache import generate
 from benchmarks.coding.public_cases import parent_test
 from benchmarks.coding.statement_edits import SCHEMA, StatementEdits
 from dmsa.memory import CodingMemoryValidationError, SourceRead
+from dmsa.observability.logging import get_logger
+
+LOG = get_logger(__name__)
 
 MODEL = os.environ.get("DMSA_BENCH_MODEL", "qwen3:30b")
 URL = "http://127.0.0.1:11434/api/"
@@ -101,26 +104,16 @@ def excerpts(root: Path, query: str, package: str) -> dict[str, str]:
 def _generate(
     prompt: str, model_hash: str, cache: Path, limit: int, *, schema: dict[str, Any] | None = None
 ) -> tuple[str, dict[str, Any]]:
-    payload = {
-        "model": MODEL,
-        "prompt": prompt,
-        "stream": False,
-        "think": False,
-        "format": SCHEMA if schema is None else schema,
-        "options": {"temperature": 0, "seed": 42, "num_ctx": 4096, "num_predict": limit},
-    }
-    body = json.dumps(payload, ensure_ascii=False).encode()
-    key = hashlib.sha256(model_hash.encode() + body).hexdigest()
-    cache.mkdir(exist_ok=True, parents=True)
-    saved = cache / (key + ".json")
-    if not saved.exists():
-        req = Request(URL + "generate", data=body, headers={"Content-Type": "application/json"})
-        with urlopen(req, timeout=360) as response:
-            output = json.load(response)
-        with tempfile.NamedTemporaryFile("w", dir=cache, delete=False, encoding="utf8") as stream:
-            json.dump(output, stream)
-        Path(stream.name).replace(saved)
-    return key, json.loads(saved.read_text("utf8"))
+    """生成一次并按请求体指纹缓存；测试通过替换这个名字来替换生成后端。"""
+    return generate(
+        prompt,
+        model_hash,
+        cache,
+        limit,
+        model=MODEL,
+        url=URL,
+        schema=SCHEMA if schema is None else schema,
+    )
 
 
 def solve(
@@ -139,12 +132,16 @@ def solve(
     scoped: bool = False,
     statement_edits: bool = False,
     behavior: BehaviorCheck | None = None,
+    evidence_mode: str = "keep",
 ) -> dict[str, Any]:
     """Cache by full prompt and model digest, and apply exact unique replacements atomically."""
+    if evidence_mode not in {"keep", "augment", "prune"}:
+        raise CodingMemoryValidationError("unsupported evidence mode")
     initial_limit = first_limit if first_limit is not None else (256 if repair else 512)
     if initial_limit not in (256, 384, 512, 768) or (not repair and initial_limit != 512):
         raise CodingMemoryValidationError("unsupported initial output allocation")
     sources = excerpts(root, query, package)
+    sources, evidence = apply_mode(evidence_mode, sources, evidence, package_files(root, package))
     source_text = json.dumps(sources, ensure_ascii=False)
     supplement = ""
     if read_window is not None:

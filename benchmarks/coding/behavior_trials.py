@@ -1,4 +1,4 @@
-"""在固定开发题上拆分历史回调、函数返回关系和候选重放的贡献。"""
+﻿"""在固定开发题上拆分历史回调、函数返回关系和候选重放的贡献。"""
 
 import argparse
 import json
@@ -11,13 +11,13 @@ from benchmarks.coding.behavior_check import BehaviorCheck
 from benchmarks.coding.behavior_history import check_outcome, discover, eligible, receipt
 from benchmarks.coding.chain_http import _http
 from benchmarks.coding.chain_trials import _budget
+from benchmarks.coding.history_judge import solve_and_judge
 from benchmarks.coding.operation_edit_trials import RESULTS
 from benchmarks.coding.public_cases import checkout
 from benchmarks.coding.public_replay import BUDGET, codec, digest
 from benchmarks.coding.public_solver import version
 from benchmarks.coding.source_read_trials import read_window, write
 from benchmarks.coding.test_execution_read import pointer
-from benchmarks.coding.test_history_trials import solve_and_judge
 from dmsa.errors import DMSAError
 from dmsa.memory import SourceRead
 
