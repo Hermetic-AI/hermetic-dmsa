@@ -29,7 +29,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # common.py
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from common import (  # noqa: E402
+from common import (
     CHAT_MODEL,
     EMBEDDING_DIM,
     EMBEDDING_MODEL,
@@ -38,7 +38,7 @@ from common import (  # noqa: E402
     word_count,
 )
 
-from dmsa.gradient import (  # noqa: E402
+from dmsa.gradient import (
     LLMFusion,
     OpenAIEmbedder,
     SGAAggregator,
@@ -77,7 +77,8 @@ _FEEDBACK = {
         "Please be much more concise when the question is marked [quick].",
     ],
     "deep": [
-        "The answer to a [deep-dive] question was too brief. Deep-dive users want in-depth coverage.",
+        "The answer to a [deep-dive] question was too brief. "
+        "Deep-dive users want in-depth coverage.",
         "Too shallow for a [deep-dive] question — give a thorough, detailed explanation.",
         "Please elaborate much more when the question is marked [deep-dive].",
     ],
@@ -178,7 +179,7 @@ def _sga_rewrite(
 
 def _converged_iter(rows: list[dict[str, Any]]) -> int | None:
     """双臂都 ≥ 阈值并保持到末尾的首轮（1-based）。"""
-    for i, row in enumerate(rows):
+    for i, _row in enumerate(rows):
         if all(
             r["sat_quick"] >= CONVERGE_THRESHOLD and r["sat_deep"] >= CONVERGE_THRESHOLD
             for r in rows[i:]
@@ -296,7 +297,7 @@ def main() -> None:
     # ---- 打印摘要 ----
     print("\n=== SGA vs TextGrad-style concat baseline ===")
     print(f"{'iter':>4} | {'base quick':>10} {'base deep':>9} | {'sga quick':>9} {'sga deep':>8}")
-    for b, s in zip(baseline_rows, sga_rows):
+    for b, s in zip(baseline_rows, sga_rows, strict=False):
         print(
             f"{b['iter']:>4} | {b['sat_quick']:>10.0%} {b['sat_deep']:>9.0%} | "
             f"{s['sat_quick']:>9.0%} {s['sat_deep']:>8.0%}"

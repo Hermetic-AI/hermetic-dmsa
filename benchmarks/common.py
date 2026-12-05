@@ -32,6 +32,7 @@ class LLMCaller:
     """
 
     def __init__(self) -> None:
+        """缺少凭据或 SDK 时立即退出，避免用假 key 跑出假结果。"""
         if not API_KEY or not BASE_URL:
             raise SystemExit(
                 "set DMSA_BENCH_API_KEY and DMSA_BENCH_BASE_URL first"
@@ -57,7 +58,7 @@ class LLMCaller:
                     ],
                 )
                 return (resp.choices[0].message.content or "").strip()
-            except Exception as exc:  # noqa: BLE001 - benchmark 重试任意瞬时错误
+            except Exception as exc:  # benchmark 重试任意瞬时错误
                 last_exc = exc
                 time.sleep(2**attempt)
         raise RuntimeError(f"chat failed after 4 attempts: {last_exc}")

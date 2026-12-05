@@ -34,7 +34,16 @@ def _safe_target(root: Path, path: str) -> Path | None:
 
 
 def tests_pass(root: Path, test_file: str) -> bool:
-    """在隔离目录运行指定测试; 超时或启动失败一律视为未通过."""
+    """在隔离目录运行指定测试; 超时或启动失败一律视为未通过.
+
+    子进程 pytest 会从被测目录向上寻找 ini 文件。临时仓库位于本项目工作区内时,
+    会继承本项目 pyproject.toml 的 addopts（覆盖率门禁等）, 使"是否通过"取决于
+    临时目录的位置而不是被测代码。这里给临时仓库一份最小 pytest.ini, 让 rootdir
+    与配置都停在被测仓库内。
+    """
+    ini = root / "pytest.ini"
+    if not ini.exists():
+        ini.write_text("[pytest]\n", encoding="utf-8")
     try:
         completed = subprocess.run(
             [sys.executable, "-m", "pytest", "-q", test_file],

@@ -52,6 +52,9 @@ def test_real_pytest_failure_is_distinct_from_a_source_expectation(tmp_path):
     (tests / "test_clone.py").write_text(
         "def test_copy():\n    a = [1]\n    assert len(a) == 2\n", encoding="utf8"
     )
+    # 子进程 pytest 会向上寻找 ini 文件；临时目录位于本项目工作区内时会继承
+    # 本项目 pyproject.toml 的 addopts（--cov 等），在禁用插件自动加载时直接报用法错误。
+    (tmp_path / "pytest.ini").write_text("[pytest]\n", encoding="utf8")
     run = subprocess.run(
         [sys.executable, "-m", "pytest", "-q", "--tb=long", "--color=no", "tests"],
         cwd=tmp_path,

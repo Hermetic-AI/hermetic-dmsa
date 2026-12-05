@@ -23,10 +23,10 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # common.py
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from common import LLMCaller, dump_results  # noqa: E402
+from common import LLMCaller, dump_results
 
-from dmsa.toolbp import ToolBPEngine, ToolCallCritic, make_schema_node  # noqa: E402
-from dmsa.types import ToolCallRecord  # noqa: E402
+from dmsa.toolbp import ToolBPEngine, ToolCallCritic, make_schema_node
+from dmsa.types import ToolCallRecord
 
 ITERATIONS = 5
 TODAY = "2026-08-10"
@@ -186,7 +186,7 @@ def main() -> None:
 
     print("\n=== ToolBP (schema update) vs prompt-only ===")
     print(f"{'iter':>4} | {'prompt-only err':>15} | {'toolbp err':>10} {'schema v':>8}")
-    for p, t in zip(prompt_only_rows, toolbp_rows):
+    for p, t in zip(prompt_only_rows, toolbp_rows, strict=False):
         print(
             f"{p['iter']:>4} | {p['error_rate']:>15.0%} | "
             f"{t['error_rate']:>10.0%} {t['schema_version']:>8}"

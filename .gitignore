@@ -35,6 +35,7 @@ coverage.xml
 .tox/
 .nox/
 .hypothesis/
+.pytest_tmp_run/
 
 # IDE
 .idea/
@@ -47,6 +48,7 @@ coverage.xml
 # Agent 工具的本地私有配置
 .claude/
 .cursor/
+.workbuddy/
 
 # mypy / ruff
 .mypy_cache/
