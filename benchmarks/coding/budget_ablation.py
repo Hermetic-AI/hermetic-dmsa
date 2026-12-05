@@ -19,6 +19,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from benchmarks.coding.budget_arms import ARMS, describe, perturb, unknown_arms
 from benchmarks.coding.budget_inputs import (
     HISTORY,
     item_inputs,
@@ -39,35 +40,13 @@ from benchmarks.coding.generation_determinism import NUM_CTX, flush, model_state
 from benchmarks.coding.prompt_evidence_usage import analyse
 from benchmarks.coding.public_cases import checkout, independent_tests
 from benchmarks.coding.public_judge import judge
-from benchmarks.coding.public_replay import BUDGET, codec, digest
+from benchmarks.coding.public_replay import codec, digest
 from benchmarks.coding.public_solver import solve, version
 from benchmarks.coding.source_read_trials import read_window, write
 from dmsa.errors import DMSAError
 from dmsa.observability.logging import get_logger
 
 LOG = get_logger(__name__)
-ARMS: dict[str, tuple[int, int, str]] = {
-    "base": (BUDGET, 256, "keep"),
-    "out512": (BUDGET, 512, "keep"),
-    "out768": (BUDGET, 768, "keep"),
-    "ev512": (512, 256, "keep"),
-    "ev768": (768, 256, "keep"),
-    "ev512_out512": (512, 512, "keep"),
-    "ev768_out512": (768, 512, "keep"),
-    "ev512_out512_window": (512, 512, "augment"),
-    "ev512_out512_prune": (512, 512, "prune"),
-    # 装包对照专用：证据预算 512、首轮 256。首轮 512 在 schema 约束下会拿到残缺载荷
-    # （见 benchmarks/results/ollama-schema-predict-1206.json），因此补窗与保持的配对
-    # 对照固定在 256 首轮预算上做。
-    "ev512_window": (512, 256, "augment"),
-    # 剔除对照专用：与 ev512_window 同预算，只把装包换成剔除不可执行证据，用来确认
-    # 「证据变长导致 humanize 通过行丢失」是否由不可执行证据引起。
-    "ev512_prune": (512, 256, "prune"),
-    # 原预算装包对照：证据预算保持 256，只改装包。用来确认装包改动能否在不增加预算、
-    # 不丢通过的前提下提高 hunk 可执行率。
-    "base_window": (BUDGET, 256, "augment"),
-    "base_prune": (BUDGET, 256, "prune"),
-}
 
 
 def execute(
@@ -81,10 +60,11 @@ def execute(
     flush_mode: str,
 ) -> dict[str, Any]:
     """跑一个臂的一次重复：重建提示窗口、生成、应用编辑并按需判分。"""
-    evidence_budget, first_limit, evidence_mode = ARMS[arm]
+    evidence_budget, first_limit, evidence_mode, perturbation = ARMS[arm]
     repo, case, _ = item_inputs(item, labs)
     raw = raw_evidence(item, labs, tokenizer, exp)["raw"]
     evidence = window_at(tokenizer, raw, evidence_budget)
+    perturbed = perturb(perturbation, evidence)
     cache = exp / "cache" / f"r{repeat}"
     base = {
         "project": item["project"],
@@ -96,9 +76,11 @@ def execute(
         "evidence_budget": evidence_budget,
         "first_limit": first_limit,
         "evidence_mode": evidence_mode,
+        "perturbation": perturbation,
         "flush": flush_mode,
         "model": model,
         "evidence_digest": digest(evidence),
+        "perturbed_evidence_digest": digest(perturbed),
     }
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -112,7 +94,7 @@ def execute(
                 root,
                 case["query"],
                 item["project"],
-                evidence,
+                perturbed,
                 model,
                 cache,
                 extra=reads[0],
@@ -217,7 +199,7 @@ def main() -> None:
         raise DMSAError("recomputed plan differs from the historical frozen plan")
     selected = [i for i in plan if args.items == "all" or i["factorial"]]
     arms = [name for name in args.arms.split(",") if name]
-    unknown = [name for name in arms if name not in ARMS]
+    unknown = unknown_arms(arms)
     if unknown:
         raise DMSAError(f"unknown arms: {unknown}")
     model, tokenizer = version(), codec()
@@ -253,14 +235,7 @@ def main() -> None:
             "model_digest_used": model,
             "num_ctx": NUM_CTX,
             "flush": args.flush,
-            "arms": {
-                name: {
-                    "evidence_budget": evidence,
-                    "first_limit": limit,
-                    "evidence_mode": mode,
-                }
-                for name, (evidence, limit, mode) in ARMS.items()
-            },
+            "arms": describe(),
             "items": args.items,
             "plan_verification": {
                 "historical_plan_sha256": history["plan_sha256"],
