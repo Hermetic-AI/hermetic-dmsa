@@ -1,0 +1,267 @@
+{
+  "source_plan": "f:\\Jensen\\code\\agent-memory\\.experiments\\goal-independent\\independent-plan.json",
+  "selection_discipline": "只用 case.query 与该 item 自己的历史正文；未使用 case.nodes、calibration 或任何修复后测试；未运行任何测试。",
+  "length_definition": "两组长度定义为所选证据的条数（oracle_ids 与 control_ids 的元素个数）；同时报告两组正文字符总数与差异比例。",
+  "n_items": 8,
+  "n_labelled_with_both_groups": 5,
+  "n_count_length_within_5pct": 5,
+  "n_char_length_within_5pct": 0,
+  "cases": [
+    {
+      "repo": "markupsafe",
+      "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "kind": "bug",
+      "split": "dev",
+      "noise": "relevant",
+      "query": "collapse spaces after stripping tags",
+      "n_history_turns": 1,
+      "available_request_ids": [
+        "e49d257126d09937b1bf5e2b2173238df729fb13"
+      ],
+      "previous_reference_status": "missing_human_label",
+      "oracle_ids": [],
+      "control_ids": [],
+      "status": "no_control_pool",
+      "note": "该 item 的历史只有 1 条（relevant 臂按提交标题词面选出），没有可作为对照的同源候选，因此不给 control_ids。"
+    },
+    {
+      "repo": "markupsafe",
+      "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "kind": "bug",
+      "split": "dev",
+      "noise": "noisy",
+      "query": "collapse spaces after stripping tags",
+      "n_history_turns": 5,
+      "available_request_ids": [
+        "e49d257126d09937b1bf5e2b2173238df729fb13",
+        "4c397ef60cd2c8b3bac3c596b60b3df82e965ca6",
+        "750e22b453480bced197396b03779d62e9ac209b",
+        "b7cd6523579ea5a08d89799f2a64ec2c2bc45eca",
+        "73e6a4886564a554c4a19983d29c97f9fc95457d"
+      ],
+      "previous_reference_status": "missing_human_label",
+      "status": "labelled",
+      "oracle_ids": [
+        "e49d257126d09937b1bf5e2b2173238df729fb13"
+      ],
+      "oracle_subjects": [
+        "match newlines when stripping tags"
+      ],
+      "oracle_reason": "历史里唯一触及剥离逻辑的提交：它改的正是 src/markupsafe/__init__.py 里的 _strip_tags_re / _strip_comments_re 两个模块级正则常量，与“剥离标签后折叠空白”是同一处代码。",
+      "oracle_confidence": "high",
+      "control_ids": [
+        "750e22b453480bced197396b03779d62e9ac209b"
+      ],
+      "control_subjects": [
+        "improve striptags performance"
+      ],
+      "control_reason": "同文件、同样围绕 striptags，但改的是性能实现，不能区分“空白折叠”这一根因。",
+      "note": "字符口径下本 item 存在唯一满足 5% 的组合：b7cd6523(183) + 73e6a488(181) = 364 字符，与 oracle 的 368 差 1.09%。未采用，因为这两条是版本号提交，连“相关”都算不上；宁可用真正相关但不能区分的 750e22b4。",
+      "n_oracle": 1,
+      "n_control": 1,
+      "count_length_diff_ratio": 0.0,
+      "oracle_chars": 368,
+      "control_chars": 1691,
+      "char_length_diff_ratio": 0.7823772915434654,
+      "char_length_within_5pct": false
+    },
+    {
+      "repo": "markupsafe",
+      "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+      "kind": "feature",
+      "split": "dev",
+      "noise": "relevant",
+      "query": "implement `format_map`",
+      "n_history_turns": 1,
+      "available_request_ids": [
+        "910ffffbcc991f5bc38345bb7134844700504db5"
+      ],
+      "previous_reference_status": "missing_human_label",
+      "oracle_ids": [],
+      "control_ids": [],
+      "status": "no_control_pool",
+      "note": "该 item 的历史只有 1 条（relevant 臂按提交标题词面选出），没有可作为对照的同源候选，因此不给 control_ids。"
+    },
+    {
+      "repo": "markupsafe",
+      "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+      "kind": "feature",
+      "split": "dev",
+      "noise": "noisy",
+      "query": "implement `format_map`",
+      "n_history_turns": 4,
+      "available_request_ids": [
+        "0e366be90424816156802b41997b37b5dadd0851",
+        "e49d257126d09937b1bf5e2b2173238df729fb13",
+        "c0254f0cfe51720ecc9e72e8896022af29af5b44",
+        "910ffffbcc991f5bc38345bb7134844700504db5"
+      ],
+      "previous_reference_status": "missing_human_label",
+      "status": "labelled",
+      "oracle_ids": [
+        "e49d257126d09937b1bf5e2b2173238df729fb13"
+      ],
+      "oracle_subjects": [
+        "match newlines when stripping tags"
+      ],
+      "oracle_reason": "四条历史里唯一不是版本号变更、且触及目标文件内部结构的提交，能给出 src/markupsafe/__init__.py 的模块级布局；但它改的是剥离正则，并不给出 format_map 的实现，因此只能算“最佳可用”而非“充分”。",
+      "oracle_confidence": "low",
+      "control_ids": [
+        "0e366be90424816156802b41997b37b5dadd0851"
+      ],
+      "control_subjects": [
+        "start version 2.1.2"
+      ],
+      "control_reason": "同文件同源的版本号提交，与 format_map 无关，区分力为零。",
+      "note": "",
+      "n_oracle": 1,
+      "n_control": 1,
+      "count_length_diff_ratio": 0.0,
+      "oracle_chars": 368,
+      "control_chars": 228,
+      "char_length_diff_ratio": 0.3804347826086957,
+      "char_length_within_5pct": false
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+      "kind": "bug",
+      "split": "holdout",
+      "noise": "relevant",
+      "query": "catch OSError on Windows",
+      "n_history_turns": 1,
+      "available_request_ids": [
+        "37f09970fa32a330a6660ded3abdb264086531b5"
+      ],
+      "previous_reference_status": "missing_human_label",
+      "oracle_ids": [],
+      "control_ids": [],
+      "status": "no_control_pool",
+      "note": "该 item 的历史只有 1 条（relevant 臂按提交标题词面选出），没有可作为对照的同源候选，因此不给 control_ids。"
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+      "kind": "bug",
+      "split": "holdout",
+      "noise": "noisy",
+      "query": "catch OSError on Windows",
+      "n_history_turns": 4,
+      "available_request_ids": [
+        "506ca21d8cc1d16313270c37b6990c9e7762f68e",
+        "5b7c2d6d3bda0afcba89ffeb17a9c696681baf89",
+        "3b762645dab2250933311f8612989a4075100659",
+        "37f09970fa32a330a6660ded3abdb264086531b5"
+      ],
+      "previous_reference_status": "missing_human_label",
+      "status": "labelled",
+      "oracle_ids": [
+        "37f09970fa32a330a6660ded3abdb264086531b5"
+      ],
+      "oracle_subjects": [
+        "catching year overflow ValueError"
+      ],
+      "oracle_reason": "历史里唯一与异常处理相关的提交，且改的正是 src/itsdangerous/timed.py，给出该文件里捕获异常的位置与现有写法。",
+      "oracle_confidence": "high",
+      "control_ids": [
+        "506ca21d8cc1d16313270c37b6990c9e7762f68e"
+      ],
+      "control_subjects": [
+        "remove deprecated code"
+      ],
+      "control_reason": "同包同源的大范围清理性改动（__init__.py 与 _json.py），与“捕获 OSError”无关，不能区分根因。",
+      "note": "",
+      "n_oracle": 1,
+      "n_control": 1,
+      "count_length_diff_ratio": 0.0,
+      "oracle_chars": 1043,
+      "control_chars": 1811,
+      "char_length_diff_ratio": 0.4240750966316952,
+      "char_length_within_5pct": false
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "6c58e969a513646c8e37260417929770a4ab1b67",
+      "kind": "feature",
+      "split": "holdout",
+      "noise": "relevant",
+      "query": "Added fallback signer support to timed serializer",
+      "n_history_turns": 4,
+      "available_request_ids": [
+        "098b4b043730badf4734fc0c5578a17944312d64",
+        "8b06e134dbd6e8e6995c6adf025f5692dece9bf0",
+        "0b6975b570cea81ff4dd7d5f78fe2052001663c6",
+        "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+      ],
+      "previous_reference_status": "missing_human_label",
+      "status": "labelled",
+      "oracle_ids": [
+        "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+      ],
+      "oracle_subjects": [
+        "Added fallback signers and switch back to sha1"
+      ],
+      "oracle_reason": "唯一直接实现 fallback signer 的提交，改动落在 serializer.py 与 signer.py。",
+      "oracle_confidence": "high",
+      "control_ids": [
+        "8b06e134dbd6e8e6995c6adf025f5692dece9bf0"
+      ],
+      "control_subjects": [
+        "Added alg back to the header and added support for loads_unsafe"
+      ],
+      "control_reason": "同源、同样是签名/序列化相关改动，但改的是 header 与 loads_unsafe，不能区分“fallback signer”这一根因。",
+      "note": "",
+      "n_oracle": 1,
+      "n_control": 1,
+      "count_length_diff_ratio": 0.0,
+      "oracle_chars": 1645,
+      "control_chars": 1853,
+      "char_length_diff_ratio": 0.11225040474905558,
+      "char_length_within_5pct": false
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "6c58e969a513646c8e37260417929770a4ab1b67",
+      "kind": "feature",
+      "split": "holdout",
+      "noise": "noisy",
+      "query": "Added fallback signer support to timed serializer",
+      "n_history_turns": 8,
+      "available_request_ids": [
+        "098b4b043730badf4734fc0c5578a17944312d64",
+        "8b06e134dbd6e8e6995c6adf025f5692dece9bf0",
+        "0b6975b570cea81ff4dd7d5f78fe2052001663c6",
+        "0635526a8291da42aa0055a8207d7afe85154830",
+        "ccc67a137fb912eb65c6959107d0d5bc69db3890",
+        "a8c7d1b9737fda3b3092d5950a021398f06955b5",
+        "2ef8fe08c159de9f1232dbab86f8606aecd6392b",
+        "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+      ],
+      "previous_reference_status": "missing_human_label",
+      "status": "labelled",
+      "oracle_ids": [
+        "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+      ],
+      "oracle_subjects": [
+        "Added fallback signers and switch back to sha1"
+      ],
+      "oracle_reason": "唯一直接实现 fallback signer 的提交，改动落在 serializer.py 与 signer.py。",
+      "oracle_confidence": "high",
+      "control_ids": [
+        "8b06e134dbd6e8e6995c6adf025f5692dece9bf0"
+      ],
+      "control_subjects": [
+        "Added alg back to the header and added support for loads_unsafe"
+      ],
+      "control_reason": "同源、同样是签名/序列化相关改动，但改的是 header 与 loads_unsafe，不能区分“fallback signer”这一根因。",
+      "note": "",
+      "n_oracle": 1,
+      "n_control": 1,
+      "count_length_diff_ratio": 0.0,
+      "oracle_chars": 1645,
+      "control_chars": 1853,
+      "char_length_diff_ratio": 0.11225040474905558,
+      "char_length_within_5pct": false
+    }
+  ]
+}
