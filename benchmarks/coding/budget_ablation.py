@@ -56,6 +56,10 @@ ARMS: dict[str, tuple[int, int, str]] = {
     "ev768_out512": (768, 512, "keep"),
     "ev512_out512_window": (512, 512, "augment"),
     "ev512_out512_prune": (512, 512, "prune"),
+    # 装包对照专用：证据预算 512、首轮 256。首轮 512 在 schema 约束下会拿到残缺载荷
+    # （见 benchmarks/results/ollama-schema-predict-1206.json），因此补窗与保持的配对
+    # 对照固定在 256 首轮预算上做。
+    "ev512_window": (512, 256, "augment"),
 }
 
 

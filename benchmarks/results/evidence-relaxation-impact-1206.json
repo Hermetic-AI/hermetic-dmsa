@@ -1,0 +1,1102 @@
+{
+  "purpose": "验证绑定放宽档对检索证据的影响：严格档 vs 放宽档的同输入对照",
+  "scope": "只重放 /add + /search，不生成回答，不改任何既有结果文件，不改源码默认值",
+  "strict_implementation": "verification.match_rank 临时替换为只认文件名对应的严格口径",
+  "relaxed_implementation": "仓库当前默认实现（按 match_rank 取最高档，含包范围回退）",
+  "evidence_budget_for_window": 256,
+  "items": 28,
+  "summary": {
+    "all": {
+      "items": 28,
+      "changed": 13,
+      "window_changed": 10,
+      "strict_reproduces_history": 28,
+      "relaxed_reproduces_history": 18,
+      "token_delta_total": 2831,
+      "changed_keys": [
+        [
+          "boltons",
+          "673e010",
+          "noisy"
+        ],
+        [
+          "humanize",
+          "ffdf407",
+          "relevant"
+        ],
+        [
+          "humanize",
+          "ffdf407",
+          "noisy"
+        ],
+        [
+          "marshmallow",
+          "5761bea",
+          "relevant"
+        ],
+        [
+          "marshmallow",
+          "5761bea",
+          "noisy"
+        ],
+        [
+          "marshmallow",
+          "256f0aa",
+          "relevant"
+        ],
+        [
+          "marshmallow",
+          "256f0aa",
+          "noisy"
+        ],
+        [
+          "marshmallow",
+          "2fc8207",
+          "relevant"
+        ],
+        [
+          "marshmallow",
+          "2fc8207",
+          "noisy"
+        ],
+        [
+          "tenacity",
+          "0bdf1d9",
+          "noisy"
+        ],
+        [
+          "tenacity",
+          "815c34f",
+          "relevant"
+        ],
+        [
+          "tenacity",
+          "815c34f",
+          "noisy"
+        ],
+        [
+          "tenacity",
+          "bfa2c80",
+          "noisy"
+        ]
+      ]
+    },
+    "factorial": {
+      "items": 8,
+      "changed": 5,
+      "window_changed": 5,
+      "strict_reproduces_history": 8,
+      "relaxed_reproduces_history": 3,
+      "token_delta_total": 311,
+      "changed_keys": [
+        [
+          "boltons",
+          "673e010",
+          "noisy"
+        ],
+        [
+          "marshmallow",
+          "5761bea",
+          "relevant"
+        ],
+        [
+          "marshmallow",
+          "5761bea",
+          "noisy"
+        ],
+        [
+          "tenacity",
+          "815c34f",
+          "relevant"
+        ],
+        [
+          "tenacity",
+          "815c34f",
+          "noisy"
+        ]
+      ]
+    }
+  },
+  "rows": [
+    {
+      "project": "boltons",
+      "task": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+      "noise": "relevant",
+      "split": "dev",
+      "factorial": false,
+      "historical_visible_hash": "795b2b3e01b44b82905d6052892f0ddcfcace1da1ab66498881b3be5716b8c2d",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "b319b37cc99509a773e3fce5d50617a26e1bbf69543250163b774aed74741439",
+          "raw_tokens": 1414,
+          "raw_chars": 3706,
+          "window256_digest": "795b2b3e01b44b82905d6052892f0ddcfcace1da1ab66498881b3be5716b8c2d",
+          "reproduces_history": true,
+          "episode_lines": 2,
+          "anchor_lines": 3,
+          "head": "[episode] 症状: Fix OrderedMultiDict equality to compare values against plain mappings"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "b319b37cc99509a773e3fce5d50617a26e1bbf69543250163b774aed74741439",
+          "raw_tokens": 1414,
+          "raw_chars": 3706,
+          "window256_digest": "795b2b3e01b44b82905d6052892f0ddcfcace1da1ab66498881b3be5716b8c2d",
+          "reproduces_history": true,
+          "episode_lines": 2,
+          "anchor_lines": 3,
+          "head": "[episode] 症状: Fix OrderedMultiDict equality to compare values against plain mappings"
+        }
+      }
+    },
+    {
+      "project": "boltons",
+      "task": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+      "noise": "noisy",
+      "split": "dev",
+      "factorial": false,
+      "historical_visible_hash": "98ee4ffa3e7fdd259019aae05d21b9aaf73fd55014c6b560c731a346404d7d55",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "3535954893c3daec0c51c2aaa6ff0879d06ee69d6b356b344f913618e3c13058",
+          "raw_tokens": 1857,
+          "raw_chars": 5176,
+          "window256_digest": "98ee4ffa3e7fdd259019aae05d21b9aaf73fd55014c6b560c731a346404d7d55",
+          "reproduces_history": true,
+          "episode_lines": 4,
+          "anchor_lines": 1,
+          "head": "entry=missing"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "3535954893c3daec0c51c2aaa6ff0879d06ee69d6b356b344f913618e3c13058",
+          "raw_tokens": 1857,
+          "raw_chars": 5176,
+          "window256_digest": "98ee4ffa3e7fdd259019aae05d21b9aaf73fd55014c6b560c731a346404d7d55",
+          "reproduces_history": true,
+          "episode_lines": 4,
+          "anchor_lines": 1,
+          "head": "entry=missing"
+        }
+      }
+    },
+    {
+      "project": "boltons",
+      "task": "efff866a3b66fdafc817894390742e1d8bc025e5",
+      "noise": "relevant",
+      "split": "dev",
+      "factorial": false,
+      "historical_visible_hash": "57b3352b7e0b5366d8993c0a8d9794484cac41b0785b57a24f441886d153cb93",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "f852361c5390ab933486653042199d4dc0a33e34673505f3a08bfb79072f8d99",
+          "raw_tokens": 1676,
+          "raw_chars": 4847,
+          "window256_digest": "57b3352b7e0b5366d8993c0a8d9794484cac41b0785b57a24f441886d153cb93",
+          "reproduces_history": true,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "entry=missing"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "f852361c5390ab933486653042199d4dc0a33e34673505f3a08bfb79072f8d99",
+          "raw_tokens": 1676,
+          "raw_chars": 4847,
+          "window256_digest": "57b3352b7e0b5366d8993c0a8d9794484cac41b0785b57a24f441886d153cb93",
+          "reproduces_history": true,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "entry=missing"
+        }
+      }
+    },
+    {
+      "project": "boltons",
+      "task": "efff866a3b66fdafc817894390742e1d8bc025e5",
+      "noise": "noisy",
+      "split": "dev",
+      "factorial": false,
+      "historical_visible_hash": "57b3352b7e0b5366d8993c0a8d9794484cac41b0785b57a24f441886d153cb93",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "514a148d1d0d97e1051a001456e01e342d11b2e1978dddcda48e0209bae9745c",
+          "raw_tokens": 1676,
+          "raw_chars": 4847,
+          "window256_digest": "57b3352b7e0b5366d8993c0a8d9794484cac41b0785b57a24f441886d153cb93",
+          "reproduces_history": true,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "entry=missing"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "514a148d1d0d97e1051a001456e01e342d11b2e1978dddcda48e0209bae9745c",
+          "raw_tokens": 1676,
+          "raw_chars": 4847,
+          "window256_digest": "57b3352b7e0b5366d8993c0a8d9794484cac41b0785b57a24f441886d153cb93",
+          "reproduces_history": true,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "entry=missing"
+        }
+      }
+    },
+    {
+      "project": "boltons",
+      "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+      "noise": "relevant",
+      "split": "dev",
+      "factorial": true,
+      "historical_visible_hash": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "0bfedd196f183fe2e71de32d5a9e28d4d4ceaebd01ac03ebc41cb65b2619a75e",
+          "raw_tokens": 1583,
+          "raw_chars": 3829,
+          "window256_digest": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+          "reproduces_history": true,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "entry=boltons/strutils.py::singularize @3e9dde7980cbaeba73dc2d4981cfd04945f18f99f46a912c1877008ffc444508"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "0bfedd196f183fe2e71de32d5a9e28d4d4ceaebd01ac03ebc41cb65b2619a75e",
+          "raw_tokens": 1583,
+          "raw_chars": 3829,
+          "window256_digest": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+          "reproduces_history": true,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "entry=boltons/strutils.py::singularize @3e9dde7980cbaeba73dc2d4981cfd04945f18f99f46a912c1877008ffc444508"
+        }
+      }
+    },
+    {
+      "project": "boltons",
+      "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+      "noise": "noisy",
+      "split": "dev",
+      "factorial": true,
+      "historical_visible_hash": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+      "changed": true,
+      "window_changed": true,
+      "token_delta": 417,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "33fe4ede913fc6a913b32bfbabea47e1451fb46aecbba694fd0c2bebf07db17d",
+          "raw_tokens": 2003,
+          "raw_chars": 5513,
+          "window256_digest": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+          "reproduces_history": true,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "entry=boltons/strutils.py::singularize @3e9dde7980cbaeba73dc2d4981cfd04945f18f99f46a912c1877008ffc444508"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "dafd2c255e376c59b0e4cb4c151fa00731ec9bc3e8225a63d835b7bdfcc50215",
+          "raw_tokens": 2420,
+          "raw_chars": 7167,
+          "window256_digest": "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+          "reproduces_history": false,
+          "episode_lines": 4,
+          "anchor_lines": 1,
+          "head": "entry=boltons/strutils.py::singularize @3e9dde7980cbaeba73dc2d4981cfd04945f18f99f46a912c1877008ffc444508"
+        }
+      }
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "noise": "relevant",
+      "split": "dev",
+      "factorial": true,
+      "historical_visible_hash": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "ef245cf975638b38d0b16b8c95bfca521f61b82ef9a6968e4168d2f67350b851",
+          "raw_tokens": 2036,
+          "raw_chars": 5567,
+          "window256_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+          "reproduces_history": true,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "entry=src/humanize/number.py::intword @2fc3081e5ce02c9ac9f433d374b52a4d423c8669a6d723baac12607bcecb39d2"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "ef245cf975638b38d0b16b8c95bfca521f61b82ef9a6968e4168d2f67350b851",
+          "raw_tokens": 2036,
+          "raw_chars": 5567,
+          "window256_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+          "reproduces_history": true,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "entry=src/humanize/number.py::intword @2fc3081e5ce02c9ac9f433d374b52a4d423c8669a6d723baac12607bcecb39d2"
+        }
+      }
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "noise": "noisy",
+      "split": "dev",
+      "factorial": true,
+      "historical_visible_hash": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "ef245cf975638b38d0b16b8c95bfca521f61b82ef9a6968e4168d2f67350b851",
+          "raw_tokens": 2036,
+          "raw_chars": 5567,
+          "window256_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+          "reproduces_history": true,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "entry=src/humanize/number.py::intword @2fc3081e5ce02c9ac9f433d374b52a4d423c8669a6d723baac12607bcecb39d2"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "ef245cf975638b38d0b16b8c95bfca521f61b82ef9a6968e4168d2f67350b851",
+          "raw_tokens": 2036,
+          "raw_chars": 5567,
+          "window256_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+          "reproduces_history": true,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "entry=src/humanize/number.py::intword @2fc3081e5ce02c9ac9f433d374b52a4d423c8669a6d723baac12607bcecb39d2"
+        }
+      }
+    },
+    {
+      "project": "humanize",
+      "task": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "noise": "relevant",
+      "split": "dev",
+      "factorial": false,
+      "historical_visible_hash": "039cec377d39f187022450a7667ca35defe89f4c8671284cd5711bf14128c27f",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "4b5e6163bf519d4d2e5fd7f6b2bd0a043d36c49d03595637e118ddbcd2ec4d75",
+          "raw_tokens": 1080,
+          "raw_chars": 2200,
+          "window256_digest": "039cec377d39f187022450a7667ca35defe89f4c8671284cd5711bf14128c27f",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 2,
+          "head": "entry=missing"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "4b5e6163bf519d4d2e5fd7f6b2bd0a043d36c49d03595637e118ddbcd2ec4d75",
+          "raw_tokens": 1080,
+          "raw_chars": 2200,
+          "window256_digest": "039cec377d39f187022450a7667ca35defe89f4c8671284cd5711bf14128c27f",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 2,
+          "head": "entry=missing"
+        }
+      }
+    },
+    {
+      "project": "humanize",
+      "task": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "noise": "noisy",
+      "split": "dev",
+      "factorial": false,
+      "historical_visible_hash": "e0f2468c2a9c8e023499592a5ae8efb9cbe13b4e661a1630e4db03afcbe3ff43",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "ef131e7c247f7cd0475b31b12b3bb74cd86325bf52bc5c5807a0188900677de3",
+          "raw_tokens": 1548,
+          "raw_chars": 4249,
+          "window256_digest": "e0f2468c2a9c8e023499592a5ae8efb9cbe13b4e661a1630e4db03afcbe3ff43",
+          "reproduces_history": true,
+          "episode_lines": 2,
+          "anchor_lines": 2,
+          "head": "entry=missing"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "ef131e7c247f7cd0475b31b12b3bb74cd86325bf52bc5c5807a0188900677de3",
+          "raw_tokens": 1548,
+          "raw_chars": 4249,
+          "window256_digest": "e0f2468c2a9c8e023499592a5ae8efb9cbe13b4e661a1630e4db03afcbe3ff43",
+          "reproduces_history": true,
+          "episode_lines": 2,
+          "anchor_lines": 2,
+          "head": "entry=missing"
+        }
+      }
+    },
+    {
+      "project": "humanize",
+      "task": "ffdf407fdfe1a5738159b989eb2df190ed780448",
+      "noise": "relevant",
+      "split": "dev",
+      "factorial": false,
+      "historical_visible_hash": "5e93f4d9ed912be6fd84b214e92663ee79a5042208209ffe9265b6b32c051e31",
+      "changed": true,
+      "window_changed": false,
+      "token_delta": 87,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "5111676ae309352ab0e67825954cba29c507c7119a57fd98556eb9a122280b1c",
+          "raw_tokens": 1220,
+          "raw_chars": 2750,
+          "window256_digest": "5e93f4d9ed912be6fd84b214e92663ee79a5042208209ffe9265b6b32c051e31",
+          "reproduces_history": true,
+          "episode_lines": 1,
+          "anchor_lines": 3,
+          "head": "entry=src/humanize/lists.py::natural_list @cedac22b11520ead8d05808ff5c17cb00e9feda597c0e133e3e9426943255a2d"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "c8981992f0067bbae5fba79700e7b93a9bf3700742c111613f63f9083b552a43",
+          "raw_tokens": 1307,
+          "raw_chars": 3039,
+          "window256_digest": "5e93f4d9ed912be6fd84b214e92663ee79a5042208209ffe9265b6b32c051e31",
+          "reproduces_history": true,
+          "episode_lines": 2,
+          "anchor_lines": 2,
+          "head": "entry=src/humanize/lists.py::natural_list @cedac22b11520ead8d05808ff5c17cb00e9feda597c0e133e3e9426943255a2d"
+        }
+      }
+    },
+    {
+      "project": "humanize",
+      "task": "ffdf407fdfe1a5738159b989eb2df190ed780448",
+      "noise": "noisy",
+      "split": "dev",
+      "factorial": false,
+      "historical_visible_hash": "5e93f4d9ed912be6fd84b214e92663ee79a5042208209ffe9265b6b32c051e31",
+      "changed": true,
+      "window_changed": false,
+      "token_delta": 87,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "5111676ae309352ab0e67825954cba29c507c7119a57fd98556eb9a122280b1c",
+          "raw_tokens": 1220,
+          "raw_chars": 2750,
+          "window256_digest": "5e93f4d9ed912be6fd84b214e92663ee79a5042208209ffe9265b6b32c051e31",
+          "reproduces_history": true,
+          "episode_lines": 1,
+          "anchor_lines": 3,
+          "head": "entry=src/humanize/lists.py::natural_list @cedac22b11520ead8d05808ff5c17cb00e9feda597c0e133e3e9426943255a2d"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "c8981992f0067bbae5fba79700e7b93a9bf3700742c111613f63f9083b552a43",
+          "raw_tokens": 1307,
+          "raw_chars": 3039,
+          "window256_digest": "5e93f4d9ed912be6fd84b214e92663ee79a5042208209ffe9265b6b32c051e31",
+          "reproduces_history": true,
+          "episode_lines": 2,
+          "anchor_lines": 2,
+          "head": "entry=src/humanize/lists.py::natural_list @cedac22b11520ead8d05808ff5c17cb00e9feda597c0e133e3e9426943255a2d"
+        }
+      }
+    },
+    {
+      "project": "humanize",
+      "task": "d7f5dc5d60a4eb8f43b1ff6ddb842030062e9910",
+      "noise": "relevant",
+      "split": "dev",
+      "factorial": false,
+      "historical_visible_hash": "aa41ffa1fc9b89373e8c527ce92fdf55fd854b27d7fdd17f508d2ec798c8514a",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "95b5fe386856c79870e9acafc850c71dfe80c11d36ff5fcd41c8dfde3b07ea60",
+          "raw_tokens": 394,
+          "raw_chars": 961,
+          "window256_digest": "aa41ffa1fc9b89373e8c527ce92fdf55fd854b27d7fdd17f508d2ec798c8514a",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 1,
+          "head": "entry=missing"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "95b5fe386856c79870e9acafc850c71dfe80c11d36ff5fcd41c8dfde3b07ea60",
+          "raw_tokens": 394,
+          "raw_chars": 961,
+          "window256_digest": "aa41ffa1fc9b89373e8c527ce92fdf55fd854b27d7fdd17f508d2ec798c8514a",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 1,
+          "head": "entry=missing"
+        }
+      }
+    },
+    {
+      "project": "humanize",
+      "task": "d7f5dc5d60a4eb8f43b1ff6ddb842030062e9910",
+      "noise": "noisy",
+      "split": "dev",
+      "factorial": false,
+      "historical_visible_hash": "bea1ddeca8b0d783b777ac47dc55f656bc31a6aeada50d7fc1b8a90b920e1e5d",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "c2c9395472cfcbfd6296b1224e0afe48bcdfa18963711294aab5f9f566a0aa57",
+          "raw_tokens": 700,
+          "raw_chars": 1755,
+          "window256_digest": "bea1ddeca8b0d783b777ac47dc55f656bc31a6aeada50d7fc1b8a90b920e1e5d",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 2,
+          "head": "entry=missing"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "c2c9395472cfcbfd6296b1224e0afe48bcdfa18963711294aab5f9f566a0aa57",
+          "raw_tokens": 700,
+          "raw_chars": 1755,
+          "window256_digest": "bea1ddeca8b0d783b777ac47dc55f656bc31a6aeada50d7fc1b8a90b920e1e5d",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 2,
+          "head": "entry=missing"
+        }
+      }
+    },
+    {
+      "project": "humanize",
+      "task": "77112a4cf39d57e233848f15cc0520776744d087",
+      "noise": "relevant",
+      "split": "dev",
+      "factorial": false,
+      "historical_visible_hash": "3eca21b990e552322cb75eb8480e8170724508645dde5fc258e3144eb962fbb4",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "0e92c86cdfa61c58792ef8d77f7d1c28ecb22225673b5d070412808654da85ee",
+          "raw_tokens": 1366,
+          "raw_chars": 3091,
+          "window256_digest": "3eca21b990e552322cb75eb8480e8170724508645dde5fc258e3144eb962fbb4",
+          "reproduces_history": true,
+          "episode_lines": 1,
+          "anchor_lines": 2,
+          "head": "entry=src/humanize/filesize.py::naturalsize @0935541822e34eb5226cb204f72094958ef4fe59859a26e36906f3477597e9a1"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "0e92c86cdfa61c58792ef8d77f7d1c28ecb22225673b5d070412808654da85ee",
+          "raw_tokens": 1366,
+          "raw_chars": 3091,
+          "window256_digest": "3eca21b990e552322cb75eb8480e8170724508645dde5fc258e3144eb962fbb4",
+          "reproduces_history": true,
+          "episode_lines": 1,
+          "anchor_lines": 2,
+          "head": "entry=src/humanize/filesize.py::naturalsize @0935541822e34eb5226cb204f72094958ef4fe59859a26e36906f3477597e9a1"
+        }
+      }
+    },
+    {
+      "project": "humanize",
+      "task": "77112a4cf39d57e233848f15cc0520776744d087",
+      "noise": "noisy",
+      "split": "dev",
+      "factorial": false,
+      "historical_visible_hash": "3eca21b990e552322cb75eb8480e8170724508645dde5fc258e3144eb962fbb4",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "452470d046fa50d054f4e90eba9c413005a17b269e651edfb3de4d3500268f06",
+          "raw_tokens": 1494,
+          "raw_chars": 3604,
+          "window256_digest": "3eca21b990e552322cb75eb8480e8170724508645dde5fc258e3144eb962fbb4",
+          "reproduces_history": true,
+          "episode_lines": 1,
+          "anchor_lines": 2,
+          "head": "entry=src/humanize/filesize.py::naturalsize @0935541822e34eb5226cb204f72094958ef4fe59859a26e36906f3477597e9a1"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "452470d046fa50d054f4e90eba9c413005a17b269e651edfb3de4d3500268f06",
+          "raw_tokens": 1494,
+          "raw_chars": 3604,
+          "window256_digest": "3eca21b990e552322cb75eb8480e8170724508645dde5fc258e3144eb962fbb4",
+          "reproduces_history": true,
+          "episode_lines": 1,
+          "anchor_lines": 2,
+          "head": "entry=src/humanize/filesize.py::naturalsize @0935541822e34eb5226cb204f72094958ef4fe59859a26e36906f3477597e9a1"
+        }
+      }
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "noise": "relevant",
+      "split": "holdout",
+      "factorial": true,
+      "historical_visible_hash": "8c344fd698a52c2ffe188c94180961d15ed4b102db173290283b775cae20cfa0",
+      "changed": true,
+      "window_changed": true,
+      "token_delta": 46,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "512c30e050ffe46e599bef2d17e0cc269ca5ba05084d1b88345fc30e569a4604",
+          "raw_tokens": 1393,
+          "raw_chars": 3665,
+          "window256_digest": "8c344fd698a52c2ffe188c94180961d15ed4b102db173290283b775cae20cfa0",
+          "reproduces_history": true,
+          "episode_lines": 2,
+          "anchor_lines": 2,
+          "head": "Fix nested partial to use attr_name instead of data_key for prefix (#2903)"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "0c0328274812dfb81c60a51080890fc4d56b081b3fc78a1e2dce8ad650799c22",
+          "raw_tokens": 1439,
+          "raw_chars": 3822,
+          "window256_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+          "reproduces_history": false,
+          "episode_lines": 3,
+          "anchor_lines": 1,
+          "head": "[episode] 症状: Fix nested partial to use attr_name instead of data_key for prefix (#2903)"
+        }
+      }
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "noise": "noisy",
+      "split": "holdout",
+      "factorial": true,
+      "historical_visible_hash": "8c344fd698a52c2ffe188c94180961d15ed4b102db173290283b775cae20cfa0",
+      "changed": true,
+      "window_changed": true,
+      "token_delta": 156,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "512c30e050ffe46e599bef2d17e0cc269ca5ba05084d1b88345fc30e569a4604",
+          "raw_tokens": 1393,
+          "raw_chars": 3665,
+          "window256_digest": "8c344fd698a52c2ffe188c94180961d15ed4b102db173290283b775cae20cfa0",
+          "reproduces_history": true,
+          "episode_lines": 2,
+          "anchor_lines": 2,
+          "head": "Fix nested partial to use attr_name instead of data_key for prefix (#2903)"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "4c24cff010cbcd27098c012acc423e0d49a26b99110416c5e16475b16a31897e",
+          "raw_tokens": 1549,
+          "raw_chars": 4187,
+          "window256_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+          "reproduces_history": false,
+          "episode_lines": 4,
+          "anchor_lines": 0,
+          "head": "[episode] 症状: Fix nested partial to use attr_name instead of data_key for prefix (#2903)"
+        }
+      }
+    },
+    {
+      "project": "marshmallow",
+      "task": "256f0aabbc18232219e33854999372cfe1643f52",
+      "noise": "relevant",
+      "split": "holdout",
+      "factorial": false,
+      "historical_visible_hash": "8fda22baa033ebc014f8618cb5e307d6f40e54056a25aba136c8f46234a4cac2",
+      "changed": true,
+      "window_changed": true,
+      "token_delta": 664,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "ad127bcd14444f1b7d1d777dc14fad2c01c3b76f5c5c861acb44a82f8e8adfa0",
+          "raw_tokens": 1039,
+          "raw_chars": 2491,
+          "window256_digest": "8fda22baa033ebc014f8618cb5e307d6f40e54056a25aba136c8f46234a4cac2",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 3,
+          "head": "[anchors] tests/test_deserialization.py::tests/test_deserialization.py::TestFieldDeserialization"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "7d4a332fea7a23b9982b49819b6c59933e05de188e9b81a0de53ed5860a9a005",
+          "raw_tokens": 1703,
+          "raw_chars": 4888,
+          "window256_digest": "97d109193c780c8874ae8b3bb7b0d956de67922f46eeb1c48e9efbd60281732d",
+          "reproduces_history": false,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "[episode] 症状: Fix Enum field by-name lookup to only return actual members (#2902)"
+        }
+      }
+    },
+    {
+      "project": "marshmallow",
+      "task": "256f0aabbc18232219e33854999372cfe1643f52",
+      "noise": "noisy",
+      "split": "holdout",
+      "factorial": false,
+      "historical_visible_hash": "635b580b83d400175742da97467e5e69cd4f3296e30b785c32424454f3cf22ef",
+      "changed": true,
+      "window_changed": true,
+      "token_delta": 683,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "c618f9d3d3d1b89c029ad8d4d0c1e6faa466fcce8b8ca2884e8c414ddbace93f",
+          "raw_tokens": 1229,
+          "raw_chars": 3253,
+          "window256_digest": "635b580b83d400175742da97467e5e69cd4f3296e30b785c32424454f3cf22ef",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 4,
+          "head": "[anchors] tests/test_deserialization.py::tests/test_deserialization.py::TestFieldDeserialization"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "894e754d81b6b926b5c330a845357868e445cb3f76d75ac227a80606d44591a3",
+          "raw_tokens": 1912,
+          "raw_chars": 5516,
+          "window256_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+          "reproduces_history": false,
+          "episode_lines": 4,
+          "anchor_lines": 1,
+          "head": "[episode] 症状: Fix nested partial to use attr_name instead of data_key for prefix (#2903)"
+        }
+      }
+    },
+    {
+      "project": "marshmallow",
+      "task": "2fc8207da9cf0cf1d9b9b4ab76d4d0478b588325",
+      "noise": "relevant",
+      "split": "holdout",
+      "factorial": false,
+      "historical_visible_hash": "f626f1a2e492bfc2a741792766609799b62d1629567f1971e6837b725f5a051e",
+      "changed": true,
+      "window_changed": true,
+      "token_delta": 1074,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "097a1a35f6fb0a5e7f0e61839fd5441c59bc5cb017f28c543c737b6bc882ed70",
+          "raw_tokens": 1723,
+          "raw_chars": 5778,
+          "window256_digest": "f626f1a2e492bfc2a741792766609799b62d1629567f1971e6837b725f5a051e",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 4,
+          "head": "[anchors] src/marshmallow/fields.py; _serialize; _deserialize"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "1040476d048fce3b533f4068860876f11529c857a58b8a40524cb18a47fdf497",
+          "raw_tokens": 2797,
+          "raw_chars": 9593,
+          "window256_digest": "843a3683ca60ac0069f7cf54f5ef0d1fa375e8a2e64d70e76fed552dd8e8ba67",
+          "reproduces_history": false,
+          "episode_lines": 3,
+          "anchor_lines": 2,
+          "head": "[episode] 症状: load accepts Sequence rather than Iterable (rejects generators) (#2795)"
+        }
+      }
+    },
+    {
+      "project": "marshmallow",
+      "task": "2fc8207da9cf0cf1d9b9b4ab76d4d0478b588325",
+      "noise": "noisy",
+      "split": "holdout",
+      "factorial": false,
+      "historical_visible_hash": "2a8c407d619e7659b75dcf19189b645a5e3dfe34503a83a3bc0a1ab4cbb79902",
+      "changed": true,
+      "window_changed": false,
+      "token_delta": 49,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "885ebab346307634c4dbe3eb76e6c35950053b53b29e9915ead58743b57f655b",
+          "raw_tokens": 2729,
+          "raw_chars": 8581,
+          "window256_digest": "2a8c407d619e7659b75dcf19189b645a5e3dfe34503a83a3bc0a1ab4cbb79902",
+          "reproduces_history": true,
+          "episode_lines": 1,
+          "anchor_lines": 4,
+          "head": "entry=src/marshmallow/decorators.py::validates @d1ef03b9824b177fbe5631e33ca22e85840a8fa600c7b4f7d8d6a44dc2b182bb"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "7b0c2ff317809d76074f84ee8616ab11ff4e9f269a8ed1b927234ce4bae9e97f",
+          "raw_tokens": 2778,
+          "raw_chars": 8737,
+          "window256_digest": "2a8c407d619e7659b75dcf19189b645a5e3dfe34503a83a3bc0a1ab4cbb79902",
+          "reproduces_history": true,
+          "episode_lines": 4,
+          "anchor_lines": 1,
+          "head": "entry=src/marshmallow/decorators.py::validates @d1ef03b9824b177fbe5631e33ca22e85840a8fa600c7b4f7d8d6a44dc2b182bb"
+        }
+      }
+    },
+    {
+      "project": "tenacity",
+      "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+      "noise": "relevant",
+      "split": "holdout",
+      "factorial": false,
+      "historical_visible_hash": "e44a84132c8f2804c82b44f2c4b22aa7ed5e2af506ca9e2e4f041933183d1adc",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "71890f5c9273479126f35cfff1758d8deca9340fda336e276d2ed10255536e2e",
+          "raw_tokens": 1905,
+          "raw_chars": 5104,
+          "window256_digest": "e44a84132c8f2804c82b44f2c4b22aa7ed5e2af506ca9e2e4f041933183d1adc",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 3,
+          "head": "entry=tenacity/_utils.py::find_ordinal @34f8fe9ca06536725efcb1396701a9ea48fd1a67686df95b8ab2b7ab2ed01b70"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "71890f5c9273479126f35cfff1758d8deca9340fda336e276d2ed10255536e2e",
+          "raw_tokens": 1905,
+          "raw_chars": 5104,
+          "window256_digest": "e44a84132c8f2804c82b44f2c4b22aa7ed5e2af506ca9e2e4f041933183d1adc",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 3,
+          "head": "entry=tenacity/_utils.py::find_ordinal @34f8fe9ca06536725efcb1396701a9ea48fd1a67686df95b8ab2b7ab2ed01b70"
+        }
+      }
+    },
+    {
+      "project": "tenacity",
+      "task": "0bdf1d9e5f42b7179e7aae52cb70d26283a4c5ed",
+      "noise": "noisy",
+      "split": "holdout",
+      "factorial": false,
+      "historical_visible_hash": "002089036d8552228e7c9ee83db65016c8356dfa5aa92eee22b1a7e9a80dc802",
+      "changed": true,
+      "window_changed": true,
+      "token_delta": -271,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "869f4f02897dce8eae1efa56f6f702c5fc2ceff5b8a0eb149adada7a725bd8be",
+          "raw_tokens": 2024,
+          "raw_chars": 5607,
+          "window256_digest": "002089036d8552228e7c9ee83db65016c8356dfa5aa92eee22b1a7e9a80dc802",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 5,
+          "head": "entry=tenacity/_utils.py::find_ordinal @34f8fe9ca06536725efcb1396701a9ea48fd1a67686df95b8ab2b7ab2ed01b70"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "bc94a91cce488df4a6846398522e733404ba72b3cb26fc069d6728a0e6de2e4b",
+          "raw_tokens": 1753,
+          "raw_chars": 4557,
+          "window256_digest": "baff4bb7788b1d63628bbb3a621754b8fd0bce5d178ab601805acb109d4a9ec8",
+          "reproduces_history": false,
+          "episode_lines": 1,
+          "anchor_lines": 4,
+          "head": "entry=tenacity/_utils.py::find_ordinal @34f8fe9ca06536725efcb1396701a9ea48fd1a67686df95b8ab2b7ab2ed01b70"
+        }
+      }
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "noise": "relevant",
+      "split": "holdout",
+      "factorial": true,
+      "historical_visible_hash": "4e9bd5e8ae1e78ccf830ee8231608a1241c124f9c69235a08e18bf1f4ec1bc98",
+      "changed": true,
+      "window_changed": true,
+      "token_delta": -734,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "24ca62133172a43e5323c8b0c129ee877b9aa8d1b8f7d9640d7b93048060a5da",
+          "raw_tokens": 1853,
+          "raw_chars": 4989,
+          "window256_digest": "4e9bd5e8ae1e78ccf830ee8231608a1241c124f9c69235a08e18bf1f4ec1bc98",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 5,
+          "head": "[anchors] tests/test_tenacity.py::tests/test_tenacity.py::TestWaitConditions"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "b322b5d4e8b53f76c34a418d1fec1fa381539e00bfb718f4e7de9486323a443d",
+          "raw_tokens": 1119,
+          "raw_chars": 2985,
+          "window256_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+          "reproduces_history": false,
+          "episode_lines": 2,
+          "anchor_lines": 2,
+          "head": "[episode] 症状: feat: Add retry_if_exception_cause_type (#362)"
+        }
+      }
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "noise": "noisy",
+      "split": "holdout",
+      "factorial": true,
+      "historical_visible_hash": "5d7bc7ce66e98c0379dab5de7112db4037609c28bc52f3fa1202154a971200bb",
+      "changed": true,
+      "window_changed": true,
+      "token_delta": 426,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "7bbac34715fde025430047625e7ca37ef19d4a82a784b988923ca4e1965d1544",
+          "raw_tokens": 1121,
+          "raw_chars": 2998,
+          "window256_digest": "5d7bc7ce66e98c0379dab5de7112db4037609c28bc52f3fa1202154a971200bb",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 5,
+          "head": "[anchors] tests/test_tenacity.py::tests/test_tenacity.py::TestDecoratorWrapper"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "50629a34e1fd77fd2817cccf3d33dc3838617ebe5b21e0fe9eb675a9d46b37d9",
+          "raw_tokens": 1547,
+          "raw_chars": 4159,
+          "window256_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+          "reproduces_history": false,
+          "episode_lines": 4,
+          "anchor_lines": 1,
+          "head": "[episode] 症状: feat: Add retry_if_exception_cause_type (#362)"
+        }
+      }
+    },
+    {
+      "project": "tenacity",
+      "task": "bfa2c800ea17d5cbfacf51003627ada4a7c3691f",
+      "noise": "relevant",
+      "split": "holdout",
+      "factorial": false,
+      "historical_visible_hash": "9b61d7f98b5776a974f7c1c80d31e77f227e4fcffbd7fab3d8e1e979b907c231",
+      "changed": false,
+      "window_changed": false,
+      "token_delta": 0,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "63fa8d21613af72a88dec448f7b7ec5dbade3acef2bb906d376742296168a636",
+          "raw_tokens": 1061,
+          "raw_chars": 2158,
+          "window256_digest": "9b61d7f98b5776a974f7c1c80d31e77f227e4fcffbd7fab3d8e1e979b907c231",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 1,
+          "head": "entry=missing"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "63fa8d21613af72a88dec448f7b7ec5dbade3acef2bb906d376742296168a636",
+          "raw_tokens": 1061,
+          "raw_chars": 2158,
+          "window256_digest": "9b61d7f98b5776a974f7c1c80d31e77f227e4fcffbd7fab3d8e1e979b907c231",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 1,
+          "head": "entry=missing"
+        }
+      }
+    },
+    {
+      "project": "tenacity",
+      "task": "bfa2c800ea17d5cbfacf51003627ada4a7c3691f",
+      "noise": "noisy",
+      "split": "holdout",
+      "factorial": false,
+      "historical_visible_hash": "3ec21d36d5510e9d2496b80cddbe2ff1e03090ded053fa9514c6c532a2770473",
+      "changed": true,
+      "window_changed": true,
+      "token_delta": 147,
+      "sides": {
+        "strict": {
+          "arm": "strict",
+          "raw_digest": "2703d8aa253c25f8ebb7d544e465c8e522f02fd5ff353bbe29f26f8712a979b4",
+          "raw_tokens": 970,
+          "raw_chars": 2210,
+          "window256_digest": "3ec21d36d5510e9d2496b80cddbe2ff1e03090ded053fa9514c6c532a2770473",
+          "reproduces_history": true,
+          "episode_lines": 0,
+          "anchor_lines": 2,
+          "head": "entry=missing"
+        },
+        "relaxed": {
+          "arm": "relaxed",
+          "raw_digest": "a553c63db8e706acfe1a2f7d3ade06f60a001c67749365f869ac1086679509a6",
+          "raw_tokens": 1117,
+          "raw_chars": 2677,
+          "window256_digest": "058eff212fc7721eb993b5bd524d52d0b44c432aac25113dfd070c95bd18fb56",
+          "reproduces_history": false,
+          "episode_lines": 1,
+          "anchor_lines": 2,
+          "head": "entry=missing"
+        }
+      }
+    }
+  ]
+}

@@ -58,6 +58,16 @@ LIKE 兜底通道，同 scope 内对 `text/paths/symbols` 做转义后的字面�
 两项代价在 `benchmarks/coding/attribution_audit.py` 的反例集上分别计数（见
 [论文映射](../paper-mapping.md) 的「字段级归因的绑定强度与代价」）。
 
+回退档不只改变归因口径，它**改变了写入路径产出的证据本身**：`verdicts` 现在按最高档挑候选
+补丁，于是包范围回退会多绑出验证事件，`coding.episodes` 随之多生成经验卡、`[anchors]` 行随之
+减少，检索排序与装包结果都跟着变。在 28 题的冻结语料上实测（`benchmarks/coding/
+evidence_relaxation_impact.py`，严格档用只认文件名的 `match_rank` 补丁实现）：
+严格档 28/28 逐字复现历史 `visible_hash`，放宽档只有 18/28；原始证据 13/28 发生变化，
+256 token 可见窗口 10/28 发生变化，token 总量变化 +2831（放宽档多数题变长，最多的一题
+1039 → 1703）。因此**任何以「证据逐字复现历史」为前提的历史数字，在放宽档下都不再成立**，
+需要重跑才能与当前代码对齐；严格档仍可通过 `attribution_audit --strict` 那样的 `match_rank`
+补丁复现。
+
 `coding.packing` 负责证据挑选：`top_k` 只作为上限，实际返回受 `evidence_limit`、分数下限
 `score_floor_ratio`、最小条数 `min_evidence`、单会话 `per_session_limit` 与单路径
 `per_path_limit` 共同约束，再叠加词项近重过滤与字符/token 预算。默认额度与平台契约固定的
@@ -217,6 +227,54 @@ python -m benchmarks.coding.lineage_replay --out benchmarks/results/lineage-repl
 ```
 
 边界：这是"派生层 lineage"，不是完整 PMD DAG——`MemoryLayer` 与 `CodingMemory` 仍未共享记忆；边只表达"由谁派生"和"被谁取代"，不表达调用图、数据流或跨文件依赖；近重过滤仍可能在端到端检索中压掉旧卡，所以 `[supersedes]` 标记比 `[superseded]` 更可靠。
+
+## 展示窗口与证据装包
+
+评测里"证据能否被执行"取决于展示窗口，而展示窗口**不由证据决定**：
+
+- 主展示窗口来自 `public_solver.excerpts`：只用 query 里的标识符词（`[a-zA-Z_]\w{2,}` 去掉
+  停用词）对包内每个 `ClassDef` / `FunctionDef` 的完整源码片段打分
+  （`8 × 词等于节点名 + 4 × 词包含于节点名 + min(片段内出现次数, 3)`），按分数降序贪心填入，
+  总预算 5500 字符，超过 4500 字符的单节点直接跳过。**证据里出现的路径与 hunk 行区间不参与
+  这个选择**，注释写明"只用 query 定位，使每个臂拿到相同的源码与编辑权限"。
+- 受证据影响的只有补读通道：`chain_read.targeted` 从证据前缀解析
+  `entry=` / `implementation=` / `patch_check=` / `historical_test=` 目标，最多返回两个不重叠
+  窗口，每个窗口由 `source_read_trials.read_window` 截到 256 token。
+- 解题器的编辑权限与展示行绑定，因此模型照证据行号去改未展示的行，会被
+  `range outside shown lines` 拒绝。
+
+实测后果（`benchmarks/results/budget-ablation-1206.json`，逐 attempt 聚合）：证据预算 256 时
+证据被截断到 0 个 hunk；512 时 36 个 hunk 只有 4 个可执行（11%），12 行有 hunk 的题里有 8 行
+**一个可执行 hunk 都没有**；768 时 60 个 hunk 里 16 个可执行（27%），14 行里有 6 行全不可执行。
+
+`evidence_packaging.apply_mode` 提供两种可选装包口径，默认 `keep` 保持历史行为：
+
+| 模式 | 做法 | hunk 可执行 | 有 hunk 但全不可执行的行 | passed |
+|---|---|---:|---:|---:|
+| `keep`（默认） | 不动证据与窗口 | 4 / 20 | 8 | 0 |
+| `augment` | 把证据 hunk 指向的源码窗口补进展示源码 | 12 / 12 | 0 | 0 |
+| `prune` | 把指向未展示代码的证据整条剔除 | 4 / 4 | 0 | 0 |
+
+两种模式都把"有 hunk 却完全不可执行"的行数降到 0，但 **passed 都没有变化**；而且失败模式会
+转移：剔除臂在 humanize 上出现 4 行 `range outside shown lines`，首轮预算 512/768 的保持臂在
+marshmallow 上同样有 4 行越界编辑。也就是说，越界编辑不是装包单独造成的，抬高首轮预算本身就会
+让模型尝试编辑未展示的行。
+
+上表是在**严格档证据**（放宽档落地之前的代码）上测的。为了在当前代码上做同题同噪声同重复的
+配对对照，另跑了证据 512 / 首轮 256 的两臂（`benchmarks/results/
+budget-ablation-1206-packaging.json` 与 `budget-ablation-1206-packaging-paired.json`，各 16 行）：
+`keep` 的 hunk 可执行 2/22（9%）、`augment` 22/22（100%），但 `pass` 与 `edit_status` 的变化
+列表都是空（两臂都是 applicable 6、passed 0）；`augment` 把 `first_complete` 从 12 降到 10
+（boltons noisy 两次重复），按 attempt 归一的输入 token 从 3072.9 涨到 3203.8（+4.3%）。失败
+模式从 `keep` 的 6 行 `unknown file or invalid inclusive range` 换成 `augment` 的 4 行
+`src/marshmallow/schema.py:655` 语法错误加 6 行 JSON 残缺。**结论仍是默认 `keep`**：补窗买得到
+hunk 可执行率，买不到 passed，还多付 4.3% 的输入 token。
+
+环境缺陷（`benchmarks/results/ollama-schema-predict-1206.json`）：同一个 9307 字符的补窗 prompt
+在 `format=schema` 且 `num_predict ≥ 384` 时，Ollama 返回只有 `model/created_at/response/done` 的
+残缺载荷（回答停在 758 字符、`done=false`、无 usage 统计）；`num_predict=256` 或去掉 `format`
+正常，去掉 `format` 后同一 prompt 能产出 2495 字符。流式传输、`num_ctx=8192`、去掉 `think`
+都不改变结果。因此补窗臂在 humanize 上的 4 行如实记为 `incomplete_generation`，不是装包问题。
 
 ## 扩展能力
 
