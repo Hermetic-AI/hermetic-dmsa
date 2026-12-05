@@ -209,10 +209,19 @@ ASCII 词框在查询中匹配完整标识符，避免单字母词误命中普�
 [严格口径 13 例](../benchmarks/results/attribution-audit-1206-strict-extended.json) ·
 [放宽口径 13 例](../benchmarks/results/attribution-audit-1206-relaxed-extended.json)
 
+同一改动还改变了写入路径产出的检索证据：放宽档多绑出验证事件，经验卡与 `[anchors]` 行随之变化。
+在 28 题冻结语料上同输入重放两档（严格档用只认文件名的 `match_rank` 补丁实现），严格档 28/28 逐字
+复现历史 `visible_hash`，放宽档只有 18/28；原始证据 13/28 变化、256 token 可见窗口 10/28 变化、
+token 总量 +2831。因此任何以「证据逐字复现历史」为前提的历史数字在放宽档下都不再成立，需要重跑
+才能与当前代码对齐；严格档重放与放宽档落地前缓存的原始证据 8/8 逐字一致。这同样属于工程口径的
+代价，不构成论文已验证的创新点。
+[两档对照](../benchmarks/results/evidence-relaxation-impact-1206.json)
+
 同一改动写入端重跑判别器诊断：原先 24 次触发里有 6 次因 `no_cards`（click 按功能分文件，
 整个 scope 的卡数为 0）被拦下，现在 24 次全部到达配对门。24 次触发共 150 个
 `(check, phase)` 组，全部是单卡组（`n_groups_multi_card=0`），`n_accepted_pairs=0`，
 `n_rejected_by_verdict_uniqueness=0`。判别器要求同一 `(check, phase)` 组内出现两张不同的卡、
 补丁不同且结果相反；公开语料里每个祖先提交自带唯一 nodeid 与唯一补丁，因此在这批语料上结构性
 不可能产出。保持 `diagnostic_weight` 默认关闭是正确处置。
-[放宽后逐门诊断](../benchmarks/results/diagnostic-zero-output-1206-relaxed.json)
+[放宽后逐门诊断](../benchmarks/results/diagnostic-zero-output-1206-relaxed.json) ·
+[当前代码复跑](../benchmarks/results/diagnostic-zero-output-1206-current.json)
