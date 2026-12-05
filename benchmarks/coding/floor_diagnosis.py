@@ -3,6 +3,9 @@
 只读：只读 `benchmarks/results/public-frozen-fresh.json` 与当时的回答缓存
 `.experiments/code-round4/frozen-ablation/fresh-cache/<prompt_hash>.json`。
 不改解题器预算，不改任何已有结果文件，不调用模型。
+
+本脚本只判定 first_json / applicable / passed 三个数字的失败原因；"证据是否被模型用上"
+需要 prompt 正文，由 `benchmarks.coding.prompt_evidence_usage` 解码缓存的 `context` 后判定。
 """
 
 from __future__ import annotations
@@ -189,10 +192,10 @@ def main() -> None:
         "arm_summary": summary,
         "edited_outside_shown_lines": ranges,
         "unverifiable": (
-            "结果文件只保存证据与回答的哈希和回答正文, 没有保存 prompt 正文与证据正文; "
-            "因此“证据已进 prompt 但模型没用上”无法从落盘数据直接判定, 本轮标记为未验证。"
-            "可判定的只有: 三个主臂的 visible_hash 完全相同（证据逐字节一致）, "
-            "以及模型是否编辑了未展示的行。"
+            "本脚本只读结果文件与回答缓存的 response 字段, 不解码 prompt; "
+            "“证据已进 prompt 但模型没用上”由 benchmarks.coding.prompt_evidence_usage "
+            "从缓存的 context token 序列完整恢复 prompt 后判定, 见 "
+            "benchmarks/results/prompt-evidence-usage-1205.json。"
         ),
         "cases": cases,
     }
