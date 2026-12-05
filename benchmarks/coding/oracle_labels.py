@@ -104,6 +104,48 @@ LABELS: dict[tuple[str, str, str], dict[str, Any]] = {
             "不能区分“fallback signer”这一根因。"
         ),
     },
+    (
+        "markupsafe",
+        "0b6bee0",
+        "relevant",
+    ): {
+        "oracle_ids": ["e49d2571"],
+        "oracle_reason": (
+            "该 item 唯一的历史，也是唯一触及剥离逻辑的提交：改的正是 "
+            "src/markupsafe/__init__.py 里的 _strip_tags_re / _strip_comments_re。"
+        ),
+        "oracle_confidence": "high",
+        "control_ids": [],
+        "control_reason": "该 item 的历史只有 1 条，没有可作为对照的同源候选。",
+    },
+    (
+        "markupsafe",
+        "391aa07",
+        "relevant",
+    ): {
+        "oracle_ids": ["910ffffb"],
+        "oracle_reason": (
+            "该 item 唯一的历史，因此按定义是“最佳可用”；但它只是版本号提交，"
+            "对 implement format_map 没有任何信息量。"
+        ),
+        "oracle_confidence": "low",
+        "control_ids": [],
+        "control_reason": "该 item 的历史只有 1 条，没有可作为对照的同源候选。",
+    },
+    (
+        "itsdangerous",
+        "177196d",
+        "relevant",
+    ): {
+        "oracle_ids": ["37f09970"],
+        "oracle_reason": (
+            "该 item 唯一的历史，也是唯一与异常处理相关的提交，改的正是 "
+            "src/itsdangerous/timed.py。"
+        ),
+        "oracle_confidence": "high",
+        "control_ids": [],
+        "control_reason": "该 item 的历史只有 1 条，没有可作为对照的同源候选。",
+    },
 }
 
 
@@ -118,6 +160,33 @@ def resolve(item: dict[str, Any], prefix: str) -> list[dict[str, Any]]:
 def chars(turns: list[dict[str, Any]]) -> int:
     """所选证据的正文总字符数。"""
     return sum(len(m["content"]) for turn in turns for m in turn["messages"])
+
+
+def char_matched_alternatives(
+    item: dict[str, Any], oracle: list[dict[str, Any]], tolerance: float = 0.05
+) -> list[dict[str, Any]]:
+    """穷举该 item 历史里所有非空对照组合, 列出字符数与 oracle 相差 ≤ tolerance 的那些。
+
+    这是"字符口径下候选池做不到"的机器证据: 组合数是 2^n-1, n ≤ 7, 直接全枚举。
+    """
+    oracle_ids = {t["request_id"] for t in oracle}
+    pool = [t for t in item["history"] if t["request_id"] not in oracle_ids]
+    target = chars(oracle)
+    found: list[dict[str, Any]] = []
+    for mask in range(1, 1 << len(pool)):
+        subset = [pool[i] for i in range(len(pool)) if mask >> i & 1]
+        total = chars(subset)
+        ratio = abs(total - target) / max(total, target)
+        if ratio <= tolerance:
+            found.append(
+                {
+                    "request_ids": [t["request_id"] for t in subset],
+                    "subjects": [t["messages"][0]["content"] for t in subset],
+                    "chars": total,
+                    "char_length_diff_ratio": ratio,
+                }
+            )
+    return sorted(found, key=lambda row: (row["char_length_diff_ratio"], row["chars"]))
 
 
 def main() -> None:
@@ -144,20 +213,13 @@ def main() -> None:
             "previous_reference_status": item["reference_status"],
         }
         if label is None:
-            row["oracle_ids"] = []
-            row["control_ids"] = []
-            row["status"] = "no_control_pool"
-            row["note"] = (
-                "该 item 的历史只有 1 条（relevant 臂按提交标题词面选出），"
-                "没有可作为对照的同源候选，因此不给 control_ids。"
-            )
-            cases.append(row)
-            continue
+            raise ValueError(f"no label for {key}; every item must carry an oracle")
         oracle = [t for p in label["oracle_ids"] for t in resolve(item, p)]
         control = [t for p in label["control_ids"] for t in resolve(item, p)]
         oracle_chars, control_chars = chars(oracle), chars(control)
+        alternatives = char_matched_alternatives(item, oracle)
         row.update(
-            status="labelled",
+            status="labelled" if control else "oracle_only",
             oracle_ids=[t["request_id"] for t in oracle],
             oracle_subjects=[t["messages"][0]["content"] for t in oracle],
             oracle_reason=label["oracle_reason"],
@@ -168,16 +230,23 @@ def main() -> None:
             note=label.get("note", ""),
             n_oracle=len(oracle),
             n_control=len(control),
-            count_length_diff_ratio=(
-                abs(len(oracle) - len(control)) / max(len(oracle), len(control))
-            ),
             oracle_chars=oracle_chars,
             control_chars=control_chars,
-            char_length_diff_ratio=(
-                abs(oracle_chars - control_chars) / max(oracle_chars, control_chars)
-            ),
+            n_char_matched_alternatives=len(alternatives),
+            char_matched_alternatives=alternatives,
         )
-        row["char_length_within_5pct"] = row["char_length_diff_ratio"] <= 0.05
+        if control:
+            row["count_length_diff_ratio"] = (
+                abs(len(oracle) - len(control)) / max(len(oracle), len(control))
+            )
+            row["char_length_diff_ratio"] = (
+                abs(oracle_chars - control_chars) / max(oracle_chars, control_chars)
+            )
+            row["char_length_within_5pct"] = row["char_length_diff_ratio"] <= 0.05
+        else:
+            row["count_length_diff_ratio"] = None
+            row["char_length_diff_ratio"] = None
+            row["char_length_within_5pct"] = None
         cases.append(row)
     labelled = [c for c in cases if c["status"] == "labelled"]
     output = {
@@ -188,35 +257,51 @@ def main() -> None:
         ),
         "length_definition": (
             "两组长度定义为所选证据的条数（oracle_ids 与 control_ids 的元素个数）；"
-            "同时报告两组正文字符总数与差异比例。"
+            "同时报告两组正文字符总数与差异比例。char_matched_alternatives 是对每个 item "
+            "历史做 2^n-1 全枚举后、字符数与 oracle 相差 ≤5% 的全部对照组合，"
+            "用于证明字符口径下候选池是否真的做不到。"
         ),
         "n_items": len(cases),
+        "n_items_with_oracle": sum(1 for c in cases if c["oracle_ids"]),
         "n_labelled_with_both_groups": len(labelled),
         "n_count_length_within_5pct": sum(
             1 for c in labelled if c["count_length_diff_ratio"] <= 0.05
         ),
         "n_char_length_within_5pct": sum(1 for c in labelled if c["char_length_within_5pct"]),
+        "n_cases_with_char_matched_alternative": sum(
+            1 for c in cases if c["n_char_matched_alternatives"]
+        ),
         "cases": cases,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf8")
     print(
-        "labelled",
+        "items",
+        output["n_items"],
+        "with_oracle",
+        output["n_items_with_oracle"],
+        "both_groups",
         output["n_labelled_with_both_groups"],
         "count<=5%",
         output["n_count_length_within_5pct"],
         "char<=5%",
         output["n_char_length_within_5pct"],
+        "char_alt_exists",
+        output["n_cases_with_char_matched_alternative"],
     )
-    for case in labelled:
+    for case in cases:
         print(
             case["repo"],
             case["task"][:7],
             case["noise"],
+            case["status"],
+            "oracle_conf",
+            case["oracle_confidence"],
             "chars",
             case["oracle_chars"],
             case["control_chars"],
-            f"{case['char_length_diff_ratio']:.1%}",
+            "char_alts",
+            case["n_char_matched_alternatives"],
         )
 
 

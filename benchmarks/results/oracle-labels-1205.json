@@ -1,11 +1,13 @@
 {
   "source_plan": "f:\\Jensen\\code\\agent-memory\\.experiments\\goal-independent\\independent-plan.json",
   "selection_discipline": "只用 case.query 与该 item 自己的历史正文；未使用 case.nodes、calibration 或任何修复后测试；未运行任何测试。",
-  "length_definition": "两组长度定义为所选证据的条数（oracle_ids 与 control_ids 的元素个数）；同时报告两组正文字符总数与差异比例。",
+  "length_definition": "两组长度定义为所选证据的条数（oracle_ids 与 control_ids 的元素个数）；同时报告两组正文字符总数与差异比例。char_matched_alternatives 是对每个 item 历史做 2^n-1 全枚举后、字符数与 oracle 相差 ≤5% 的全部对照组合，用于证明字符口径下候选池是否真的做不到。",
   "n_items": 8,
+  "n_items_with_oracle": 8,
   "n_labelled_with_both_groups": 5,
   "n_count_length_within_5pct": 5,
   "n_char_length_within_5pct": 0,
+  "n_cases_with_char_matched_alternative": 1,
   "cases": [
     {
       "repo": "markupsafe",
@@ -19,10 +21,28 @@
         "e49d257126d09937b1bf5e2b2173238df729fb13"
       ],
       "previous_reference_status": "missing_human_label",
-      "oracle_ids": [],
+      "status": "oracle_only",
+      "oracle_ids": [
+        "e49d257126d09937b1bf5e2b2173238df729fb13"
+      ],
+      "oracle_subjects": [
+        "match newlines when stripping tags"
+      ],
+      "oracle_reason": "该 item 唯一的历史，也是唯一触及剥离逻辑的提交：改的正是 src/markupsafe/__init__.py 里的 _strip_tags_re / _strip_comments_re。",
+      "oracle_confidence": "high",
       "control_ids": [],
-      "status": "no_control_pool",
-      "note": "该 item 的历史只有 1 条（relevant 臂按提交标题词面选出），没有可作为对照的同源候选，因此不给 control_ids。"
+      "control_subjects": [],
+      "control_reason": "该 item 的历史只有 1 条，没有可作为对照的同源候选。",
+      "note": "",
+      "n_oracle": 1,
+      "n_control": 0,
+      "oracle_chars": 368,
+      "control_chars": 0,
+      "n_char_matched_alternatives": 0,
+      "char_matched_alternatives": [],
+      "count_length_diff_ratio": null,
+      "char_length_diff_ratio": null,
+      "char_length_within_5pct": null
     },
     {
       "repo": "markupsafe",
@@ -59,9 +79,24 @@
       "note": "字符口径下本 item 存在唯一满足 5% 的组合：b7cd6523(183) + 73e6a488(181) = 364 字符，与 oracle 的 368 差 1.09%。未采用，因为这两条是版本号提交，连“相关”都算不上；宁可用真正相关但不能区分的 750e22b4。",
       "n_oracle": 1,
       "n_control": 1,
-      "count_length_diff_ratio": 0.0,
       "oracle_chars": 368,
       "control_chars": 1691,
+      "n_char_matched_alternatives": 1,
+      "char_matched_alternatives": [
+        {
+          "request_ids": [
+            "b7cd6523579ea5a08d89799f2a64ec2c2bc45eca",
+            "73e6a4886564a554c4a19983d29c97f9fc95457d"
+          ],
+          "subjects": [
+            "release version 2.1.4",
+            "start version 2.1.5"
+          ],
+          "chars": 364,
+          "char_length_diff_ratio": 0.010869565217391304
+        }
+      ],
+      "count_length_diff_ratio": 0.0,
       "char_length_diff_ratio": 0.7823772915434654,
       "char_length_within_5pct": false
     },
@@ -77,10 +112,28 @@
         "910ffffbcc991f5bc38345bb7134844700504db5"
       ],
       "previous_reference_status": "missing_human_label",
-      "oracle_ids": [],
+      "status": "oracle_only",
+      "oracle_ids": [
+        "910ffffbcc991f5bc38345bb7134844700504db5"
+      ],
+      "oracle_subjects": [
+        "start version 2.1.3"
+      ],
+      "oracle_reason": "该 item 唯一的历史，因此按定义是“最佳可用”；但它只是版本号提交，对 implement format_map 没有任何信息量。",
+      "oracle_confidence": "low",
       "control_ids": [],
-      "status": "no_control_pool",
-      "note": "该 item 的历史只有 1 条（relevant 臂按提交标题词面选出），没有可作为对照的同源候选，因此不给 control_ids。"
+      "control_subjects": [],
+      "control_reason": "该 item 的历史只有 1 条，没有可作为对照的同源候选。",
+      "note": "",
+      "n_oracle": 1,
+      "n_control": 0,
+      "oracle_chars": 238,
+      "control_chars": 0,
+      "n_char_matched_alternatives": 0,
+      "char_matched_alternatives": [],
+      "count_length_diff_ratio": null,
+      "char_length_diff_ratio": null,
+      "char_length_within_5pct": null
     },
     {
       "repo": "markupsafe",
@@ -116,9 +169,11 @@
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
-      "count_length_diff_ratio": 0.0,
       "oracle_chars": 368,
       "control_chars": 228,
+      "n_char_matched_alternatives": 0,
+      "char_matched_alternatives": [],
+      "count_length_diff_ratio": 0.0,
       "char_length_diff_ratio": 0.3804347826086957,
       "char_length_within_5pct": false
     },
@@ -134,10 +189,28 @@
         "37f09970fa32a330a6660ded3abdb264086531b5"
       ],
       "previous_reference_status": "missing_human_label",
-      "oracle_ids": [],
+      "status": "oracle_only",
+      "oracle_ids": [
+        "37f09970fa32a330a6660ded3abdb264086531b5"
+      ],
+      "oracle_subjects": [
+        "catching year overflow ValueError"
+      ],
+      "oracle_reason": "该 item 唯一的历史，也是唯一与异常处理相关的提交，改的正是 src/itsdangerous/timed.py。",
+      "oracle_confidence": "high",
       "control_ids": [],
-      "status": "no_control_pool",
-      "note": "该 item 的历史只有 1 条（relevant 臂按提交标题词面选出），没有可作为对照的同源候选，因此不给 control_ids。"
+      "control_subjects": [],
+      "control_reason": "该 item 的历史只有 1 条，没有可作为对照的同源候选。",
+      "note": "",
+      "n_oracle": 1,
+      "n_control": 0,
+      "oracle_chars": 1043,
+      "control_chars": 0,
+      "n_char_matched_alternatives": 0,
+      "char_matched_alternatives": [],
+      "count_length_diff_ratio": null,
+      "char_length_diff_ratio": null,
+      "char_length_within_5pct": null
     },
     {
       "repo": "itsdangerous",
@@ -173,9 +246,11 @@
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
-      "count_length_diff_ratio": 0.0,
       "oracle_chars": 1043,
       "control_chars": 1811,
+      "n_char_matched_alternatives": 0,
+      "char_matched_alternatives": [],
+      "count_length_diff_ratio": 0.0,
       "char_length_diff_ratio": 0.4240750966316952,
       "char_length_within_5pct": false
     },
@@ -213,9 +288,11 @@
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
-      "count_length_diff_ratio": 0.0,
       "oracle_chars": 1645,
       "control_chars": 1853,
+      "n_char_matched_alternatives": 0,
+      "char_matched_alternatives": [],
+      "count_length_diff_ratio": 0.0,
       "char_length_diff_ratio": 0.11225040474905558,
       "char_length_within_5pct": false
     },
@@ -257,9 +334,11 @@
       "note": "",
       "n_oracle": 1,
       "n_control": 1,
-      "count_length_diff_ratio": 0.0,
       "oracle_chars": 1645,
       "control_chars": 1853,
+      "n_char_matched_alternatives": 0,
+      "char_matched_alternatives": [],
+      "count_length_diff_ratio": 0.0,
       "char_length_diff_ratio": 0.11225040474905558,
       "char_length_within_5pct": false
     }
