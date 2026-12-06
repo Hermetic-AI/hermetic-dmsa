@@ -28,6 +28,7 @@ from benchmarks.coding.budget_inputs import (
     window_at,
 )
 from benchmarks.coding.budget_summary import summarize
+from benchmarks.coding.failure_modes import distribute, other_prefixes
 from benchmarks.coding.frozen_ablation import (
     FACTORIAL,
     POLICIES,
@@ -256,6 +257,8 @@ def main() -> None:
                 for item in selected
             ],
             "by_arm": by_arm,
+            "failure_modes": distribute(rows),
+            "failure_modes_other_prefixes": other_prefixes(rows),
             "rows": rows,
             "caveats": (
                 "基线臂 base 在本轮模型下重新生成，不与 public-frozen-fresh.json 的历史数字混用；"
