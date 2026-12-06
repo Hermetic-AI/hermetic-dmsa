@@ -218,10 +218,16 @@ token 总量 +2831。因此任何以「证据逐字复现历史」为前提的�
 [两档对照](../benchmarks/results/evidence-relaxation-impact-1206.json)
 
 同一改动写入端重跑判别器诊断：原先 24 次触发里有 6 次因 `no_cards`（click 按功能分文件，
-整个 scope 的卡数为 0）被拦下，现在 24 次全部到达配对门。24 次触发共 150 个
-`(check, phase)` 组，全部是单卡组（`n_groups_multi_card=0`），`n_accepted_pairs=0`，
-`n_rejected_by_verdict_uniqueness=0`。判别器要求同一 `(check, phase)` 组内出现两张不同的卡、
-补丁不同且结果相反；公开语料里每个祖先提交自带唯一 nodeid 与唯一补丁，因此在这批语料上结构性
-不可能产出。保持 `diagnostic_weight` 默认关闭是正确处置。
+整个 scope 的卡数为 0）被拦下，现在 24 次全部到达配对门。判别器产出一条笔记的条件是：同一个
+`(check, phase)` 组里存在两个不同补丁且判定不同。按这个条件对三份诊断做机器统计
+（`benchmarks/coding/contrast_availability.py`，并按 `trace_selector` 的判定式独立重算接受与拒绝
+计数，三份都与文件记录逐项一致）：历史快照 reader 下 96 个组里有 12 个组确实带两个不同补丁
+（全部在 more-itertools），但**没有任何一个组出现两种判定**（`groups_two_states=0`）；当前 reader 把
+check 粒度从类级改成方法级后，这 12 个双补丁组被拆成单卡组，108 与 150 个组里带两个补丁的组数
+都是 0。三份诊断的 `groups_contrast_available` 与 `n_accepted_pairs` 都是 0。因此零产出的原因是
+语料里不存在「同一 check 在两个补丁下判定相反」的样本，不是门限或算法；算法在有相反对样本时能
+产出（`tests/test_diagnostic_selector.py::test_opposite_observations_have_priority_only_for_bug_queries`
+用合成历史证明）。保持 `diagnostic_weight` 默认关闭是正确处置。
+[相反对可用性统计](../benchmarks/results/contrast-availability-1206.json) ·
 [放宽后逐门诊断](../benchmarks/results/diagnostic-zero-output-1206-relaxed.json) ·
 [当前代码复跑](../benchmarks/results/diagnostic-zero-output-1206-current.json)

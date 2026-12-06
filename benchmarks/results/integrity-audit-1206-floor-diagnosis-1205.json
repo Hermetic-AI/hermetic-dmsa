@@ -1,0 +1,20 @@
+{
+  "target": "benchmarks\\results\\floor-diagnosis-1205.json",
+  "audit_before": {
+    "rows": 0,
+    "group_executions_total": 0,
+    "arms_in_groups": [],
+    "arms_in_rows": [],
+    "arms_declared_without_rows": [],
+    "arms_with_rows_without_group": [],
+    "per_arm": {},
+    "consistent": true
+  },
+  "provenance": {
+    "model_digest": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+    "model_digest_source": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa\\benchmarks\\results\\public-frozen-fresh.json",
+    "flush": null,
+    "flush_note": "源结果文件没有 flush 字段，无法从落盘数据判定当时的生成协议"
+  },
+  "written": "benchmarks\\results\\floor-diagnosis-1205.json"
+}

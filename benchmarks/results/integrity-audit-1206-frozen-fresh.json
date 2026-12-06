@@ -1,0 +1,336 @@
+{
+  "target": "benchmarks\\results\\public-frozen-fresh.json",
+  "audit_before": {
+    "rows": 124,
+    "group_executions_total": 132,
+    "arms_in_groups": [
+      "first256",
+      "first384",
+      "first512",
+      "fixed",
+      "named",
+      "observed",
+      "pair_both",
+      "pair_read",
+      "pair_text"
+    ],
+    "arms_in_rows": [
+      "first384",
+      "first512",
+      "fixed",
+      "named",
+      "observed",
+      "pair_both",
+      "pair_read",
+      "pair_text"
+    ],
+    "arms_declared_without_rows": [
+      "first256"
+    ],
+    "arms_with_rows_without_group": [],
+    "per_arm": {
+      "first256": {
+        "rows": 0,
+        "declared_executions": 8,
+        "derived": {
+          "executions": 0,
+          "first_json": 0,
+          "final_json": 0,
+          "applicable": 0,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {
+          "executions": {
+            "declared": 8,
+            "derived": 0
+          },
+          "first_json": {
+            "declared": 6,
+            "derived": 0
+          },
+          "final_json": {
+            "declared": 6,
+            "derived": 0
+          },
+          "applicable": {
+            "declared": 2,
+            "derived": 0
+          }
+        }
+      },
+      "first384": {
+        "rows": 8,
+        "declared_executions": 8,
+        "derived": {
+          "executions": 8,
+          "first_json": 8,
+          "final_json": 6,
+          "applicable": 4,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "first512": {
+        "rows": 8,
+        "declared_executions": 8,
+        "derived": {
+          "executions": 8,
+          "first_json": 8,
+          "final_json": 8,
+          "applicable": 4,
+          "passed": 2,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "fixed": {
+        "rows": 28,
+        "declared_executions": 28,
+        "derived": {
+          "executions": 28,
+          "first_json": 14,
+          "final_json": 15,
+          "applicable": 6,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "named": {
+        "rows": 28,
+        "declared_executions": 28,
+        "derived": {
+          "executions": 28,
+          "first_json": 14,
+          "final_json": 15,
+          "applicable": 6,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "observed": {
+        "rows": 28,
+        "declared_executions": 28,
+        "derived": {
+          "executions": 28,
+          "first_json": 14,
+          "final_json": 15,
+          "applicable": 6,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "pair_both": {
+        "rows": 8,
+        "declared_executions": 8,
+        "derived": {
+          "executions": 8,
+          "first_json": 6,
+          "final_json": 4,
+          "applicable": 2,
+          "passed": 0,
+          "visible_changed": 4,
+          "source_changed": 4
+        },
+        "mismatches": {}
+      },
+      "pair_read": {
+        "rows": 8,
+        "declared_executions": 8,
+        "derived": {
+          "executions": 8,
+          "first_json": 6,
+          "final_json": 6,
+          "applicable": 4,
+          "passed": 2,
+          "visible_changed": 0,
+          "source_changed": 4
+        },
+        "mismatches": {}
+      },
+      "pair_text": {
+        "rows": 8,
+        "declared_executions": 8,
+        "derived": {
+          "executions": 8,
+          "first_json": 6,
+          "final_json": 6,
+          "applicable": 2,
+          "passed": 0,
+          "visible_changed": 4,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      }
+    },
+    "consistent": false
+  },
+  "audit_after": {
+    "rows": 132,
+    "group_executions_total": 132,
+    "arms_in_groups": [
+      "first256",
+      "first384",
+      "first512",
+      "fixed",
+      "named",
+      "observed",
+      "pair_both",
+      "pair_read",
+      "pair_text"
+    ],
+    "arms_in_rows": [
+      "first256",
+      "first384",
+      "first512",
+      "fixed",
+      "named",
+      "observed",
+      "pair_both",
+      "pair_read",
+      "pair_text"
+    ],
+    "arms_declared_without_rows": [],
+    "arms_with_rows_without_group": [],
+    "per_arm": {
+      "first256": {
+        "rows": 8,
+        "declared_executions": 8,
+        "derived": {
+          "executions": 8,
+          "first_json": 6,
+          "final_json": 6,
+          "applicable": 2,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "first384": {
+        "rows": 8,
+        "declared_executions": 8,
+        "derived": {
+          "executions": 8,
+          "first_json": 8,
+          "final_json": 6,
+          "applicable": 4,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "first512": {
+        "rows": 8,
+        "declared_executions": 8,
+        "derived": {
+          "executions": 8,
+          "first_json": 8,
+          "final_json": 8,
+          "applicable": 4,
+          "passed": 2,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "fixed": {
+        "rows": 28,
+        "declared_executions": 28,
+        "derived": {
+          "executions": 28,
+          "first_json": 14,
+          "final_json": 15,
+          "applicable": 6,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "named": {
+        "rows": 28,
+        "declared_executions": 28,
+        "derived": {
+          "executions": 28,
+          "first_json": 14,
+          "final_json": 15,
+          "applicable": 6,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "observed": {
+        "rows": 28,
+        "declared_executions": 28,
+        "derived": {
+          "executions": 28,
+          "first_json": 14,
+          "final_json": 15,
+          "applicable": 6,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "pair_both": {
+        "rows": 8,
+        "declared_executions": 8,
+        "derived": {
+          "executions": 8,
+          "first_json": 6,
+          "final_json": 4,
+          "applicable": 2,
+          "passed": 0,
+          "visible_changed": 4,
+          "source_changed": 4
+        },
+        "mismatches": {}
+      },
+      "pair_read": {
+        "rows": 8,
+        "declared_executions": 8,
+        "derived": {
+          "executions": 8,
+          "first_json": 6,
+          "final_json": 6,
+          "applicable": 4,
+          "passed": 2,
+          "visible_changed": 0,
+          "source_changed": 4
+        },
+        "mismatches": {}
+      },
+      "pair_text": {
+        "rows": 8,
+        "declared_executions": 8,
+        "derived": {
+          "executions": 8,
+          "first_json": 6,
+          "final_json": 6,
+          "applicable": 2,
+          "passed": 0,
+          "visible_changed": 4,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      }
+    },
+    "consistent": true
+  },
+  "written": "benchmarks\\results\\public-frozen-fresh.json"
+}

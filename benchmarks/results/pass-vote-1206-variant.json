@@ -1,0 +1,209 @@
+{
+  "purpose": "把 pass 改成多数票，并用实测噪声底给出区间",
+  "mode": "variant",
+  "experiment": "F:\\Jensen\\code\\agent-memory\\.experiments\\budget-ablation-1206-prune-fixed",
+  "declared_arms": [
+    "base",
+    "base_nl_strip",
+    "base_nl_extra",
+    "base_nl_lead"
+  ],
+  "noise_floor": {
+    "paired_keys": 48,
+    "pass_changed": 8,
+    "flip_rate": 0.16666666666666666
+  },
+  "summary": {
+    "groups": 8,
+    "majority_passed": 0,
+    "ties": 2,
+    "split_groups": 2,
+    "vote_informative": true,
+    "majority_rate": 0.0,
+    "interval": {
+      "rate": 0.0,
+      "half_width": 0.25825267558041765,
+      "lower": 0.0,
+      "upper": 0.25825267558041765
+    },
+    "per_group": [
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "noisy"
+        ],
+        "arms": [
+          "base",
+          "base",
+          "base_nl_extra",
+          "base_nl_extra",
+          "base_nl_lead",
+          "base_nl_lead",
+          "base_nl_strip",
+          "base_nl_strip"
+        ],
+        "votes": 8,
+        "yes": 0,
+        "no": 8,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "relevant"
+        ],
+        "arms": [
+          "base",
+          "base",
+          "base_nl_extra",
+          "base_nl_extra",
+          "base_nl_lead",
+          "base_nl_lead",
+          "base_nl_strip",
+          "base_nl_strip"
+        ],
+        "votes": 8,
+        "yes": 0,
+        "no": 8,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "noisy"
+        ],
+        "arms": [
+          "base",
+          "base",
+          "base_nl_extra",
+          "base_nl_extra",
+          "base_nl_lead",
+          "base_nl_lead",
+          "base_nl_strip",
+          "base_nl_strip"
+        ],
+        "votes": 8,
+        "yes": 4,
+        "no": 4,
+        "majority": null,
+        "unanimous": false
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "relevant"
+        ],
+        "arms": [
+          "base",
+          "base",
+          "base_nl_extra",
+          "base_nl_extra",
+          "base_nl_lead",
+          "base_nl_lead",
+          "base_nl_strip",
+          "base_nl_strip"
+        ],
+        "votes": 8,
+        "yes": 4,
+        "no": 4,
+        "majority": null,
+        "unanimous": false
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "noisy"
+        ],
+        "arms": [
+          "base",
+          "base",
+          "base_nl_extra",
+          "base_nl_extra",
+          "base_nl_lead",
+          "base_nl_lead",
+          "base_nl_strip",
+          "base_nl_strip"
+        ],
+        "votes": 8,
+        "yes": 0,
+        "no": 8,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "relevant"
+        ],
+        "arms": [
+          "base",
+          "base",
+          "base_nl_extra",
+          "base_nl_extra",
+          "base_nl_lead",
+          "base_nl_lead",
+          "base_nl_strip",
+          "base_nl_strip"
+        ],
+        "votes": 8,
+        "yes": 0,
+        "no": 8,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "noisy"
+        ],
+        "arms": [
+          "base",
+          "base",
+          "base_nl_extra",
+          "base_nl_extra",
+          "base_nl_lead",
+          "base_nl_lead",
+          "base_nl_strip",
+          "base_nl_strip"
+        ],
+        "votes": 8,
+        "yes": 0,
+        "no": 8,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "relevant"
+        ],
+        "arms": [
+          "base",
+          "base",
+          "base_nl_extra",
+          "base_nl_extra",
+          "base_nl_lead",
+          "base_nl_lead",
+          "base_nl_strip",
+          "base_nl_strip"
+        ],
+        "votes": 8,
+        "yes": 0,
+        "no": 8,
+        "majority": false,
+        "unanimous": true
+      }
+    ]
+  },
+  "caveats": "重复生成在当前协议下是确定的（88 个键的两次 repeat 提示指纹、回答哈希与 pass 全部相同），因此 repeat 模式的投票没有信息量；variant 模式只允许跨调用方显式声明的语义中性变体。区间假设各行独立，该假设未验证。"
+}

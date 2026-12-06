@@ -1,0 +1,20 @@
+{
+  "target": "benchmarks\\results\\attribution-audit-1205.json",
+  "audit_before": {
+    "rows": 0,
+    "group_executions_total": 0,
+    "arms_in_groups": [],
+    "arms_in_rows": [],
+    "arms_declared_without_rows": [],
+    "arms_with_rows_without_group": [],
+    "per_arm": {},
+    "consistent": true
+  },
+  "provenance": {
+    "model_digest": null,
+    "model_digest_source": null,
+    "flush": null,
+    "flush_note": "该文件不运行模型，模型指纹与 flush 都不适用"
+  },
+  "written": "benchmarks\\results\\attribution-audit-1205.json"
+}

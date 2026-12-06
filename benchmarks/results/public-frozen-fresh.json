@@ -6995,6 +6995,458 @@
       "visible_changed": false,
       "source_changed": false,
       "outcome": "unchanged"
+    },
+    {
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "5d57ca013b2ebfdfaa3e31d69dad2e0ab877bb7c41543c5fe59f549addb35e15",
+      "prompt_hashes": [
+        "329f33e3c37b8c1aaacede8cf321dd2c11a34b01cd2100951a9026313e160f41",
+        "5d57ca013b2ebfdfaa3e31d69dad2e0ab877bb7c41543c5fe59f549addb35e15"
+      ],
+      "input_tokens": 5868,
+      "output_tokens": 412,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: expected an indented block after 'if' statement on line 1205 at line 1206 in boltons/strutils.py",
+      "final_error": "Python syntax: expected an indented block after 'if' statement on line 1205 at line 1206 in boltons/strutils.py",
+      "edit_status": "invalid_edit",
+      "repo": "boltons",
+      "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+      "kind": "feature",
+      "noise": "relevant",
+      "arm": "first256",
+      "trace": {
+        "named": {
+          "triggered": false,
+          "notes": 0
+        },
+        "observed": {
+          "triggered": false,
+          "notes": 0
+        }
+      },
+      "read_trace": {},
+      "answer_hashes": [
+        "4327e803bad8f0be102a1acc1471e36e67d01f9756fdcbcc7d6340b51e6ceab5",
+        "3f5a6c59aeee116e2c981dd88d8bd889b58fee1d9372679941157e10b3d49763"
+      ],
+      "old_nodes": [
+        "tests/test_strutils.py::TestMultiReplace::test_shortcut_function",
+        "tests/test_strutils.py::TestMultiReplace::test_simple_substitutions",
+        "tests/test_strutils.py::TestMultiReplace::test_sub_with_compiled_regex"
+      ],
+      "old_exit": 0,
+      "test_exit": 1,
+      "pass": false,
+      "visible_hash": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+      "source_hash": "4c6f1de78e89c3402eff583a9438fd0cf83ad0a6bfd14cf90887e975bb38d008",
+      "add_ms": 6.991750000452157,
+      "search_ms": 27.94309999444522,
+      "visible_changed": false,
+      "source_changed": false,
+      "outcome": "unchanged"
+    },
+    {
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "5d57ca013b2ebfdfaa3e31d69dad2e0ab877bb7c41543c5fe59f549addb35e15",
+      "prompt_hashes": [
+        "329f33e3c37b8c1aaacede8cf321dd2c11a34b01cd2100951a9026313e160f41",
+        "5d57ca013b2ebfdfaa3e31d69dad2e0ab877bb7c41543c5fe59f549addb35e15"
+      ],
+      "input_tokens": 5868,
+      "output_tokens": 412,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: expected an indented block after 'if' statement on line 1205 at line 1206 in boltons/strutils.py",
+      "final_error": "Python syntax: expected an indented block after 'if' statement on line 1205 at line 1206 in boltons/strutils.py",
+      "edit_status": "invalid_edit",
+      "repo": "boltons",
+      "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+      "kind": "feature",
+      "noise": "noisy",
+      "arm": "first256",
+      "trace": {
+        "named": {
+          "triggered": false,
+          "notes": 0
+        },
+        "observed": {
+          "triggered": false,
+          "notes": 0
+        }
+      },
+      "read_trace": {},
+      "answer_hashes": [
+        "4327e803bad8f0be102a1acc1471e36e67d01f9756fdcbcc7d6340b51e6ceab5",
+        "3f5a6c59aeee116e2c981dd88d8bd889b58fee1d9372679941157e10b3d49763"
+      ],
+      "old_nodes": [
+        "tests/test_strutils.py::TestMultiReplace::test_shortcut_function",
+        "tests/test_strutils.py::TestMultiReplace::test_simple_substitutions",
+        "tests/test_strutils.py::TestMultiReplace::test_sub_with_compiled_regex"
+      ],
+      "old_exit": 0,
+      "test_exit": 1,
+      "pass": false,
+      "visible_hash": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+      "source_hash": "4c6f1de78e89c3402eff583a9438fd0cf83ad0a6bfd14cf90887e975bb38d008",
+      "add_ms": 7.852837499740417,
+      "search_ms": 39.55169999971986,
+      "visible_changed": false,
+      "source_changed": false,
+      "outcome": "unchanged"
+    },
+    {
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "ebd27902066dd7abfd55101a014d05d6f915bdd07254c697479aa39cce76429c",
+      "prompt_hashes": [
+        "ebd27902066dd7abfd55101a014d05d6f915bdd07254c697479aa39cce76429c"
+      ],
+      "input_tokens": 2924,
+      "output_tokens": 117,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "kind": "bug",
+      "noise": "relevant",
+      "arm": "first256",
+      "trace": {
+        "named": {
+          "triggered": false,
+          "notes": 0
+        },
+        "observed": {
+          "triggered": false,
+          "notes": 0
+        }
+      },
+      "read_trace": {},
+      "answer_hashes": [
+        "f1f6aff1ce544e0cba880b6389a51c7a2c186d83b867c0b7b356e0e8ae1a3434"
+      ],
+      "old_nodes": [
+        "tests/test_number.py::test_apnumber",
+        "tests/test_number.py::test_clamp",
+        "tests/test_number.py::test_fractional"
+      ],
+      "old_exit": 0,
+      "test_exit": 1,
+      "pass": false,
+      "visible_hash": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "source_hash": "32719496a89c36c20ff0f630e300e0981bff0d79ee47701fca8b883f8a025ff4",
+      "add_ms": 8.354650002729613,
+      "search_ms": 49.85559999477118,
+      "visible_changed": false,
+      "source_changed": false,
+      "outcome": "unchanged"
+    },
+    {
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "ebd27902066dd7abfd55101a014d05d6f915bdd07254c697479aa39cce76429c",
+      "prompt_hashes": [
+        "ebd27902066dd7abfd55101a014d05d6f915bdd07254c697479aa39cce76429c"
+      ],
+      "input_tokens": 2924,
+      "output_tokens": 117,
+      "initial_status": "edited",
+      "initial_error": "",
+      "final_error": "",
+      "edit_status": "edited",
+      "repo": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "kind": "bug",
+      "noise": "noisy",
+      "arm": "first256",
+      "trace": {
+        "named": {
+          "triggered": false,
+          "notes": 0
+        },
+        "observed": {
+          "triggered": false,
+          "notes": 0
+        }
+      },
+      "read_trace": {},
+      "answer_hashes": [
+        "f1f6aff1ce544e0cba880b6389a51c7a2c186d83b867c0b7b356e0e8ae1a3434"
+      ],
+      "old_nodes": [
+        "tests/test_number.py::test_apnumber",
+        "tests/test_number.py::test_clamp",
+        "tests/test_number.py::test_fractional"
+      ],
+      "old_exit": 0,
+      "test_exit": 1,
+      "pass": false,
+      "visible_hash": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "source_hash": "32719496a89c36c20ff0f630e300e0981bff0d79ee47701fca8b883f8a025ff4",
+      "add_ms": 6.463100000473787,
+      "search_ms": 52.6090000057593,
+      "visible_changed": false,
+      "source_changed": false,
+      "outcome": "unchanged"
+    },
+    {
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "9510d681e0d69160d676370b37c313af18592dcd97aa14e494b467420e90c938",
+      "prompt_hashes": [
+        "32c78bcf8f2d73ee01495642b7a8355df9428acc51f7f704c750a3cd307d70be",
+        "9510d681e0d69160d676370b37c313af18592dcd97aa14e494b467420e90c938"
+      ],
+      "input_tokens": 5358,
+      "output_tokens": 267,
+      "initial_status": "invalid_edit",
+      "initial_error": "range outside shown lines or invalid replacement in src/marshmallow/fields.py: 31-31",
+      "final_error": "Python syntax: '(' was never closed at line 192 in src/marshmallow/fields.py",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "kind": "bug",
+      "noise": "relevant",
+      "arm": "first256",
+      "trace": {
+        "named": {
+          "triggered": false,
+          "notes": 0
+        },
+        "observed": {
+          "triggered": false,
+          "notes": 0
+        }
+      },
+      "read_trace": {},
+      "answer_hashes": [
+        "fe262c5664c1f3237f6c13ee5346c882da544777027c3984014f5ca968368567",
+        "e179d4d486be1396043d3f8caac362156b4986a25fc707ea1678d9ff622e73d0"
+      ],
+      "old_nodes": [
+        "tests/test_fields.py::TestAbstractBaseFields::test_custom_mapping_subclass",
+        "tests/test_fields.py::TestAbstractBaseFields::test_custom_number_subclass",
+        "tests/test_fields.py::TestAbstractBaseFields::test_mapping_cannot_be_instantiated"
+      ],
+      "old_exit": 0,
+      "test_exit": 1,
+      "pass": false,
+      "visible_hash": "8c344fd698a52c2ffe188c94180961d15ed4b102db173290283b775cae20cfa0",
+      "source_hash": "8e772c2a701dcd81c25ad61d76b8e41bf0e317718392f21b6e3f6d3de69a27ed",
+      "add_ms": 10.057433328862922,
+      "search_ms": 35.71149999334011,
+      "visible_changed": false,
+      "source_changed": false,
+      "outcome": "unchanged"
+    },
+    {
+      "first_limit": 256,
+      "first_complete": true,
+      "final_complete": true,
+      "prompt_hash": "9510d681e0d69160d676370b37c313af18592dcd97aa14e494b467420e90c938",
+      "prompt_hashes": [
+        "32c78bcf8f2d73ee01495642b7a8355df9428acc51f7f704c750a3cd307d70be",
+        "9510d681e0d69160d676370b37c313af18592dcd97aa14e494b467420e90c938"
+      ],
+      "input_tokens": 5358,
+      "output_tokens": 267,
+      "initial_status": "invalid_edit",
+      "initial_error": "range outside shown lines or invalid replacement in src/marshmallow/fields.py: 31-31",
+      "final_error": "Python syntax: '(' was never closed at line 192 in src/marshmallow/fields.py",
+      "edit_status": "invalid_edit",
+      "repo": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "kind": "bug",
+      "noise": "noisy",
+      "arm": "first256",
+      "trace": {
+        "named": {
+          "triggered": false,
+          "notes": 0
+        },
+        "observed": {
+          "triggered": false,
+          "notes": 0
+        }
+      },
+      "read_trace": {},
+      "answer_hashes": [
+        "fe262c5664c1f3237f6c13ee5346c882da544777027c3984014f5ca968368567",
+        "e179d4d486be1396043d3f8caac362156b4986a25fc707ea1678d9ff622e73d0"
+      ],
+      "old_nodes": [
+        "tests/test_fields.py::TestAbstractBaseFields::test_custom_mapping_subclass",
+        "tests/test_fields.py::TestAbstractBaseFields::test_custom_number_subclass",
+        "tests/test_fields.py::TestAbstractBaseFields::test_mapping_cannot_be_instantiated"
+      ],
+      "old_exit": 0,
+      "test_exit": 1,
+      "pass": false,
+      "visible_hash": "8c344fd698a52c2ffe188c94180961d15ed4b102db173290283b775cae20cfa0",
+      "source_hash": "8e772c2a701dcd81c25ad61d76b8e41bf0e317718392f21b6e3f6d3de69a27ed",
+      "add_ms": 13.545542857692842,
+      "search_ms": 54.26620000798721,
+      "visible_changed": false,
+      "source_changed": false,
+      "outcome": "unchanged"
+    },
+    {
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "05c3e19eb967b34bc5389fe4fefc19c3b054ba6fabf68f34e8ec6ba5e7a0283a",
+      "prompt_hashes": [
+        "3c0a6f0b00794e172803658e586ed7c115d73ccca44579183f5193c36d537ccf",
+        "05c3e19eb967b34bc5389fe4fefc19c3b054ba6fabf68f34e8ec6ba5e7a0283a"
+      ],
+      "input_tokens": 5409,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "kind": "feature",
+      "noise": "relevant",
+      "arm": "first256",
+      "trace": {
+        "named": {
+          "triggered": false,
+          "notes": 0
+        },
+        "observed": {
+          "triggered": false,
+          "notes": 0
+        }
+      },
+      "read_trace": {},
+      "answer_hashes": [
+        "44d82c116735b898a0e23b2987505339fcf96c43760f1a1f6da9be0601e69b4b",
+        "0a546743f95f18c8c25663509cb3c06237ec6b5b1364a24451a5a9581123f33d"
+      ],
+      "old_nodes": [
+        "tests/test_tenacity.py::TestBase::test_callstate_repr",
+        "tests/test_tenacity.py::TestBase::test_retrying_repr",
+        "tests/test_tenacity.py::TestBeforeAfterAttempts::test_after_attempts"
+      ],
+      "old_exit": 0,
+      "test_exit": 1,
+      "pass": false,
+      "visible_hash": "4e9bd5e8ae1e78ccf830ee8231608a1241c124f9c69235a08e18bf1f4ec1bc98",
+      "source_hash": "59a59559d66bb55072673eae111efe170f7c0904f12caac320ba1b1f324fd70d",
+      "add_ms": 5.1591000010375865,
+      "search_ms": 28.58840000408236,
+      "visible_changed": false,
+      "source_changed": false,
+      "outcome": "unchanged"
+    },
+    {
+      "first_limit": 256,
+      "first_complete": false,
+      "final_complete": false,
+      "prompt_hash": "c7d90ac0f8a01648163b9af60482a8f8098d6497d8979c7aaf0f387322f51f7a",
+      "prompt_hashes": [
+        "2b759e76fdcd7fce03970f6bbc5a1e148d814b1403aa2570955d775320f43a13",
+        "c7d90ac0f8a01648163b9af60482a8f8098d6497d8979c7aaf0f387322f51f7a"
+      ],
+      "input_tokens": 5411,
+      "output_tokens": 512,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "repo": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "kind": "feature",
+      "noise": "noisy",
+      "arm": "first256",
+      "trace": {
+        "named": {
+          "triggered": false,
+          "notes": 0
+        },
+        "observed": {
+          "triggered": false,
+          "notes": 0
+        }
+      },
+      "read_trace": {},
+      "answer_hashes": [
+        "d04f6aec62556d80af092397254aacb875eb67e0b913a75ee22d8ca099eb5225",
+        "d04f6aec62556d80af092397254aacb875eb67e0b913a75ee22d8ca099eb5225"
+      ],
+      "old_nodes": [
+        "tests/test_tenacity.py::TestBase::test_callstate_repr",
+        "tests/test_tenacity.py::TestBase::test_retrying_repr",
+        "tests/test_tenacity.py::TestBeforeAfterAttempts::test_after_attempts"
+      ],
+      "old_exit": 0,
+      "test_exit": 1,
+      "pass": false,
+      "visible_hash": "5d7bc7ce66e98c0379dab5de7112db4037609c28bc52f3fa1202154a971200bb",
+      "source_hash": "59a59559d66bb55072673eae111efe170f7c0904f12caac320ba1b1f324fd70d",
+      "add_ms": 6.711425001412863,
+      "search_ms": 33.496200005174614,
+      "visible_changed": false,
+      "source_changed": false,
+      "outcome": "unchanged"
     }
-  ]
+  ],
+  "arm_aliases": {
+    "first256": {
+      "source_arm": "fixed",
+      "keys": [
+        [
+          "boltons",
+          "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+          "noisy"
+        ],
+        [
+          "boltons",
+          "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+          "relevant"
+        ],
+        [
+          "humanize",
+          "ca892b368a535a79cc5e2181d052245b94fd6652",
+          "noisy"
+        ],
+        [
+          "humanize",
+          "ca892b368a535a79cc5e2181d052245b94fd6652",
+          "relevant"
+        ],
+        [
+          "marshmallow",
+          "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+          "noisy"
+        ],
+        [
+          "marshmallow",
+          "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+          "relevant"
+        ],
+        [
+          "tenacity",
+          "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+          "noisy"
+        ],
+        [
+          "tenacity",
+          "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+          "relevant"
+        ]
+      ],
+      "note": "这些行是源臂在 factorial 子集上的逐字副本（只改 arm 字段），不是独立执行；按行聚合时必须按 arm 分组，不能把总行数当成独立执行次数。"
+    }
+  }
 }

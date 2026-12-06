@@ -1,0 +1,303 @@
+{
+  "purpose": "把主指标从 pass 换成失败模式分布",
+  "source": "F:\\Jensen\\code\\agent-memory\\.experiments\\budget-ablation-1206-relaxed",
+  "rows": 176,
+  "modes": [
+    "malformed_json",
+    "unknown_file_or_range",
+    "outside_shown_lines",
+    "python_syntax",
+    "overlapping_edits",
+    "generation_payload",
+    "applied",
+    "other"
+  ],
+  "by_arm": {
+    "base": {
+      "rows": 16,
+      "first": {
+        "unknown_file_or_range": 8,
+        "applied": 4,
+        "malformed_json": 4
+      },
+      "final": {
+        "unknown_file_or_range": 8,
+        "applied": 4,
+        "malformed_json": 4
+      },
+      "applied": 4,
+      "passed": 4,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.25,
+        "unknown_file_or_range": 0.5
+      },
+      "final_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.25,
+        "unknown_file_or_range": 0.5
+      }
+    },
+    "base_prune": {
+      "rows": 16,
+      "first": {
+        "unknown_file_or_range": 8,
+        "applied": 4,
+        "malformed_json": 4
+      },
+      "final": {
+        "unknown_file_or_range": 8,
+        "applied": 4,
+        "malformed_json": 4
+      },
+      "applied": 4,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.25,
+        "unknown_file_or_range": 0.5
+      },
+      "final_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.25,
+        "unknown_file_or_range": 0.5
+      }
+    },
+    "base_window": {
+      "rows": 16,
+      "first": {
+        "unknown_file_or_range": 8,
+        "applied": 4,
+        "malformed_json": 4
+      },
+      "final": {
+        "unknown_file_or_range": 8,
+        "applied": 4,
+        "malformed_json": 4
+      },
+      "applied": 4,
+      "passed": 4,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.25,
+        "unknown_file_or_range": 0.5
+      },
+      "final_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.25,
+        "unknown_file_or_range": 0.5
+      }
+    },
+    "ev512": {
+      "rows": 16,
+      "first": {
+        "unknown_file_or_range": 6,
+        "applied": 6,
+        "malformed_json": 4
+      },
+      "final": {
+        "unknown_file_or_range": 6,
+        "applied": 6,
+        "malformed_json": 4
+      },
+      "applied": 6,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.375,
+        "malformed_json": 0.25,
+        "unknown_file_or_range": 0.375
+      },
+      "final_rate": {
+        "applied": 0.375,
+        "malformed_json": 0.25,
+        "unknown_file_or_range": 0.375
+      }
+    },
+    "ev512_out512": {
+      "rows": 16,
+      "first": {
+        "unknown_file_or_range": 6,
+        "applied": 6,
+        "malformed_json": 4
+      },
+      "final": {
+        "unknown_file_or_range": 6,
+        "applied": 6,
+        "malformed_json": 4
+      },
+      "applied": 6,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.375,
+        "malformed_json": 0.25,
+        "unknown_file_or_range": 0.375
+      },
+      "final_rate": {
+        "applied": 0.375,
+        "malformed_json": 0.25,
+        "unknown_file_or_range": 0.375
+      }
+    },
+    "ev512_prune": {
+      "rows": 16,
+      "first": {
+        "unknown_file_or_range": 6,
+        "applied": 2,
+        "malformed_json": 8
+      },
+      "final": {
+        "unknown_file_or_range": 2,
+        "applied": 6,
+        "malformed_json": 8
+      },
+      "applied": 6,
+      "passed": 0,
+      "unscorable": 4,
+      "first_rate": {
+        "applied": 0.125,
+        "malformed_json": 0.5,
+        "unknown_file_or_range": 0.375
+      },
+      "final_rate": {
+        "applied": 0.375,
+        "malformed_json": 0.5,
+        "unknown_file_or_range": 0.125
+      }
+    },
+    "ev512_window": {
+      "rows": 16,
+      "first": {
+        "malformed_json": 6,
+        "applied": 6,
+        "python_syntax": 4
+      },
+      "final": {
+        "malformed_json": 6,
+        "applied": 6,
+        "python_syntax": 4
+      },
+      "applied": 6,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.375,
+        "malformed_json": 0.375,
+        "python_syntax": 0.25
+      },
+      "final_rate": {
+        "applied": 0.375,
+        "malformed_json": 0.375,
+        "python_syntax": 0.25
+      }
+    },
+    "ev768": {
+      "rows": 16,
+      "first": {
+        "unknown_file_or_range": 2,
+        "malformed_json": 12,
+        "python_syntax": 2
+      },
+      "final": {
+        "unknown_file_or_range": 2,
+        "malformed_json": 10,
+        "applied": 2,
+        "python_syntax": 2
+      },
+      "applied": 2,
+      "passed": 0,
+      "unscorable": 2,
+      "first_rate": {
+        "malformed_json": 0.75,
+        "python_syntax": 0.125,
+        "unknown_file_or_range": 0.125
+      },
+      "final_rate": {
+        "applied": 0.125,
+        "malformed_json": 0.625,
+        "python_syntax": 0.125,
+        "unknown_file_or_range": 0.125
+      }
+    },
+    "ev768_out512": {
+      "rows": 16,
+      "first": {
+        "unknown_file_or_range": 2,
+        "malformed_json": 8,
+        "generation_payload": 4,
+        "python_syntax": 2
+      },
+      "final": {
+        "unknown_file_or_range": 2,
+        "malformed_json": 8,
+        "generation_payload": 4,
+        "python_syntax": 2
+      },
+      "applied": 0,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "generation_payload": 0.25,
+        "malformed_json": 0.5,
+        "python_syntax": 0.125,
+        "unknown_file_or_range": 0.125
+      },
+      "final_rate": {
+        "generation_payload": 0.25,
+        "malformed_json": 0.5,
+        "python_syntax": 0.125,
+        "unknown_file_or_range": 0.125
+      }
+    },
+    "out512": {
+      "rows": 16,
+      "first": {
+        "unknown_file_or_range": 12,
+        "applied": 4
+      },
+      "final": {
+        "unknown_file_or_range": 12,
+        "applied": 4
+      },
+      "applied": 4,
+      "passed": 4,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.25,
+        "unknown_file_or_range": 0.75
+      },
+      "final_rate": {
+        "applied": 0.25,
+        "unknown_file_or_range": 0.75
+      }
+    },
+    "out768": {
+      "rows": 16,
+      "first": {
+        "unknown_file_or_range": 12,
+        "applied": 4
+      },
+      "final": {
+        "unknown_file_or_range": 12,
+        "applied": 4
+      },
+      "applied": 4,
+      "passed": 4,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.25,
+        "unknown_file_or_range": 0.75
+      },
+      "final_rate": {
+        "applied": 0.25,
+        "unknown_file_or_range": 0.75
+      }
+    }
+  },
+  "other_prefixes": {},
+  "caveats": "pass 在当前样本量下不可用（噪声底 48 行里翻转 8 次且集中在同一项目的 4 条通过行）；本文件把 pass 降为附属字段，主指标是首轮与最终失败模式分布。"
+}

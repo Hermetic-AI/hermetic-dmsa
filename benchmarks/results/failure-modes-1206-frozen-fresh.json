@@ -1,0 +1,273 @@
+{
+  "purpose": "把主指标从 pass 换成失败模式分布",
+  "source": "benchmarks\\results\\public-frozen-fresh.json",
+  "rows": 132,
+  "modes": [
+    "malformed_json",
+    "unknown_file_or_range",
+    "outside_shown_lines",
+    "python_syntax",
+    "overlapping_edits",
+    "generation_payload",
+    "applied",
+    "other"
+  ],
+  "by_arm": {
+    "fixed": {
+      "rows": 28,
+      "first": {
+        "malformed_json": 14,
+        "python_syntax": 4,
+        "applied": 6,
+        "outside_shown_lines": 4
+      },
+      "final": {
+        "malformed_json": 13,
+        "python_syntax": 7,
+        "applied": 6,
+        "outside_shown_lines": 2
+      },
+      "applied": 6,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.2143,
+        "malformed_json": 0.5,
+        "outside_shown_lines": 0.1429,
+        "python_syntax": 0.1429
+      },
+      "final_rate": {
+        "applied": 0.2143,
+        "malformed_json": 0.4643,
+        "outside_shown_lines": 0.0714,
+        "python_syntax": 0.25
+      }
+    },
+    "named": {
+      "rows": 28,
+      "first": {
+        "malformed_json": 14,
+        "python_syntax": 4,
+        "applied": 6,
+        "outside_shown_lines": 4
+      },
+      "final": {
+        "malformed_json": 13,
+        "python_syntax": 7,
+        "applied": 6,
+        "outside_shown_lines": 2
+      },
+      "applied": 6,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.2143,
+        "malformed_json": 0.5,
+        "outside_shown_lines": 0.1429,
+        "python_syntax": 0.1429
+      },
+      "final_rate": {
+        "applied": 0.2143,
+        "malformed_json": 0.4643,
+        "outside_shown_lines": 0.0714,
+        "python_syntax": 0.25
+      }
+    },
+    "observed": {
+      "rows": 28,
+      "first": {
+        "malformed_json": 14,
+        "python_syntax": 4,
+        "applied": 6,
+        "outside_shown_lines": 4
+      },
+      "final": {
+        "malformed_json": 13,
+        "python_syntax": 7,
+        "applied": 6,
+        "outside_shown_lines": 2
+      },
+      "applied": 6,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.2143,
+        "malformed_json": 0.5,
+        "outside_shown_lines": 0.1429,
+        "python_syntax": 0.1429
+      },
+      "final_rate": {
+        "applied": 0.2143,
+        "malformed_json": 0.4643,
+        "outside_shown_lines": 0.0714,
+        "python_syntax": 0.25
+      }
+    },
+    "pair_text": {
+      "rows": 8,
+      "first": {
+        "python_syntax": 2,
+        "applied": 2,
+        "outside_shown_lines": 2,
+        "malformed_json": 2
+      },
+      "final": {
+        "python_syntax": 4,
+        "applied": 2,
+        "malformed_json": 2
+      },
+      "applied": 2,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.25,
+        "outside_shown_lines": 0.25,
+        "python_syntax": 0.25
+      },
+      "final_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.25,
+        "python_syntax": 0.5
+      }
+    },
+    "pair_read": {
+      "rows": 8,
+      "first": {
+        "overlapping_edits": 2,
+        "applied": 2,
+        "outside_shown_lines": 2,
+        "malformed_json": 2
+      },
+      "final": {
+        "applied": 4,
+        "python_syntax": 2,
+        "malformed_json": 2
+      },
+      "applied": 4,
+      "passed": 2,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.25,
+        "outside_shown_lines": 0.25,
+        "overlapping_edits": 0.25
+      },
+      "final_rate": {
+        "applied": 0.5,
+        "malformed_json": 0.25,
+        "python_syntax": 0.25
+      }
+    },
+    "pair_both": {
+      "rows": 8,
+      "first": {
+        "python_syntax": 2,
+        "applied": 2,
+        "outside_shown_lines": 2,
+        "malformed_json": 2
+      },
+      "final": {
+        "malformed_json": 4,
+        "applied": 2,
+        "python_syntax": 2
+      },
+      "applied": 2,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.25,
+        "outside_shown_lines": 0.25,
+        "python_syntax": 0.25
+      },
+      "final_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.5,
+        "python_syntax": 0.25
+      }
+    },
+    "first384": {
+      "rows": 8,
+      "first": {
+        "python_syntax": 2,
+        "applied": 4,
+        "outside_shown_lines": 2
+      },
+      "final": {
+        "malformed_json": 2,
+        "applied": 4,
+        "python_syntax": 2
+      },
+      "applied": 4,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.5,
+        "outside_shown_lines": 0.25,
+        "python_syntax": 0.25
+      },
+      "final_rate": {
+        "applied": 0.5,
+        "malformed_json": 0.25,
+        "python_syntax": 0.25
+      }
+    },
+    "first512": {
+      "rows": 8,
+      "first": {
+        "python_syntax": 2,
+        "applied": 4,
+        "outside_shown_lines": 2
+      },
+      "final": {
+        "python_syntax": 2,
+        "applied": 4,
+        "outside_shown_lines": 2
+      },
+      "applied": 4,
+      "passed": 2,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.5,
+        "outside_shown_lines": 0.25,
+        "python_syntax": 0.25
+      },
+      "final_rate": {
+        "applied": 0.5,
+        "outside_shown_lines": 0.25,
+        "python_syntax": 0.25
+      }
+    },
+    "first256": {
+      "rows": 8,
+      "first": {
+        "python_syntax": 2,
+        "applied": 2,
+        "outside_shown_lines": 2,
+        "malformed_json": 2
+      },
+      "final": {
+        "python_syntax": 4,
+        "applied": 2,
+        "malformed_json": 2
+      },
+      "applied": 2,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.25,
+        "outside_shown_lines": 0.25,
+        "python_syntax": 0.25
+      },
+      "final_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.25,
+        "python_syntax": 0.5
+      }
+    }
+  },
+  "other_prefixes": {},
+  "caveats": "pass 在当前样本量下不可用（噪声底 48 行里翻转 8 次且集中在同一项目的 4 条通过行）；本文件把 pass 降为附属字段，主指标是首轮与最终失败模式分布。"
+}

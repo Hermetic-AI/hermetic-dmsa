@@ -1,0 +1,151 @@
+{
+  "target": "benchmarks\\results\\prompt-evidence-usage-1205.json",
+  "audit_before": {
+    "rows": 124,
+    "group_executions_total": 0,
+    "arms_in_groups": [],
+    "arms_in_rows": [
+      "first384",
+      "first512",
+      "fixed",
+      "named",
+      "observed",
+      "pair_both",
+      "pair_read",
+      "pair_text"
+    ],
+    "arms_declared_without_rows": [],
+    "arms_with_rows_without_group": [
+      "first384",
+      "first512",
+      "fixed",
+      "named",
+      "observed",
+      "pair_both",
+      "pair_read",
+      "pair_text"
+    ],
+    "per_arm": {
+      "first384": {
+        "rows": 8,
+        "declared_executions": null,
+        "derived": {
+          "executions": 8,
+          "first_json": 8,
+          "final_json": 6,
+          "applicable": 4,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "first512": {
+        "rows": 8,
+        "declared_executions": null,
+        "derived": {
+          "executions": 8,
+          "first_json": 8,
+          "final_json": 8,
+          "applicable": 4,
+          "passed": 2,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "fixed": {
+        "rows": 28,
+        "declared_executions": null,
+        "derived": {
+          "executions": 28,
+          "first_json": 14,
+          "final_json": 15,
+          "applicable": 6,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "named": {
+        "rows": 28,
+        "declared_executions": null,
+        "derived": {
+          "executions": 28,
+          "first_json": 14,
+          "final_json": 15,
+          "applicable": 6,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "observed": {
+        "rows": 28,
+        "declared_executions": null,
+        "derived": {
+          "executions": 28,
+          "first_json": 14,
+          "final_json": 15,
+          "applicable": 6,
+          "passed": 0,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "pair_both": {
+        "rows": 8,
+        "declared_executions": null,
+        "derived": {
+          "executions": 8,
+          "first_json": 6,
+          "final_json": 4,
+          "applicable": 2,
+          "passed": 0,
+          "visible_changed": 4,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "pair_read": {
+        "rows": 8,
+        "declared_executions": null,
+        "derived": {
+          "executions": 8,
+          "first_json": 6,
+          "final_json": 6,
+          "applicable": 4,
+          "passed": 2,
+          "visible_changed": 0,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      },
+      "pair_text": {
+        "rows": 8,
+        "declared_executions": null,
+        "derived": {
+          "executions": 8,
+          "first_json": 6,
+          "final_json": 6,
+          "applicable": 2,
+          "passed": 0,
+          "visible_changed": 4,
+          "source_changed": 0
+        },
+        "mismatches": {}
+      }
+    },
+    "consistent": false
+  },
+  "provenance": {
+    "model_digest": "c6eae0782d43f44f250f6d118df4ff5ed95c22025c00e85c4b263fb305f0ff1d",
+    "model_digest_source": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa\\benchmarks\\results\\public-frozen-fresh.json",
+    "flush": null,
+    "flush_note": "源结果文件没有 flush 字段，无法从落盘数据判定当时的生成协议"
+  },
+  "written": "benchmarks\\results\\prompt-evidence-usage-1205.json"
+}

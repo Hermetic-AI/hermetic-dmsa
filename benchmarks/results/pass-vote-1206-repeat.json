@@ -1,0 +1,1524 @@
+{
+  "purpose": "把 pass 改成多数票，并用实测噪声底给出区间",
+  "mode": "repeat",
+  "experiment": "F:\\Jensen\\code\\agent-memory\\.experiments\\budget-ablation-1206-relaxed",
+  "declared_arms": [],
+  "noise_floor": {
+    "paired_keys": 48,
+    "pass_changed": 8,
+    "flip_rate": 0.16666666666666666
+  },
+  "summary": {
+    "groups": 88,
+    "majority_passed": 8,
+    "ties": 0,
+    "split_groups": 0,
+    "vote_informative": false,
+    "majority_rate": 0.09090909090909091,
+    "interval": {
+      "rate": 0.09090909090909091,
+      "half_width": 0.0778661114550567,
+      "lower": 0.01304297945403421,
+      "upper": 0.16877520236414761
+    },
+    "per_group": [
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "noisy",
+          "base"
+        ],
+        "arms": [
+          "base",
+          "base"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "noisy",
+          "base_prune"
+        ],
+        "arms": [
+          "base_prune",
+          "base_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "noisy",
+          "base_window"
+        ],
+        "arms": [
+          "base_window",
+          "base_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "noisy",
+          "ev512"
+        ],
+        "arms": [
+          "ev512",
+          "ev512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "noisy",
+          "ev512_out512"
+        ],
+        "arms": [
+          "ev512_out512",
+          "ev512_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "noisy",
+          "ev512_prune"
+        ],
+        "arms": [
+          "ev512_prune",
+          "ev512_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "noisy",
+          "ev512_window"
+        ],
+        "arms": [
+          "ev512_window",
+          "ev512_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "noisy",
+          "ev768"
+        ],
+        "arms": [
+          "ev768",
+          "ev768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "noisy",
+          "ev768_out512"
+        ],
+        "arms": [
+          "ev768_out512",
+          "ev768_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "noisy",
+          "out512"
+        ],
+        "arms": [
+          "out512",
+          "out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "noisy",
+          "out768"
+        ],
+        "arms": [
+          "out768",
+          "out768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "relevant",
+          "base"
+        ],
+        "arms": [
+          "base",
+          "base"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "relevant",
+          "base_prune"
+        ],
+        "arms": [
+          "base_prune",
+          "base_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "relevant",
+          "base_window"
+        ],
+        "arms": [
+          "base_window",
+          "base_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "relevant",
+          "ev512"
+        ],
+        "arms": [
+          "ev512",
+          "ev512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "relevant",
+          "ev512_out512"
+        ],
+        "arms": [
+          "ev512_out512",
+          "ev512_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "relevant",
+          "ev512_prune"
+        ],
+        "arms": [
+          "ev512_prune",
+          "ev512_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "relevant",
+          "ev512_window"
+        ],
+        "arms": [
+          "ev512_window",
+          "ev512_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "relevant",
+          "ev768"
+        ],
+        "arms": [
+          "ev768",
+          "ev768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "relevant",
+          "ev768_out512"
+        ],
+        "arms": [
+          "ev768_out512",
+          "ev768_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "relevant",
+          "out512"
+        ],
+        "arms": [
+          "out512",
+          "out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "boltons",
+          "673e010",
+          "relevant",
+          "out768"
+        ],
+        "arms": [
+          "out768",
+          "out768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "noisy",
+          "base"
+        ],
+        "arms": [
+          "base",
+          "base"
+        ],
+        "votes": 2,
+        "yes": 2,
+        "no": 0,
+        "majority": true,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "noisy",
+          "base_prune"
+        ],
+        "arms": [
+          "base_prune",
+          "base_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "noisy",
+          "base_window"
+        ],
+        "arms": [
+          "base_window",
+          "base_window"
+        ],
+        "votes": 2,
+        "yes": 2,
+        "no": 0,
+        "majority": true,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "noisy",
+          "ev512"
+        ],
+        "arms": [
+          "ev512",
+          "ev512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "noisy",
+          "ev512_out512"
+        ],
+        "arms": [
+          "ev512_out512",
+          "ev512_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "noisy",
+          "ev512_prune"
+        ],
+        "arms": [
+          "ev512_prune",
+          "ev512_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "noisy",
+          "ev512_window"
+        ],
+        "arms": [
+          "ev512_window",
+          "ev512_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "noisy",
+          "ev768"
+        ],
+        "arms": [
+          "ev768",
+          "ev768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "noisy",
+          "ev768_out512"
+        ],
+        "arms": [
+          "ev768_out512",
+          "ev768_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "noisy",
+          "out512"
+        ],
+        "arms": [
+          "out512",
+          "out512"
+        ],
+        "votes": 2,
+        "yes": 2,
+        "no": 0,
+        "majority": true,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "noisy",
+          "out768"
+        ],
+        "arms": [
+          "out768",
+          "out768"
+        ],
+        "votes": 2,
+        "yes": 2,
+        "no": 0,
+        "majority": true,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "relevant",
+          "base"
+        ],
+        "arms": [
+          "base",
+          "base"
+        ],
+        "votes": 2,
+        "yes": 2,
+        "no": 0,
+        "majority": true,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "relevant",
+          "base_prune"
+        ],
+        "arms": [
+          "base_prune",
+          "base_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "relevant",
+          "base_window"
+        ],
+        "arms": [
+          "base_window",
+          "base_window"
+        ],
+        "votes": 2,
+        "yes": 2,
+        "no": 0,
+        "majority": true,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "relevant",
+          "ev512"
+        ],
+        "arms": [
+          "ev512",
+          "ev512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "relevant",
+          "ev512_out512"
+        ],
+        "arms": [
+          "ev512_out512",
+          "ev512_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "relevant",
+          "ev512_prune"
+        ],
+        "arms": [
+          "ev512_prune",
+          "ev512_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "relevant",
+          "ev512_window"
+        ],
+        "arms": [
+          "ev512_window",
+          "ev512_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "relevant",
+          "ev768"
+        ],
+        "arms": [
+          "ev768",
+          "ev768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "relevant",
+          "ev768_out512"
+        ],
+        "arms": [
+          "ev768_out512",
+          "ev768_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "relevant",
+          "out512"
+        ],
+        "arms": [
+          "out512",
+          "out512"
+        ],
+        "votes": 2,
+        "yes": 2,
+        "no": 0,
+        "majority": true,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "humanize",
+          "ca892b3",
+          "relevant",
+          "out768"
+        ],
+        "arms": [
+          "out768",
+          "out768"
+        ],
+        "votes": 2,
+        "yes": 2,
+        "no": 0,
+        "majority": true,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "noisy",
+          "base"
+        ],
+        "arms": [
+          "base",
+          "base"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "noisy",
+          "base_prune"
+        ],
+        "arms": [
+          "base_prune",
+          "base_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "noisy",
+          "base_window"
+        ],
+        "arms": [
+          "base_window",
+          "base_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "noisy",
+          "ev512"
+        ],
+        "arms": [
+          "ev512",
+          "ev512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "noisy",
+          "ev512_out512"
+        ],
+        "arms": [
+          "ev512_out512",
+          "ev512_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "noisy",
+          "ev512_prune"
+        ],
+        "arms": [
+          "ev512_prune",
+          "ev512_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "noisy",
+          "ev512_window"
+        ],
+        "arms": [
+          "ev512_window",
+          "ev512_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "noisy",
+          "ev768"
+        ],
+        "arms": [
+          "ev768",
+          "ev768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "noisy",
+          "ev768_out512"
+        ],
+        "arms": [
+          "ev768_out512",
+          "ev768_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "noisy",
+          "out512"
+        ],
+        "arms": [
+          "out512",
+          "out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "noisy",
+          "out768"
+        ],
+        "arms": [
+          "out768",
+          "out768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "relevant",
+          "base"
+        ],
+        "arms": [
+          "base",
+          "base"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "relevant",
+          "base_prune"
+        ],
+        "arms": [
+          "base_prune",
+          "base_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "relevant",
+          "base_window"
+        ],
+        "arms": [
+          "base_window",
+          "base_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "relevant",
+          "ev512"
+        ],
+        "arms": [
+          "ev512",
+          "ev512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "relevant",
+          "ev512_out512"
+        ],
+        "arms": [
+          "ev512_out512",
+          "ev512_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "relevant",
+          "ev512_prune"
+        ],
+        "arms": [
+          "ev512_prune",
+          "ev512_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "relevant",
+          "ev512_window"
+        ],
+        "arms": [
+          "ev512_window",
+          "ev512_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "relevant",
+          "ev768"
+        ],
+        "arms": [
+          "ev768",
+          "ev768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "relevant",
+          "ev768_out512"
+        ],
+        "arms": [
+          "ev768_out512",
+          "ev768_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "relevant",
+          "out512"
+        ],
+        "arms": [
+          "out512",
+          "out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "marshmallow",
+          "5761bea",
+          "relevant",
+          "out768"
+        ],
+        "arms": [
+          "out768",
+          "out768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "noisy",
+          "base"
+        ],
+        "arms": [
+          "base",
+          "base"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "noisy",
+          "base_prune"
+        ],
+        "arms": [
+          "base_prune",
+          "base_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "noisy",
+          "base_window"
+        ],
+        "arms": [
+          "base_window",
+          "base_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "noisy",
+          "ev512"
+        ],
+        "arms": [
+          "ev512",
+          "ev512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "noisy",
+          "ev512_out512"
+        ],
+        "arms": [
+          "ev512_out512",
+          "ev512_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "noisy",
+          "ev512_prune"
+        ],
+        "arms": [
+          "ev512_prune",
+          "ev512_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "noisy",
+          "ev512_window"
+        ],
+        "arms": [
+          "ev512_window",
+          "ev512_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "noisy",
+          "ev768"
+        ],
+        "arms": [
+          "ev768",
+          "ev768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "noisy",
+          "ev768_out512"
+        ],
+        "arms": [
+          "ev768_out512",
+          "ev768_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "noisy",
+          "out512"
+        ],
+        "arms": [
+          "out512",
+          "out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "noisy",
+          "out768"
+        ],
+        "arms": [
+          "out768",
+          "out768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "relevant",
+          "base"
+        ],
+        "arms": [
+          "base",
+          "base"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "relevant",
+          "base_prune"
+        ],
+        "arms": [
+          "base_prune",
+          "base_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "relevant",
+          "base_window"
+        ],
+        "arms": [
+          "base_window",
+          "base_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "relevant",
+          "ev512"
+        ],
+        "arms": [
+          "ev512",
+          "ev512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "relevant",
+          "ev512_out512"
+        ],
+        "arms": [
+          "ev512_out512",
+          "ev512_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "relevant",
+          "ev512_prune"
+        ],
+        "arms": [
+          "ev512_prune",
+          "ev512_prune"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "relevant",
+          "ev512_window"
+        ],
+        "arms": [
+          "ev512_window",
+          "ev512_window"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "relevant",
+          "ev768"
+        ],
+        "arms": [
+          "ev768",
+          "ev768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "relevant",
+          "ev768_out512"
+        ],
+        "arms": [
+          "ev768_out512",
+          "ev768_out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "relevant",
+          "out512"
+        ],
+        "arms": [
+          "out512",
+          "out512"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      },
+      {
+        "key": [
+          "tenacity",
+          "815c34f",
+          "relevant",
+          "out768"
+        ],
+        "arms": [
+          "out768",
+          "out768"
+        ],
+        "votes": 2,
+        "yes": 0,
+        "no": 2,
+        "majority": false,
+        "unanimous": true
+      }
+    ]
+  },
+  "caveats": "重复生成在当前协议下是确定的（88 个键的两次 repeat 提示指纹、回答哈希与 pass 全部相同），因此 repeat 模式的投票没有信息量；variant 模式只允许跨调用方显式声明的语义中性变体。区间假设各行独立，该假设未验证。"
+}

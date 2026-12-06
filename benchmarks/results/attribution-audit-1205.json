@@ -687,5 +687,13 @@
       ],
       "wrong_types": {}
     }
-  ]
+  ],
+  "model_digest": null,
+  "flush": null,
+  "provenance": {
+    "model_digest": null,
+    "model_digest_source": null,
+    "flush": null,
+    "flush_note": "该文件不运行模型，模型指纹与 flush 都不适用"
+  }
 }

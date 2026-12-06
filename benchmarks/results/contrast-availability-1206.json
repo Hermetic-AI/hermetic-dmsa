@@ -1,0 +1,144 @@
+{
+  "purpose": "量化判别器在语料上的相反对判定可用性",
+  "requirement": "产出诊断笔记需要同一个 (check, phase) 组里存在两个不同补丁且判定不同；groups_contrast_available 就是满足该条件的组数。",
+  "algorithm_proof": "算法在有相反对样本时能产出：tests/test_diagnostic_selector.py::test_opposite_observations_have_priority_only_for_bug_queries",
+  "sources": [
+    {
+      "source": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa\\benchmarks\\results\\diagnostic-zero-output-1205.json",
+      "reader_root": "F:\\Jensen\\code\\agent-memory\\.experiments\\code-cycle2\\snapshots\\272be11e2099c01e15a6f0b34ff3cbd1b9f23cec4baadd95fc10d3582d6a4cf5",
+      "lab": "F:\\Jensen\\code\\agent-memory\\.experiments\\code-cycle2",
+      "n_triggered_cases": 24,
+      "selector_gate_distribution": {
+        "no_accepted_pair": 18,
+        "no_cards": 6
+      },
+      "conditions_gate_distribution": {
+        "not_called": 8,
+        "no_parsed_observation": 16
+      },
+      "totals": {
+        "cases": 24,
+        "groups": 96,
+        "groups_two_patches": 12,
+        "groups_two_states": 0,
+        "groups_contrast_available": 0,
+        "members": 108
+      },
+      "recount": {
+        "accepted": 0,
+        "rejected_by_verdict_uniqueness": 0,
+        "rejected_by_no_opposite_pair": 108
+      },
+      "recorded": {
+        "accepted": 0,
+        "rejected_by_verdict_uniqueness": 0,
+        "rejected_by_no_opposite_pair": 108
+      },
+      "recount_matches_recorded": true,
+      "per_repo": {
+        "click": {
+          "groups": 36,
+          "contrast_available": 0,
+          "two_patches": 0
+        },
+        "more-itertools": {
+          "groups": 60,
+          "contrast_available": 0,
+          "two_patches": 12
+        }
+      },
+      "contrast_examples": []
+    },
+    {
+      "source": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa\\benchmarks\\results\\diagnostic-zero-output-1205-current-reader.json",
+      "reader_root": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa",
+      "lab": "F:\\Jensen\\code\\agent-memory\\.experiments\\code-cycle2",
+      "n_triggered_cases": 24,
+      "selector_gate_distribution": {
+        "no_accepted_pair": 18,
+        "no_cards": 6
+      },
+      "conditions_gate_distribution": {
+        "not_called": 8,
+        "not_replicated": 16
+      },
+      "totals": {
+        "cases": 24,
+        "groups": 108,
+        "groups_two_patches": 0,
+        "groups_two_states": 0,
+        "groups_contrast_available": 0,
+        "members": 108
+      },
+      "recount": {
+        "accepted": 0,
+        "rejected_by_verdict_uniqueness": 0,
+        "rejected_by_no_opposite_pair": 108
+      },
+      "recorded": {
+        "accepted": 0,
+        "rejected_by_verdict_uniqueness": 0,
+        "rejected_by_no_opposite_pair": 108
+      },
+      "recount_matches_recorded": true,
+      "per_repo": {
+        "click": {
+          "groups": 36,
+          "contrast_available": 0,
+          "two_patches": 0
+        },
+        "more-itertools": {
+          "groups": 72,
+          "contrast_available": 0,
+          "two_patches": 0
+        }
+      },
+      "contrast_examples": []
+    },
+    {
+      "source": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa\\benchmarks\\results\\diagnostic-zero-output-1206-current.json",
+      "reader_root": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa",
+      "lab": "F:\\Jensen\\code\\agent-memory\\.experiments\\code-cycle2",
+      "n_triggered_cases": 24,
+      "selector_gate_distribution": {
+        "no_accepted_pair": 24
+      },
+      "conditions_gate_distribution": {
+        "not_called": 8,
+        "not_replicated": 16
+      },
+      "totals": {
+        "cases": 24,
+        "groups": 150,
+        "groups_two_patches": 0,
+        "groups_two_states": 0,
+        "groups_contrast_available": 0,
+        "members": 150
+      },
+      "recount": {
+        "accepted": 0,
+        "rejected_by_verdict_uniqueness": 0,
+        "rejected_by_no_opposite_pair": 150
+      },
+      "recorded": {
+        "accepted": 0,
+        "rejected_by_verdict_uniqueness": 0,
+        "rejected_by_no_opposite_pair": 150
+      },
+      "recount_matches_recorded": true,
+      "per_repo": {
+        "click": {
+          "groups": 78,
+          "contrast_available": 0,
+          "two_patches": 0
+        },
+        "more-itertools": {
+          "groups": 72,
+          "contrast_available": 0,
+          "two_patches": 0
+        }
+      },
+      "contrast_examples": []
+    }
+  ]
+}

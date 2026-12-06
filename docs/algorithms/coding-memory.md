@@ -293,11 +293,80 @@ humanize 通过行全部打成失败，而它的证据窗口里根本没有 `dif
 `pass` 差异都不能解释为改进或退化；能站住的只有有机制解释的两项——首轮预算 256 → 512 把
 `first_complete` 从 12/16 抬到 16/16（截断消失），以及证据被截断的行数可由预算与装包改变。
 
-环境缺陷（`benchmarks/results/ollama-schema-predict-1206.json`）：同一个 9307 字符的补窗 prompt
-在 `format=schema` 且 `num_predict ≥ 384` 时，Ollama 返回只有 `model/created_at/response/done` 的
-残缺载荷（回答停在 758 字符、`done=false`、无 usage 统计）；`num_predict=256` 或去掉 `format`
-正常，去掉 `format` 后同一 prompt 能产出 2495 字符。流式传输、`num_ctx=8192`、去掉 `think`
-都不改变结果。因此补窗臂在 humanize 上的 4 行如实记为 `incomplete_generation`，不是装包问题。
+环境缺陷（结构化输出残缺载荷）：Ollama 0.11.6 在 `format` 约束下，当**单个字符串值**写得足够长时
+会在中途中止生成，返回只有 `model/created_at/response/done` 的残缺载荷（`done=false`、无 usage
+统计），重发三次结果逐字相同。定位过程与实测边界（同一个真实 prompt，`benchmarks/results/
+ollama-schema-predict-1206.json` 与本轮补充探针）：
+
+- 与采样无关：换 `seed`（43 / 44 / 7 / 2024）、`temperature=0.2`、`repeat_penalty=1.1`、
+  `top_k=1` 全部得到同一个 777 字符的残缺载荷。
+- 与上下文长度无关：`num_ctx` 4096 / 8192 / 16384 无差别。
+- 与 schema 形状无关：旧 schema、求解器实际发送的 schema、`format: "json"` 都会失败。
+- 真正的原因是字符串长度：`num_predict` 320 正常返回（777 字符、`done=true`），352 起失败；
+  给 `replacement` 加 `maxLength` 后 300 / 400 / 500 / **600** 都能返回完整可解析 JSON，**700** 仍失败。
+  在本来正常的提示上加 `maxLength=400` 不引入新失败（`out512` 的回答与无上限逐字相同）。
+
+因此 `benchmarks/coding/generation_cache.py` 在原样重发全部失败之后，逐档收紧 `replacement` 的长度
+上限（600 → 400 → 200）重试，并在返回载荷里写下 `dmsa_schema_fallback`。**主路径请求体不变**，
+只有原样重发全部失败才走收紧档，所以既有回答缓存与既有结果文件都不受影响；走收紧档的行必须按
+`schema_fallback` 单独标注，它们与未收紧的行不可直接比较。修复前该缺陷污染了所有
+`first_limit ≥ 384` 的臂（`ev768_out512` 与 `ev512_out512_window` 在 humanize/ca892b3 上共 8 行
+`incomplete_generation`）。
+
+## 主指标：失败模式分布
+
+`pass` 不再是主指标。噪声底实测（48 行里 `pass` 翻转 8 行、全部落在同一个项目的 4 条通过行上）说明
+它在这个样本量下不可用；`benchmarks/coding/failure_modes.py` 把主指标换成**首轮与最终失败模式
+分布**，分类只依据实测出现过的错误字符串前缀，没见过的字符串一律进 `other` 并原样保留前缀。
+
+| 模式 | 触发前缀 |
+|---|---|
+| `malformed_json` | `incomplete JSON or malformed edit` |
+| `unknown_file_or_range` | `unknown file or invalid inclusive range` |
+| `outside_shown_lines` | `range outside shown lines or invalid replacement` |
+| `python_syntax` | `Python syntax` |
+| `overlapping_edits` | `overlapping edits` |
+| `generation_payload` | `generation response lacks usage statistics`（基础设施缺陷） |
+| `applied` | 空错误且 `edit_status == edited` |
+
+两份分布的 `other_prefixes` 都是空：分类器覆盖了全部实测字符串，没有被吞掉的失败原因。
+
+**昨晚冻结回放（`benchmarks/results/failure-modes-1206-frozen-fresh.json`，132 行）** 主臂
+`fixed` / `named` / `observed` 各 28 行完全相同（证据逐字节一致）：首轮 `malformed_json` 14（50%）、
+`python_syntax` 4、`outside_shown_lines` 4、`applied` 6；最终 `malformed_json` 13、`python_syntax` 7、
+`outside_shown_lines` 2、`applied` 6。对照臂 `first384` / `first512`（各 8 行）首轮
+`malformed_json` 是 **0**，只有 `python_syntax` 2、`outside_shown_lines` 2、`applied` 4。
+
+**本轮消融（`benchmarks/results/failure-modes-1206-relaxed.json`，176 行）** 同一机制在另一个模型上
+复现：首轮预算 256 的 `base` 有 4/16 行 `malformed_json`，`out512` 与 `out768` 都是 **0/16**。
+代价是失败模式迁移而不是消失——`unknown_file_or_range` 从 8/16 升到 12/16，`applied` 保持 4/16。
+抬高证据预算则相反：`ev768` 的 `malformed_json` 升到 12/16（75%）；`ev512_window`（补窗）把
+`unknown_file_or_range` 清零，但换成 4 行 `python_syntax` 加 6 行 `malformed_json`。
+
+**因此「首轮预算 256 → 512」这条收益现在有机制级证据**：它把 `malformed_json` 这个失败模式清零
+（两个独立数据集、两个不同模型、两种生成协议下都成立），而不是靠 `pass` 的变化来主张。
+`pass` 仍作为附属字段保留，但不再用于判断改动好坏。
+
+### 多次生成 + 多数票为什么救不回 pass
+
+`benchmarks/coding/pass_vote.py` 实现了两种投票，并如实报告投票是否有信息量：
+
+| 模式 | 口径 | 组数 | 多数通过 | 平票 | 有分歧 | `vote_informative` |
+|---|---|---:|---:|---:|---:|---|
+| `repeat` | 同一 `(题, 噪声, 臂)` 的多次重复 | 88 | 8 | 0 | **0** | **false** |
+| `variant` | 调用方显式声明的语义中性变体 | 8 | **0** | 2 | 2 | true |
+
+- **跨重复投票是空操作**：88 个键的两次 repeat 在提示指纹、回答哈希与 `pass` 上全部相同
+  （`temperature 0` + `seed 42` + deep flush 下生成是确定的），所以 `split_groups = 0`。
+- **跨变体投票把唯一能通过的组打成平票**：4 个语义中性变体（`base` / `base_nl_strip` /
+  `base_nl_extra` / `base_nl_lead`）× 2 次重复，在 `humanize/ca892b3` 的两个噪声上都是 4 票对
+  4 票，弃权；其余 6 组全票失败。于是多数通过数为 0。
+- 区间口径把噪声底实测的单行翻转率（8/48 = 16.7%）当作每行不稳定概率 `p`，取
+  `rate ± 1.96 * sqrt(p(1-p)/n)`：`variant` 模式 n = 8 时半宽 0.258，`repeat` 模式 n = 88 时半宽
+  0.078。**各行独立的假设未验证**，区间只用于阻止把微小的 `pass` 差异当成信号。
+
+结论：在当前样本量下 `pass` 不可用作主指标；跨重复投票无信息，跨变体投票得 0。跨不同处理的臂
+投票是错的，因此变体集合必须由调用方用 `--arms` 显式声明。
 
 ## 扩展能力
 
