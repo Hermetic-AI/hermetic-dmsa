@@ -1,0 +1,146 @@
+{
+  "purpose": "定位结构化输出下 Ollama 返回残缺载荷（无 usage、done=false）的触发条件",
+  "scope": "同一个真实 prompt 的传输与参数变体对照；不写入回答缓存，不改既有结果",
+  "model": "dmsa-eval-qwen3:4b",
+  "model_digest": "cf3a8117db16db8f213233d43575a12140b64fda7a9993e338b823dd7feca742",
+  "arm": "ev768_out512",
+  "project": "humanize",
+  "noise": "noisy",
+  "plan_sha256": "1faeaeb0f7216137b183498d42113729982b1bbd7fc5d76fe9c89a40842637a5",
+  "prompt_chars": 9825,
+  "prompt_sha256": "38d76c9e23c5d49d9ebd2529509d02d409938019dd0bcf56fbda20ea7414f037",
+  "variants": [
+    {
+      "variant": "schema_predict_512",
+      "has_usage": false,
+      "prompt_eval_count": null,
+      "eval_count": null,
+      "done": false,
+      "done_reason": null,
+      "response_chars": 777,
+      "error": null,
+      "stream_lines": 1
+    },
+    {
+      "variant": "schema_predict_512_stream",
+      "has_usage": false,
+      "prompt_eval_count": null,
+      "eval_count": null,
+      "done": null,
+      "done_reason": null,
+      "response_chars": 777,
+      "error": null,
+      "stream_lines": 320
+    },
+    {
+      "variant": "schema_predict_512_no_think",
+      "has_usage": false,
+      "prompt_eval_count": null,
+      "eval_count": null,
+      "done": false,
+      "done_reason": null,
+      "response_chars": 777,
+      "error": null,
+      "stream_lines": 1
+    },
+    {
+      "variant": "schema_predict_512_ctx_8192",
+      "has_usage": false,
+      "prompt_eval_count": null,
+      "eval_count": null,
+      "done": false,
+      "done_reason": null,
+      "response_chars": 777,
+      "error": null,
+      "stream_lines": 1
+    },
+    {
+      "variant": "no_format_predict_512",
+      "has_usage": true,
+      "prompt_eval_count": 3437,
+      "eval_count": 512,
+      "done": true,
+      "done_reason": "length",
+      "response_chars": 2017,
+      "error": null,
+      "stream_lines": 1
+    },
+    {
+      "variant": "no_format_predict_512_stream",
+      "has_usage": true,
+      "prompt_eval_count": 3437,
+      "eval_count": 512,
+      "done": true,
+      "done_reason": "length",
+      "response_chars": 2017,
+      "error": null,
+      "stream_lines": 513
+    },
+    {
+      "variant": "schema_predict_384",
+      "has_usage": false,
+      "prompt_eval_count": null,
+      "eval_count": null,
+      "done": false,
+      "done_reason": null,
+      "response_chars": 777,
+      "error": null,
+      "stream_lines": 1
+    },
+    {
+      "variant": "schema_predict_256",
+      "has_usage": true,
+      "prompt_eval_count": 3437,
+      "eval_count": 256,
+      "done": true,
+      "done_reason": "length",
+      "response_chars": 684,
+      "error": null,
+      "stream_lines": 1
+    },
+    {
+      "variant": "schema_predict_512_maxlen_600",
+      "has_usage": true,
+      "prompt_eval_count": 3437,
+      "eval_count": 327,
+      "done": true,
+      "done_reason": "stop",
+      "response_chars": 795,
+      "error": null,
+      "stream_lines": 1
+    },
+    {
+      "variant": "schema_predict_512_maxlen_610",
+      "has_usage": true,
+      "prompt_eval_count": 3437,
+      "eval_count": 330,
+      "done": true,
+      "done_reason": "stop",
+      "response_chars": 805,
+      "error": null,
+      "stream_lines": 1
+    },
+    {
+      "variant": "schema_predict_512_maxlen_620",
+      "has_usage": false,
+      "prompt_eval_count": null,
+      "eval_count": null,
+      "done": false,
+      "done_reason": null,
+      "response_chars": 777,
+      "error": null,
+      "stream_lines": 1
+    },
+    {
+      "variant": "schema_predict_512_maxlen_700",
+      "has_usage": false,
+      "prompt_eval_count": null,
+      "eval_count": null,
+      "done": false,
+      "done_reason": null,
+      "response_chars": 777,
+      "error": null,
+      "stream_lines": 1
+    }
+  ]
+}

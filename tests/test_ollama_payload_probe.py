@@ -41,6 +41,34 @@ def test_payload_variants_only_change_declared_fields() -> None:
     assert wide["options"]["num_predict"] == 384
 
 
+def test_payload_caps_the_replacement_length_without_touching_the_source_schema() -> None:
+    """正常路径：max_length 变体只给 replacement 加 maxLength，且不改动传入的 schema。"""
+    capped = probe._payload(
+        "prompt", "model", {"name": "cap", "num_predict": 512, "max_length": 610}
+    )
+    item = capped["format"]["properties"]["edits"]["items"]["properties"]
+    assert item["replacement"]["maxLength"] == 610
+    assert "maxLength" not in SCHEMA["properties"]["edits"]["items"]["properties"]["replacement"]
+
+
+def test_payload_uses_the_captured_schema_when_one_is_given() -> None:
+    """正常路径：传入求解器实际发送的 schema 时按它组装，而不是模块里的旧结构。"""
+    captured = {
+        "type": "object",
+        "properties": {"edits": {"type": "array", "items": {"properties": {"at": {}}}}},
+    }
+    payload = probe._payload("prompt", "model", {"name": "x", "num_predict": 512}, captured)
+    assert payload["format"] is captured
+
+
+def test_payload_without_schema_ignores_the_cap() -> None:
+    """边界：schema=False 的变体没有 format，max_length 不应凭空造出 format。"""
+    payload = probe._payload(
+        "prompt", "model", {"name": "x", "num_predict": 512, "schema": False, "max_length": 600}
+    )
+    assert payload["format"] is None
+
+
 def _fake_urlopen(payload: bytes) -> Any:
     """返回一个只提供 read() 的假响应。"""
 

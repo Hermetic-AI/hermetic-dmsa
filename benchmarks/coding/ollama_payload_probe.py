@@ -8,6 +8,7 @@ usage 是否存在、``done``、``done_reason`` 与回答字符数；不改任�
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -38,16 +39,33 @@ VARIANTS: tuple[dict[str, Any], ...] = (
     {"name": "no_format_predict_512_stream", "num_predict": 512, "schema": False, "stream": True},
     {"name": "schema_predict_384", "num_predict": 384},
     {"name": "schema_predict_256", "num_predict": 256},
+    {"name": "schema_predict_512_maxlen_600", "num_predict": 512, "max_length": 600},
+    {"name": "schema_predict_512_maxlen_610", "num_predict": 512, "max_length": 610},
+    {"name": "schema_predict_512_maxlen_620", "num_predict": 512, "max_length": 620},
+    {"name": "schema_predict_512_maxlen_700", "num_predict": 512, "max_length": 700},
 )
 
 
-def _payload(prompt: str, model: str, variant: dict[str, Any]) -> dict[str, Any]:
+def _capped(schema: dict[str, Any], limit: int) -> dict[str, Any]:
+    """给 replacement 加 maxLength；用于测「字符串长度是不是中止条件」。"""
+    out = copy.deepcopy(schema)
+    out["properties"]["edits"]["items"]["properties"]["replacement"]["maxLength"] = limit
+    return out
+
+
+def _payload(
+    prompt: str, model: str, variant: dict[str, Any], schema: dict[str, Any] = SCHEMA
+) -> dict[str, Any]:
     """按变体组装请求体；除变体声明的字段外，采样参数与求解器完全一致。"""
+    active = schema if variant.get("schema", True) else None
+    cap = variant.get("max_length")
+    if active is not None and cap is not None:
+        active = _capped(active, int(cap))
     payload: dict[str, Any] = {
         "model": model,
         "prompt": prompt,
         "stream": bool(variant.get("stream")),
-        "format": SCHEMA if variant.get("schema", True) else None,
+        "format": active,
         "options": {
             "temperature": 0,
             "seed": 42,
@@ -97,8 +115,10 @@ def _request(url: str, payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _capture_prompt(pilot: Path, confirmation: Path, experiment: Path) -> dict[str, Any]:
-    """重放补窗臂在 humanize 上的求解路径，只抓取真实 prompt，不产生回答。"""
+def _capture_prompt(
+    pilot: Path, confirmation: Path, experiment: Path, arm: str = ARM
+) -> dict[str, Any]:
+    """重放指定臂在 humanize 上的求解路径，只抓取真实 prompt 与 schema，不产生回答。"""
     labs = [pilot.resolve(), confirmation.resolve()]
     history = load(HISTORY)
     plan = build_plan(labs, history["model"])
@@ -123,7 +143,7 @@ def _capture_prompt(pilot: Path, confirmation: Path, experiment: Path) -> dict[s
     public_solver.generate = capture
     try:
         row = budget_ablation.execute(
-            item, labs, codec(), public_solver.version(), experiment, ARM, 0, "deep"
+            item, labs, codec(), public_solver.version(), experiment, arm, 0, "deep"
         )
     finally:
         public_solver.generate = original
@@ -133,20 +153,24 @@ def _capture_prompt(pilot: Path, confirmation: Path, experiment: Path) -> dict[s
         "prompt": str(captured["prompt"]),
         "model": str(captured["model"]),
         "url": str(captured["url"]),
-        "arm": ARM,
+        "schema": captured["schema"],
+        "arm": arm,
         "project": PROJECT,
         "noise": NOISE,
         "plan_sha256": plan_hash,
     }
 
 
-def run(output: Path, pilot: Path, confirmation: Path, experiment: Path) -> dict[str, Any]:
+def run(
+    output: Path, pilot: Path, confirmation: Path, experiment: Path, arm: str = ARM
+) -> dict[str, Any]:
     """抓取 prompt、跑完变体对照并写入新的结果文件。"""
-    captured = _capture_prompt(pilot, confirmation, experiment)
+    captured = _capture_prompt(pilot, confirmation, experiment, arm)
     prompt = captured["prompt"]
+    schema = captured["schema"]
     rows = []
     for variant in VARIANTS:
-        payload = _payload(prompt, captured["model"], variant)
+        payload = _payload(prompt, captured["model"], variant, schema)
         result = _request(captured["url"], payload)
         rows.append({"variant": variant["name"], **result})
         LOG.info("payload variant probed", variant=variant["name"], has_usage=result["has_usage"])
@@ -174,5 +198,6 @@ if __name__ == "__main__":
     parser.add_argument("--pilot", type=Path, required=True)
     parser.add_argument("--confirmation", type=Path, required=True)
     parser.add_argument("--experiment", type=Path, required=True)
+    parser.add_argument("--arm", default=ARM)
     args = parser.parse_args()
-    run(args.output.resolve(), args.pilot, args.confirmation, args.experiment)
+    run(args.output.resolve(), args.pilot, args.confirmation, args.experiment, args.arm)

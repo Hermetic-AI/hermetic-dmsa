@@ -303,8 +303,17 @@ ollama-schema-predict-1206.json` 与本轮补充探针）：
 - 与上下文长度无关：`num_ctx` 4096 / 8192 / 16384 无差别。
 - 与 schema 形状无关：旧 schema、求解器实际发送的 schema、`format: "json"` 都会失败。
 - 真正的原因是字符串长度：`num_predict` 320 正常返回（777 字符、`done=true`），352 起失败；
-  给 `replacement` 加 `maxLength` 后 300 / 400 / 500 / **600** 都能返回完整可解析 JSON，**700** 仍失败。
-  在本来正常的提示上加 `maxLength=400` 不引入新失败（`out512` 的回答与无上限逐字相同）。
+  给 `replacement` 加 `maxLength` 后 300 / 400 / 500 / 600 / **610** 都能返回完整可解析 JSON，
+  **620** 与 700 仍失败（`benchmarks/results/ollama-schema-predict-1206-maxlen.json`，在真正失败的
+  `ev768_out512` 臂上测）。在本来正常的提示上加 `maxLength=400` 不引入新失败（`out512` 的回答与
+  无上限逐字相同）。
+
+**截断无法避免。** 在每一个可用的上限上，模型写出的 `replacement` 都正好等于上限（600 档是 600 字符、
+610 档是 610 字符），说明它想要的替换比中止阈值更长；任何允许完整替换的上限都会触发中止。因此收紧档
+只能把「整行丢失」换成「编辑被长度上限截断」。实测后果：4 行修复行的补丁能编译（`edit_status=edited`），
+测试给的是语义断言失败 `assert '1000.0 sextillion' == '1.0 septillion'` 而不是语法错，所以没有静默写入
+坏代码；但同题同噪声的 `base` 与 `out512` 只用 163 字符就通过，**无法证明截断没有把一个正确修复截坏**
+——不截断的那条路径本身就会中止。
 
 因此 `benchmarks/coding/generation_cache.py` 在原样重发全部失败之后，逐档收紧 `replacement` 的长度
 上限（600 → 400 → 200）重试，并在返回载荷里写下 `dmsa_schema_fallback`。**主路径请求体不变**，
