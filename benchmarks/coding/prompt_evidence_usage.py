@@ -102,6 +102,7 @@ def analyse(
         "prompt_tokens": prompt_tokens,
         "eval_count": entry.get("eval_count"),
         "done_reason": entry.get("done_reason"),
+        "schema_fallback": entry.get("dmsa_schema_fallback"),
         "response_chars": len(response),
         "boundary_verified": tokenizer.decode(context[prompt_tokens:]).strip() == response.strip(),
         "supplement_chars": len(parts["supplement"]),

@@ -18,6 +18,9 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
         bucket["incomplete_generation"] = bucket.get("incomplete_generation", 0) + int(
             row.get("status") == "incomplete_generation"
         )
+        bucket["schema_fallback"] = bucket.get("schema_fallback", 0) + int(
+            any(attempt.get("schema_fallback") for attempt in row["attempts"])
+        )
         bucket["prompt_truncated"] = bucket.get("prompt_truncated", 0) + sum(
             1 for attempt in row["attempts"] if attempt["prompt_truncated"]
         )

@@ -147,6 +147,7 @@ def execute(
                 "prompt_tokens": report["prompt_tokens"],
                 "eval_count": report["eval_count"],
                 "done_reason": report["done_reason"],
+                "schema_fallback": report["schema_fallback"],
                 "prompt_truncated": int(report["prompt_tokens"] or 0) >= NUM_CTX,
                 "evidence_tokens": report["evidence"]["tokens"],
                 "evidence_truncated": report["evidence"]["truncated"],
