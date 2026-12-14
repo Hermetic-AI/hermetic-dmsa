@@ -1,0 +1,116 @@
+/* 动效层：入场、数字滚动、闪烁与 reduced-motion 降级。 */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 入场：按栅格位置错峰 */
+.bento > * {
+  animation: fade-up var(--dur-3) var(--ease-out) both;
+}
+.bento > *:nth-child(2) { animation-delay: 30ms; }
+.bento > *:nth-child(3) { animation-delay: 60ms; }
+.bento > *:nth-child(4) { animation-delay: 90ms; }
+.bento > *:nth-child(5) { animation-delay: 120ms; }
+.bento > *:nth-child(6) { animation-delay: 150ms; }
+.bento > *:nth-child(n + 7) { animation-delay: 180ms; }
+
+.view-enter {
+  animation: fade-up var(--dur-2) var(--ease-out) both;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid color-mix(in oklch, var(--fg-dim) 35%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  animation: pulse-dot 1.6s var(--ease) infinite;
+}
+
+/* 数字滚动：JS 只改 textContent，CSS 负责平滑感 */
+.count-up {
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur-2) var(--ease);
+}
+
+/* 减少动效：保留状态变化，去掉位移与循环动画 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .bento > *,
+  .view-enter {
+    animation: none !important;
+  }
+  .skeleton::after,
+  .live-dot,
+  .spinner {
+    animation: none !important;
+  }
+  .panel.is-interactive:hover {
+    transform: none;
+  }
+}

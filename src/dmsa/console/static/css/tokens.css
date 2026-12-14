@@ -1,0 +1,112 @@
+/* 设计令牌：暗色优先，浅色通过 [data-theme="light"] 覆盖。
+   颜色统一用 oklch + color-mix，保证两套主题的对比度与层次一致。 */
+
+:root {
+  color-scheme: dark;
+
+  /* 表面 */
+  --bg: oklch(13% 0.022 268);
+  --bg-2: oklch(16% 0.024 268);
+  --panel: color-mix(in oklch, oklch(19% 0.024 268) 82%, transparent);
+  --panel-solid: oklch(19% 0.024 268);
+  --panel-hover: color-mix(in oklch, oklch(23% 0.026 268) 88%, transparent);
+  --overlay: oklch(8% 0.02 268 / 0.72);
+
+  /* 描边与文字 */
+  --border: color-mix(in oklch, white 9%, transparent);
+  --border-strong: color-mix(in oklch, white 17%, transparent);
+  --fg: oklch(96% 0.008 268);
+  --fg-muted: oklch(74% 0.018 268);
+  --fg-dim: oklch(58% 0.02 268);
+
+  /* 语义色 */
+  --accent: oklch(72% 0.19 288);
+  --accent-2: oklch(80% 0.13 198);
+  --accent-soft: color-mix(in oklch, var(--accent) 18%, transparent);
+  --ok: oklch(79% 0.15 158);
+  --warn: oklch(83% 0.15 86);
+  --bad: oklch(69% 0.2 22);
+  --info: oklch(79% 0.12 238);
+  --ok-soft: color-mix(in oklch, var(--ok) 16%, transparent);
+  --warn-soft: color-mix(in oklch, var(--warn) 16%, transparent);
+  --bad-soft: color-mix(in oklch, var(--bad) 16%, transparent);
+  --info-soft: color-mix(in oklch, var(--info) 16%, transparent);
+
+  /* 渐变与光晕 */
+  --grad-accent: linear-gradient(135deg, var(--accent), var(--accent-2));
+  --grad-aurora: radial-gradient(1200px 620px at 8% -12%, color-mix(in oklch, var(--accent) 22%, transparent), transparent 62%),
+    radial-gradient(980px 560px at 96% 4%, color-mix(in oklch, var(--accent-2) 16%, transparent), transparent 58%),
+    radial-gradient(900px 700px at 50% 112%, color-mix(in oklch, var(--ok) 9%, transparent), transparent 62%);
+
+  /* 尺度 */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* 字体 */
+  --font-sans: "Inter", "Segoe UI Variable Text", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", ui-monospace, Consolas, monospace;
+  --text-xs: 11.5px;
+  --text-sm: 12.5px;
+  --text-base: 13.5px;
+  --text-md: 15px;
+  --text-lg: 19px;
+  --text-xl: 26px;
+  --text-2xl: 34px;
+
+  /* 阴影与动效 */
+  --shadow-sm: 0 1px 0 0 color-mix(in oklch, white 5%, transparent) inset, 0 6px 18px -10px oklch(0% 0 0 / 0.55);
+  --shadow: 0 1px 0 0 color-mix(in oklch, white 6%, transparent) inset, 0 18px 40px -22px oklch(0% 0 0 / 0.7);
+  --shadow-lg: 0 1px 0 0 color-mix(in oklch, white 8%, transparent) inset, 0 34px 80px -30px oklch(0% 0 0 / 0.85);
+  --ring: 0 0 0 1px var(--accent), 0 0 0 4px color-mix(in oklch, var(--accent) 26%, transparent);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+
+  /* 布局 */
+  --sidebar-w: 248px;
+  --topbar-h: 56px;
+  --content-max: 1680px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: oklch(97.5% 0.006 268);
+  --bg-2: oklch(95.5% 0.008 268);
+  --panel: color-mix(in oklch, white 86%, transparent);
+  --panel-solid: oklch(99% 0.004 268);
+  --panel-hover: color-mix(in oklch, white 96%, transparent);
+  --overlay: oklch(30% 0.02 268 / 0.34);
+
+  --border: color-mix(in oklch, oklch(30% 0.03 268) 14%, transparent);
+  --border-strong: color-mix(in oklch, oklch(30% 0.03 268) 26%, transparent);
+  --fg: oklch(22% 0.03 268);
+  --fg-muted: oklch(42% 0.03 268);
+  --fg-dim: oklch(56% 0.03 268);
+
+  --accent: oklch(54% 0.2 288);
+  --accent-2: oklch(58% 0.13 198);
+  --ok: oklch(52% 0.15 158);
+  --warn: oklch(58% 0.15 86);
+  --bad: oklch(55% 0.2 22);
+  --info: oklch(54% 0.13 238);
+
+  --grad-aurora: radial-gradient(1200px 620px at 8% -12%, color-mix(in oklch, var(--accent) 12%, transparent), transparent 62%),
+    radial-gradient(980px 560px at 96% 4%, color-mix(in oklch, var(--accent-2) 10%, transparent), transparent 58%);
+
+  --shadow-sm: 0 1px 0 0 white inset, 0 6px 16px -12px oklch(40% 0.03 268 / 0.35);
+  --shadow: 0 1px 0 0 white inset, 0 16px 34px -22px oklch(40% 0.03 268 / 0.4);
+  --shadow-lg: 0 1px 0 0 white inset, 0 30px 70px -32px oklch(40% 0.03 268 / 0.5);
+}

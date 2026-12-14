@@ -1,0 +1,196 @@
+/* 图表层：容器、坐标轴、图例、提示框与专用图形。 */
+
+.chart {
+  position: relative;
+  width: 100%;
+  min-height: 120px;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart-title {
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
+}
+.chart-legend .swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+
+.axis line,
+.axis path {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.axis text {
+  fill: var(--fg-dim);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+.grid line {
+  stroke: color-mix(in oklch, var(--border) 55%, transparent);
+  stroke-dasharray: 3 5;
+}
+.grid path { stroke: none; }
+
+.bar-rect,
+.spark-line,
+.spark-area,
+.radar-area,
+.radar-line {
+  transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease);
+}
+.bar-rect:hover { opacity: 0.82; }
+.spark-line { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; }
+.spark-area { fill: color-mix(in oklch, var(--accent) 18%, transparent); stroke: none; }
+
+.chart-tooltip {
+  position: absolute;
+  z-index: 30;
+  min-width: 120px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+  font-size: var(--text-xs);
+  color: var(--fg);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -112%);
+  transition: opacity var(--dur-1) var(--ease);
+  white-space: nowrap;
+}
+.chart-tooltip.is-visible { opacity: 1; }
+.chart-tooltip .tt-label { color: var(--fg-dim); }
+.chart-tooltip .tt-value { font-weight: 620; font-variant-numeric: tabular-nums; }
+
+/* 热力图 */
+.heatmap {
+  display: grid;
+  gap: 2px;
+  font-size: var(--text-xs);
+}
+.heatmap-cell {
+  position: relative;
+  min-height: 26px;
+  border-radius: 4px;
+  background: color-mix(in oklch, var(--accent) calc(var(--heat, 0) * 1%), transparent);
+  display: grid;
+  place-items: center;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+  transition: transform var(--dur-1) var(--ease), outline-color var(--dur-1) var(--ease);
+  outline: 1px solid transparent;
+}
+.heatmap-cell:hover {
+  transform: scale(1.04);
+  outline-color: var(--border-strong);
+}
+.heatmap-label {
+  color: var(--fg-dim);
+  font-size: var(--text-xs);
+  align-self: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.heatmap-head {
+  color: var(--fg-dim);
+  font-size: var(--text-xs);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 力导向图 */
+.force-graph {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: radial-gradient(
+    circle at 50% 40%,
+    color-mix(in oklch, var(--accent) 8%, transparent),
+    transparent 70%
+  );
+  overflow: hidden;
+}
+.force-graph canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.force-graph canvas:active { cursor: grabbing; }
+.force-graph .fg-hint {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--fg-dim);
+  pointer-events: none;
+}
+
+/* 雷达 */
+.radar-axis { stroke: var(--border); stroke-width: 1; }
+.radar-ring { stroke: color-mix(in oklch, var(--border) 70%, transparent); fill: none; }
+.radar-area {
+  fill: color-mix(in oklch, var(--accent) 22%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+.radar-point { fill: var(--accent-2); }
+.radar-label { fill: var(--fg-muted); font-size: 10.5px; }
+
+/* 时间线 */
+.timeline .tl-line { stroke: var(--border-strong); stroke-width: 1; }
+.timeline .tl-dot { fill: var(--accent); }
+.timeline .tl-area { fill: color-mix(in oklch, var(--accent-2) 16%, transparent); }
+.timeline .tl-label { fill: var(--fg-dim); font-size: 10.5px; }
+
+/* 流程阶段（评测过程可视化） */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklch, var(--bg) 45%, transparent);
+}
+.stage-index {
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.stage-name { font-weight: 620; }
+.stage-meta { font-size: var(--text-xs); color: var(--fg-muted); }
+.stage.is-done { border-color: color-mix(in oklch, var(--ok) 34%, transparent); }
+.stage.is-active {
+  border-color: color-mix(in oklch, var(--accent) 46%, transparent);
+  background: color-mix(in oklch, var(--accent) 10%, transparent);
+}
+.stage.is-failed { border-color: color-mix(in oklch, var(--bad) 40%, transparent); }

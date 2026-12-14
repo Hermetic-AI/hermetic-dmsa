@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>DMSA Console</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c5cff'/%3E%3Cpath d='M9 22V10h5a5 5 0 0 1 0 10H9zm3-3h2a2 2 0 0 0 0-4h-2v4z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/charts.css">
+<link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">D</div>
+      <div>
+        <div class="brand-name">DMSA Console</div>
+        <div class="brand-sub">记忆 · 评测 · 数据集 · 训练</div>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="sidebar-foot" id="sidebar-foot"></div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button class="btn btn-icon btn-ghost" id="menu-toggle" aria-label="切换导航">
+        <span data-icon="menu"></span>
+      </button>
+      <div class="topbar-title">
+        <h1 id="view-title">概览</h1>
+        <span class="crumb" id="view-crumb"></span>
+      </div>
+      <div class="topbar-spacer"></div>
+      <button class="cmd-trigger" id="cmd-trigger" aria-label="打开命令面板">
+        <span data-icon="search"></span>
+        <span>搜索或执行命令</span>
+        <kbd class="push">Ctrl K</kbd>
+      </button>
+      <button class="btn btn-icon btn-ghost" id="refresh" aria-label="刷新当前视图" title="刷新">
+        <span data-icon="refresh"></span>
+      </button>
+      <button class="btn btn-icon btn-ghost" id="theme-toggle" aria-label="切换主题" title="切换主题">
+        <span data-icon="sun"></span>
+      </button>
+    </header>
+    <main class="main" id="outlet" tabindex="-1"></main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="dialog" id="dialog" aria-hidden="true"></div>
+<div class="palette" id="palette" aria-hidden="true"></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
