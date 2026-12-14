@@ -15,7 +15,8 @@ from dmsa.memory.adapters.media import store_event
 from dmsa.memory.adapters.python_calls import bindings
 from dmsa.memory.adapters.test_contracts import index_contracts
 from dmsa.memory.adapters.text import index_fact
-from dmsa.memory.coding.anchor_store import insert_anchors, insert_relations
+from dmsa.memory.coding.anchor_store import insert_anchors, insert_relations, insert_structure
+from dmsa.memory.coding.code_structure import extract_structure
 from dmsa.memory.coding.dispatch_store import index_dispatch
 from dmsa.memory.coding.extraction import PASS_RE, Chunk
 from dmsa.memory.coding.ids import chunk_id, message_id
@@ -93,7 +94,7 @@ def publish_request(
             ),
         )
         index_fact(db, user_id, mid, revision, message)
-        index_message(db, user_id, session_id, mid, message.role, message.content)
+        index_message(db, user_id, session_id, mid, message.role, message.content, revision)
         if message.parts:
             store_event(db, user_id, mid, message.parts, prepared or {})
     written: list[tuple[str, str]] = []
@@ -133,6 +134,7 @@ def publish_request(
             index_dispatch(db, user_id, cid, chunk.text, session_id)
         insert_anchors(db, user_id, cid, chunk.anchors)
         insert_relations(db, user_id, cid, chunk.anchors)
+        insert_structure(db, user_id, cid, extract_structure(chunk.text))
         db.executemany(
             "INSERT OR IGNORE INTO code_relations VALUES(?,?,?,?)",
             ((user_id, cid, kind, target) for kind, target in bindings(chunk.text)),
@@ -189,6 +191,7 @@ def delete_scope(db: sqlite3.Connection, user_id: str) -> None:
         "evidence_fields",
         "episode_versions",
         "temporal_facts",
+        "fact_status",
         "observation_sources",
         "media_parts",
         "media_keys",

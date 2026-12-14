@@ -17,6 +17,9 @@ from dmsa.gradient.replay_models import digest
 # 两个 Feature 条件独立验收，各自允许的成功率退步上限为两个百分点。
 FEATURE_REGRESSION_LIMIT = 0.02
 NOISY_BUG_REGRESSION_LIMIT = 0.02
+# bug/relevant 与其他三个子组对称的退步保护（方案 §5.4: 四个子组各自的净增下界
+# 均不得低于负 2 个百分点）; 没有它时整体净增会遮住该子组的定向退步。
+BUG_RELEVANT_REGRESSION_LIMIT = 0.02
 
 
 def _delta(row: dict[str, Any]) -> int:
@@ -41,6 +44,52 @@ def _lower(rows: list[dict[str, Any]]) -> float | None:
         for _ in range(2000)
     )
     return samples[49]
+
+
+def _pairing_mismatches(rows: list[dict[str, Any]]) -> list[str]:
+    """返回同一基础任务的版本/测试/类型/模型不一致的配对组名.
+
+    同一 (split, repo, task, seed) 的各噪声臂必须共享同一代码版本、测试哈希、
+    任务类型与模型, 否则两臂的翻转不是同一对照的结果; ``history_hash`` 允许
+    随噪声变化（对应方案 §2.6 配对完整性反例）。
+    """
+    groups: dict[tuple[str, str, str, int], set[tuple[str, str, str, str]]] = defaultdict(set)
+    for r in rows:
+        groups[(r["split"], r["repo"], r["task"], r["seed"])].add(
+            (r["revision"], r["test_hash"], r["kind"], r["model"])
+        )
+    return sorted(
+        f"{split}/{repo}/{task}/seed{seed}"
+        for (split, repo, task, seed), variants in groups.items()
+        if len(variants) > 1
+    )
+
+
+def _normalize_frozen(frozen: list[Any]) -> list[tuple[str, str]]:
+    """把冻结清单条目统一成 (repo, task) 对; 接受 "repo/task"、二元组或字典."""
+    pairs: list[tuple[str, str]] = []
+    for item in frozen:
+        if isinstance(item, str):
+            repo, _, task = item.partition("/")
+            pairs.append((repo, task))
+        elif isinstance(item, dict):
+            pairs.append((str(item["repo"]), str(item["task"])))
+        else:
+            pairs.append((str(item[0]), str(item[1])))
+    return pairs
+
+
+def _frozen_task_gaps(rows: list[dict[str, Any]], frozen: list[Any]) -> list[str]:
+    """返回冻结清单里整题缺席留出组的任务（方案 §2.6: 对照冻结清单查整题缺失）.
+
+    单臂缺失由噪声配对检查负责; 这里只拦「清单上有、回执里完全没有」的整题.
+    """
+    seen = {(r["split"], r["repo"], r["task"]) for r in rows}
+    return sorted(
+        f"{repo}/{task}"
+        for repo, task in _normalize_frozen(frozen)
+        if ("holdout", repo, task) not in seen
+    )
 
 
 def evaluate(trials: dict[str, Any]) -> dict[str, Any]:
@@ -88,6 +137,23 @@ def evaluate(trials: dict[str, Any]) -> dict[str, Any]:
         raise OfflineRSIError("all arms must use the same frozen answer model")
     if splits["dev"] & splits["holdout"]:
         raise OfflineRSIError("training and held-out repositories overlap")
+    mismatched = _pairing_mismatches(rows)
+    if mismatched:
+        return {
+            "status": "insufficient_support",
+            "missing_support": ["pairing_integrity"],
+            "pairing_mismatch": mismatched,
+            "trials_hash": digest(trials),
+        }
+    frozen = trials.get("frozen_holdout") or []
+    gaps = _frozen_task_gaps(rows, frozen)
+    if gaps:
+        return {
+            "status": "insufficient_support",
+            "missing_support": ["frozen_task_missing"],
+            "frozen_task_missing": gaps,
+            "trials_hash": digest(trials),
+        }
     dev = [r for r in rows if r["split"] == "dev"]
     tasks = {
         (
@@ -136,12 +202,20 @@ def evaluate(trials: dict[str, Any]) -> dict[str, Any]:
         for level in ("relevant", "noisy")
     )
     noisy_bug = _lower([r for r in holdout if (r["kind"], r["noise"]) == ("bug", "noisy")])
-    if lower is None or guard is None or noisy_guard is None or noisy_bug is None:
+    relevant_bug = _lower([r for r in holdout if (r["kind"], r["noise"]) == ("bug", "relevant")])
+    if (
+        lower is None
+        or guard is None
+        or noisy_guard is None
+        or noisy_bug is None
+        or relevant_bug is None
+    ):
         bounds = {
             "overall": lower,
             "feature/relevant": guard,
             "feature/noisy": noisy_guard,
             "bug/noisy": noisy_bug,
+            "bug/relevant": relevant_bug,
         }
         return {
             "status": "insufficient_support",
@@ -165,8 +239,11 @@ def evaluate(trials: dict[str, Any]) -> dict[str, Any]:
         "feature_lower": guard,
         "noisy_feature_lower": noisy_guard,
         "noisy_bug_lower": noisy_bug,
+        "bug_relevant_lower": relevant_bug,
         "noisy_bug_regression_limit": NOISY_BUG_REGRESSION_LIMIT,
         "feature_regression_limit": FEATURE_REGRESSION_LIMIT,
+        "bug_relevant_regression_limit": BUG_RELEVANT_REGRESSION_LIMIT,
+        "frozen_manifest_expected": len(frozen),
         "slices": slices_report,
         "paired": len(holdout),
         "trials_hash": digest(trials),
@@ -176,6 +253,7 @@ def evaluate(trials: dict[str, Any]) -> dict[str, Any]:
         and lower > 0
         and min(guard, noisy_guard) >= -FEATURE_REGRESSION_LIMIT
         and noisy_bug >= -NOISY_BUG_REGRESSION_LIMIT
+        and relevant_bug >= -BUG_RELEVANT_REGRESSION_LIMIT
         and budgets
     ):
         policy = asdict(policies[chosen].search)

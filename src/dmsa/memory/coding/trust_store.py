@@ -11,7 +11,12 @@ import time
 from collections.abc import Iterable
 
 from dmsa.memory.coding.schema import STATS_SCHEMA
-from dmsa.memory.coding.trust import MemoryStat, compute_trust
+from dmsa.memory.coding.trust import (
+    STATE_DISPUTED,
+    MemoryStat,
+    compute_trust,
+    trust_state,
+)
 
 
 def ensure_stats_table(db: sqlite3.Connection) -> None:
@@ -133,6 +138,15 @@ def trust_map(
     return {chunk: compute_trust(stat, now=moment) for chunk, stat in stats.items()}
 
 
+def states_map(db: sqlite3.Connection, user_id: str, chunk_ids: Iterable[str]) -> dict[str, str]:
+    """返回切片 ID 到条目状态的映射, 无统计行的条目视为中性."""
+    ids = tuple(chunk_ids)
+    states = {chunk: trust_state(stat) for chunk, stat in stats_by_ids(db, user_id, ids).items()}
+    for chunk in ids:
+        states.setdefault(chunk, "neutral")
+    return states
+
+
 def evicted_ids(db: sqlite3.Connection, user_id: str, chunk_ids: Iterable[str]) -> set[str]:
     """返回给定切片中已被淘汰的 ID."""
     ids = tuple(chunk_ids)
@@ -163,7 +177,11 @@ def evict_below(
     min_age_seconds: int,
     now: int | None = None,
 ) -> tuple[str, ...]:
-    """把信任度低于阈值且长期未命中的条目标记为淘汰; 返回被淘汰的 ID."""
+    """把信任度低于阈值或已争议且长期未命中的条目标记为淘汰; 返回被淘汰的 ID.
+
+    争议状态(连续被反驳超过正向证据)本身就是淘汰信号, 不再受信任度阈值保护;
+    使用年限门槛照旧生效, 活跃使用中的争议条目不会被立刻清掉.
+    """
     moment = now_seconds() if now is None else now
     evicted: list[str] = []
     for stat in scope_stats(db, user_id):
@@ -172,7 +190,10 @@ def evict_below(
         anchor = stat.last_used if stat.last_used is not None else stat.created_at
         if moment - anchor < min_age_seconds:
             continue
-        if compute_trust(stat, now=moment) >= floor:
+        if (
+            trust_state(stat) != STATE_DISPUTED
+            and compute_trust(stat, now=moment) >= floor
+        ):
             continue
         db.execute(
             "UPDATE memory_stats SET evicted=1, updated_at=? WHERE user_id=? AND chunk_id=?",

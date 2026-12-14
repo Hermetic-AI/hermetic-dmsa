@@ -5,12 +5,14 @@
 - ``novel``: 与既有记忆不重复, 正常写入;
 - ``idempotent``: 同一请求已写入, 直接返回原 revision;
 - ``empty_content``: 没有可用文本, 拒绝;
-- ``redundant``: 与既有条目近乎重复, 拒绝, 并指出重复来源;
+- ``transient_noise``: 全部内容都是瞬态噪音(命令/调试输出、无结构锚点), 拒绝;
+- ``redundant``: 与既有条目近乎重复(词集 Jaccard 或跨语言骨架对齐), 拒绝, 并指出重复来源;
 - ``conflict_candidate``: 近似重复但来自另一位作者, 判定为分歧而非噪音,
   保留写入并登记为待仲裁的写冲突.
 
 比较用词项集合的 Jaccard 相似度: 英文按词切分, 中文按二元字组切分,
-避免依赖分词器也避免把整段文本当成一个词项.
+避免依赖分词器也避免把整段文本当成一个词项. 跨语言/跨表述的重复由
+:mod:`dmsa.memory.coding.noise` 的硬锚点子集规则补充判定.
 """
 
 from __future__ import annotations
@@ -20,15 +22,30 @@ import sqlite3
 from dataclasses import dataclass
 from typing import Any
 
+from dmsa.memory.coding.noise import cross_script_duplicate, is_transient_noise
+from dmsa.observability.metrics import get_registry
+
 _ASCII_RE = re.compile(r"[A-Za-z0-9_./\\-]+")
 _CJK_RE = re.compile(r"[一-鿿]+")
 
 REASON_NOVEL = "novel"
 REASON_IDEMPOTENT = "idempotent"
 REASON_EMPTY = "empty_content"
+REASON_NOISE = "transient_noise"
 REASON_REDUNDANT = "redundant"
 # 跨作者的近似重复: 判定为待仲裁的分歧, 不再当作噪音拒绝.
 REASON_CONFLICT = "conflict_candidate"
+
+REASONS = (
+    REASON_NOVEL,
+    REASON_IDEMPOTENT,
+    REASON_EMPTY,
+    REASON_NOISE,
+    REASON_REDUNDANT,
+    REASON_CONFLICT,
+)
+# 拒绝分布报表按这个前缀聚合常驻计数器.
+COUNTER_PREFIX = "dmsa.write.admission."
 
 # 降级原因: 稠密通道不可用时写入仍然落库, 只是少了向量.
 DEGRADED_NONE = ""
@@ -72,6 +89,15 @@ class AdmissionResult:
             "decision": self.decision.to_dict(),
             "degraded": self.degraded,
         }
+
+
+def observe(decision: AdmissionDecision) -> None:
+    """把一次准入判定记进常驻计数器, 供拒绝分布报表汇总.
+
+    用 Counter 而不是 :func:`dmsa.observability.observe_count`: 后者落的是
+    规模直方图, 而这里要的是「各 reason 单调计数」的拒绝分布.
+    """
+    get_registry().counter(COUNTER_PREFIX + decision.reason, help="写入门控判定次数").inc()
 
 
 def tokenize(text: str) -> frozenset[str]:
@@ -122,21 +148,34 @@ def evaluate(
 
     近似重复的处置取决于作者: 同一位作者的重复写入是噪音, 直接拒绝;
     来自另一位作者的重复写入可能是相反结论, 判定为冲突候选并保留.
+    全部内容都是瞬态噪音时按 ``transient_noise`` 拒绝; 跨语言/跨表述的重复
+    (词集 Jaccard 低于阈值但硬锚点对齐)也计入 ``redundant`` / ``conflict_candidate``.
     """
     combined = tokenize(" ".join(texts))
     if not combined:
         return AdmissionDecision(False, REASON_EMPTY, 0.0)
+    if all(is_transient_noise(text) for text in texts):
+        return AdmissionDecision(False, REASON_NOISE, 0.0)
     best = 0.0
     best_id: str | None = None
     best_author = ""
+    cross: tuple[str, str] | None = None
+    joined = " ".join(texts)
     for chunk, text, rival_author in recent_texts(db, user_id, sample_limit):
         score = jaccard(combined, tokenize(text))
         if score > best:
             best = score
             best_id = chunk
             best_author = rival_author
+        if cross is None and score < threshold and cross_script_duplicate(joined, text):
+            cross = (chunk, rival_author)
     if best >= threshold:
         if author != best_author:
             return AdmissionDecision(True, REASON_CONFLICT, 1.0 - best, best_id, best_author)
         return AdmissionDecision(False, REASON_REDUNDANT, 1.0 - best, best_id, best_author)
+    if cross is not None:
+        chunk, rival_author = cross
+        if author != rival_author:
+            return AdmissionDecision(True, REASON_CONFLICT, 0.0, chunk, rival_author)
+        return AdmissionDecision(False, REASON_REDUNDANT, 0.0, chunk, rival_author)
     return AdmissionDecision(True, REASON_NOVEL, 1.0 - best)

@@ -72,6 +72,104 @@ def _policy(**values) -> object:
     return RetrievalPolicy(SearchPolicy(**values))
 
 
+def _case(task_id: str, outcome: str, relevant: tuple[str, ...]) -> TaskCase:
+    """构造一条带任务终态与已确认证据的门禁样本."""
+    return TaskCase(
+        task_id=task_id, scope="u", query="handler", relevant_ids=relevant, outcome=outcome
+    )
+
+
+def test_task_gate_reports_successful_samples_and_protection(tmp_path):
+    """门禁结果分开显示成功样本数与其中仍受保护的成功任务数."""
+    memory = _memory(tmp_path)
+    try:
+        relevant = (memory.search("handler", "u", 5)[0].id,)
+        report = run_task_gate(
+            memory,
+            baseline=_policy(anchor_weight=0.0),
+            candidate=_policy(anchor_weight=0.0, min_evidence=0),
+            cases=(_case("task-ok", "success", relevant),),
+        )
+        assert report.successful_tasks_checked == 1
+        assert report.protected_success_tasks == 1
+        assert report.failed_tasks_checked == 0
+        assert report.protection == "success_tasks_protected"
+        assert report.passed
+        payload = report.to_dict()
+        assert payload["successful_tasks_checked"] == 1
+        assert payload["protected_success_tasks"] == 1
+        assert payload["protection"] == "success_tasks_protected"
+    finally:
+        memory.close()
+
+
+def test_task_gate_with_only_failed_tasks_claims_no_protection(tmp_path):
+    """只核对过失败任务时, 报告不得被读成成功任务已受保护.
+
+    ``passed`` 仍然成立（没有成功任务丢证据, 不阻断从失败中学习的激活回路）,
+    但成功样本数是 0, ``protection`` 明确写着没有任何成功任务受保护。
+    """
+    memory = _memory(tmp_path)
+    try:
+        relevant = (memory.search("logging", "u", 5)[0].id,)
+        report = run_task_gate(
+            memory,
+            baseline=_policy(anchor_weight=0.0),
+            candidate=_policy(anchor_weight=0.0, min_evidence=0),
+            cases=(_case("task-failed", "failure", relevant),),
+        )
+        assert report.checked == 1
+        assert report.successful_tasks_checked == 0
+        assert report.failed_tasks_checked == 1
+        assert report.protected_success_tasks == 0
+        assert report.protection == "no_successful_tasks"
+        assert report.to_dict()["protection"] == "no_successful_tasks"
+        assert report.passed
+    finally:
+        memory.close()
+
+
+def test_task_gate_counts_mixed_outcomes_and_lost_success(tmp_path):
+    """混合样本: 成功任务丢证据即拒绝, 失败任务只计数不阻断."""
+    memory = _memory(tmp_path)
+    try:
+        report = run_task_gate(
+            memory,
+            baseline=_policy(anchor_weight=0.0),
+            candidate=_policy(anchor_weight=0.0, min_evidence=0),
+            cases=(
+                _case("task-lost", "success", ("missing-chunk",)),
+                _case("task-failed", "failure", (memory.search("logging", "u", 5)[0].id,)),
+            ),
+        )
+        assert report.successful_tasks_checked == 1
+        assert report.failed_tasks_checked == 1
+        assert report.protected_success_tasks == 0
+        assert report.protection == "success_evidence_lost"
+        assert report.lost_tasks == ("task-lost",)
+        assert not report.passed
+    finally:
+        memory.close()
+
+
+def test_task_gate_without_cases_does_not_pass(tmp_path):
+    """边界条件: 没有任何可核对样本时门禁不通过, 也不声称受保护."""
+    memory = _memory(tmp_path)
+    try:
+        report = run_task_gate(
+            memory,
+            baseline=_policy(anchor_weight=0.0),
+            candidate=_policy(anchor_weight=0.0, min_evidence=0),
+            cases=(),
+        )
+        assert report.checked == 0
+        assert report.successful_tasks_checked == 0
+        assert report.protection == "no_successful_tasks"
+        assert not report.passed
+    finally:
+        memory.close()
+
+
 def test_diagnosis_requires_cross_slice_support():
     single = diagnose((("exact_miss", "failure", "task-1"),) * 2)
     assert single == ()

@@ -14,6 +14,7 @@ from pathlib import Path
 from dmsa.memory.coding.admission import AdmissionResult
 from dmsa.memory.coding.consolidation_api import ConsolidationApi
 from dmsa.memory.coding.consolidation_service import ConsolidationService
+from dmsa.memory.coding.episode_dag import DagApi
 from dmsa.memory.coding.explanation import RecallExplanation
 from dmsa.memory.coding.governance import MemoryGovernance
 from dmsa.memory.coding.hybrid_api import HybridApi
@@ -49,7 +50,7 @@ from dmsa.memory.coding.write_service import WriteService
 from dmsa.memory.kernel.views import EvidenceViews
 
 
-class CodingMemory(ConsolidationApi, HybridApi, TemporalApi):
+class CodingMemory(ConsolidationApi, DagApi, HybridApi, TemporalApi):
     """提供 scope 隔离、耐久写入与来源可追溯检索。."""
 
     def __init__(

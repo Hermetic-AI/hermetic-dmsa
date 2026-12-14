@@ -46,6 +46,20 @@ def require_identifier(value: object, field: str) -> None:
         raise CodingMemoryValidationError(f"{field} must not contain NUL")
 
 
+# 时间戳统一口径: 写入/检索链路的时间戳一律是 Unix 秒. 毫秒量级(~1e12)的误传
+# 若被当成秒, 会写成公元 5 万年的 created_at 并让 as-of 过滤失效, 因此在边界直接拒绝.
+MAX_UNIX_SECONDS = 32_503_680_000  # 公元 3000-01-01
+
+
+def require_unix_seconds(value: object, field: str) -> None:
+    """校验时间戳字段是 Unix 秒而不是毫秒."""
+    if type(value) is not int or not 0 <= value < MAX_UNIX_SECONDS:
+        raise CodingMemoryValidationError(
+            f"{field} must be Unix seconds in [0, {MAX_UNIX_SECONDS}); "
+            "pass seconds, not milliseconds"
+        )
+
+
 @dataclass(frozen=True)
 class SourceMessage:
     """一条有序、已规范化的纯文本来源消息."""
@@ -59,8 +73,8 @@ class SourceMessage:
         """拒绝内容部件及非法原始字段."""
         require_text(self.role, "role")
         require_text(self.content, "content")
-        if self.timestamp is not None and (type(self.timestamp) is not int or self.timestamp < 0):
-            raise CodingMemoryValidationError("timestamp must be a nonnegative integer")
+        if self.timestamp is not None:
+            require_unix_seconds(self.timestamp, "timestamp")
 
 
 def require_optional_identifier(value: object, field: str) -> None:

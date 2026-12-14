@@ -229,12 +229,38 @@ class IntegrationError(DMSAError):
 
 
 # ============================================================================
+# L4 旁路运维控制台（dmsa.console）
+# ============================================================================
+
+
+class ConsoleError(DMSAError):
+    """运维控制台内部错误（配置、产物解析、路径越界等）。"""
+
+    code = ErrorCode.DMSA_7000
+
+
+class ConsoleForbiddenError(ConsoleError):
+    """控制台能力开关未开启（写操作 / 任务启动 / 模型调用）。"""
+
+    code = ErrorCode.DMSA_7001
+
+
+class ConsoleJobError(ConsoleError):
+    """控制台后台任务（评测 / 策略进化）无法启动或已失败。"""
+
+    code = ErrorCode.DMSA_7002
+
+
+# ============================================================================
 # 公共导出
 # ============================================================================
 
 __all__ = [
     "ClusteringFailedError",
     "ConfigError",
+    "ConsoleError",
+    "ConsoleForbiddenError",
+    "ConsoleJobError",
     "DMSAError",
     "EmbeddingFailedError",
     "ErrorCode",

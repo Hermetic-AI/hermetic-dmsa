@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 
+from dmsa.memory.coding.derived_support import unsupported_derived
 from dmsa.memory.coding.episode_store import superseded_map
 from dmsa.memory.coding.evidence_pack import build_hits
 from dmsa.memory.coding.experiences import applicability_adjustment, extract_experience_card
@@ -211,6 +212,8 @@ class CodingRetriever:
         # 信任度参与调分: 已被观测证明有用的条目上调, 已被判定无用的条目下调;
         # 已淘汰的条目不再进入结果, 但原文仍可按 ID 追溯。
         evicted = evicted_ids(self.store.db, user_id, tuple(ranks))
+        # 来源全部失效的派生规则与被淘汰的条目同样对待, 不借派生条目重新进入检索。
+        evicted |= unsupported_derived(self.store.db, user_id, tuple(ranks))
         trust = trust_map(self.store.db, user_id, tuple(ranks))
         for key in list(ranks):
             if key in evicted:

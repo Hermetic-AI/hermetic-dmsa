@@ -13,8 +13,9 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-from dmsa.memory.coding.anchor_store import insert_anchors, insert_relations
+from dmsa.memory.coding.anchor_store import insert_anchors, insert_relations, insert_structure
 from dmsa.memory.coding.code_anchors import CodeAnchor
+from dmsa.memory.coding.code_structure import extract_structure
 from dmsa.memory.coding.generalize import RuleGroup, SourceSlice
 from dmsa.memory.coding.ids import chunk_id, message_id
 from dmsa.memory.coding.schema import scope_token
@@ -164,6 +165,7 @@ def publish_consolidated(
     ensure_stats(db, scope, chunk_key, revision=revision, created_at=moment)
     insert_anchors(db, scope, chunk_key, anchors)
     insert_relations(db, scope, chunk_key, anchors)
+    insert_structure(db, scope, chunk_key, extract_structure(text))
     if fingerprint is not None and vector is not None:
         db.execute(
             "INSERT INTO vectors(chunk_id, user_id, fingerprint, dimension, vector, text_hash) "

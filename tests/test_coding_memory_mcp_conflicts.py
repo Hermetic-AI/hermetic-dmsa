@@ -174,3 +174,50 @@ def test_coding_memory_mcp_rejects_invalid_consolidation_arguments(tmp_path: Pat
     assert same_repo["isError"] is True
     assert missing_target["isError"] is True
     memory.close()
+
+
+def test_coding_memory_mcp_conflicts_include_trust_states(tmp_path: Path) -> None:
+    """冲突列表附带双方条目状态, 仲裁方能先看到哪一侧已被反复反驳."""
+    path = tmp_path / "coding.sqlite"
+    memory = CodingMemory(path, policy=SearchPolicy(admission_similarity=0.5, neighbor_window=0))
+    server = CodingMemoryMCPServer(memory, "team:alpha", path)
+    call_tool(
+        server,
+        "dmsa_coding_memory_record",
+        {
+            "request_id": "fix-1",
+            "session_id": "session-1",
+            "author": "alice",
+            "content": "def handler(): return 1  # 用缓存兜底",
+        },
+    )
+    call_tool(
+        server,
+        "dmsa_coding_memory_record",
+        {
+            "request_id": "fix-2",
+            "session_id": "session-2",
+            "author": "bob",
+            "content": "def handler(): return 2  # 用缓存兜底",
+        },
+    )
+    listed = json.loads(
+        call_tool(server, "dmsa_coding_memory_conflicts", {"action": "list"})["content"][0]["text"]
+    )
+    conflict = listed["conflicts"][0]
+    # 尚无观测时双方都是中性状态
+    assert conflict["states"] == {
+        conflict["chunk_id"]: "neutral",
+        conflict["rival_chunk_id"]: "neutral",
+    }
+    for _ in range(2):
+        memory.governance.record_verdict(
+            "team:alpha", [conflict["chunk_id"]], contradicted=True
+        )
+    relisted = json.loads(
+        call_tool(server, "dmsa_coding_memory_conflicts", {"action": "list"})["content"][0]["text"]
+    )
+    states = relisted["conflicts"][0]["states"]
+    assert states[conflict["chunk_id"]] == "disputed"
+    assert states[conflict["rival_chunk_id"]] == "neutral"
+    memory.close()

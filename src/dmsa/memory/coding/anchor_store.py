@@ -6,6 +6,7 @@ import sqlite3
 from collections.abc import Iterable
 
 from dmsa.memory.coding.code_anchors import CodeAnchor, anchor_terms
+from dmsa.memory.coding.code_structure import REL_TYPES, StructureEdge
 from dmsa.memory.coding.temporal import AsOf, as_of_filter
 
 # 单个切片最多写入的锚点词项数, 防止长日志放大索引体积.
@@ -89,6 +90,25 @@ def insert_relations(
                 continue
             seen.add(key)
             rows.append((user_id, chunk_id, rel_type, target))
+    for row in rows:
+        db.execute("INSERT INTO code_relations VALUES(?,?,?,?)", row)
+
+
+def insert_structure(
+    db: sqlite3.Connection,
+    user_id: str,
+    chunk_id: str,
+    edges: tuple[StructureEdge, ...],
+) -> None:
+    """在既有事务内写入结构关系：调用图 / 数据流 / 跨文件依赖。"""
+    rows: list[tuple[str, str, str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for edge in edges:
+        key = (REL_TYPES[edge.kind], edge.target)
+        if not edge.target or key in seen:
+            continue
+        seen.add(key)
+        rows.append((user_id, chunk_id, REL_TYPES[edge.kind], edge.target))
     for row in rows:
         db.execute("INSERT INTO code_relations VALUES(?,?,?,?)", row)
 

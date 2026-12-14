@@ -33,7 +33,7 @@ from dmsa.memory.coding.storage_queries import (
 from dmsa.memory.coding.storage_write import delete_scope, publish_request
 from dmsa.memory.coding.temporal import AsOf, as_of_filter, visible_outcome
 from dmsa.memory.kernel.observations import backfill_observations
-from dmsa.memory.kernel.provenance import migrate
+from dmsa.memory.kernel.provenance_migrate import migrate
 
 
 class CodingStore:

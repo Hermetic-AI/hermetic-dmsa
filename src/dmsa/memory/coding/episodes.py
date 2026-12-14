@@ -7,11 +7,14 @@ from dataclasses import dataclass
 
 from dmsa.memory.adapters.code import TEST, Span, matches_test
 from dmsa.memory.adapters.verification import Verdict, verdicts
-from dmsa.memory.coding.extraction import DEFINITION_RE, PATH_RE, SYMBOL_RE
+from dmsa.memory.coding.extraction import DEFINITION_RE, PATH_RE, SYMBOL_RE, line_verdict
 from dmsa.memory.coding.models import SourceMessage
 
 EPISODE_PREFIX = "[episode]"
 SUPERSEDED_OUTCOME = "superseded"
+# 全部尝试失败时保留的失败尝试卡结局: 永不进入已验证修法列表 (方案 §4.1),
+# 仅用于提醒复核, 不因缺少成功修复而丢失排错经验.
+FAILED_ATTEMPT_OUTCOME = "failed_attempt"
 MAX_CARD_CHARS = 1800
 _FAILURE_RE = re.compile(r"Traceback|AssertionError|\bFAILED\b|未通过|测试失败|失败|报错", re.I)
 _ROOT_CAUSE_RE = re.compile(r"(?:根因|原因|因为|导致|问题在于|due to|root cause|because)", re.I)
@@ -77,7 +80,7 @@ def from_verdict(messages: tuple[SourceMessage, ...], event: Verdict) -> Episode
                 break
             if (
                 msg.role == "tool"
-                and re.search(r"\b(?:FAILED|PASSED)\b", line, re.I)
+                and line_verdict(line) is not None
                 and any(matches_test(t, patch.path) for t in TEST.findall(line))
             ):
                 spans.append(Span("before_test", i, offset, offset + len(line)))

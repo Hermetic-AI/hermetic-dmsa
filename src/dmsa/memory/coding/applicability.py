@@ -6,8 +6,9 @@ import re
 from collections import defaultdict
 from collections.abc import Mapping
 
+from dmsa.memory.coding.extraction import line_verdict
 from dmsa.memory.kernel.observations import DENIED, PAIR, parse_observations
-from dmsa.memory.kernel.selector import CHECK, VERDICT
+from dmsa.memory.kernel.selector import CHECK
 
 Candidate = tuple[str, float, Mapping[str, object]]
 
@@ -28,9 +29,10 @@ def _passing_checks(group: list[Candidate]) -> list[tuple[Candidate, str]]:
         if entry[2]["role"] != "tool":
             continue
         for line in str(entry[2]["text"]).splitlines():
-            names, verdicts = CHECK.findall(line), VERDICT.findall(line)
-            if len(names) == len(verdicts) == 1 and not DENIED.search(line):
-                latest[names[0]] = (entry, verdicts[0].upper())
+            names = CHECK.findall(line)
+            verdict = line_verdict(line)
+            if len(names) == 1 and verdict and not DENIED.search(line):
+                latest[names[0]] = (entry, verdict)
     return [(entry, name) for name, (entry, verdict) in latest.items() if verdict == "PASSED"]
 
 

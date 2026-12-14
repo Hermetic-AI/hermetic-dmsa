@@ -24,6 +24,7 @@ from dmsa.memory.coding.admission import (
     AdmissionDecision,
     AdmissionResult,
     evaluate,
+    observe,
 )
 from dmsa.memory.coding.extraction import Chunk, extract
 from dmsa.memory.coding.ids import scope_key
@@ -97,6 +98,7 @@ class WriteService:
             previous = self.store.existing_request(request_id, scope, payload_hash)
         if previous is not None:
             decision = AdmissionDecision(True, REASON_IDEMPOTENT, 1.0)
+            observe(decision)
             return AdmissionResult(previous, decision)
         chunks = extract(parsed, selected.chunk_size, selected.chunk_overlap)
         # 分块数量决定 embedding 批量大小，是写入侧唯一需要看见的规模量。
@@ -117,6 +119,7 @@ class WriteService:
             for msg in parsed
         ):
             verdict = AdmissionDecision(True, "novel", 1.0)
+        observe(verdict)
         if not verdict.admitted:
             return AdmissionResult(self.store.revision(scope), verdict)
         rival: tuple[str, float] | None = None

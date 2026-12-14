@@ -3,6 +3,13 @@
 import secrets
 import sqlite3
 
+from dmsa.memory.coding.schema_events import (
+    FACT_STATUS_EVENTS_BACKFILL,
+    FACT_STATUS_EVENTS_SCHEMA,
+    OBSERVATION_STATUS_EVENTS_BACKFILL,
+    OBSERVATION_STATUS_EVENTS_SCHEMA,
+)
+
 
 def scope_token(user_id: str) -> str:
     """将不透明 scope 编码成单个无碰撞 FTS 词项."""
@@ -22,6 +29,46 @@ STATS_SCHEMA = """
               created_at INTEGER NOT NULL, last_used INTEGER, updated_at INTEGER NOT NULL,
               PRIMARY KEY(user_id, chunk_id));
             CREATE INDEX IF NOT EXISTS memory_stats_user ON memory_stats(user_id, chunk_id);
+"""
+
+# 事实同键撤销状态表: 没有状态行的键视为活跃; 状态行只记当前状态与决定序号,
+# 事实原文永不删除, 撤销历史可审计、可 re-promote.
+FACT_STATUS_SCHEMA = """
+            CREATE TABLE IF NOT EXISTS fact_status(
+              user_id TEXT NOT NULL, mid TEXT NOT NULL, body TEXT NOT NULL,
+              state TEXT NOT NULL, decided_revision INTEGER NOT NULL,
+              decided_by TEXT NOT NULL, PRIMARY KEY(user_id, mid, body));
+            CREATE INDEX IF NOT EXISTS fact_status_state ON fact_status(user_id, state);
+"""
+
+# 事实/观测状态事件表（只追加）及其回填语句定义在 schema_events:
+# 每次状态决定各留一行, 历史回看选择不晚于指定版本的最后一个决定, 覆盖不再抹掉过去.
+
+# 观测同键撤销状态表: 键=(session, metric, 条件集合), 冲突=判定相反; 状态行只记当前
+# 状态与决定序号, 观测原文在消息里永不删除, 可审计、可 re-promote.
+OBSERVATION_STATUS_SCHEMA = """
+            CREATE TABLE IF NOT EXISTS observation_status(
+              user_id TEXT NOT NULL, session_id TEXT NOT NULL, mid TEXT NOT NULL,
+              quote TEXT NOT NULL, metric TEXT NOT NULL, cond_key TEXT NOT NULL,
+              verdict INTEGER NOT NULL, revision INTEGER NOT NULL,
+              state TEXT NOT NULL, decided_revision INTEGER NOT NULL,
+              decided_by TEXT NOT NULL,
+              PRIMARY KEY(user_id, session_id, mid, quote, metric, cond_key));
+            CREATE INDEX IF NOT EXISTS observation_status_key
+              ON observation_status(user_id, session_id, metric, cond_key, state);
+"""
+
+# 派生事实支持边表: 记录派生事实依赖哪些前提事实与依赖强弱; 前提状态变化后按
+# 「唯一强支持 → stale / 有独立支持 → 重算 / 只剩弱依赖 → uncertain」传播.
+FACT_SUPPORT_SCHEMA = """
+            CREATE TABLE IF NOT EXISTS fact_support(
+              user_id TEXT NOT NULL,
+              derived_mid TEXT NOT NULL, derived_body TEXT NOT NULL,
+              support_mid TEXT NOT NULL, support_body TEXT NOT NULL,
+              strength TEXT NOT NULL,
+              PRIMARY KEY(user_id, derived_mid, derived_body, support_mid, support_body));
+            CREATE INDEX IF NOT EXISTS fact_support_premise
+                ON fact_support(user_id, support_mid, support_body);
 """
 
 
@@ -140,7 +187,8 @@ CREATE TABLE IF NOT EXISTS requests(
             CREATE INDEX IF NOT EXISTS media_event ON media_parts(user_id,digest,mid);
             CREATE TABLE IF NOT EXISTS episode_versions(
               user_id TEXT, card TEXT, patch_key TEXT, topic TEXT, path TEXT, opened INTEGER,
-              closed INTEGER, closed_at INTEGER, PRIMARY KEY(user_id,card));
+              closed INTEGER, closed_at INTEGER, cond TEXT NOT NULL DEFAULT '',
+              PRIMARY KEY(user_id,card));
             CREATE INDEX IF NOT EXISTS episode_patch ON episode_versions(user_id,patch_key,closed);
             CREATE INDEX IF NOT EXISTS episode_topic ON episode_versions(user_id,topic,path,closed);
             CREATE TABLE IF NOT EXISTS evidence_fields(
@@ -160,6 +208,10 @@ CREATE TABLE IF NOT EXISTS requests(
             CREATE INDEX IF NOT EXISTS test_contract_family ON test_contracts(user_id,family,cid);
             CREATE TABLE IF NOT EXISTS metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
+    + FACT_STATUS_SCHEMA
+    + FACT_STATUS_EVENTS_SCHEMA
+    + OBSERVATION_STATUS_SCHEMA
+    + OBSERVATION_STATUS_EVENTS_SCHEMA
 )
 
 
@@ -169,6 +221,14 @@ def _vector_hash_column(db: sqlite3.Connection) -> str:
     if not columns or "text_hash" in columns:
         return ""
     return "ALTER TABLE vectors ADD COLUMN text_hash TEXT;"
+
+
+def _episode_cond_column(db: sqlite3.Connection) -> str:
+    """为既有 episode_versions 表补 cond 列; 新库由建表语句直接给出."""
+    columns = {str(row[1]) for row in db.execute("PRAGMA table_info(episode_versions)")}
+    if not columns or "cond" in columns:
+        return ""
+    return "ALTER TABLE episode_versions ADD COLUMN cond TEXT NOT NULL DEFAULT '';"
 
 
 def _fts_uses_trigram(db: sqlite3.Connection) -> bool:
@@ -183,6 +243,7 @@ def initialize(db: sqlite3.Connection) -> None:
     legacy = row is not None and "VIRTUAL TABLE" in row[0].upper()
     prefix = "ALTER TABLE chunks RENAME TO legacy_chunks;" if legacy else ""
     prefix += _vector_hash_column(db)
+    prefix += _episode_cond_column(db)
     suffix = ""
     if legacy:
         suffix = (
@@ -196,6 +257,8 @@ def initialize(db: sqlite3.Connection) -> None:
             "DROP TABLE chunk_fts;"
         )
         suffix += "INSERT INTO chunk_fts(chunk_fts) VALUES('rebuild');"
+    suffix += FACT_STATUS_EVENTS_BACKFILL
+    suffix += OBSERVATION_STATUS_EVENTS_BACKFILL
     try:
         db.executescript("BEGIN IMMEDIATE;" + prefix + SCHEMA + suffix + "COMMIT;")
         db.execute(

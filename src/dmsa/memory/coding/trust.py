@@ -26,6 +26,15 @@ MAX_TRUST = 1.0
 DEFAULT_HALF_LIFE_DAYS = 30.0
 SECONDS_PER_DAY = 86400.0
 
+# 条目状态: 给冲突处理、合并与装包消费的粗粒度视图.
+STATE_NEUTRAL = "neutral"
+STATE_TRUSTED = "trusted"
+STATE_DISPUTED = "disputed"
+STATE_EVICTED = "evicted"
+# 连续被反驳达到该次数且反驳超过正向证据时才判为争议条目:
+# 单次反驳只降低排序乘子, 不改变状态, 避免一次误判就把条目踢出交付.
+DISPUTED_MIN_CONTRADICTIONS = 2
+
 
 @dataclass(frozen=True)
 class MemoryStat:
@@ -59,6 +68,7 @@ class MemoryStat:
             "last_used": self.last_used,
             "updated_at": self.updated_at,
             "trust": round(compute_trust(self, now=moment), 6),
+            "state": trust_state(self),
         }
 
 
@@ -88,6 +98,22 @@ def compute_trust(
     age_days = float(max(0, (now - anchor) // int(SECONDS_PER_DAY)))
     decayed = base_trust(stat) * math.pow(0.5, age_days / half_life_days)
     return min(MAX_TRUST, max(MIN_TRUST, decayed))
+
+
+def trust_state(stat: MemoryStat) -> str:
+    """把观测计数归类成条目状态: 淘汰 > 争议 > 可信 > 中性.
+
+    争议状态要求反驳不少于 ``DISPUTED_MIN_CONTRADICTIONS`` 且超过正向证据,
+    因此一次误判只会压低排序乘子, 不会把条目踢出证据交付.
+    """
+    if stat.evicted:
+        return STATE_EVICTED
+    positive = stat.confirmed + stat.verified
+    if stat.contradicted >= DISPUTED_MIN_CONTRADICTIONS and stat.contradicted > positive:
+        return STATE_DISPUTED
+    if positive:
+        return STATE_TRUSTED
+    return STATE_NEUTRAL
 
 
 def trust_multiplier(trust: float, weight: float) -> float:

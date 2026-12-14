@@ -1,22 +1,50 @@
-"""在查询可见的历史中寻找同一检查在两种修法下的相反观察。"""
+"""在查询可见的历史中寻找同一检查在两种修法下的相反观察。
+
+判别器被触发却一条笔记都不产出是已知的语料侧现象（冻结语料里没有「同一 check 在两个
+补丁下判定相反」的样本），因此把「触发 / 零产出 / 产出条数」记进常驻计数器，让回归门禁
+能持续看见它，而不是每轮重新人工诊断。计数器见 :mod:`dmsa.observability.metrics`。
+
+判定来源与 :func:`dmsa.memory.adapters.verification.verdicts` 共用
+:func:`dmsa.memory.coding.extraction.line_verdict`: ``0 failed`` / ``0 errors`` 剔除后不算
+失败、``0 passed`` 不算通过、混合信号按失败计; 覆盖退出码行(``exit code N``, 非零即失败)
+与断言展开行(``actual=…`` 即失败)。锚定仍是「一行恰有一个 check」, 参数化用例的引号/
+括号收尾也认。
+"""
 
 from __future__ import annotations
 
 import re
 
+from dmsa.memory.coding.extraction import line_verdict
 from dmsa.memory.coding.models import SearchPolicy
 from dmsa.memory.coding.storage import CodingStore
 from dmsa.memory.coding.temporal import AsOf, as_of_filter
 from dmsa.memory.coding.trust_store import evicted_ids
+from dmsa.observability.metrics import get_registry
+
+TRIGGERED = "dmsa_selector_diagnostic_triggered_total"
+ZERO_OUTPUT = "dmsa_selector_diagnostic_zero_output_total"
+NOTES = "dmsa_selector_diagnostic_notes_total"
 
 BUG = re.compile(
     r"\b(bug|wrong|crash|stale|error|fails?|failed|failure|regression|incorrect|fix)\b|失败|异常|修复|错误|故障|读错|不符",
     re.I,
 )
 CHECK = re.compile(
-    r"(?<![\w./\\-])[\w./\\-]+\.py(?:::[\w.-]+)+(?:\[[^\]\r\n]*\])?(?=\s|$)"
+    r"(?<![\w./\\-])[\w./\\-]+\.py(?:::[\w.-]+)+(?:\[[^\]\r\n]*\])?(?=[\s'\")\]]|$)"
 )
-VERDICT = re.compile(r"\b(PASSED|FAILED)\b", re.I)
+
+
+def _record(notes: int) -> None:
+    """把一次已触发的判别记进常驻计数器；三个计数器都随首次触发显式创建。"""
+    registry = get_registry()
+    triggered = registry.counter(TRIGGERED, help="判别器进入判别的次数")
+    produced = registry.counter(NOTES, help="判别器产出的诊断笔记条数")
+    empty = registry.counter(ZERO_OUTPUT, help="触发判别但零产出的次数")
+    triggered.inc()
+    produced.inc(max(notes, 0))
+    if not notes:
+        empty.inc()
 
 
 def discriminate(
@@ -28,6 +56,22 @@ def discriminate(
     as_of: AsOf | None,
 ) -> dict[str, str]:
     """限定十二个种子、两跳、四十八个新增节点，比较至多二十四条原文。"""
+    if not ranks or not policy.diagnostic_weight or not BUG.search(query):
+        return {}
+    notes = _discriminate(store, scope, query, ranks, policy, as_of)
+    _record(len(notes))
+    return notes
+
+
+def _discriminate(
+    store: CodingStore,
+    scope: str,
+    query: str,
+    ranks: dict[str, float],
+    policy: SearchPolicy,
+    as_of: AsOf | None,
+) -> dict[str, str]:
+    """判别主体；调用方已确认触发条件并负责记账。"""
     if not ranks or not policy.diagnostic_weight or not BUG.search(query):
         return {}
     seeds = sorted(ranks, key=lambda k: (-ranks[k], k))[:12]
@@ -91,10 +135,11 @@ def discriminate(
             patches[card] = (str(visible[card]["paths"]).split()[0], body.strip())
             continue
         for line in body.splitlines():
-            checks, states = CHECK.findall(line), VERDICT.findall(line)
-            if len(checks) == len(states) == 1:
+            checks = CHECK.findall(line)
+            state = line_verdict(line)
+            if len(checks) == 1 and state:
                 observations.setdefault((checks[0], entry["field"]), []).append(
-                    (card, states[0].upper(), cid)
+                    (card, state, cid)
                 )
     best = max(ranks.values())
     notes: dict[str, str] = {}

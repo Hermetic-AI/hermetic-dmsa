@@ -9,6 +9,11 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from dmsa.memory.coding.temporal import AsOf, as_of_filter
+from dmsa.memory.kernel.observation_lifecycle import (
+    cond_key,
+    record_observation,
+    revoked_keys,
+)
 
 if TYPE_CHECKING:
     from dmsa.memory.coding.storage import CodingStore
@@ -58,11 +63,20 @@ def changes_observations(text: str) -> bool:
 
 
 def index_message(
-    db: sqlite3.Connection, scope: str, session: str, mid: str, role: str, text: str
+    db: sqlite3.Connection,
+    scope: str,
+    session: str,
+    mid: str,
+    role: str,
+    text: str,
+    revision: int,
 ) -> None:
     """只索引含条件观测或撤回的来源消息，正文仍在 messages 中。"""
     if role in ("tool", "user") and changes_observations(text):
         db.execute("INSERT OR IGNORE INTO observation_sources VALUES(?,?,?)", (scope, session, mid))
+        for line in text.splitlines():
+            for observation in parse_observations(line):
+                record_observation(db, scope, session, mid, revision, observation)
 
 
 def backfill_observations(db: sqlite3.Connection) -> None:
@@ -72,7 +86,9 @@ def backfill_observations(db: sqlite3.Connection) -> None:
         if db.execute("SELECT 1 FROM metadata WHERE key='observation_sources_v1'").fetchone():
             return
         for row in db.execute(
-            "SELECT user_id,session_id,id,role,content FROM messages WHERE role IN ('tool','user')"
+            "SELECT m.user_id,m.session_id,m.id,m.role,m.content,r.revision "
+            "FROM messages m JOIN requests r ON r.user_id=m.user_id "
+            "AND r.request_id=m.request_id WHERE m.role IN ('tool','user')"
         ):
             index_message(db, *row)
         db.execute("INSERT INTO metadata VALUES('observation_sources_v1','1')")
@@ -229,6 +245,7 @@ def condition_notes(
     )
     active: dict[str, list[tuple[str, str, Observation]]] = defaultdict(list)
     latest: dict[str, tuple[str, str, Observation]] = {}
+    revoked = revoked_keys(store.db, scope, sessions, as_of)
     for cid, session, body, start, prev, following, mid in rows:
         lines = body.splitlines()
         if start and prev not in ("\n", "\r"):
@@ -243,7 +260,8 @@ def condition_notes(
             else:
                 for obs in parse_observations(line):
                     latest[session] = (cid, mid, obs)
-                    active[session].append(latest[session])
+                    if (mid, obs.quote, obs.metric, cond_key(obs.conditions)) not in revoked:
+                        active[session].append(latest[session])
     groups: dict[tuple[str, str, str | None], list[tuple[str, Observation]]] = defaultdict(list)
     for session, records in active.items():
         for cid, _, obs in records:

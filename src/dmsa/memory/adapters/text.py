@@ -6,6 +6,7 @@ import re
 import sqlite3
 from datetime import date
 
+from dmsa.memory.adapters.fact_supersede import active_filter, reconcile_on_insert
 from dmsa.memory.coding.models import CodingMemoryValidationError, SearchHit, SourceMessage
 
 NAME = r"(?:[A-Z][a-zA-Z'-]{0,39}|I|我|[\u4e00-\u9fff]{2,8})"
@@ -60,6 +61,17 @@ def index_fact(
                     normalized,
                 ),
             )
+            reconcile_on_insert(
+                db,
+                scope,
+                mid=mid,
+                body=normalized,
+                revision=revision,
+                subject=alias["alias"].casefold(),
+                relation="alias",
+                value=alias["who"].casefold(),
+                valid_from="",
+            )
             continue
         if re.search(r"\btemporarily\b", normalized, re.I):
             if not re.search(r"\bfrom \d{4}-\d\d-\d\d until \d{4}-\d\d-\d\d", normalized):
@@ -88,6 +100,18 @@ def index_fact(
             "INSERT OR IGNORE INTO temporal_facts VALUES(?,?,?,?,?,?,?,?,?)",
             (scope, mid, who, key, value, start, end, revision, line.strip()),
         )
+        if not end:
+            reconcile_on_insert(
+                db,
+                scope,
+                mid=mid,
+                body=line.strip(),
+                revision=revision,
+                subject=who,
+                relation=key,
+                value=value,
+                valid_from=start,
+            )
 
 
 def fact_hits(
@@ -117,12 +141,22 @@ def fact_hits(
         return None
 
     def lookup(subject: str, key: str) -> list[tuple[str, str, str]]:
+        clause, params = active_filter("t", revision)
         rows = db.execute(
-            "SELECT mid,value,body,valid_from,revision FROM temporal_facts "
-            "WHERE user_id=? AND subject=? AND relation=? AND revision<=? AND valid_from<=? "
-            "AND (valid_until='' OR valid_until>?) "
-            "ORDER BY valid_from DESC,revision DESC,mid LIMIT 8",
-            (scope, subject, key, revision if revision is not None else 2**63 - 1, day, day),
+            "SELECT t.mid,t.value,t.body,t.valid_from,t.revision FROM temporal_facts t "
+            "WHERE t.user_id=? AND t.subject=? AND t.relation=? AND t.revision<=? "
+            "AND t.valid_from<=? AND (t.valid_until='' OR t.valid_until>?)"
+            + clause
+            + " ORDER BY t.valid_from DESC,t.revision DESC,t.mid LIMIT 8",
+            (
+                scope,
+                subject,
+                key,
+                revision if revision is not None else 2**63 - 1,
+                day,
+                day,
+                *params,
+            ),
         ).fetchall()
         return [(r[0], r[1], r[2]) for r in rows if (r[3], r[4]) == (rows[0][3], rows[0][4])]
 
@@ -130,15 +164,32 @@ def fact_hits(
     hits: list[SearchHit] = []
     candidates = sorted(names)[:768]
     slots = ",".join("?" for _ in candidates)
+    clause, params = active_filter("t", revision)
     subjects = db.execute(
-        f"SELECT DISTINCT subject FROM temporal_facts WHERE user_id=? AND subject IN ({slots}) "
-        "AND relation=? AND revision<=? ORDER BY subject",
-        (scope, *candidates, relation, revision if revision is not None else 2**63 - 1),
+        f"SELECT DISTINCT t.subject FROM temporal_facts t WHERE t.user_id=? "
+        f"AND t.subject IN ({slots}) "
+        "AND t.relation=? AND t.revision<=?"
+        + clause
+        + " ORDER BY t.subject",
+        (
+            scope,
+            *candidates,
+            relation,
+            revision if revision is not None else 2**63 - 1,
+            *params,
+        ),
     ).fetchall()
     aliases = db.execute(
-        f"SELECT subject,value,mid,body FROM temporal_facts WHERE user_id=? "
-        f"AND subject IN ({slots}) AND relation='alias' AND revision<=? ORDER BY subject",
-        (scope, *candidates, revision if revision is not None else 2**63 - 1),
+        f"SELECT t.subject,t.value,t.mid,t.body FROM temporal_facts t WHERE t.user_id=? "
+        f"AND t.subject IN ({slots}) AND t.relation='alias' AND t.revision<=?"
+        + clause
+        + " ORDER BY t.subject",
+        (
+            scope,
+            *candidates,
+            revision if revision is not None else 2**63 - 1,
+            *params,
+        ),
     ).fetchall()
     aliases_by_name: dict[str, list[tuple[str, str, str]]] = {}
     for alias, target, mid, body in aliases:

@@ -17,6 +17,7 @@ from dmsa.memory.coding.trust_store import (
     now_seconds,
     record_exposure,
     scope_stats,
+    states_map,
     unevict,
 )
 
@@ -42,6 +43,12 @@ class MemoryGovernance:
         with self.store.lock:
             now = now_seconds()
             return [stat.to_dict(now=now) for stat in scope_stats(self.store.db, scope)]
+
+    def states(self, user_id: str, chunk_ids: Iterable[str], repo: str = "") -> dict[str, str]:
+        """返回切片 ID 到条目状态(neutral/trusted/disputed/evicted)的映射."""
+        scope = scope_key(user_id, repo)
+        with self.store.lock:
+            return states_map(self.store.db, scope, chunk_ids)
 
     def record_verdict(
         self,

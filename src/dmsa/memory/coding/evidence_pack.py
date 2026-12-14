@@ -16,8 +16,10 @@ from dmsa.memory.coding.skeleton import extract_skeleton
 from dmsa.memory.coding.snapshot import RepoSnapshot, stale_anchors
 from dmsa.memory.coding.storage import CodingStore
 from dmsa.memory.coding.temporal import AsOf
-from dmsa.memory.coding.trust_store import evicted_ids
+from dmsa.memory.coding.trust import STATE_DISPUTED, STATE_EVICTED
+from dmsa.memory.coding.trust_store import states_map
 from dmsa.memory.kernel.history_chain import history_chain
+from dmsa.memory.kernel.root_cause import root_cause_note
 from dmsa.memory.kernel.selector import BUG
 from dmsa.memory.kernel.slots import evidence_slots
 
@@ -126,7 +128,13 @@ def build_hits(
     """扩展后按限额、冗余与预算装包, 并附带结构化定位与骨架信息."""
     expanded = _expand(store, user_id, ordered, ranks, policy, as_of)
     rows = store.rows_by_ids(user_id, tuple(expanded), as_of)
-    excluded = evicted_ids(store.db, user_id, tuple(expanded))
+    # 信任状态入装包: 已淘汰与已争议(连续被反驳超过正向证据)的条目不进证据交付,
+    # 原文仍可按 ID 追溯; 单次反驳只降排序乘子, 状态不变, 不会被这里过滤。
+    excluded = {
+        chunk
+        for chunk, state in states_map(store.db, user_id, tuple(expanded)).items()
+        if state in (STATE_EVICTED, STATE_DISPUTED)
+    }
     by_id = {str(row["id"]): row for row in rows}
     expanded.sort(key=lambda cid: (-ranks[cid], cid))
     ranked: list[tuple[str, float, Mapping[str, object]]] = []
@@ -177,11 +185,11 @@ def build_hits(
             for cid, group in superseded.items()
         }
     hits: list[SearchHit] = []
-    chain = (
-        history_chain(store, user_id, substantive, query, policy.history_chain, as_of)
-        if policy.history_chain
-        else ""
-    )
+    chain = ""
+    if policy.history_chain:
+        chain = history_chain(store, user_id, substantive, query, policy.history_chain, as_of)
+        if policy.history_chain >= 2:
+            chain += root_cause_note(substantive, chain)
     char_budget, token_budget = policy.max_chars, policy.max_tokens
 
     def deliver(cid: str, score: float, item: Mapping[str, object]) -> bool:

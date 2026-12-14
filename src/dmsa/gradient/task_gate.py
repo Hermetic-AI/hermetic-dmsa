@@ -53,23 +53,55 @@ class TaskCase:
 
 @dataclass(frozen=True)
 class TaskGateReport:
-    """任务级门禁结果."""
+    """任务级门禁结果.
+
+    ``checked`` 是核对过的任务总数, 其中成功任务与失败任务分开计数:
+    ``successful_tasks_checked`` 条成功任务里, ``protected_success_tasks`` 条的
+    已确认证据在候选策略下仍被召回。``passed`` 只说明没有成功任务丢失已确认
+    证据; 只核对过失败任务时它同样成立, 但不代表任何成功任务受保护 ——
+    展示时必须连同 ``protection`` 与成功样本数一起看。
+    """
 
     checked: int
     retained: int
     improved: int
     lost_tasks: tuple[str, ...]
     failed_tasks: tuple[str, ...]
+    successful_tasks_checked: int = 0
+    protected_success_tasks: int = 0
+
+    @property
+    def failed_tasks_checked(self) -> int:
+        """返回核对过的失败任务数."""
+        return self.checked - self.successful_tasks_checked
 
     @property
     def passed(self) -> bool:
-        """返回门禁是否通过: 成功任务不得丢失已确认证据."""
+        """返回门禁是否通过: 核对过样本, 且成功任务不得丢失已确认证据."""
         return self.checked > 0 and not self.lost_tasks
+
+    @property
+    def protection(self) -> str:
+        """返回成功任务实际受保护的情况, 三种取值互斥.
+
+        ``success_tasks_protected``: 核对过成功任务且已确认证据都还在;
+        ``no_successful_tasks``: 只核对过失败任务（或没有样本）, 没有任何
+        成功任务受保护; ``success_evidence_lost``: 有成功任务丢失已确认证据。
+        """
+        if self.lost_tasks:
+            return "success_evidence_lost"
+        if self.successful_tasks_checked == 0:
+            return "no_successful_tasks"
+        return "success_tasks_protected"
 
     def to_dict(self) -> dict[str, Any]:
         """返回可持久化的规范字段."""
         return {
             "checked": self.checked,
+            "successful_tasks_checked": self.successful_tasks_checked,
+            "failed_tasks_checked": self.failed_tasks_checked,
+            "protected_success_tasks": self.protected_success_tasks,
+            "protection": self.protection,
             "retained": self.retained,
             "improved": self.improved,
             "lost_tasks": list(self.lost_tasks),
@@ -129,6 +161,8 @@ def run_task_gate(
         raise OfflineRSIError("top_k must be a positive integer")
     retained = 0
     improved = 0
+    successful = 0
+    protected_success = 0
     lost: list[str] = []
     failed: list[str] = []
     for case in cases:
@@ -139,11 +173,16 @@ def run_task_gate(
         before_ids = {hit.id for hit in before}
         after_ids = {hit.id for hit in after}
         needed = set(case.relevant_ids)
+        success = case.outcome == "success"
+        if success:
+            successful += 1
         if needed <= after_ids:
             retained += 1
+            if success:
+                protected_success += 1
             if not needed <= before_ids:
                 improved += 1
-        elif case.outcome == "success":
+        elif success:
             lost.append(case.task_id)
         else:
             failed.append(case.task_id)
@@ -153,4 +192,6 @@ def run_task_gate(
         improved=improved,
         lost_tasks=tuple(lost),
         failed_tasks=tuple(failed),
+        successful_tasks_checked=successful,
+        protected_success_tasks=protected_success,
     )

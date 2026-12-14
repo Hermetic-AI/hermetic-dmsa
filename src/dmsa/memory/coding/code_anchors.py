@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import ast
 import re
 from dataclasses import dataclass
 
@@ -77,6 +78,35 @@ def _code_view(text: str) -> str:
         else:
             lines.append(line)
     return "\n".join(lines)
+
+
+def _ast_qualified_symbols(text: str) -> list[tuple[str, str]] | None:
+    """用 AST 抽取 (限定符号, 原始符号), 注释/字符串里的假定义不再计入.
+
+    代码视图不能整段解析成 Python 模块时返回 None, 由正则兜底(截断的 diff、
+    其他语言都走兜底)。限定链比正则更完整: class 与外层函数都算上级
+    (正则只把 class 算作上级, 嵌套函数会丢中间层)。
+    """
+    try:
+        tree = ast.parse(_code_view(text))
+    except (SyntaxError, ValueError, RecursionError):
+        return None
+    results: list[tuple[str, str]] = []
+
+    def walk(node: ast.AST, stack: tuple[str, ...]) -> None:
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, ast.ClassDef):
+                results.append((child.name, child.name))
+                walk(child, (*stack, child.name))
+            elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                qualified = ".".join((*stack, child.name))
+                results.append((qualified, child.name))
+                walk(child, (*stack, child.name))
+            else:
+                walk(child, stack)
+
+    walk(tree, ())
+    return results
 
 
 def _class_qualified_symbols(text: str) -> list[tuple[str, str]]:
@@ -165,7 +195,10 @@ def extract_anchors(text: str) -> tuple[CodeAnchor, ...]:
                 CONFIDENCE[KIND_MENTIONS],
             )
         )
-    for qualified, name in _class_qualified_symbols(text):
+    symbols = _ast_qualified_symbols(text)
+    if symbols is None:
+        symbols = _class_qualified_symbols(text)
+    for qualified, name in symbols:
         for variant in _symbol_variants(qualified):
             anchors.append(CodeAnchor("", variant, KIND_DEFINES, CONFIDENCE[KIND_DEFINES]))
         if name != qualified:

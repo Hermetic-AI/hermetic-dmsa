@@ -79,14 +79,27 @@ def effectiveness_payload(memory: CodingMemory, scope: str) -> dict[str, Any]:
 
 
 def conflicts_payload(memory: CodingMemory, scope: str, args: ConflictArgs) -> dict[str, Any]:
-    """列出待仲裁的跨作者写冲突, 或按结论仲裁其中一条."""
+    """列出待仲裁的跨作者写冲突, 或按结论仲裁其中一条.
+
+    列表附带双方条目状态, 仲裁方能先看到哪一侧已被反复反驳; 仲裁结论本身
+    会写回信任计数, 让状态随裁决更新.
+    """
     if args.action == "list":
         found = memory.conflicts(scope, args.repo, status=args.status, limit=args.limit)
-        return {
-            "scope": scope,
-            "repo": args.repo,
-            "conflicts": [item.to_dict() for item in found],
-        }
+        states = memory.governance.states(
+            scope,
+            [part for item in found for part in (item.chunk_id, item.rival_chunk_id)],
+            repo=args.repo,
+        )
+        conflicts = []
+        for item in found:
+            view = item.to_dict()
+            view["states"] = {
+                item.chunk_id: states.get(item.chunk_id, "neutral"),
+                item.rival_chunk_id: states.get(item.rival_chunk_id, "neutral"),
+            }
+            conflicts.append(view)
+        return {"scope": scope, "repo": args.repo, "conflicts": conflicts}
     resolution = memory.resolve_conflict(scope, args.conflict_id, args.resolution, args.repo)
     return {"scope": scope, "repo": args.repo, **resolution.to_dict()}
 

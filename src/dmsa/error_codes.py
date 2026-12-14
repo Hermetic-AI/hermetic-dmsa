@@ -50,3 +50,8 @@ class ErrorCode(str, Enum):
     # 配置
     DMSA_6000 = "DMSA-6000"  # ConfigError
     DMSA_6001 = "DMSA-6001"  # InvalidConfigValueError
+
+    # L4 旁路运维控制台（dmsa.console）
+    DMSA_7000 = "DMSA-7000"  # ConsoleError 基类
+    DMSA_7001 = "DMSA-7001"  # ConsoleForbiddenError
+    DMSA_7002 = "DMSA-7002"  # ConsoleJobError

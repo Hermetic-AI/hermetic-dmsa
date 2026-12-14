@@ -9,13 +9,14 @@ from dmsa.memory.adapters.code import patches
 from dmsa.memory.adapters.source_bindings import source_locations as source_locations
 from dmsa.memory.adapters.source_witness import PREFIX, SourceWitness, parse_witness
 from dmsa.memory.adapters.test_contracts import contract_note
+from dmsa.memory.coding.extraction import line_verdict
 from dmsa.memory.coding.models import SourceMessage
 from dmsa.memory.coding.storage import CodingStore
 from dmsa.memory.coding.temporal import AsOf, as_of_filter
 from dmsa.memory.coding.trust_store import evicted_ids
 from dmsa.memory.kernel.behavior_replay import behavior_note
 from dmsa.memory.kernel.historical_test import historical_test
-from dmsa.memory.kernel.selector import CHECK, VERDICT
+from dmsa.memory.kernel.selector import CHECK
 
 FRAME = re.compile(r'^  File "([\w./-]+\.py)", line \d+, in ([\w]+)$')
 
@@ -103,14 +104,15 @@ def _check(store: CodingStore, scope: str, cid: str, location: str, as_of: AsOf 
         if location not in _locations(patch_text) or evicted_ids(store.db, scope, (card, check_id)):
             continue
         visible = store.rows_by_ids(scope, (card,), as_of)
-        tests, states = CHECK.findall(line), VERDICT.findall(line)
+        tests = CHECK.findall(line)
+        state = line_verdict(line)
         if (
             visible
             and visible[0]["outcome"] == "reported_success"
             and len(tests) == 1
-            and [s.upper() for s in states] == ["PASSED"]
+            and state == "PASSED"
         ):
-            return f"{tests[0]} PASSED @{check_id}"
+            return f"{tests[0]} {state} @{check_id}"
     return "missing"
 
 

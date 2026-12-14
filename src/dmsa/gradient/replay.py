@@ -4,17 +4,37 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import sqlite3
 import textwrap
+from collections.abc import Callable, Sequence
 from dataclasses import asdict
 from pathlib import Path
 
 from dmsa.gradient.policy import OfflineRSIError, RetrievalPolicy
 from dmsa.gradient.replay_gate import gate as gate
 from dmsa.gradient.replay_models import CaseResult, ReplayCase, ReplayReport
-from dmsa.memory import CodingMemory, estimate_tokens
+from dmsa.memory import CodingMemory, SearchHit, estimate_tokens
 
 _EXECUTED_REPORTS: set[str] = set()
+
+TransparencyScorer = Callable[[ReplayCase, Sequence[SearchHit]], tuple[float | None, float | None]]
+
+
+def _transparency_pair(
+    scorer: TransparencyScorer, case: ReplayCase, hits: Sequence[SearchHit]
+) -> tuple[float | None, float | None]:
+    """调用透明度评分器并拒绝越界或形状错误的返回值."""
+    value = scorer(case, hits)
+    if not isinstance(value, tuple) or len(value) != 2:
+        raise OfflineRSIError("transparency scorer must return a 2-tuple")
+    if any(
+        item is not None
+        and not (type(item) in (int, float) and math.isfinite(item) and 0.0 <= item <= 1.0)
+        for item in value
+    ):
+        raise OfflineRSIError("transparency values must be None or finite numbers in [0, 1]")
+    return value
 
 
 def _count_tokens(text: str) -> int:
@@ -42,8 +62,14 @@ def run_replay(
     max_chars: int,
     max_tokens: int,
     development_only: bool = False,
+    transparency_scorer: TransparencyScorer | None = None,
 ) -> ReplayReport:
-    """执行配对检索, 要求开发确认并检查语料快照不变。."""
+    """执行配对检索, 要求开发确认并检查语料快照不变。
+
+    ``transparency_scorer`` 对每个样本的两臂命中返回
+    ``(取代信息送达率, provenance 正确性)``, 供门禁 v3 的透明度维度使用;
+    缺省时不测量, 报告按旧规则裁决。
+    """
     if development_only is not True:
         raise OfflineRSIError("development_only=True is required")
     if not isinstance(cases, tuple) or not cases or type(top_k) is not int or top_k < 1:
@@ -78,6 +104,10 @@ def run_replay(
             tokens = sum(_count_tokens(hit.content) for hit in hits)
             if chars > max_chars or tokens > max_tokens:
                 raise OfflineRSIError("retrieval exceeded declared evidence budget")
+            if transparency_scorer is None:
+                supersession, provenance = None, None
+            else:
+                supersession, provenance = _transparency_pair(transparency_scorer, case, hits)
             output.append(
                 CaseResult(
                     case.case_id,
@@ -86,6 +116,8 @@ def run_replay(
                     case.slice,
                     chars,
                     tokens,
+                    supersession,
+                    provenance,
                 )
             )
         return tuple(output)

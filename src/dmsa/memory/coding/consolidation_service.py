@@ -32,7 +32,7 @@ from dmsa.memory.coding.consolidation_store import (
     publish_consolidated,
     scope_slices,
 )
-from dmsa.memory.coding.generalize import RuleGroup, group_rules
+from dmsa.memory.coding.generalize import RuleGroup, SourceSlice, group_rules
 from dmsa.memory.coding.ids import scope_key
 from dmsa.memory.coding.models import (
     CodingMemoryError,
@@ -43,6 +43,8 @@ from dmsa.memory.coding.models import (
 )
 from dmsa.memory.coding.retrieval import CodingRetriever
 from dmsa.memory.coding.storage import CodingStore
+from dmsa.memory.coding.trust import STATE_DISPUTED, STATE_EVICTED
+from dmsa.memory.coding.trust_store import states_map
 
 # 单次合并或迁移最多处理的规则组数, 避免一次调用写出过多派生条目.
 MAX_GROUPS = 50
@@ -118,6 +120,19 @@ class ConsolidationService:
             except (sqlite3.Error, OverflowError) as exc:
                 raise CodingMemoryError("coding memory database operation failed") from exc
 
+    def _usable(self, scope: str, slices: list[SourceSlice]) -> list[SourceSlice]:
+        """剔除已淘汰与已争议的来源, 返回可参与合并与迁移的切片.
+
+        合并与迁移都会把重复经验升格成派生条目, 来源本身被反复反驳时不能
+        走这条路, 否则一条已失效的经验会借派生条目重新进入检索.
+        """
+        states = states_map(self.store.db, scope, [item.id for item in slices])
+        return [
+            item
+            for item in slices
+            if states.get(item.id) not in (STATE_EVICTED, STATE_DISPUTED)
+        ]
+
     def consolidate(
         self, user_id: str, repo: str = "", *, min_group: int = 2, limit: int = 500
     ) -> ConsolidationReport:
@@ -134,7 +149,7 @@ class ConsolidationService:
             raise CodingMemoryValidationError("limit must be an integer between 1 and 2000")
         scope = scope_key(user_id, repo)
         with self._operation():
-            slices = scope_slices(self.store.db, scope, limit)
+            slices = self._usable(scope, scope_slices(self.store.db, scope, limit))
         groups = [group for group in group_rules(slices) if len(group.source_ids) >= min_group]
         candidates = groups[:MAX_GROUPS]
         written: list[str] = []
@@ -174,7 +189,9 @@ class ConsolidationService:
         source_scope = scope_key(user_id, source_repo)
         target_scope = scope_key(user_id, target_repo)
         with self._operation():
-            slices = scope_slices(self.store.db, source_scope, limit)
+            slices = self._usable(
+                source_scope, scope_slices(self.store.db, source_scope, limit)
+            )
         transferred: list[tuple[str, str]] = []
         skipped: list[tuple[str, str]] = []
         for group in group_rules(slices)[:MAX_GROUPS]:

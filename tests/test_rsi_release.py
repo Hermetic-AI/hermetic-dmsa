@@ -123,6 +123,82 @@ def test_noisy_bugs_can_veto_relevant_rescues_and_need_independent_support():
     assert evaluate(data)["status"] == "insufficient_support"
 
 
+def test_swapped_noise_direction_pairing_with_changed_test_hash_rejects():
+    """反例一（方案 §2.6）: 同题更换代码版本与测试哈希必须拒绝配对.
+
+    同一 (repo, task, seed) 的两个噪声臂版本或测试哈希不一致时, 翻转不是
+    同一对照的结果; 历史哈希允许随噪声变化, 不参与完整性判定。
+    """
+    data = trials()
+    for row in data["rows"]:
+        if row["split"] == "holdout" and row["noise"] == "noisy":
+            row.update(revision="different", test_hash="other")
+    result = evaluate(data)
+    assert result["status"] == "insufficient_support"
+    assert result["missing_support"] == ["pairing_integrity"]
+    assert result["pairing_mismatch"]
+    assert "version" not in result
+
+
+def test_frozen_manifest_whole_task_gap_blocks_release():
+    """反例三（方案 §2.6）: 冻结清单上整题缺席留出组时阻断发布判断.
+
+    提供冻结清单时逐项核对; 缺席任务单列报告。清单全部在册时发布判断不受影响;
+    未提供清单的行为保持原样。
+    """
+    data = trials()
+    frozen = [
+        {"repo": "a", "task": task}
+        for task in ("0", "1", "2", "3")
+    ] + [{"repo": "b", "task": task} for task in ("0", "1", "2", "3")]
+    data["frozen_holdout"] = [*frozen, {"repo": "c", "task": "ghost"}]
+    result = evaluate(data)
+    assert result["status"] == "insufficient_support"
+    assert result["missing_support"] == ["frozen_task_missing"]
+    assert result["frozen_task_missing"] == ["c/ghost"]
+    data["frozen_holdout"] = frozen
+    released = evaluate(data)
+    assert released["status"] == "released"
+    assert released["frozen_manifest_expected"] == 8
+    assert evaluate(trials())["status"] == "released"  # 未提供清单时行为不变
+
+
+def test_relevant_bug_harms_cannot_hide_behind_noisy_rescues():
+    """反例二（方案 §2.6）: bug/relevant 定向退步不再被整体净增遮住.
+
+    bug/relevant 带坏 4/32（其余不变）, bug/noisy 救回 32/32: 旧规则下整体
+    净增与三个旧子组下界全部通过而发布; 新规则为 bug/relevant 增加与其他
+    子组对称的退步保护后必须拒绝。
+    """
+    data = trials()
+    rows = [r for r in data["rows"] if r["split"] == "dev" or r["kind"] == "feature"]
+    for repo in ("a", "b"):
+        for i in range(16):
+            for noise in ("relevant", "noisy"):
+                rows.append(
+                    {
+                        **rows[0],
+                        "split": "holdout",
+                        "repo": repo,
+                        "task": f"bug{i}",
+                        "kind": "bug",
+                        "noise": noise,
+                        # relevant: 前两题基线本来通过、候选失败(带坏), 其余不变;
+                        # noisy: 基线全部失败、候选全部通过(救回 32/32).
+                        "baseline_exit": int(noise == "noisy" or i >= 2),
+                        "candidate_exit": int(noise == "relevant"),
+                    }
+                )
+    data["rows"] = rows
+    result = evaluate(data)
+    assert result["bug_net"] == 28
+    assert result["slices"]["bug/relevant"]["harmed"] == 4
+    assert result["slices"]["bug/noisy"]["rescued"] == 32
+    assert result["bug_relevant_lower"] < -result["bug_relevant_regression_limit"]
+    assert result["status"] == "rejected"
+    assert "version" not in result
+
+
 def test_chain_tournament_chooses_on_pilot_only():
     from benchmarks.coding.chain_selection import selection
     from dmsa.errors import DMSAError

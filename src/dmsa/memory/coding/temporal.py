@@ -13,7 +13,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from dmsa.memory.coding.models import CodingMemoryValidationError, SearchHit
+from dmsa.memory.coding.models import (
+    CodingMemoryValidationError,
+    SearchHit,
+    require_unix_seconds,
+)
 
 
 @dataclass(frozen=True)
@@ -32,11 +36,12 @@ class AsOf:
         """拒绝空坐标与非法取值."""
         if self.revision is None and self.timestamp is None:
             raise CodingMemoryValidationError("as_of requires revision or timestamp")
-        for name, value in (("revision", self.revision), ("timestamp", self.timestamp)):
-            if value is None:
-                continue
-            if type(value) is not int or value < 0:
-                raise CodingMemoryValidationError(f"as_of {name} must be a nonnegative integer")
+        if self.revision is not None and (
+            type(self.revision) is not int or self.revision < 0
+        ):
+            raise CodingMemoryValidationError("as_of revision must be a nonnegative integer")
+        if self.timestamp is not None:
+            require_unix_seconds(self.timestamp, "as_of timestamp")
 
     def to_dict(self) -> dict[str, Any]:
         """返回可序列化的坐标."""

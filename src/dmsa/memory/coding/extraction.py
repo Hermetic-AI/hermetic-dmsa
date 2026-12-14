@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from dmsa.memory.adapters.code import FAIL
 from dmsa.memory.coding.code_anchors import CodeAnchor, extract_anchors
 from dmsa.memory.coding.models import CodingMemoryValidationError, SourceMessage
 
@@ -36,6 +37,45 @@ NEGATED_PASS_RE = re.compile(
     r"(?:\w+\s+){0,2}pass(?:ed)?\b|(?:未|没有|并不|尚未|并未)(?:全部)?通过",
     re.I,
 )
+EXIT_RE = re.compile(r"\bexit(?:ed)?(?:\s+with)?\s*code[:\s]+(\d+)\b", re.I)
+ASSERT_MISMATCH_RE = re.compile(r"\bactual\s*=\s*\S+")
+# 机器观测行的成对实测值（与 kernel.observations 的取值口径一致）。
+OBSERVED_ACTUAL_RE = re.compile(r"\bactual\s*=\s*([^\s,;]+)", re.I)
+OBSERVED_EXPECTED_RE = re.compile(r"\bexpected\s*=\s*([^\s,;]+)", re.I)
+
+
+def _observed_equal(line: str) -> bool:
+    """机器观测行的实测值与期望值是否成对出现且相等."""
+    actual = OBSERVED_ACTUAL_RE.search(line)
+    expected = OBSERVED_EXPECTED_RE.search(line)
+    return actual is not None and expected is not None and actual.group(1) == expected.group(1)
+
+
+def line_verdict(line: str) -> str | None:
+    """把一行观测归一成 PASSED / FAILED / None.
+
+    ``0 failed`` / ``0 errors`` 剔除后不算失败, ``0 passed`` 不算通过, 混合信号按失败计;
+    退出码行非零即失败、零即通过; 只带 ``actual=…`` 的断言展开行按失败计。
+    ``actual`` 与 ``expected`` 成对出现且相等的机器观测行是通过观测, 不是断言展开 ——
+    否则「修复 + 验证通过 + 带条件的通过观测」会被观测行判成失败, 当场关掉刚建的经验卡。
+    """
+    status = re.sub(r"\b0\s+(?:failed|errors?)\b", "", line, flags=re.I)
+    hard_failed = bool(FAIL.search(status) or NEGATED_PASS_RE.search(status))
+    failed = hard_failed or bool(ASSERT_MISMATCH_RE.search(line))
+    passed = bool(PASS_RE.search(line) and not re.search(r"\b0\s+passed\b", line, re.I))
+    exit_match = EXIT_RE.search(line)
+    exited_badly = exit_match is not None and int(exit_match.group(1)) != 0
+    if exited_badly:
+        failed = True
+    elif _observed_equal(line) and not hard_failed:
+        # 成对相等的机器观测不是断言展开: 只撤掉这一项失败信号, 其余信号照旧。
+        failed = False
+        passed = passed or exit_match is None
+    if failed:
+        return "FAILED"
+    if passed or exit_match is not None:
+        return "PASSED"
+    return None
 
 
 @dataclass(frozen=True)

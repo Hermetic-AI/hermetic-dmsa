@@ -13,10 +13,15 @@ from dmsa.memory.coding.trust import (
     BASE_TRUST,
     MAX_TRUST,
     MIN_TRUST,
+    STATE_DISPUTED,
+    STATE_EVICTED,
+    STATE_NEUTRAL,
+    STATE_TRUSTED,
     MemoryStat,
     base_trust,
     compute_trust,
     trust_multiplier,
+    trust_state,
 )
 
 NOW = 1_700_000_000
@@ -203,5 +208,85 @@ def test_trust_weight_changes_score_of_contradicted_item(tmp_path: Path) -> None
         # 不启用信任调分时分数不受影响
         neutral = memory.search("缓存", "u1", 5, SearchPolicy(trust_weight=0.0))
         assert neutral[0].score == pytest.approx(plain[0].score)
+    finally:
+        memory.close()
+
+
+def test_trust_state_classifies_observations_into_states() -> None:
+    """信任状态按观测计数归类: 淘汰 > 争议 > 可信 > 中性."""
+    assert trust_state(_stat()) == STATE_NEUTRAL
+    assert trust_state(_stat(confirmed=1)) == STATE_TRUSTED
+    assert trust_state(_stat(verified=1)) == STATE_TRUSTED
+    # 单次反驳只降排序乘子, 不改变状态
+    assert trust_state(_stat(contradicted=1)) == STATE_NEUTRAL
+    # 连续反驳达到阈值且超过正向证据才判为争议
+    assert trust_state(_stat(contradicted=2)) == STATE_DISPUTED
+    assert trust_state(_stat(contradicted=2, confirmed=2)) == STATE_TRUSTED
+    assert trust_state(_stat(contradicted=3, verified=1)) == STATE_DISPUTED
+    # 淘汰状态优先于其它状态
+    assert trust_state(_stat(evicted=True, confirmed=1)) == STATE_EVICTED
+
+
+def test_memory_stat_to_dict_reports_state(tmp_path: Path) -> None:
+    """统计视图带上条目状态, 供治理界面直接消费."""
+    memory = _memory(tmp_path)
+    try:
+        memory.add("r1", "u1", "s1", [SourceMessage("assistant", "缓存 revision 递增的写法")])
+        hits = memory.search("缓存", "u1", 5)
+        assert hits
+        memory.governance.record_verdict("u1", [hits[0].id], confirmed=True)
+        entry = memory.governance.trust_report("u1")[0]
+        assert entry["state"] == STATE_TRUSTED
+    finally:
+        memory.close()
+
+
+def test_governance_states_reports_chunk_states_and_defaults_neutral(tmp_path: Path) -> None:
+    """按 ID 查询条目状态; 无观测记录的 ID 视为中性."""
+    memory = _memory(tmp_path)
+    try:
+        memory.add("r1", "u1", "s1", [SourceMessage("assistant", "缓存 revision 递增的写法")])
+        hits = memory.search("缓存", "u1", 5)
+        assert hits
+        chunk = hits[0].id
+        memory.governance.record_verdict("u1", [chunk], contradicted=True)
+        memory.governance.record_verdict("u1", [chunk], contradicted=True)
+        states = memory.governance.states("u1", [chunk, "missing-id"])
+        assert states[chunk] == STATE_DISPUTED
+        assert states["missing-id"] == STATE_NEUTRAL
+    finally:
+        memory.close()
+
+
+def test_disputed_entries_are_withheld_from_evidence_packing(tmp_path: Path) -> None:
+    """连续被反驳的条目不再进证据交付; 单次反驳仍保留."""
+    memory = _memory(tmp_path)
+    try:
+        memory.add("r1", "u1", "s1", [SourceMessage("assistant", "缓存 revision 递增的写法")])
+        hits = memory.search("缓存", "u1", 5)
+        assert hits
+        chunk = hits[0].id
+        memory.governance.record_verdict("u1", [chunk], contradicted=True)
+        assert [hit.id for hit in memory.search("缓存", "u1", 5)] == [chunk]
+        memory.governance.record_verdict("u1", [chunk], contradicted=True)
+        assert memory.search("缓存", "u1", 5) == []
+    finally:
+        memory.close()
+
+
+def test_forget_evicts_disputed_entries_even_above_floor(tmp_path: Path) -> None:
+    """争议状态本身就是淘汰信号, 不再受信任度阈值保护; 新写入仍受使用年限门槛保护."""
+    memory = _memory(tmp_path)
+    try:
+        memory.add("r1", "u1", "s1", [SourceMessage("assistant", "缓存 revision 递增的写法")])
+        hits = memory.search("缓存", "u1", 5)
+        assert hits
+        chunk = hits[0].id
+        memory.governance.record_verdict("u1", [chunk], contradicted=True)
+        memory.governance.record_verdict("u1", [chunk], contradicted=True)
+        # 使用年限门槛未到时, 争议条目也不会被立刻清掉
+        assert memory.governance.forget("u1", floor=0.0, min_age_days=3650) == ()
+        evicted = memory.governance.forget("u1", floor=0.0, min_age_days=0)
+        assert evicted == (chunk,)
     finally:
         memory.close()

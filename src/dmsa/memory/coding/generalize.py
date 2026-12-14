@@ -44,6 +44,7 @@ class SourceSlice:
     paths: tuple[str, ...] = ()
     symbols: tuple[str, ...] = ()
     outcome: str = "unknown"
+    revision: int | None = None
 
 
 @dataclass(frozen=True)
