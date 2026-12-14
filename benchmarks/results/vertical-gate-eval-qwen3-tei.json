@@ -1,0 +1,91 @@
+{
+  "run_metadata": {
+    "dump": "benchmarks\\results\\vertical-hits-qwen3-tei.jsonl",
+    "arm_filter": "hybrid",
+    "rows": 500,
+    "min_coverage": 0.5,
+    "min_hits": 4,
+    "score_threshold": 0.042175,
+    "score_threshold_source": "median_top1(无标签)",
+    "coverage_sweep": null,
+    "notes": [
+      "标签口径：标准答案会话未进入 top-k 即视为应当弃答。",
+      "min_hits 取 DMSA 检索策略的 min_evidence，未在公开答案上调参。",
+      "score_threshold 默认取全量 top-1 分数中位数，属于无标签自监督阈值。",
+      "这是门的行为评估，不是端到端成绩；official_score 为 null。"
+    ]
+  },
+  "official_score": null,
+  "variants": {
+    "coverage<0.5": {
+      "cases": 500,
+      "abstain_rate": 0.108,
+      "abstain_precision": 0.2593,
+      "abstain_recall": 0.4828,
+      "answer_rate_on_miss": 0.5172,
+      "fabrication_rate_on_miss": null,
+      "fabrication_metric_status": "unavailable_without_answers",
+      "should_abstain_cases": 29
+    },
+    "hits<4": {
+      "cases": 500,
+      "abstain_rate": 0.0,
+      "abstain_precision": null,
+      "abstain_recall": 0.0,
+      "answer_rate_on_miss": 1.0,
+      "fabrication_rate_on_miss": null,
+      "fabrication_metric_status": "unavailable_without_answers",
+      "should_abstain_cases": 29
+    },
+    "score_floor_survivors<4": {
+      "cases": 500,
+      "abstain_rate": 0.0,
+      "abstain_precision": null,
+      "abstain_recall": 0.0,
+      "answer_rate_on_miss": 1.0,
+      "fabrication_rate_on_miss": null,
+      "fabrication_metric_status": "unavailable_without_answers",
+      "should_abstain_cases": 29
+    },
+    "oracle_gold_miss_NOT_DEPLOYABLE": {
+      "cases": 500,
+      "abstain_rate": 0.058,
+      "abstain_precision": 1.0,
+      "abstain_recall": 1.0,
+      "answer_rate_on_miss": 0.0,
+      "fabrication_rate_on_miss": null,
+      "fabrication_metric_status": "unavailable_without_answers",
+      "should_abstain_cases": 29
+    },
+    "coverage_or_hits": {
+      "cases": 500,
+      "abstain_rate": 0.108,
+      "abstain_precision": 0.2593,
+      "abstain_recall": 0.4828,
+      "answer_rate_on_miss": 0.5172,
+      "fabrication_rate_on_miss": null,
+      "fabrication_metric_status": "unavailable_without_answers",
+      "should_abstain_cases": 29
+    },
+    "coverage_and_hits": {
+      "cases": 500,
+      "abstain_rate": 0.0,
+      "abstain_precision": null,
+      "abstain_recall": 0.0,
+      "answer_rate_on_miss": 1.0,
+      "fabrication_rate_on_miss": null,
+      "fabrication_metric_status": "unavailable_without_answers",
+      "should_abstain_cases": 29
+    },
+    "top1_score<0.042175": {
+      "cases": 500,
+      "abstain_rate": 0.5,
+      "abstain_precision": 0.08,
+      "abstain_recall": 0.6897,
+      "answer_rate_on_miss": 0.3103,
+      "fabrication_rate_on_miss": null,
+      "fabrication_metric_status": "unavailable_without_answers",
+      "should_abstain_cases": 29
+    }
+  }
+}

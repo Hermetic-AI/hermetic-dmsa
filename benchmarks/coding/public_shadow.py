@@ -15,8 +15,9 @@ from benchmarks.coding.public_judge import judge
 from benchmarks.coding.public_replay import BUDGET, POLICIES, codec, digest, window
 from benchmarks.coding.public_report import direction
 from benchmarks.coding.public_solver import solve, version
+from dmsa.memory.coding.extraction import line_verdict
 from dmsa.memory.kernel.observations import parse_observations
-from dmsa.memory.kernel.selector import CHECK, VERDICT
+from dmsa.memory.kernel.selector import CHECK
 
 
 def raw_opportunities(turns: list[dict]) -> dict[str, int]:
@@ -32,9 +33,10 @@ def raw_opportunities(turns: list[dict]) -> dict[str, int]:
             lines = message["content"].splitlines()
             conditions += sum(bool(parse_observations(line)) for line in lines)
             if lines and message["role"] == "tool":
-                tests, states = CHECK.findall(lines[0]), VERDICT.findall(lines[0])
-                if len(tests) == len(states) == 1:
-                    checks[phase, tests[0]][states[0].upper()].add(turn["request_id"])
+                tests = CHECK.findall(lines[0])
+                state = line_verdict(lines[0])
+                if len(tests) == 1 and state:
+                    checks[phase, tests[0]][state].add(turn["request_id"])
     opposite = sum(
         any(a != b for a in states["FAILED"] for b in states["PASSED"])
         for states in checks.values()

@@ -1,0 +1,124 @@
+{
+  "official_score": null,
+  "metric_type": "本地代理指标（official_score: null，非官方评测成绩）",
+  "purpose": "F2 支持边失效传播：stale 剔除、独立支持重算、弱依赖保留与恢复通道",
+  "scope": "确定性夹具回放，不调用模型；只覆盖事实层支持边生命周期语义",
+  "basis": {
+    "write_path": "CodingMemory.add → index_fact → reconcile_on_insert（撤销自动传播）",
+    "edge_path": "fact_support.record_support 在触发写入前显式登记支持边",
+    "query_path": "EvidenceViews.resolve 的事实通道（fact_hits，active_filter 剔除 stale）",
+    "metrics": {
+      "as_of_accuracy": "期望值出现在返回证据中的查询占比",
+      "stale_fact_misreturn_rate": "带失效禁值的查询中出现任一禁值的占比"
+    }
+  },
+  "cases": [
+    {
+      "name": "unique_strong_support_stale",
+      "seed_writes": [
+        "Alice lives in Paris",
+        "Carol lives in Paris"
+      ],
+      "trigger_writes": [
+        "Alice lives in Berlin"
+      ]
+    },
+    {
+      "name": "independent_support_recomputed",
+      "seed_writes": [
+        "Alice lives in Paris",
+        "Bob reports to Alice",
+        "Carol lives in Paris"
+      ],
+      "trigger_writes": [
+        "Alice lives in Berlin"
+      ]
+    },
+    {
+      "name": "weak_only_support_uncertain_kept",
+      "seed_writes": [
+        "Dana lives in Cairo",
+        "Erin lives in Cairo"
+      ],
+      "trigger_writes": [
+        "Dana lives in Oslo"
+      ]
+    },
+    {
+      "name": "repromote_restores_derived",
+      "seed_writes": [
+        "Alice lives in Paris",
+        "Carol lives in Paris"
+      ],
+      "trigger_writes": [
+        "Alice lives in Berlin"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "case": "unique_strong_support_stale",
+      "query": "where does carol live",
+      "phase": "seeded",
+      "expect": "paris",
+      "forbidden": [],
+      "returned": "[source=05517578265baa8e8ac2c8fd8bf8075eb8e6560bee71b218dbde37fe7b28f743] Carol lives in Paris",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "unique_strong_support_stale",
+      "query": "where does carol live",
+      "phase": "final",
+      "expect": "",
+      "forbidden": [
+        "paris"
+      ],
+      "returned": "",
+      "correct": false,
+      "stale_misreturn": []
+    },
+    {
+      "case": "independent_support_recomputed",
+      "query": "where does carol live",
+      "phase": "final",
+      "expect": "paris",
+      "forbidden": [],
+      "returned": "[source=884e38a4a3b7043af94fbf60df3c2aac56c822cb01669599ef4669da37cfee4d] Carol lives in Paris",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "weak_only_support_uncertain_kept",
+      "query": "where does erin live",
+      "phase": "final",
+      "expect": "cairo",
+      "forbidden": [],
+      "returned": "[source=1a1e75dcafbbb72e887a13b7a47f6540fba5a7e897d6c654c7006f9282f094bb] Erin lives in Cairo",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "repromote_restores_derived",
+      "query": "where does carol live",
+      "phase": "final",
+      "expect": "paris",
+      "forbidden": [],
+      "returned": "[source=0ea7a35605d101f278d041521d5213fe7d546807f25ddb457bf986ab4c0af7b9] Carol lives in Paris",
+      "correct": true,
+      "stale_misreturn": []
+    }
+  ],
+  "results": {
+    "queries": 5,
+    "as_of_accuracy": 1.0,
+    "stale_fact_misreturn_rate": 0.0,
+    "correct_expectations": "4/4",
+    "misreturns": "0/1"
+  },
+  "caveats": [
+    "夹具是作者构造的最小语义对照（每场景 2-3 条写入）, 不是外部数据集。",
+    "支持边由夹具显式登记; 系统不自动推断派生关系。",
+    "回放不调用任何模型, 不含生成方差; official_score 恒为 null, 仅本地代理指标。"
+  ]
+}

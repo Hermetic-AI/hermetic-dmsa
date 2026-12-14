@@ -18,6 +18,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from benchmarks.coding.budget_contract import NUM_CTX
 from benchmarks.coding.prompt_recovery import codec, parse_edits
 from benchmarks.coding.public_replay import digest
 from benchmarks.coding.public_solver import MODEL, URL
@@ -25,7 +26,6 @@ from benchmarks.coding.statement_edits import SCHEMA
 from dmsa.observability.logging import get_logger
 
 LOG = get_logger(__name__)
-NUM_CTX = 4096
 FILLER = "def f(x):\n    return x + 1\n" * 420
 VARIANTS: tuple[tuple[str, dict[str, int], str], ...] = (
     ("baseline", {}, ""),

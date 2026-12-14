@@ -20,6 +20,11 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.coding.budget_arms import ARMS, describe, perturb, unknown_arms
+from benchmarks.coding.budget_contract import (
+    describe_contract,
+    precheck_arms,
+    raise_if_invalid,
+)
 from benchmarks.coding.budget_inputs import (
     HISTORY,
     item_inputs,
@@ -38,6 +43,7 @@ from benchmarks.coding.frozen_ablation import (
     parents,
 )
 from benchmarks.coding.generation_determinism import NUM_CTX, flush, model_state
+from benchmarks.coding.old_tests import NOT_RUN, guard_after_target_pass, guard_distribution
 from benchmarks.coding.prompt_evidence_usage import analyse
 from benchmarks.coding.public_cases import checkout, independent_tests
 from benchmarks.coding.public_judge import judge
@@ -124,6 +130,7 @@ def execute(
                 "test_exit": None,
                 "unscorable": False,
                 "old_exit": None,
+                "guard_status": NOT_RUN,
                 "pass": False,
                 "attempts": [],
                 "test_log": "",
@@ -131,13 +138,16 @@ def execute(
         judged = result["edit_status"] == "edited"
         code, detail = judge(repo, case, root, result["edit_status"]) if judged else (None, "")
         old_exit = None
+        guard_audit: dict[str, int] = {}
+        guard = NOT_RUN
         if judged and code == 0:
             with tempfile.TemporaryDirectory() as old_tmp:
                 old_root = Path(old_tmp)
                 checkout(repo, case["revision"], old_root)
-                nodes = parents(repo, case, old_root)
+                nodes = parents(repo, case, old_root, guard_audit)
                 if nodes:
                     old_exit = independent_tests(repo, case["revision"], root, nodes)[0]
+                guard = guard_after_target_pass(guard_audit, old_exit)
     attempts = []
     for key in result["prompt_hashes"]:
         entry = json.loads((cache / (key + ".json")).read_text("utf8"))
@@ -173,6 +183,7 @@ def execute(
         "test_exit": code,
         "unscorable": code not in (None, 0, 1),
         "old_exit": old_exit,
+        "guard_status": guard,
         "pass": bool(judged and code == 0 and old_exit in (0, None)),
         "attempts": attempts,
         "test_log": detail[-600:],
@@ -204,6 +215,9 @@ def main() -> None:
     unknown = unknown_arms(arms)
     if unknown:
         raise DMSAError(f"unknown arms: {unknown}")
+    # 预算预检: 注册档位与解题器契约的错配必须在消耗模型预算前暴露,
+    # 任何违反都阻断本轮运行并保留失败清单.
+    raise_if_invalid(precheck_arms(arms, ARMS))
     model, tokenizer = version(), codec()
     if not args.assemble_only:
         for item in selected:
@@ -238,6 +252,7 @@ def main() -> None:
             "num_ctx": NUM_CTX,
             "flush": args.flush,
             "arms": describe(),
+            "budget_contract": describe_contract(),
             "items": args.items,
             "plan_verification": {
                 "historical_plan_sha256": history["plan_sha256"],
@@ -259,6 +274,8 @@ def main() -> None:
             "by_arm": by_arm,
             "failure_modes": distribute(rows),
             "failure_modes_other_prefixes": other_prefixes(rows),
+            # 旧测试为空的来历分开显示（方案 §2.6）: 确无保护测试 / 未运行 / 环境异常.
+            "old_test_guard": guard_distribution(rows),
             "rows": rows,
             "caveats": (
                 "基线臂 base 在本轮模型下重新生成，不与 public-frozen-fresh.json 的历史数字混用；"

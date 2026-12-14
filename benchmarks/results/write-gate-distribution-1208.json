@@ -1,0 +1,26 @@
+{
+  "purpose": "写入门控拒绝分布",
+  "manifest": "benchmarks\\coding\\fixtures\\mini.json",
+  "write_shape": "每条证据/噪声各一次 Add、独立 session；证据 user 消息、噪声 assistant 消息",
+  "n_evidence_writes": 2,
+  "n_noise_writes": 24,
+  "official_score": null,
+  "n_decisions": 26.0,
+  "reasons": {
+    "novel": 26.0,
+    "idempotent": 0.0,
+    "empty_content": 0.0,
+    "redundant": 0.0,
+    "conflict_candidate": 0.0
+  },
+  "reason_rates": {
+    "novel": 1.0,
+    "idempotent": 0.0,
+    "empty_content": 0.0,
+    "redundant": 0.0,
+    "conflict_candidate": 0.0
+  },
+  "n_rejected": 0.0,
+  "rejection_rate": 0.0,
+  "unknown_reasons": {}
+}

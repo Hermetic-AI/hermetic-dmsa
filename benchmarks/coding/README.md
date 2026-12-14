@@ -274,12 +274,15 @@ python -m benchmarks.coding.old_test_replay GOAL benchmarks/results/cattrs-cohor
 
 ### 图片保真基线
 
-使用固定版式生成两张不同编号截图，分别运行实际 OCR 环境与提供已知词框的对照。输出包含首个事件 ID、原图及返回图像摘要、逐像素裁图核对和字节数。
+使用固定版式生成截图（`visual_tiers` 夹具：4 个字段值 × clean/degraded 两档共 8 张，纯 PIL 渲染、自带真值词框），三档模式分别为 OCR 文本（`ocr_crop`）、局部裁剪（`ocr_full`）与原图回读（`image_exact`）。输出包含首个事件 ID、原图及返回图像摘要、逐像素裁图核对和字节数；真 OCR 额外携带 `ocr_degraded` 降级标注（真值字段是否被识别为代理，Windows OCR 无置信度分数）与 `field_accuracy_by_tier` 字段正确率分档。合成夹具只证明机制可判别，不估计真实分布。
 
 ~~~text
 python -m benchmarks.coding.visual_baseline benchmarks/results/visual-no-ocr.json
 python -m benchmarks.coding.visual_baseline benchmarks/results/visual-baseline.json --injected
+python -m benchmarks.coding.windows_ocr_baseline benchmarks/results/visual-windows-ocr-tiers.json
 ~~~
+
+人工 oracle 标注接进独立队列报告用 `python -m benchmarks.coding.oracle_cohort_join --cohort <cohort.json> --labels <oracle-labels.json> --output <new.json>`；第四臂（同源等长对照）只在 `equal_length_control.admissible_for_equal_length_control` 为真的行上成立。
 
 两批结束后运行 `python -m benchmarks.coding.chain_selection benchmarks/results/public-chain-repair.json benchmarks/results/public-chain-confirmation.json benchmarks/results/public-chain-selection.json`。该步骤只在 boltons、humanize 上从三组中选策略，再在 marshmallow、tenacity 上验收一次。模型、预算或代码指纹不匹配会拒绝合并。输出根节点只有在 `status=released` 时能够用作冻结策略。
 
@@ -467,3 +470,86 @@ python -m benchmarks.coding.regression_retry_trials ROUND14/sources/toolz ROUND1
 python -m benchmarks.coding.independent_cohort GOAL
 python -m benchmarks.coding.independent_trials GOAL benchmarks/results/independent-cohort.json
 ~~~
+
+### 真实仓干扰语料挖矿
+
+`real_repo_noise.py` 从 lab 真实仓 git 历史挖三类干扰配对（同名异义跨文件同名
+函数 / 过时版本同函数旧实现 / 相反条件被翻转的 `.py` 条件行），干扰原样挖出、
+不带取代与条件标记，与合成版 `targeted_noise.py` 同口径测检索侧误导率；配对
+消息以首个差异行为中心开窗保证单切片。HEAD 不可用的仓跳过并记录原因。
+
+~~~text
+python -m benchmarks.coding.real_repo_noise LAB --out benchmarks/results/real-repo-noise-1208.json
+~~~
+
+### 独立确认集扩样
+
+`independent_expand.py` 在 `independent_cohort` 冻结计划之外按批次扩样：
+候选只取测试目录相关的公开提交标题（fix / feature 正则，逆时间序，排除
+merge / release 类），逐个用父版跑目标测试（须失败）+ 任务版跑（须通过）
+双向标定，全部 `base=1, gold=0` 才算 ready。历史须同时存在词面重叠
+（相关）与零重叠（噪声）祖先组才能入计划。每批写**新的**计划文件，
+既有冻结计划文件不动；`freeze` 幂等，已存在文件内容不一致即报
+`DMSAError`。筛选失败逐条记 `screening`（含 `infra: <ExcName>` 等）。
+
+~~~text
+python -m benchmarks.coding.independent_expand --repo NAME=PATH ... --quota N --out independent-plan-ext-1208-bN.json
+~~~
+
+2026-12-08 六批（b1–b6）扩样后，按 `(repo, revision)` 去重并上并
+旧计划（`independent-plan.json` + `cattrs-plan.json`），共 **67 配对**
+（134 条 × 噪声条件），子项分布 dev/bug 16、dev/feature 18、
+holdout/bug 17、holdout/feature 16，覆盖 9 仓。零产出仓：toolz、
+sortedcontainers、bidict。子项计数口径为去重后的任务数；
+b5 ⊃ b4 ⊃ b1（boltons）、b6 ⊃ b4 ⊃ b1（humanize）为确定性前缀，
+读全量时以配额最深的文件为准即可。
+
+### 真实历史语料的开关配对回放
+
+`switch_replay_real.py` 用冻结计划里的真实提交历史轮次作检索语料
+（查询 = 真实提交标题，金标 = 相关轮次切片），对七个 SearchPolicy
+开关做单变量配对回放，为默认值提供真实语料证据；`official_score`
+恒为 null，测的是检索侧代理指标。
+
+~~~text
+python -m benchmarks.coding.switch_replay_real --plan independent-plan.json ... --out benchmarks/results/switch-replay-real-1208.json
+~~~
+
+`structure_replay_probe.py` 在同一语料上消融 AST 结构边（calls/flows/imports）：
+同库先测边在场、删边复测，交叉默认 / `relation_window=3` 两臂，给出 AST 路径
+的检索侧边际影响（实测该语料可删边为 0，见 runbook）。
+
+~~~text
+python -m benchmarks.coding.structure_replay_probe --plan independent-plan.json ... --out benchmarks/results/structure-replay-probe-1208.json
+~~~
+
+`ann_vs_exact.py` 对照稠密 ANN 与 SQLite 精确扫描并测 10k/100k/1M 切片
+P95；`--qdrant-url http://127.0.0.1:<port>` 走 Qdrant 服务端模式（大集合
+local 文件模式入库超线性劣化，1M 档两次 2 小时超时，见 runbook；地址写
+`127.0.0.1` 字面量并配 `NO_PROXY='*'`），缺省仍为本地文件模式。
+
+~~~text
+python -m benchmarks.coding.ann_vs_exact --sizes 10000,100000,1000000 --qdrant-url http://127.0.0.1:42817 --out benchmarks/results/ann-vs-exact-server-1208.json
+~~~
+
+### 编辑表示配对实测与 gold 可表达性 oracle
+
+`search_replace.py` 实现 SEARCH/REPLACE 原文编辑协议：自由文本三标记块、SEARCH 唯一匹配
+限定已展示行、翻译为行区间编辑；与语句菜单 / 函数契约互斥。SEARCH 侧容错阶梯（原样 → 剥
+「N|」行号前缀 → 剥行尾字面量 `\n` → 剥一层 `\"`/`\'` 引号转义，累积）+ 恒定缩进平移命中
+（替换行同量回锚），每档由唯一落位校验把关，整块落不上时剪纯上下文（两侧相同的未命中行）
+只留精确核心；REPLACE 侧独立择优，按落地后整文件 `compile` 在「原样 / 剥行尾 \n / 再剥
+引号转义」间取值。
+
+`edit_surface_oracle.py` 是确定性的可表达性上限判定（不耗模型预算）：真修复的行区间 /
+插入锚点是否落在「只编辑展示行」表面内，测试文件改动单独计数排除。`edit_surface_trials.py`
+提供 oracle / run 两种模式：run 模式注册 sr 与 statement 双臂，按 (project, task, noise)
+配对既有 out1024 基线（`--pair`），逐行落盘、可断点续跑；模型指纹与冻结计划指纹不匹配即拒跑。
+
+~~~text
+python -m benchmarks.coding.edit_surface_trials oracle <pilot> <confirm> <实验目录> --output benchmarks/results/edit-surface-oracle-1212.json
+python -m benchmarks.coding.edit_surface_trials run <pilot> <confirm> <实验目录> --output benchmarks/results/edit-surface-1212-32b.json --arms sr,statement --pair benchmarks/results/budget-ablation-1212-32b-out1024.json
+~~~
+
+`generation_cache` 的自由文本请求（`schema=None`）不带 `format` 键；单请求超时
+`ATTEMPT_TIMEOUT = 1200`（32B 慢档实测需要），网络失败可重试且不写 `known-failures.json`。

@@ -1,110 +1,48 @@
-"""Deterministic local edit solver. Only tracked source excerpts enter its edit surface."""
+"""Deterministic local edit solver. Only tracked source excerpts enter its edit surface.
+
+源码面（模型版本、包文件、摘录）拆在 :mod:`benchmarks.coding.solver_surface`; 这里原名
+再导出, 既有的 ``from public_solver import ...`` 与 ``public_solver.<name>`` 访问不受影响。
+"""
 
 from __future__ import annotations
 
-import ast
 import json
-import os
-import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
-from urllib.request import urlopen
 
 from benchmarks.coding.behavior_check import BehaviorCheck
+from benchmarks.coding.budget_contract import (
+    REPAIR_TOTAL_OUTPUT,
+    SINGLE_SHOT_FIRST_LIMIT,
+    BudgetContractError,
+    retry_budget,
+    validate_first_limit,
+)
 from benchmarks.coding.edit_application import apply_edits as _apply
 from benchmarks.coding.edit_application import json_complete
 from benchmarks.coding.evidence_packaging import apply_mode
 from benchmarks.coding.function_edit import editable_function
 from benchmarks.coding.generation_cache import generate
 from benchmarks.coding.public_cases import parent_test
+from benchmarks.coding.search_replace import SearchReplace
+from benchmarks.coding.solver_surface import MODEL, URL, excerpts, package_files
+from benchmarks.coding.solver_surface import STOP as STOP
+from benchmarks.coding.solver_surface import version as version
 from benchmarks.coding.statement_edits import SCHEMA, StatementEdits
 from dmsa.memory import CodingMemoryValidationError, SourceRead
 from dmsa.observability.logging import get_logger
 
 LOG = get_logger(__name__)
 
-MODEL = os.environ.get("DMSA_BENCH_MODEL", "qwen3:30b")
-URL = "http://127.0.0.1:11434/api/"
-STOP = {
-    "fix",
-    "add",
-    "support",
-    "for",
-    "the",
-    "with",
-    "and",
-    "when",
-    "output",
-    "above",
-    "from",
-    "allow",
-}
 
-
-def version() -> str:
-    """Read the content digest of the selected local Ollama model."""
-    with urlopen(URL + "tags", timeout=15) as response:
-        return next(m["digest"] for m in json.load(response)["models"] if m["name"] == MODEL)
-
-
-def package_files(root: Path, package: str) -> dict[str, str]:
-    """只读取当前包允许编辑的 Python 文件，符号链接不能指向检出目录外。"""
-    root = root.resolve()
-    folder = root / "src" if (root / "src").is_dir() else root / package.replace("-", "_")
-    if not folder.resolve().is_relative_to(root.resolve()):
-        raise CodingMemoryValidationError("source directory is outside the checkout")
-    return {
-        path.relative_to(root).as_posix(): path.read_text("utf8")
-        for path in sorted(folder.rglob("*.py"))
-        if path.is_file()
-        and path.resolve() == path.absolute()
-        and "tests" not in path.relative_to(folder).parts[:-1]
-    }
-
-
-def excerpts(root: Path, query: str, package: str) -> dict[str, str]:
-    """Localize using the query alone so every arm gets the same source and edit permissions."""
-    terms = {t.lower() for t in re.findall(r"[a-zA-Z_]\w{2,}", query)} - STOP
-    choices: list[tuple[float, str, int, str]] = []
-    for name_path, code in package_files(root, package).items():
-        try:
-            tree = ast.parse(code)
-        except SyntaxError:
-            continue
-        lines = code.splitlines(keepends=True)
-        for node in ast.walk(tree):
-            if not isinstance(node, (ast.ClassDef, ast.FunctionDef)):
-                continue
-            snippet = "".join(lines[node.lineno - 1 : node.end_lineno])
-            if len(snippet) > 4500:
-                continue
-            name = node.name.lower()
-            score = sum(
-                8 * (t == name) + 4 * (t in name) + min(snippet.lower().count(t), 3) for t in terms
-            )
-            choices.append((score, name_path, node.lineno, snippet))
-    picked: dict[str, str] = {}
-    left = 5500
-    for _, name, first, snippet in sorted(choices, key=lambda x: (-x[0], x[1], x[2])):
-        if len(snippet) > left or snippet in picked.get(name, ""):
-            continue
-        picked[name] = (
-            picked.get(name, "")
-            + "\n"
-            + "\n".join(f"{n}|{line}" for n, line in enumerate(snippet.splitlines(), first))
-            + "\n"
-        )
-        left -= len(snippet)
-        if left < 200:
-            break
-    return picked
+_DEFAULT_SCHEMA: Any = object()
 
 
 def _generate(
-    prompt: str, model_hash: str, cache: Path, limit: int, *, schema: dict[str, Any] | None = None
+    prompt: str, model_hash: str, cache: Path, limit: int, *, schema: Any = _DEFAULT_SCHEMA
 ) -> tuple[str, dict[str, Any]]:
-    """生成一次并按请求体指纹缓存；测试通过替换这个名字来替换生成后端。"""
+    """生成一次并按请求体指纹缓存；显式 schema=None 走自由文本协议，其余用给定约束。"""
     return generate(
         prompt,
         model_hash,
@@ -112,8 +50,15 @@ def _generate(
         limit,
         model=MODEL,
         url=URL,
-        schema=SCHEMA if schema is None else schema,
+        schema=SCHEMA if schema is _DEFAULT_SCHEMA else schema,
     )
+
+
+def _complete(editor: Any, answer: str) -> bool:
+    """按所用编辑协议判断回答是否写完。"""
+    if isinstance(editor, SearchReplace):
+        return editor.complete(answer)
+    return json_complete(answer)
 
 
 def solve(
@@ -131,6 +76,7 @@ def solve(
     read_window: Callable[[str], str] | None = None,
     scoped: bool = False,
     statement_edits: bool = False,
+    search_replace: bool = False,
     behavior: BehaviorCheck | None = None,
     evidence_mode: str = "keep",
 ) -> dict[str, Any]:
@@ -138,7 +84,13 @@ def solve(
     if evidence_mode not in {"keep", "augment", "prune"}:
         raise CodingMemoryValidationError("unsupported evidence mode")
     initial_limit = first_limit if first_limit is not None else (256 if repair else 512)
-    if initial_limit not in (256, 384, 512, 768) or (not repair and initial_limit != 512):
+    # 白名单来自 budget_contract 的共享契约: 臂注册与解题器引用同一份档位,
+    # 错配在预检阶段暴露, 不会消耗生成预算后才报错.
+    try:
+        validate_first_limit(initial_limit)
+    except BudgetContractError as exc:
+        raise CodingMemoryValidationError(str(exc)) from exc
+    if not repair and initial_limit != SINGLE_SHOT_FIRST_LIMIT:
         raise CodingMemoryValidationError("unsupported initial output allocation")
     sources = excerpts(root, query, package)
     sources, evidence = apply_mode(evidence_mode, sources, evidence, package_files(root, package))
@@ -188,6 +140,10 @@ def solve(
         files = package_files(root, package)
         contract = editable_function(second, files) or editable_function(extra, files)
     menu = StatementEdits(package_files(root, package), sources) if statement_edits else None
+    if search_replace:
+        if menu:
+            raise CodingMemoryValidationError("choose one edit format")
+        menu = SearchReplace(package_files(root, package), sources)
     if menu and contract:
         raise CodingMemoryValidationError("choose one edit format")
     if contract:
@@ -228,9 +184,9 @@ def solve(
     inputs, outputs = initial["prompt_eval_count"], initial["eval_count"]
     if (
         repair
-        and initial_limit < 512
+        and initial_limit < REPAIR_TOTAL_OUTPUT
         and status in {"invalid_edit", "behavior_mismatch"}
-        and 512 - outputs > 0
+        and retry_budget(initial_limit, outputs) > 0
     ):
         feedback = (
             (
@@ -244,11 +200,16 @@ def solve(
             + (
                 "\nReturn a corrected line and replacement."
                 if contract
-                else "\nReturn a complete corrected edits object for the original numbered source."
+                else (
+                    "\nReturn a complete corrected edits object "
+                    "for the original numbered source."
+                    if not isinstance(editor, SearchReplace)
+                    else "\nReturn corrected SEARCH/REPLACE blocks for the original source."
+                )
             )
             + "\n/no_think"
         )
-        retry_limit = 512 - (initial_limit if first_limit is not None else outputs)
+        retry_limit = REPAIR_TOTAL_OUTPUT - (initial_limit if first_limit is not None else outputs)
         key, retry = generate(prompt + feedback, retry_limit)
         last_reply = retry
         attempts.append(key)
@@ -270,8 +231,8 @@ def solve(
             else {}
         ),
         "first_limit": initial_limit,
-        "first_complete": json_complete(initial["response"]),
-        "final_complete": json_complete(last_reply["response"]),
+        "first_complete": _complete(editor, initial["response"]),
+        "final_complete": _complete(editor, last_reply["response"]),
         "prompt_hash": attempts[-1],
         "prompt_hashes": attempts,
         "input_tokens": inputs,

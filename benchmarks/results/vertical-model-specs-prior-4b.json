@@ -1,0 +1,11 @@
+[
+  {
+    "label": "qwen3-4b-prior",
+    "model": "dmsa-eval-qwen3:4b",
+    "base_url": "http://127.0.0.1:11434",
+    "protocol": "ollama",
+    "prompt_mode": "prior",
+    "force_answer": "true",
+    "num_ctx": "4096"
+  }
+]

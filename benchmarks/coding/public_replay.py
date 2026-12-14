@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 from urllib.request import Request, urlopen
 
+from benchmarks.coding.budget_contract import DEFAULT_EVIDENCE_BUDGET
 from benchmarks.coding.public_cases import COMMITS, checkout
 from benchmarks.coding.public_history import history, isolated
 from benchmarks.coding.public_history_checks import enrich
@@ -23,7 +24,7 @@ POLICIES = {
     "observed": {"diagnostic_weight": 1.0, "observation_weight": 1.0},
     "slots": {"diagnostic_weight": 1.0, "observation_weight": 1.0, "slot_packing": 1},
 }
-BUDGET = 256
+BUDGET = DEFAULT_EVIDENCE_BUDGET
 
 
 def digest(obj: Any) -> str:

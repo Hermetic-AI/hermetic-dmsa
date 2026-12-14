@@ -1,0 +1,52 @@
+{
+  "official_score": null,
+  "purpose": "真实测试轨迹数据集（方案 §2.2）: 截止点前真实检查回执",
+  "plan": "independent-plan.json",
+  "lab": "..\\.experiments\\goal-independent",
+  "counts": {
+    "n_tasks_attempted": 2,
+    "n_tasks_skipped": 0,
+    "n_checks_run": 2,
+    "n_pre_fail_post_pass": 2,
+    "n_environment_original": 0,
+    "n_visible": 0,
+    "n_future_commit": 2,
+    "n_published_cards": 0,
+    "n_published_evidence_fields": 0
+  },
+  "tasks": [
+    {
+      "repo": "markupsafe",
+      "task": "0b6bee071fbd",
+      "cutoff_visibility": "future_commit",
+      "checks": [
+        {
+          "node": "tests/test_markupsafe.py::test_escaping",
+          "y_original": "failed",
+          "y_patched": "passed"
+        }
+      ],
+      "patch_chars": 1038,
+      "published_cards": 0,
+      "published_evidence_fields": 0,
+      "pre_fail_post_pass": 1
+    },
+    {
+      "repo": "markupsafe",
+      "task": "0b6bee071fbd",
+      "cutoff_visibility": "future_commit",
+      "checks": [
+        {
+          "node": "tests/test_markupsafe.py::test_escaping",
+          "y_original": "failed",
+          "y_patched": "passed"
+        }
+      ],
+      "patch_chars": 1038,
+      "published_cards": 0,
+      "published_evidence_fields": 0,
+      "pre_fail_post_pass": 1
+    }
+  ],
+  "caveats": "Y 用任务时代的测试文件跑旧源码与修复后源码（判分侧专用, 不进记忆）;参考修复是截止点之后的提交, future_commit 题一律不发布经验卡 ——记忆侧材料需要截止点以前可见的修复对（双相位构造器另行扩展）;环境异常不当成反例; 全部数字是本地代理指标。"
+}

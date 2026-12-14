@@ -1,0 +1,1307 @@
+{
+  "purpose": "首轮输出预算与证据预算的隔离臂实测",
+  "model": {
+    "model_name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "modified_at": "2026-12-06T10:11:19.174151+08:00",
+    "size": 5225388164,
+    "quantization": "Q4_K_M",
+    "loaded": true,
+    "size_vram": 4059028480
+  },
+  "model_digest_used": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "num_ctx": 4096,
+  "flush": "deep",
+  "arms": {
+    "base": {
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "out512": {
+      "evidence_budget": 256,
+      "first_limit": 512,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "out768": {
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "ev512": {
+      "evidence_budget": 512,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "ev768": {
+      "evidence_budget": 768,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "ev512_out512": {
+      "evidence_budget": 512,
+      "first_limit": 512,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "ev768_out512": {
+      "evidence_budget": 768,
+      "first_limit": 512,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "ev512_out512_window": {
+      "evidence_budget": 512,
+      "first_limit": 512,
+      "evidence_mode": "augment",
+      "perturbation": "none"
+    },
+    "ev512_out512_prune": {
+      "evidence_budget": 512,
+      "first_limit": 512,
+      "evidence_mode": "prune",
+      "perturbation": "none"
+    },
+    "ev512_window": {
+      "evidence_budget": 512,
+      "first_limit": 256,
+      "evidence_mode": "augment",
+      "perturbation": "none"
+    },
+    "ev512_prune": {
+      "evidence_budget": 512,
+      "first_limit": 256,
+      "evidence_mode": "prune",
+      "perturbation": "none"
+    },
+    "base_window": {
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "augment",
+      "perturbation": "none"
+    },
+    "base_prune": {
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "prune",
+      "perturbation": "none"
+    },
+    "base_nl_strip": {
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "strip_trailing_newlines"
+    },
+    "base_nl_extra": {
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "append_newline"
+    },
+    "base_nl_lead": {
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "prepend_newline"
+    }
+  },
+  "items": "factorial",
+  "plan_verification": {
+    "historical_plan_sha256": "1faeaeb0f7216137b183498d42113729982b1bbd7fc5d76fe9c89a40842637a5",
+    "recomputed_plan_sha256": "1faeaeb0f7216137b183498d42113729982b1bbd7fc5d76fe9c89a40842637a5",
+    "identical": true
+  },
+  "evidence_reproduction": [
+    {
+      "project": "boltons",
+      "task": "673e010",
+      "noise": "relevant",
+      "raw_tokens": 1583,
+      "reproduces_history": true
+    },
+    {
+      "project": "boltons",
+      "task": "673e010",
+      "noise": "noisy",
+      "raw_tokens": 2420,
+      "reproduces_history": false
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b3",
+      "noise": "relevant",
+      "raw_tokens": 2036,
+      "reproduces_history": true
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b3",
+      "noise": "noisy",
+      "raw_tokens": 2036,
+      "reproduces_history": true
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761bea",
+      "noise": "relevant",
+      "raw_tokens": 1439,
+      "reproduces_history": false
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761bea",
+      "noise": "noisy",
+      "raw_tokens": 1549,
+      "reproduces_history": false
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34f",
+      "noise": "relevant",
+      "raw_tokens": 1119,
+      "reproduces_history": false
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34f",
+      "noise": "noisy",
+      "raw_tokens": 1547,
+      "reproduces_history": false
+    }
+  ],
+  "by_arm": {
+    "base": {
+      "rows": 8,
+      "first_complete": 7,
+      "applicable": 5,
+      "passed": 0,
+      "unscorable": 0,
+      "incomplete_generation": 0,
+      "schema_fallback": 0,
+      "prompt_truncated": 0,
+      "categories": {
+        "undecidable_unparseable": 1,
+        "used_file_only": 5,
+        "evidence_present_but_unused": 2
+      },
+      "evidence_truncated": 8
+    },
+    "out768": {
+      "rows": 8,
+      "first_complete": 8,
+      "applicable": 5,
+      "passed": 0,
+      "unscorable": 0,
+      "incomplete_generation": 0,
+      "schema_fallback": 0,
+      "prompt_truncated": 0,
+      "categories": {
+        "used_file_only": 6,
+        "evidence_present_but_unused": 2
+      },
+      "evidence_truncated": 8
+    }
+  },
+  "failure_modes": {
+    "base": {
+      "rows": 8,
+      "first": {
+        "malformed_json": 1,
+        "applied": 5,
+        "unknown_file_or_range": 2
+      },
+      "final": {
+        "malformed_json": 1,
+        "applied": 5,
+        "unknown_file_or_range": 2
+      },
+      "applied": 5,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.625,
+        "malformed_json": 0.125,
+        "unknown_file_or_range": 0.25
+      },
+      "final_rate": {
+        "applied": 0.625,
+        "malformed_json": 0.125,
+        "unknown_file_or_range": 0.25
+      }
+    },
+    "out768": {
+      "rows": 8,
+      "first": {
+        "python_syntax": 1,
+        "applied": 5,
+        "unknown_file_or_range": 2
+      },
+      "final": {
+        "python_syntax": 1,
+        "applied": 5,
+        "unknown_file_or_range": 2
+      },
+      "applied": 5,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.625,
+        "python_syntax": 0.125,
+        "unknown_file_or_range": 0.25
+      },
+      "final_rate": {
+        "applied": 0.625,
+        "python_syntax": 0.125,
+        "unknown_file_or_range": 0.25
+      }
+    }
+  },
+  "failure_modes_other_prefixes": {},
+  "rows": [
+    {
+      "project": "boltons",
+      "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+      "noise": "noisy",
+      "split": "dev",
+      "arm": "base",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+      "perturbed_evidence_digest": "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": false,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "input_tokens": 5924,
+      "output_tokens": 512,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "4be256efb58fe06dfdb7b0383c9d32b0bfe96eedf69321fb6005b4e6bc30e5f3",
+          "prompt_tokens": 2819,
+          "eval_count": 256,
+          "done_reason": "length",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "undecidable_unparseable",
+          "edits": []
+        },
+        {
+          "prompt_hash": "c4f08ff8588eea5e764f1f542353dd32de5cecb20a968ec63215e31aebc608a5",
+          "prompt_tokens": 3105,
+          "eval_count": 256,
+          "done_reason": "length",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "undecidable_unparseable",
+          "edits": []
+        }
+      ],
+      "test_log": ""
+    },
+    {
+      "project": "boltons",
+      "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+      "noise": "noisy",
+      "split": "dev",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+      "perturbed_evidence_digest": "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "invalid_edit",
+      "initial_error": "Python syntax: closing parenthesis '}' does not match opening parenthesis '(' on line 1240 at line 1241 in boltons/strutils.py",
+      "edit_status": "invalid_edit",
+      "final_error": "Python syntax: closing parenthesis '}' does not match opening parenthesis '(' on line 1240 at line 1241 in boltons/strutils.py",
+      "input_tokens": 2819,
+      "output_tokens": 394,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "2cfb15485856ba57bf438b44abd81f497463caa5a96d828c3555470db7aecff0",
+          "prompt_tokens": 2819,
+          "eval_count": 394,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "boltons/strutils.py",
+              "first": 1230,
+              "last": 1230,
+              "replacement_chars": 148,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            },
+            {
+              "file": "boltons/strutils.py",
+              "first": 1233,
+              "last": 1233,
+              "replacement_chars": 54,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            },
+            {
+              "file": "boltons/strutils.py",
+              "first": 1235,
+              "last": 1235,
+              "replacement_chars": 934,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": ""
+    },
+    {
+      "project": "boltons",
+      "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+      "noise": "relevant",
+      "split": "dev",
+      "arm": "base",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+      "perturbed_evidence_digest": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2819,
+      "output_tokens": 206,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "a7566721ec4dc274bd273fdd4965872c13bd41cec834d551e1bf76da39bfe78b",
+          "prompt_tokens": 2819,
+          "eval_count": 206,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "boltons/strutils.py",
+              "first": 239,
+              "last": 239,
+              "replacement_chars": 636,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'boltons.strutils' has no attribute 'ellipsize'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpprrbwnwp\\tests\\test_strutils.py:331: AttributeError: module 'boltons.strutils' has no attribute 'ellipsize'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpprrbwnwp::test_ellipsize\r\n1 failed in 1.72s\r\n"
+    },
+    {
+      "project": "boltons",
+      "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+      "noise": "relevant",
+      "split": "dev",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+      "perturbed_evidence_digest": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2819,
+      "output_tokens": 206,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "c9782373d93d43cafe2005d2f9504949fc5890eec8ddaea39d969df592fe22e5",
+          "prompt_tokens": 2819,
+          "eval_count": 206,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "boltons/strutils.py",
+              "first": 239,
+              "last": 239,
+              "replacement_chars": 636,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\nE   AttributeError: module 'boltons.strutils' has no attribute 'ellipsize'\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmps_3ki5ak\\tests\\test_strutils.py:331: AttributeError: module 'boltons.strutils' has no attribute 'ellipsize'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmps_3ki5ak::test_ellipsize\r\n1 failed in 1.72s\r\n"
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "noise": "noisy",
+      "split": "dev",
+      "arm": "base",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "perturbed_evidence_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2940,
+      "output_tokens": 99,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "64141beee9ba3573a16624353fd12ab894afea66d5e6144b105dbf0af3b01f8e",
+          "prompt_tokens": 2940,
+          "eval_count": 99,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "src/humanize/number.py",
+              "first": 283,
+              "last": 283,
+              "replacement_chars": 228,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "           [100%]\r\n================================== FAILURES ===================================\r\nE   AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n      \r\n      - 1.0 septillion\r\n      ?       ^\r\n      + 1000.0 sextillion\r\n      ?  +++     ^\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp9b9yanoc\\tests\\test_number.py:176: AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmp9b9yanoc::test_intword_rounding_rollover\r\n1 failed in 1.79s\r\n"
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "noise": "noisy",
+      "split": "dev",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "perturbed_evidence_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2940,
+      "output_tokens": 99,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "010b4ddefc7dcee836c833c35c658947afc06f653091c7b2c59ffc7a62a5a6e9",
+          "prompt_tokens": 2940,
+          "eval_count": 99,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "src/humanize/number.py",
+              "first": 283,
+              "last": 283,
+              "replacement_chars": 228,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "           [100%]\r\n================================== FAILURES ===================================\r\nE   AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n      \r\n      - 1.0 septillion\r\n      ?       ^\r\n      + 1000.0 sextillion\r\n      ?  +++     ^\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpnq7y55_i\\tests\\test_number.py:176: AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpnq7y55_i::test_intword_rounding_rollover\r\n1 failed in 1.80s\r\n"
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "noise": "relevant",
+      "split": "dev",
+      "arm": "base",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "perturbed_evidence_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2940,
+      "output_tokens": 99,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "64141beee9ba3573a16624353fd12ab894afea66d5e6144b105dbf0af3b01f8e",
+          "prompt_tokens": 2940,
+          "eval_count": 99,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "src/humanize/number.py",
+              "first": 283,
+              "last": 283,
+              "replacement_chars": 228,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "ES ===================================\r\n_______________________ test_intword_rounding_rollover ________________________\r\ntests\\test_number.py:176: in test_intword_rounding_rollover\r\n    assert humanize.intword(value) == f\"1.0 {units[i]}\"\r\nE   AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\nE     \r\nE     - 1.0 septillion\r\nE     ?       ^\r\nE     + 1000.0 sextillion\r\nE     ?  +++     ^\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpso1nre16::test_intword_rounding_rollover\r\n1 failed in 1.88s\r\n"
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "noise": "relevant",
+      "split": "dev",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "perturbed_evidence_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2940,
+      "output_tokens": 99,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "010b4ddefc7dcee836c833c35c658947afc06f653091c7b2c59ffc7a62a5a6e9",
+          "prompt_tokens": 2940,
+          "eval_count": 99,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "src/humanize/number.py",
+              "first": 283,
+              "last": 283,
+              "replacement_chars": 228,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "           [100%]\r\n================================== FAILURES ===================================\r\nE   AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n      \r\n      - 1.0 septillion\r\n      ?       ^\r\n      + 1000.0 sextillion\r\n      ?  +++     ^\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpduotucmg\\tests\\test_number.py:176: AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpduotucmg::test_intword_rounding_rollover\r\n1 failed in 1.77s\r\n"
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "base",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+      "perturbed_evidence_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2609,
+      "output_tokens": 76,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "319a014f3d3e5bb39bf168b1308ff8a89cc7c3ea8ef0d14cb31bbaf00044ad13",
+          "prompt_tokens": 2609,
+          "eval_count": 76,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "evidence_present_but_unused",
+          "edits": [
+            {
+              "file": "src/marshmallow/fields.py",
+              "first": 711,
+              "last": 713,
+              "replacement_chars": 149,
+              "file_in_evidence_paths": false,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpezt3bnde\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpezt3bnde::TestPluckFiekd::test_pluck_empty_data_key[False]\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpezt3bnde::TestPluckFiekd::test_pluck_empty_data_key[True]\r\n2 failed in 1.69s\r\n"
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+      "perturbed_evidence_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2609,
+      "output_tokens": 76,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "52b28f87c5ae45b0126b02c5a189b7b93a62b5ab9f18d0a95428d32ace94658f",
+          "prompt_tokens": 2609,
+          "eval_count": 76,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "evidence_present_but_unused",
+          "edits": [
+            {
+              "file": "src/marshmallow/fields.py",
+              "first": 711,
+              "last": 713,
+              "replacement_chars": 149,
+              "file_in_evidence_paths": false,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpgssp3juq\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpgssp3juq::TestPluckFiekd::test_pluck_empty_data_key[False]\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpgssp3juq::TestPluckFiekd::test_pluck_empty_data_key[True]\r\n2 failed in 1.70s\r\n"
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "base",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+      "perturbed_evidence_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2609,
+      "output_tokens": 76,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "319a014f3d3e5bb39bf168b1308ff8a89cc7c3ea8ef0d14cb31bbaf00044ad13",
+          "prompt_tokens": 2609,
+          "eval_count": 76,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "evidence_present_but_unused",
+          "edits": [
+            {
+              "file": "src/marshmallow/fields.py",
+              "first": 711,
+              "last": 713,
+              "replacement_chars": 149,
+              "file_in_evidence_paths": false,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp4gqdeei3\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmp4gqdeei3::TestPluckFiekd::test_pluck_empty_data_key[False]\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmp4gqdeei3::TestPluckFiekd::test_pluck_empty_data_key[True]\r\n2 failed in 1.71s\r\n"
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+      "perturbed_evidence_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2609,
+      "output_tokens": 76,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "52b28f87c5ae45b0126b02c5a189b7b93a62b5ab9f18d0a95428d32ace94658f",
+          "prompt_tokens": 2609,
+          "eval_count": 76,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "evidence_present_but_unused",
+          "edits": [
+            {
+              "file": "src/marshmallow/fields.py",
+              "first": 711,
+              "last": 713,
+              "replacement_chars": 149,
+              "file_in_evidence_paths": false,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpbl1clzeo\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpbl1clzeo::TestPluckFiekd::test_pluck_empty_data_key[False]\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpbl1clzeo::TestPluckFiekd::test_pluck_empty_data_key[True]\r\n2 failed in 1.72s\r\n"
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "base",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+      "perturbed_evidence_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "invalid_edit",
+      "initial_error": "unknown file or invalid inclusive range",
+      "edit_status": "invalid_edit",
+      "final_error": "unknown file or invalid inclusive range",
+      "input_tokens": 5313,
+      "output_tokens": 259,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "f7744e4d921547f68542ad211bfbdd2a44f7283c0b9cef8676eeed60ff08d138",
+          "prompt_tokens": 2576,
+          "eval_count": 130,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "tenacity/__init__.py",
+              "first": 54,
+              "last": 56,
+              "replacement_chars": 394,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": false,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": false,
+              "hunk_overlap": false
+            }
+          ]
+        },
+        {
+          "prompt_hash": "3352f4efd0f4db6d50726cf55c892d0e821fcfeaddff52409483f589907edf54",
+          "prompt_tokens": 2737,
+          "eval_count": 129,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "tenacity/__init__.py",
+              "first": 54,
+              "last": 56,
+              "replacement_chars": 394,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": false,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": false,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": ""
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+      "perturbed_evidence_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "invalid_edit",
+      "initial_error": "unknown file or invalid inclusive range",
+      "edit_status": "invalid_edit",
+      "final_error": "unknown file or invalid inclusive range",
+      "input_tokens": 2576,
+      "output_tokens": 130,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "ed196cf6e55ad07cc31d1eefe63036ad2d4d4b330156ac240038d2c1a338920a",
+          "prompt_tokens": 2576,
+          "eval_count": 130,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "tenacity/__init__.py",
+              "first": 54,
+              "last": 56,
+              "replacement_chars": 394,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": false,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": false,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": ""
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "base",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+      "perturbed_evidence_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "invalid_edit",
+      "initial_error": "unknown file or invalid inclusive range",
+      "edit_status": "invalid_edit",
+      "final_error": "unknown file or invalid inclusive range",
+      "input_tokens": 5313,
+      "output_tokens": 259,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "f7744e4d921547f68542ad211bfbdd2a44f7283c0b9cef8676eeed60ff08d138",
+          "prompt_tokens": 2576,
+          "eval_count": 130,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "tenacity/__init__.py",
+              "first": 54,
+              "last": 56,
+              "replacement_chars": 394,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": false,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": false,
+              "hunk_overlap": false
+            }
+          ]
+        },
+        {
+          "prompt_hash": "3352f4efd0f4db6d50726cf55c892d0e821fcfeaddff52409483f589907edf54",
+          "prompt_tokens": 2737,
+          "eval_count": 129,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "tenacity/__init__.py",
+              "first": 54,
+              "last": 56,
+              "replacement_chars": 394,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": false,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": false,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": ""
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+      "perturbed_evidence_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "invalid_edit",
+      "initial_error": "unknown file or invalid inclusive range",
+      "edit_status": "invalid_edit",
+      "final_error": "unknown file or invalid inclusive range",
+      "input_tokens": 2576,
+      "output_tokens": 130,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "ed196cf6e55ad07cc31d1eefe63036ad2d4d4b330156ac240038d2c1a338920a",
+          "prompt_tokens": 2576,
+          "eval_count": 130,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "tenacity/__init__.py",
+              "first": 54,
+              "last": 56,
+              "replacement_chars": 394,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": false,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": false,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": ""
+    }
+  ],
+  "caveats": "基线臂 base 在本轮模型下重新生成，不与 public-frozen-fresh.json 的历史数字混用；judged=false 的行没有跑上游测试，因为补丁未应用时不可能通过。"
+}

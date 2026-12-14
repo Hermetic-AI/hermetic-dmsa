@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "synthetic_proxy_not_official",
+  "official_score": null,
+  "run_metadata": {
+    "seed": 17,
+    "manifest_sha256": "0e51c2b973fefcbd4412bfda78f65bf5eb1fd6ac38a9c764b0118e1f291fe1b2",
+    "config_sha256": "2a0ce5069c0dcfd3d51927afb1b0e93d7405c7ed849b57745d57cc7d6794e829",
+    "git_commit": "2330ab7ba005d913643ac66d0627159cabfcc795",
+    "arms": [
+      "no_memory"
+    ],
+    "agent": null,
+    "agent_config_sha256": null,
+    "embedding_config_sha256": null,
+    "vector_backend": "sqlite",
+    "vector_config_sha256": null,
+    "python": "3.12.11"
+  },
+  "metrics": {
+    "agent_reported_resolved_rate": null,
+    "agent_reported_test_pass_rate": null,
+    "localization_accuracy": null,
+    "evidence_recall": 0.0,
+    "ndcg": 0.0,
+    "misleading_memory_rate": 0.0,
+    "latency_seconds": null,
+    "mean_tokens": null,
+    "total_cost_usd": null
+  },
+  "metrics_by_arm_and_noise": {
+    "no_memory": {
+      "low": {
+        "task_count": 2,
+        "evidence_recall": 0.0,
+        "ndcg": 0.0,
+        "misleading_memory_rate": 0.0,
+        "agent_reported_resolved_rate": null,
+        "agent_reported_test_pass_rate": null,
+        "localization_accuracy": null
+      },
+      "medium_low": {
+        "task_count": 2,
+        "evidence_recall": 0.0,
+        "ndcg": 0.0,
+        "misleading_memory_rate": 0.0,
+        "agent_reported_resolved_rate": null,
+        "agent_reported_test_pass_rate": null,
+        "localization_accuracy": null
+      },
+      "medium_high": {
+        "task_count": 2,
+        "evidence_recall": 0.0,
+        "ndcg": 0.0,
+        "misleading_memory_rate": 0.0,
+        "agent_reported_resolved_rate": null,
+        "agent_reported_test_pass_rate": null,
+        "localization_accuracy": null
+      },
+      "high": {
+        "task_count": 2,
+        "evidence_recall": 0.0,
+        "ndcg": 0.0,
+        "misleading_memory_rate": 0.0,
+        "agent_reported_resolved_rate": null,
+        "agent_reported_test_pass_rate": null,
+        "localization_accuracy": null
+      }
+    }
+  },
+  "metrics_by_task_kind": {
+    "bug": {
+      "task_count": 4,
+      "evidence_recall": 0.0,
+      "ndcg": 0.0,
+      "misleading_memory_rate": 0.0,
+      "agent_reported_resolved_rate": null,
+      "agent_reported_test_pass_rate": null,
+      "localization_accuracy": null
+    },
+    "feature": {
+      "task_count": 4,
+      "evidence_recall": 0.0,
+      "ndcg": 0.0,
+      "misleading_memory_rate": 0.0,
+      "agent_reported_resolved_rate": null,
+      "agent_reported_test_pass_rate": null,
+      "localization_accuracy": null
+    }
+  },
+  "noise_degradation_low_to_high": {
+    "no_memory": 0.0
+  },
+  "noise_levels": {
+    "low": [
+      {
+        "task_id": "bug-cache-race-001",
+        "kind": "bug",
+        "arm": "no_memory",
+        "evidence_ids": [],
+        "evidence": [],
+        "estimated_evidence_tokens": 0,
+        "search_ms": 0.000400003045797348,
+        "seed": 17,
+        "evidence_classes": [],
+        "evidence_recall": 0.0,
+        "ndcg": 0.0,
+        "misleading_memory": 0.0,
+        "agent_result": null,
+        "localized": null
+      },
+      {
+        "task_id": "feature-parser-timeout-002",
+        "kind": "feature",
+        "arm": "no_memory",
+        "evidence_ids": [],
+        "evidence": [],
+        "estimated_evidence_tokens": 0,
+        "search_ms": 0.000300002284348011,
+        "seed": 17,
+        "evidence_classes": [],
+        "evidence_recall": 0.0,
+        "ndcg": 0.0,
+        "misleading_memory": 0.0,
+        "agent_result": null,
+        "localized": null
+      }
+    ],
+    "medium_low": [
+      {
+        "task_id": "bug-cache-race-001",
+        "kind": "bug",
+        "arm": "no_memory",
+        "evidence_ids": [],
+        "evidence": [],
+        "estimated_evidence_tokens": 0,
+        "search_ms": 0.000300002284348011,
+        "seed": 17,
+        "evidence_classes": [],
+        "evidence_recall": 0.0,
+        "ndcg": 0.0,
+        "misleading_memory": 0.0,
+        "agent_result": null,
+        "localized": null
+      },
+      {
+        "task_id": "feature-parser-timeout-002",
+        "kind": "feature",
+        "arm": "no_memory",
+        "evidence_ids": [],
+        "evidence": [],
+        "estimated_evidence_tokens": 0,
+        "search_ms": 0.000300002284348011,
+        "seed": 17,
+        "evidence_classes": [],
+        "evidence_recall": 0.0,
+        "ndcg": 0.0,
+        "misleading_memory": 0.0,
+        "agent_result": null,
+        "localized": null
+      }
+    ],
+    "medium_high": [
+      {
+        "task_id": "bug-cache-race-001",
+        "kind": "bug",
+        "arm": "no_memory",
+        "evidence_ids": [],
+        "evidence": [],
+        "estimated_evidence_tokens": 0,
+        "search_ms": 0.000300002284348011,
+        "seed": 17,
+        "evidence_classes": [],
+        "evidence_recall": 0.0,
+        "ndcg": 0.0,
+        "misleading_memory": 0.0,
+        "agent_result": null,
+        "localized": null
+      },
+      {
+        "task_id": "feature-parser-timeout-002",
+        "kind": "feature",
+        "arm": "no_memory",
+        "evidence_ids": [],
+        "evidence": [],
+        "estimated_evidence_tokens": 0,
+        "search_ms": 0.000300002284348011,
+        "seed": 17,
+        "evidence_classes": [],
+        "evidence_recall": 0.0,
+        "ndcg": 0.0,
+        "misleading_memory": 0.0,
+        "agent_result": null,
+        "localized": null
+      }
+    ],
+    "high": [
+      {
+        "task_id": "bug-cache-race-001",
+        "kind": "bug",
+        "arm": "no_memory",
+        "evidence_ids": [],
+        "evidence": [],
+        "estimated_evidence_tokens": 0,
+        "search_ms": 0.000300002284348011,
+        "seed": 17,
+        "evidence_classes": [],
+        "evidence_recall": 0.0,
+        "ndcg": 0.0,
+        "misleading_memory": 0.0,
+        "agent_result": null,
+        "localized": null
+      },
+      {
+        "task_id": "feature-parser-timeout-002",
+        "kind": "feature",
+        "arm": "no_memory",
+        "evidence_ids": [],
+        "evidence": [],
+        "estimated_evidence_tokens": 0,
+        "search_ms": 0.00029998773243278265,
+        "seed": 17,
+        "evidence_classes": [],
+        "evidence_recall": 0.0,
+        "ndcg": 0.0,
+        "misleading_memory": 0.0,
+        "agent_result": null,
+        "localized": null
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-"""对两张仅数值不同的截图测量图文检索和按需回读。"""
+"""对多张仅字段值不同的合成截图测量图文检索和按需回读（4 值夹具）."""
 
 import argparse
 import base64
@@ -13,27 +13,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 from benchmarks.coding.source_read_trials import write
+from benchmarks.coding.visual_tiers import fixtures
 from dmsa.mcp_server.http.app import create_app
 from dmsa.memory import CodingMemory
-
-
-def screenshot(value: str) -> bytes:
-    """绘制相同尺寸与版式的两个不同版本。"""
-    image = Image.new("RGB", (480, 180), "white")
-    draw = ImageDraw.Draw(image)
-    font_path = Path("C:/Windows/Fonts/arial.ttf")
-    font = (
-        ImageFont.truetype(str(font_path), 36) if font_path.is_file() else ImageFont.load_default()
-    )
-    draw.text((25, 35), "TICKET", fill="black", font=font)
-    draw.text((245, 35), value, fill="black", font=font)
-    draw.text((25, 110), "STATUS READY", fill="black", font=font)
-    buf = io.BytesIO()
-    image.save(buf, format="PNG")
-    return buf.getvalue()
 
 
 def part(data: bytes) -> dict:
@@ -46,13 +31,11 @@ def part(data: bytes) -> dict:
 
 def run(output: Path, *, injected: bool = False) -> None:
     """分别记录图文输入、返回版本、图像大小和可复现的原文摘要。"""
-    images = {v: screenshot(v) for v in ("CODE41", "CODE87")}
-    boxes = {}
-    for value, data in images.items():
-        boxes[hashlib.sha256(data).hexdigest()] = [
-            [value, 245, 35, 160, 45],
-            ["TICKET", 25, 35, 150, 45],
-        ]
+    clean = [item for item in fixtures().values() if item["render"] == "clean"]
+    images = {item["value"]: item["png"] for item in clean}
+    boxes = {
+        hashlib.sha256(item["png"]).hexdigest(): item["boxes"] for item in clean
+    }
     overrides = (
         patch(
             "dmsa.memory.coding.write_service.ocr_boxes",
@@ -126,6 +109,8 @@ def run(output: Path, *, injected: bool = False) -> None:
     write(
         output,
         {
+            "official_score": None,
+            "metric_scope": "本地代理指标：无官方成绩，official_score 为 null",
             "ocr": "injected_ground_truth_boxes"
             if injected
             else "tesseract"

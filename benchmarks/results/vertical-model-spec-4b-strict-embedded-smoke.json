@@ -1,0 +1,11 @@
+[
+  {
+    "label": "eval-4b-strict-embedded-smoke",
+    "model": "dmsa-eval-qwen3:4b",
+    "base_url": "http://127.0.0.1:11434",
+    "protocol": "ollama",
+    "prompt_mode": "strict_unknown",
+    "embed_system_in_prompt": "true",
+    "num_ctx": "4096"
+  }
+]

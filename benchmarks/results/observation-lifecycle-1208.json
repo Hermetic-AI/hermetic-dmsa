@@ -1,0 +1,149 @@
+{
+  "official_score": null,
+  "metric_type": "本地代理指标（official_score: null，非官方评测成绩）",
+  "purpose": "F2 观测层同键撤销：as-of 证据可见率与失效观测误返率",
+  "scope": "确定性夹具回放，不调用模型；只覆盖观测层条件配对通道",
+  "basis": {
+    "write_path": "CodingMemory.add → index_message → record_observation（同键双向归位）",
+    "action_path": "observation_lifecycle.revoke_observation / repromote_observation",
+    "query_path": "condition_notes 观测通道（按查询口径过滤已撤销观测）",
+    "metrics": {
+      "as_of_accuracy": "期望引文出现在配对笔记中的查询占比",
+      "stale_observation_misreturn_rate": "带失效禁值的查询中出现任一禁值的占比"
+    }
+  },
+  "cases": [
+    {
+      "name": "supersede_hides_stale_verdict",
+      "writes": [
+        [
+          "metric=price cache=off expected=100 actual=100",
+          "metric=price cache=on expected=100 actual=120"
+        ],
+        [
+          "metric=price cache=on expected=100 actual=100"
+        ]
+      ]
+    },
+    {
+      "name": "same_revision_conflict_keeps_both_no_pair",
+      "writes": [
+        [
+          "metric=price cache=on expected=100 actual=120",
+          "metric=price cache=on expected=100 actual=100"
+        ]
+      ]
+    },
+    {
+      "name": "explicit_revoke_then_repromote",
+      "writes": [
+        [
+          "metric=price cache=off expected=100 actual=100",
+          "metric=price cache=on expected=100 actual=120"
+        ]
+      ]
+    },
+    {
+      "name": "time_travel_ignores_later_revocation",
+      "writes": [
+        [
+          "metric=price cache=off expected=100 actual=100",
+          "metric=price cache=on expected=100 actual=120"
+        ]
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "case": "supersede_hides_stale_verdict",
+      "phase": "seeded",
+      "as_of_revision": null,
+      "expect": "metric=price cache=on expected=100 actual=120",
+      "forbidden": [],
+      "returned": "[observed 3223d8cbb681258125f9308ab2b1de77b2b8d3e5f0f42fa6fd9f849cab83cd8d: metric=price cache=off expected=100 actual=100 | bc5de42432e4e75b61032b08b8476197c1f445c7252a768ac5e925a8cb982f8c: metric=price cache=on expected=100 actual=120]\n\n[observed bc5de42432e4e75b61032b08b8476197c1f445c7252a768ac5e925a8cb982f8c: metric=price cache=on expected=100 actual=120 | 3223d8cbb681258125f9308ab2b1de77b2b8d",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "supersede_hides_stale_verdict",
+      "phase": "final",
+      "as_of_revision": null,
+      "expect": "",
+      "forbidden": [
+        "metric=price cache=on expected=100 actual=120"
+      ],
+      "returned": "",
+      "correct": false,
+      "stale_misreturn": []
+    },
+    {
+      "case": "same_revision_conflict_keeps_both_no_pair",
+      "phase": "final",
+      "as_of_revision": null,
+      "expect": "",
+      "forbidden": [
+        "metric=price cache=on expected=100 actual=120",
+        "metric=price cache=on expected=100 actual=100"
+      ],
+      "returned": "",
+      "correct": false,
+      "stale_misreturn": []
+    },
+    {
+      "case": "explicit_revoke_then_repromote",
+      "phase": "revoked",
+      "as_of_revision": null,
+      "expect": "",
+      "forbidden": [
+        "metric=price cache=on expected=100 actual=120"
+      ],
+      "returned": "",
+      "correct": false,
+      "stale_misreturn": []
+    },
+    {
+      "case": "explicit_revoke_then_repromote",
+      "phase": "repromoted",
+      "as_of_revision": null,
+      "expect": "metric=price cache=on expected=100 actual=120",
+      "forbidden": [],
+      "returned": "[observed 11b6e23cf0aab8058c8d9c17ec502d9adb6b15c44a8665a03e883efdea3cddc4: metric=price cache=off expected=100 actual=100 | d76c38d3233e11d645596655dffd6a9c20a1d2f92da93a8f06cd05c3be0e7563: metric=price cache=on expected=100 actual=120]\n\n[observed d76c38d3233e11d645596655dffd6a9c20a1d2f92da93a8f06cd05c3be0e7563: metric=price cache=on expected=100 actual=120 | 11b6e23cf0aab8058c8d9c17ec502d9adb6b1",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "time_travel_ignores_later_revocation",
+      "phase": "seeded",
+      "as_of_revision": 2,
+      "expect": "metric=price cache=on expected=100 actual=120",
+      "forbidden": [],
+      "returned": "[observed ad536b2ee02f3d040433fde98f3b0abff9017e4ee9740abbbf0707151ad4dd70: metric=price cache=off expected=100 actual=100 | b57367ff6dc6426424bb2b79817798d15be26d96b1e3dce6fcf7c4d5c064390a: metric=price cache=on expected=100 actual=120]\n\n[observed b57367ff6dc6426424bb2b79817798d15be26d96b1e3dce6fcf7c4d5c064390a: metric=price cache=on expected=100 actual=120 | ad536b2ee02f3d040433fde98f3b0abff9017",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "time_travel_ignores_later_revocation",
+      "phase": "final",
+      "as_of_revision": null,
+      "expect": "",
+      "forbidden": [
+        "metric=price cache=on expected=100 actual=120"
+      ],
+      "returned": "",
+      "correct": false,
+      "stale_misreturn": []
+    }
+  ],
+  "results": {
+    "queries": 7,
+    "as_of_accuracy": 1.0,
+    "stale_observation_misreturn_rate": 0.0,
+    "correct_expectations": "3/3",
+    "misreturns": "0/4"
+  },
+  "caveats": [
+    "夹具是作者构造的最小语义对照（每场景 2-3 条写入）, 不是外部数据集。",
+    "只覆盖观测层条件配对通道（condition_notes）, 不覆盖检索排序与证据装包。",
+    "回放不调用任何模型, 不含生成方差; official_score 恒为 null, 仅本地代理指标。"
+  ]
+}

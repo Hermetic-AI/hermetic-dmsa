@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "bench": "ann-vs-exact",
+  "evaluation_type": "synthetic_proxy_not_official",
+  "official_score": null,
+  "support": "synthetic_mechanism_only",
+  "embedder": {
+    "name": "dmsa-bench-hash-v1",
+    "dimension": 64
+  },
+  "top_k": 5,
+  "dense_scan_limit_max": 100000,
+  "paired": {
+    "corpus_chunks": 2000,
+    "queries": 20,
+    "gold_per_query": 2,
+    "exact_recall_at_k": 0.975,
+    "ann_recall_at_k": 0.975,
+    "top_k_overlap_mean": 0.96,
+    "queries_with_different_top_k": 19,
+    "exact_latency": {
+      "p50_ms": 42.586,
+      "p95_ms": 43.675
+    },
+    "ann_latency": {
+      "p50_ms": 41.704,
+      "p95_ms": 75.841
+    }
+  },
+  "curves": {
+    "10000": {
+      "target_chunks": 10000,
+      "actual_chunks": 10000,
+      "load_seconds": 46.38,
+      "queries": 40,
+      "exact": {
+        "p50_ms": 407.972,
+        "p95_ms": 426.909,
+        "status": "ok"
+      },
+      "ann": {
+        "p50_ms": 207.592,
+        "p95_ms": 218.119,
+        "status": "ok"
+      },
+      "ann_recall_at_k": 0.975,
+      "exact_recall_at_k": 0.975
+    },
+    "100000": {
+      "target_chunks": 100000,
+      "actual_chunks": 100000,
+      "load_seconds": 570.59,
+      "queries": 40,
+      "exact": {
+        "p50_ms": 4764.491,
+        "p95_ms": 4997.637,
+        "status": "ok"
+      },
+      "ann": {
+        "p50_ms": 2132.884,
+        "p95_ms": 2222.924,
+        "status": "ok"
+      },
+      "ann_recall_at_k": 0.975,
+      "exact_recall_at_k": 0.975
+    }
+  },
+  "verdict": "确定性哈希嵌入合成语料上 ANN 与精确扫描同题对照, 并给出各规模查询 P95; 真实语料召回一致性与 1.8B token 容量未测, 不作为生产容量结论"
+}

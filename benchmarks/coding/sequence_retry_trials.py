@@ -21,7 +21,7 @@ TASKS = {
     "interpose": "d2eba0374a452c2b18fe188b04527e22bda3548c",
     "accumulate": "a69f8a5c9d80b193fce84f5f126d09f4d3108338",
 }
-MODEL_HASH = "768323a705a0f33cd38def5caecee770759987902659a3fb948458ce163a62fa"
+MODEL_HASH = "cf3a8117db16db8f213233d43575a12140b64fda7a9993e338b823dd7feca742"
 LIMIT = 256
 RETRIES = ("retry_generic", "retry_evidence", "statement_generic", "statement_evidence")
 

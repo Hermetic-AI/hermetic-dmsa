@@ -1,0 +1,2969 @@
+{
+  "official_score": null,
+  "metric_type": "本地代理指标（official_score: null，非官方评测成绩）",
+  "purpose": "四子项（Relevant/Noisy × Bug/Feature）逐题净增：消融回执两臂配对差重算",
+  "scope": "只读现有结果文件重算；不生成、不判分、不修改任何已有结果文件",
+  "basis": {
+    "comparison": "两臂配对差：同题、同噪声、同重复下候选臂相对基线臂",
+    "pair_key": [
+      "project",
+      "task",
+      "noise",
+      "repeat"
+    ],
+    "primary_metric": "pass",
+    "metrics": {
+      "pass": "整题通过（目标测试通过且旧用例不回归），即 goal 口径的整题成绩",
+      "first_complete": "首轮输出是否完整",
+      "applicable": "编辑是否可应用（edit_status == edited）"
+    },
+    "question_rule": "题级净 = 各重复 delta 之和；>0 improved，<0 worsened，=0 unchanged",
+    "outcome_labels": {
+      "per_repeat": [
+        "rescued",
+        "harmed",
+        "unchanged"
+      ],
+      "per_question": [
+        "improved",
+        "worsened",
+        "unchanged"
+      ]
+    }
+  },
+  "kind_map": {
+    "source": "benchmarks/coding/chain_cases.py（PILOT + CONFIRMATION 语料）",
+    "entries": {
+      "boltons/673e010": "feature",
+      "boltons/a1ea103": "bug",
+      "boltons/efff866": "bug",
+      "click/90a2973": "feature",
+      "click/c53d373": "bug",
+      "humanize/77112a4": "feature",
+      "humanize/984526c": "bug",
+      "humanize/ca892b3": "bug",
+      "humanize/d7f5dc5": "feature",
+      "humanize/ffdf407": "feature",
+      "marshmallow/256f0aa": "feature",
+      "marshmallow/2fc8207": "feature",
+      "marshmallow/5761bea": "bug",
+      "tenacity/0bdf1d9": "bug",
+      "tenacity/815c34f": "feature",
+      "tenacity/bfa2c80": "feature"
+    }
+  },
+  "inputs": [
+    {
+      "file": "benchmarks/results/budget-ablation-1206-perturbation-arms.json",
+      "rows": 96,
+      "arms": {
+        "base": 16,
+        "base_nl_extra": 16,
+        "base_nl_lead": 16,
+        "base_nl_strip": 16,
+        "base_prune": 16,
+        "ev512_prune": 16
+      },
+      "models": [
+        "cf3a8117db16db8f213233d43575a12140b64fda7a9993e338b823dd7feca742"
+      ],
+      "repeats": {
+        "0": 48,
+        "1": 48
+      }
+    },
+    {
+      "file": "benchmarks/results/budget-ablation-1206-relaxed-packaging256.json",
+      "rows": 176,
+      "arms": {
+        "base": 16,
+        "base_prune": 16,
+        "base_window": 16,
+        "ev512": 16,
+        "ev512_out512": 16,
+        "ev512_prune": 16,
+        "ev512_window": 16,
+        "ev768": 16,
+        "ev768_out512": 16,
+        "out512": 16,
+        "out768": 16
+      },
+      "models": [
+        "cf3a8117db16db8f213233d43575a12140b64fda7a9993e338b823dd7feca742"
+      ],
+      "repeats": {
+        "0": 88,
+        "1": 88
+      }
+    },
+    {
+      "file": "benchmarks/results/budget-ablation-1206.json",
+      "rows": 128,
+      "arms": {
+        "base": 16,
+        "ev512": 16,
+        "ev512_out512": 16,
+        "ev512_out512_prune": 16,
+        "ev512_out512_window": 16,
+        "ev768": 16,
+        "out512": 16,
+        "out768": 16
+      },
+      "models": [
+        "cf3a8117db16db8f213233d43575a12140b64fda7a9993e338b823dd7feca742"
+      ],
+      "repeats": {
+        "0": 64,
+        "1": 64
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "input_file": "benchmarks/results/budget-ablation-1206.json",
+      "baseline": "base",
+      "arm": "ev512",
+      "role": "candidate",
+      "paired_keys": 16,
+      "unmatched": {
+        "baseline_only": [],
+        "arm_only": []
+      },
+      "slices": {
+        "bug/relevant": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            },
+            "first_complete": {
+              "rescued": 2,
+              "harmed": 2,
+              "unchanged": 0,
+              "net_pairs": 0,
+              "improved": 1,
+              "worsened": 1,
+              "unchanged_questions": 0,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            }
+          },
+          "questions": [
+            {
+              "project": "humanize",
+              "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+              "task_prefix": "ca892b3",
+              "kind": "bug",
+              "noise": "relevant",
+              "slice": "bug/relevant",
+              "verdict": "worsened",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "harmed",
+                  "first_complete": "harmed",
+                  "applicable": "harmed"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "harmed",
+                  "first_complete": "harmed",
+                  "applicable": "harmed"
+                }
+              ]
+            },
+            {
+              "project": "marshmallow",
+              "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+              "task_prefix": "5761bea",
+              "kind": "bug",
+              "noise": "relevant",
+              "slice": "bug/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 2,
+                  "harmed": 0,
+                  "unchanged": 0,
+                  "net": 2,
+                  "verdict": "improved"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "rescued",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "rescued",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "bug/noisy": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            },
+            "first_complete": {
+              "rescued": 2,
+              "harmed": 2,
+              "unchanged": 0,
+              "net_pairs": 0,
+              "improved": 1,
+              "worsened": 1,
+              "unchanged_questions": 0,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            }
+          },
+          "questions": [
+            {
+              "project": "humanize",
+              "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+              "task_prefix": "ca892b3",
+              "kind": "bug",
+              "noise": "noisy",
+              "slice": "bug/noisy",
+              "verdict": "worsened",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "harmed",
+                  "first_complete": "harmed",
+                  "applicable": "harmed"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "harmed",
+                  "first_complete": "harmed",
+                  "applicable": "harmed"
+                }
+              ]
+            },
+            {
+              "project": "marshmallow",
+              "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+              "task_prefix": "5761bea",
+              "kind": "bug",
+              "noise": "noisy",
+              "slice": "bug/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 2,
+                  "harmed": 0,
+                  "unchanged": 0,
+                  "net": 2,
+                  "verdict": "improved"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "rescued",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "rescued",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "feature/relevant": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 2,
+              "harmed": 0,
+              "unchanged": 2,
+              "net_pairs": 2,
+              "improved": 1,
+              "worsened": 0,
+              "unchanged_questions": 1,
+              "net_questions": 1
+            }
+          },
+          "questions": [
+            {
+              "project": "boltons",
+              "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+              "task_prefix": "673e010",
+              "kind": "feature",
+              "noise": "relevant",
+              "slice": "feature/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 2,
+                  "harmed": 0,
+                  "unchanged": 0,
+                  "net": 2,
+                  "verdict": "improved"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "rescued"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "rescued"
+                }
+              ]
+            },
+            {
+              "project": "tenacity",
+              "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+              "task_prefix": "815c34f",
+              "kind": "feature",
+              "noise": "relevant",
+              "slice": "feature/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "feature/noisy": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 2,
+              "harmed": 0,
+              "unchanged": 2,
+              "net_pairs": 2,
+              "improved": 1,
+              "worsened": 0,
+              "unchanged_questions": 1,
+              "net_questions": 1
+            }
+          },
+          "questions": [
+            {
+              "project": "boltons",
+              "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+              "task_prefix": "673e010",
+              "kind": "feature",
+              "noise": "noisy",
+              "slice": "feature/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 2,
+                  "harmed": 0,
+                  "unchanged": 0,
+                  "net": 2,
+                  "verdict": "improved"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "rescued"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "rescued"
+                }
+              ]
+            },
+            {
+              "project": "tenacity",
+              "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+              "task_prefix": "815c34f",
+              "kind": "feature",
+              "noise": "noisy",
+              "slice": "feature/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "totals": {
+        "pass": {
+          "rescued": 0,
+          "harmed": 4,
+          "unchanged": 12,
+          "net_pairs": -4,
+          "improved": 0,
+          "worsened": 2,
+          "unchanged_questions": 6,
+          "net_questions": -2
+        },
+        "first_complete": {
+          "rescued": 4,
+          "harmed": 4,
+          "unchanged": 8,
+          "net_pairs": 0,
+          "improved": 2,
+          "worsened": 2,
+          "unchanged_questions": 4,
+          "net_questions": 0
+        },
+        "applicable": {
+          "rescued": 4,
+          "harmed": 4,
+          "unchanged": 8,
+          "net_pairs": 0,
+          "improved": 2,
+          "worsened": 2,
+          "unchanged_questions": 4,
+          "net_questions": 0
+        }
+      },
+      "unmapped_questions": []
+    },
+    {
+      "input_file": "benchmarks/results/budget-ablation-1206-relaxed-packaging256.json",
+      "baseline": "base",
+      "arm": "ev512",
+      "role": "candidate",
+      "paired_keys": 16,
+      "unmatched": {
+        "baseline_only": [],
+        "arm_only": []
+      },
+      "slices": {
+        "bug/relevant": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            },
+            "first_complete": {
+              "rescued": 2,
+              "harmed": 2,
+              "unchanged": 0,
+              "net_pairs": 0,
+              "improved": 1,
+              "worsened": 1,
+              "unchanged_questions": 0,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            }
+          },
+          "questions": [
+            {
+              "project": "humanize",
+              "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+              "task_prefix": "ca892b3",
+              "kind": "bug",
+              "noise": "relevant",
+              "slice": "bug/relevant",
+              "verdict": "worsened",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "harmed",
+                  "first_complete": "harmed",
+                  "applicable": "harmed"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "harmed",
+                  "first_complete": "harmed",
+                  "applicable": "harmed"
+                }
+              ]
+            },
+            {
+              "project": "marshmallow",
+              "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+              "task_prefix": "5761bea",
+              "kind": "bug",
+              "noise": "relevant",
+              "slice": "bug/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 2,
+                  "harmed": 0,
+                  "unchanged": 0,
+                  "net": 2,
+                  "verdict": "improved"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "rescued",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "rescued",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "bug/noisy": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            },
+            "first_complete": {
+              "rescued": 2,
+              "harmed": 2,
+              "unchanged": 0,
+              "net_pairs": 0,
+              "improved": 1,
+              "worsened": 1,
+              "unchanged_questions": 0,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            }
+          },
+          "questions": [
+            {
+              "project": "humanize",
+              "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+              "task_prefix": "ca892b3",
+              "kind": "bug",
+              "noise": "noisy",
+              "slice": "bug/noisy",
+              "verdict": "worsened",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "harmed",
+                  "first_complete": "harmed",
+                  "applicable": "harmed"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "harmed",
+                  "first_complete": "harmed",
+                  "applicable": "harmed"
+                }
+              ]
+            },
+            {
+              "project": "marshmallow",
+              "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+              "task_prefix": "5761bea",
+              "kind": "bug",
+              "noise": "noisy",
+              "slice": "bug/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 2,
+                  "harmed": 0,
+                  "unchanged": 0,
+                  "net": 2,
+                  "verdict": "improved"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "rescued",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "rescued",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "feature/relevant": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 4,
+              "harmed": 0,
+              "unchanged": 0,
+              "net_pairs": 4,
+              "improved": 2,
+              "worsened": 0,
+              "unchanged_questions": 0,
+              "net_questions": 2
+            }
+          },
+          "questions": [
+            {
+              "project": "boltons",
+              "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+              "task_prefix": "673e010",
+              "kind": "feature",
+              "noise": "relevant",
+              "slice": "feature/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 2,
+                  "harmed": 0,
+                  "unchanged": 0,
+                  "net": 2,
+                  "verdict": "improved"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "rescued"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "rescued"
+                }
+              ]
+            },
+            {
+              "project": "tenacity",
+              "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+              "task_prefix": "815c34f",
+              "kind": "feature",
+              "noise": "relevant",
+              "slice": "feature/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 2,
+                  "harmed": 0,
+                  "unchanged": 0,
+                  "net": 2,
+                  "verdict": "improved"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "rescued"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "rescued"
+                }
+              ]
+            }
+          ]
+        },
+        "feature/noisy": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 2,
+              "harmed": 0,
+              "unchanged": 2,
+              "net_pairs": 2,
+              "improved": 1,
+              "worsened": 0,
+              "unchanged_questions": 1,
+              "net_questions": 1
+            }
+          },
+          "questions": [
+            {
+              "project": "boltons",
+              "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+              "task_prefix": "673e010",
+              "kind": "feature",
+              "noise": "noisy",
+              "slice": "feature/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "tenacity",
+              "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+              "task_prefix": "815c34f",
+              "kind": "feature",
+              "noise": "noisy",
+              "slice": "feature/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 2,
+                  "harmed": 0,
+                  "unchanged": 0,
+                  "net": 2,
+                  "verdict": "improved"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "rescued"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "rescued"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "totals": {
+        "pass": {
+          "rescued": 0,
+          "harmed": 4,
+          "unchanged": 12,
+          "net_pairs": -4,
+          "improved": 0,
+          "worsened": 2,
+          "unchanged_questions": 6,
+          "net_questions": -2
+        },
+        "first_complete": {
+          "rescued": 4,
+          "harmed": 4,
+          "unchanged": 8,
+          "net_pairs": 0,
+          "improved": 2,
+          "worsened": 2,
+          "unchanged_questions": 4,
+          "net_questions": 0
+        },
+        "applicable": {
+          "rescued": 6,
+          "harmed": 4,
+          "unchanged": 6,
+          "net_pairs": 2,
+          "improved": 3,
+          "worsened": 2,
+          "unchanged_questions": 3,
+          "net_questions": 1
+        }
+      },
+      "unmapped_questions": []
+    },
+    {
+      "input_file": "benchmarks/results/budget-ablation-1206-perturbation-arms.json",
+      "baseline": "base",
+      "arm": "base_nl_strip",
+      "role": "noise_floor_control",
+      "paired_keys": 16,
+      "unmatched": {
+        "baseline_only": [],
+        "arm_only": []
+      },
+      "slices": {
+        "bug/relevant": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            }
+          },
+          "questions": [
+            {
+              "project": "humanize",
+              "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+              "task_prefix": "ca892b3",
+              "kind": "bug",
+              "noise": "relevant",
+              "slice": "bug/relevant",
+              "verdict": "worsened",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "harmed",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "harmed",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "marshmallow",
+              "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+              "task_prefix": "5761bea",
+              "kind": "bug",
+              "noise": "relevant",
+              "slice": "bug/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "bug/noisy": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            }
+          },
+          "questions": [
+            {
+              "project": "humanize",
+              "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+              "task_prefix": "ca892b3",
+              "kind": "bug",
+              "noise": "noisy",
+              "slice": "bug/noisy",
+              "verdict": "worsened",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "harmed",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "harmed",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "marshmallow",
+              "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+              "task_prefix": "5761bea",
+              "kind": "bug",
+              "noise": "noisy",
+              "slice": "bug/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "feature/relevant": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            }
+          },
+          "questions": [
+            {
+              "project": "boltons",
+              "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+              "task_prefix": "673e010",
+              "kind": "feature",
+              "noise": "relevant",
+              "slice": "feature/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "tenacity",
+              "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+              "task_prefix": "815c34f",
+              "kind": "feature",
+              "noise": "relevant",
+              "slice": "feature/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "feature/noisy": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            }
+          },
+          "questions": [
+            {
+              "project": "boltons",
+              "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+              "task_prefix": "673e010",
+              "kind": "feature",
+              "noise": "noisy",
+              "slice": "feature/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "tenacity",
+              "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+              "task_prefix": "815c34f",
+              "kind": "feature",
+              "noise": "noisy",
+              "slice": "feature/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "totals": {
+        "pass": {
+          "rescued": 0,
+          "harmed": 4,
+          "unchanged": 12,
+          "net_pairs": -4,
+          "improved": 0,
+          "worsened": 2,
+          "unchanged_questions": 6,
+          "net_questions": -2
+        },
+        "first_complete": {
+          "rescued": 0,
+          "harmed": 0,
+          "unchanged": 16,
+          "net_pairs": 0,
+          "improved": 0,
+          "worsened": 0,
+          "unchanged_questions": 8,
+          "net_questions": 0
+        },
+        "applicable": {
+          "rescued": 0,
+          "harmed": 0,
+          "unchanged": 16,
+          "net_pairs": 0,
+          "improved": 0,
+          "worsened": 0,
+          "unchanged_questions": 8,
+          "net_questions": 0
+        }
+      },
+      "unmapped_questions": []
+    },
+    {
+      "input_file": "benchmarks/results/budget-ablation-1206-perturbation-arms.json",
+      "baseline": "base",
+      "arm": "base_nl_lead",
+      "role": "noise_floor_control",
+      "paired_keys": 16,
+      "unmatched": {
+        "baseline_only": [],
+        "arm_only": []
+      },
+      "slices": {
+        "bug/relevant": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "first_complete": {
+              "rescued": 2,
+              "harmed": 0,
+              "unchanged": 2,
+              "net_pairs": 2,
+              "improved": 1,
+              "worsened": 0,
+              "unchanged_questions": 1,
+              "net_questions": 1
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            }
+          },
+          "questions": [
+            {
+              "project": "humanize",
+              "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+              "task_prefix": "ca892b3",
+              "kind": "bug",
+              "noise": "relevant",
+              "slice": "bug/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "marshmallow",
+              "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+              "task_prefix": "5761bea",
+              "kind": "bug",
+              "noise": "relevant",
+              "slice": "bug/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 2,
+                  "harmed": 0,
+                  "unchanged": 0,
+                  "net": 2,
+                  "verdict": "improved"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "rescued",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "rescued",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "bug/noisy": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "first_complete": {
+              "rescued": 2,
+              "harmed": 0,
+              "unchanged": 2,
+              "net_pairs": 2,
+              "improved": 1,
+              "worsened": 0,
+              "unchanged_questions": 1,
+              "net_questions": 1
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            }
+          },
+          "questions": [
+            {
+              "project": "humanize",
+              "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+              "task_prefix": "ca892b3",
+              "kind": "bug",
+              "noise": "noisy",
+              "slice": "bug/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "marshmallow",
+              "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+              "task_prefix": "5761bea",
+              "kind": "bug",
+              "noise": "noisy",
+              "slice": "bug/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 2,
+                  "harmed": 0,
+                  "unchanged": 0,
+                  "net": 2,
+                  "verdict": "improved"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "rescued",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "rescued",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "feature/relevant": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            }
+          },
+          "questions": [
+            {
+              "project": "boltons",
+              "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+              "task_prefix": "673e010",
+              "kind": "feature",
+              "noise": "relevant",
+              "slice": "feature/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "harmed",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "harmed",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "tenacity",
+              "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+              "task_prefix": "815c34f",
+              "kind": "feature",
+              "noise": "relevant",
+              "slice": "feature/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "feature/noisy": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            }
+          },
+          "questions": [
+            {
+              "project": "boltons",
+              "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+              "task_prefix": "673e010",
+              "kind": "feature",
+              "noise": "noisy",
+              "slice": "feature/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "tenacity",
+              "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+              "task_prefix": "815c34f",
+              "kind": "feature",
+              "noise": "noisy",
+              "slice": "feature/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "totals": {
+        "pass": {
+          "rescued": 0,
+          "harmed": 0,
+          "unchanged": 16,
+          "net_pairs": 0,
+          "improved": 0,
+          "worsened": 0,
+          "unchanged_questions": 8,
+          "net_questions": 0
+        },
+        "first_complete": {
+          "rescued": 4,
+          "harmed": 2,
+          "unchanged": 10,
+          "net_pairs": 2,
+          "improved": 2,
+          "worsened": 1,
+          "unchanged_questions": 5,
+          "net_questions": 1
+        },
+        "applicable": {
+          "rescued": 0,
+          "harmed": 0,
+          "unchanged": 16,
+          "net_pairs": 0,
+          "improved": 0,
+          "worsened": 0,
+          "unchanged_questions": 8,
+          "net_questions": 0
+        }
+      },
+      "unmapped_questions": []
+    },
+    {
+      "input_file": "benchmarks/results/budget-ablation-1206-perturbation-arms.json",
+      "baseline": "base",
+      "arm": "base_nl_extra",
+      "role": "noise_floor_control",
+      "paired_keys": 16,
+      "unmatched": {
+        "baseline_only": [],
+        "arm_only": []
+      },
+      "slices": {
+        "bug/relevant": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            }
+          },
+          "questions": [
+            {
+              "project": "humanize",
+              "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+              "task_prefix": "ca892b3",
+              "kind": "bug",
+              "noise": "relevant",
+              "slice": "bug/relevant",
+              "verdict": "worsened",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "harmed",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "harmed",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "marshmallow",
+              "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+              "task_prefix": "5761bea",
+              "kind": "bug",
+              "noise": "relevant",
+              "slice": "bug/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "bug/noisy": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            }
+          },
+          "questions": [
+            {
+              "project": "humanize",
+              "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+              "task_prefix": "ca892b3",
+              "kind": "bug",
+              "noise": "noisy",
+              "slice": "bug/noisy",
+              "verdict": "worsened",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "harmed",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "harmed",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "marshmallow",
+              "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+              "task_prefix": "5761bea",
+              "kind": "bug",
+              "noise": "noisy",
+              "slice": "bug/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "feature/relevant": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            }
+          },
+          "questions": [
+            {
+              "project": "boltons",
+              "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+              "task_prefix": "673e010",
+              "kind": "feature",
+              "noise": "relevant",
+              "slice": "feature/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "tenacity",
+              "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+              "task_prefix": "815c34f",
+              "kind": "feature",
+              "noise": "relevant",
+              "slice": "feature/relevant",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        },
+        "feature/noisy": {
+          "n_questions": 2,
+          "n_pairs": 4,
+          "metrics": {
+            "pass": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            },
+            "first_complete": {
+              "rescued": 0,
+              "harmed": 2,
+              "unchanged": 2,
+              "net_pairs": -2,
+              "improved": 0,
+              "worsened": 1,
+              "unchanged_questions": 1,
+              "net_questions": -1
+            },
+            "applicable": {
+              "rescued": 0,
+              "harmed": 0,
+              "unchanged": 4,
+              "net_pairs": 0,
+              "improved": 0,
+              "worsened": 0,
+              "unchanged_questions": 2,
+              "net_questions": 0
+            }
+          },
+          "questions": [
+            {
+              "project": "boltons",
+              "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+              "task_prefix": "673e010",
+              "kind": "feature",
+              "noise": "noisy",
+              "slice": "feature/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 2,
+                  "unchanged": 0,
+                  "net": -2,
+                  "verdict": "worsened"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "harmed",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "harmed",
+                  "applicable": "unchanged"
+                }
+              ]
+            },
+            {
+              "project": "tenacity",
+              "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+              "task_prefix": "815c34f",
+              "kind": "feature",
+              "noise": "noisy",
+              "slice": "feature/noisy",
+              "verdict": "unchanged",
+              "metrics": {
+                "pass": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "first_complete": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                },
+                "applicable": {
+                  "rescued": 0,
+                  "harmed": 0,
+                  "unchanged": 2,
+                  "net": 0,
+                  "verdict": "unchanged"
+                }
+              },
+              "repeats": [
+                {
+                  "repeat": 0,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                },
+                {
+                  "repeat": 1,
+                  "pass": "unchanged",
+                  "first_complete": "unchanged",
+                  "applicable": "unchanged"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "totals": {
+        "pass": {
+          "rescued": 0,
+          "harmed": 4,
+          "unchanged": 12,
+          "net_pairs": -4,
+          "improved": 0,
+          "worsened": 2,
+          "unchanged_questions": 6,
+          "net_questions": -2
+        },
+        "first_complete": {
+          "rescued": 0,
+          "harmed": 2,
+          "unchanged": 14,
+          "net_pairs": -2,
+          "improved": 0,
+          "worsened": 1,
+          "unchanged_questions": 7,
+          "net_questions": -1
+        },
+        "applicable": {
+          "rescued": 0,
+          "harmed": 0,
+          "unchanged": 16,
+          "net_pairs": 0,
+          "improved": 0,
+          "worsened": 0,
+          "unchanged_questions": 8,
+          "net_questions": 0
+        }
+      },
+      "unmapped_questions": []
+    }
+  ],
+  "diagnostics": {
+    "status": "net_gain_computed",
+    "computed_contrasts": 5,
+    "unavailable_contrasts": [],
+    "unmapped_kind_keys": [],
+    "data_gaps": [
+      "消融回执的每个臂都携带历史证据，数据里不存在「有记忆 vs 无记忆」的两臂对照；本口径是证据/输出预算与装包的两臂差，不是记忆开关对照。",
+      "oracle 队列（markupsafe / itsdangerous / cattrs）与消融回执的仓集合（boltons / humanize / marshmallow / tenacity）不重叠，oracle 标注无法并入本表。",
+      "independent-cohort.json 是另一队列的 baseline vs dmsa（适用性过滤开关）对照（8 配对、2026-12-04 模型），不在本口径内。",
+      "每个子项只有 2 题 × 2 重复，n 过小，不做显著性检验。",
+      "pass 在语义中性扰动下也会翻转，逐题净增必须连同噪声底对照一起读。"
+    ]
+  },
+  "caveats": [
+    "对比口径=两臂配对差（同题/同噪声/同重复），主指标 pass 为整题代理成绩；pass 在噪声底对照中同样翻转 humanize/ca892b3 两个噪声 × 两个重复共 4 键，故 base->ev512 的 bug 子项 -2 净增不能归因于证据预算本身。"
+  ]
+}

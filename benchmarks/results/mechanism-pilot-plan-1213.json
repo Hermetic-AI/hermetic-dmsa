@@ -1,0 +1,934 @@
+{
+  "purpose": "12 题机制预试验（选题一与选题三; goal 提示词 P1-A）",
+  "official_score": null,
+  "seed": 20261213,
+  "per_repo": {
+    "boltons": 4,
+    "jmespath": 3,
+    "blinker": 3,
+    "markupsafe": 2
+  },
+  "selection_rule": "登记表 purpose=development 的题; 题面与历史取自冻结计划的 relevant 变体; 每仓配额 PER_REPO; 仓内按 sha256(seed:repo:task) 升序并优先补取得少的一类; 开发题不足 12 道直接停止, 不拿保留题替补",
+  "n_items": 12,
+  "repos": [
+    "blinker",
+    "boltons",
+    "jmespath",
+    "markupsafe"
+  ],
+  "kinds": {
+    "bug": 6,
+    "feature": 6
+  },
+  "shortfalls": {},
+  "excluded": {
+    "not_development": [
+      "cachetools/01eba78 holdout-candidate",
+      "cachetools/163d67d holdout-candidate",
+      "cachetools/5af4208 holdout-candidate",
+      "cachetools/77ae12c holdout-candidate",
+      "cachetools/8a85ef7 holdout-candidate",
+      "cachetools/a6f073a holdout-candidate",
+      "cachetools/eb672f8 holdout-candidate",
+      "humanize/08cf2c3 holdout-candidate",
+      "humanize/318888d holdout-candidate",
+      "humanize/392aef7 holdout-candidate",
+      "humanize/77112a4 holdout-candidate",
+      "humanize/984526c holdout-candidate",
+      "humanize/b239865 holdout-candidate",
+      "humanize/b46e0d5 holdout-candidate",
+      "humanize/ca892b3 holdout-candidate",
+      "humanize/d7f5dc5 holdout-candidate",
+      "humanize/e46732e holdout-candidate",
+      "humanize/ed6c3b0 holdout-candidate",
+      "humanize/ffdf407 holdout-candidate",
+      "itsdangerous/177196d holdout-candidate",
+      "itsdangerous/6c58e96 holdout-candidate"
+    ],
+    "no_frozen_case": []
+  },
+  "checkouts": {
+    "blinker": "F:\\Jensen\\code\\agent-memory\\.experiments\\code-round6\\sources\\blinker",
+    "boltons": "F:\\Jensen\\code\\agent-memory\\.experiments\\code-round4\\sources\\boltons",
+    "jmespath": "F:\\Jensen\\code\\agent-memory\\.experiments\\code-round6\\sources\\jmespath",
+    "markupsafe": "F:\\Jensen\\code\\agent-memory\\.experiments\\goal-independent\\sources\\markupsafe"
+  },
+  "memory_token_budget": 256,
+  "output_token_budget": 256,
+  "triplets": "not_constructed: 「可复用 / 明确不可复用 / 条件未知」三联题需要逐题的已核实适用性标签, 本计划只按仓与 bug/feature 均衡选题, 不伪造三联",
+  "items": [
+    {
+      "case": {
+        "repo": "blinker",
+        "task": "ca66102f54e250f0bc1c8b37901662ea444ea48a",
+        "revision": "2f20ee18d6f2d20e65682e35357112a33ff56148",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_saferef.py::TestSaferef::test_ShortCircuit"
+        ],
+        "split": "dev",
+        "query": "Fixed weak instancemethod refs for Python 3",
+        "calibration": {
+          "base": 1,
+          "gold": 0
+        }
+      },
+      "history": [
+        {
+          "order": 9,
+          "request_id": "c06a79a31313181f7544d80714457e46d5622ef2",
+          "session_id": "c06a79a31313181f7544d80714457e46d5622ef2",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Python 2.4 compatability."
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/blinker/_utilities.py\n+++ b/blinker/_utilities.py\n@@ -11,4 +11,51 @@ except NameError:\n \n \n+try:\n+    from collections import defaultdict\n+except:\n+    class defaultdict(dict):\n+\n+        def __init__(self, default_factory=None, *a, **kw):\n+            if (default_factory is not None and\n+                not hasattr(default_factory, '__call__')):\n+                raise TypeError('first argument must be callable')\n+            dict.__init__(self, *a, **kw)\n+            self.default_factory = default_factory\n+\n+        def __getitem__(self, key):\n+            try:\n+                return dict.__getitem__(self, key)\n+            except KeyError:\n+                return self.__missing__(key)\n+\n+        def __missing__(self, key):\n+            if self.default_factory is None:\n+                raise KeyError(key)\n+            self[key] = value = self.default_factory()\n+            return value\n+\n+        def __reduce__(self):\n+            if self.default_factory is None:\n+                args = tuple()\n+            else:\n+                args = self.default_factory,\n+            return type(self), args, None, None, self.items()\n+\n+        def copy(self):\n+            return self.__copy__()\n+\n+        def __copy__(self):\n+            return type(self)(self.default_factory, self)\n+\n+        def __deepcopy__(self, memo):\n+            import copy\n+            return type(self)(self.default_factory,\n+                              copy.deepcopy(self.items()))\n+\n+        def __repr__(self):\n+            return 'defaultdict(%s, %s)' % (self.default_factory,\n+                                            dict.__repr__(self))\n+\n+\n class _symbol(object):\n \n"
+            }
+          ]
+        },
+        {
+          "order": 8,
+          "request_id": "d4c3ef3f5f0a67db9c3ea564260473489e7454dd",
+          "session_id": "d4c3ef3f5f0a67db9c3ea564260473489e7454dd",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Python 3 porting note."
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/setup.py\n+++ b/setup.py\n@@ -28,5 +28,5 @@ setup(name=\"blinker\",\n           'Programming Language :: Python :: 2.6',\n           'Programming Language :: Python :: 2.7',\n-          # 'Programming Language :: Python :: 3.1',\n+          # 'Programming Language :: Python :: 3.1', # _saferef fails :(\n           'Topic :: Software Development :: Libraries'\n           'Topic :: Utilities',\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "e934b60b7f5363bf8750275752dd824352380d3da72ee13813e9cc432ebe0d3b",
+      "registered_purpose": "development",
+      "viewed_first_at": null,
+      "history_visibility": {
+        "checked": 2,
+        "visible": 2
+      }
+    },
+    {
+      "case": {
+        "repo": "blinker",
+        "task": "c4579f81ac5490a5722678c01c0fc9e0589a4d5b",
+        "revision": "f1d320a540c3cd1838bb1b888cca73665f13b8f4",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_context.py::test_temp_connection",
+          "tests/test_context.py::test_temp_connection_for_sender",
+          "tests/test_context.py::test_temp_connection_failure"
+        ],
+        "split": "dev",
+        "query": "Added ``Signal.temporarily_connected_to`` context manager",
+        "calibration": {
+          "base": 1,
+          "gold": 0
+        }
+      },
+      "history": [
+        {
+          "order": 0,
+          "request_id": "6d88bc43dc1996d6436bd0389bb379ab3960293f",
+          "session_id": "6d88bc43dc1996d6436bd0389bb379ab3960293f",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Typo."
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/setup.py\n+++ b/setup.py\n@@ -26,5 +26,5 @@ setup(name=\"blinker\",\n           'Programming Language :: Python :: 2.7',\n           # 'Programming Language :: Python :: 3.1', # _saferef fails :(\n-          'Topic :: Software Development :: Libraries'\n+          'Topic :: Software Development :: Libraries',\n           'Topic :: Utilities',\n           ],\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "78972333e9d407acc54c8f26ee583955af673041d32cd548188f79df5a22cc2d",
+      "registered_purpose": "development",
+      "viewed_first_at": null,
+      "history_visibility": {
+        "checked": 1,
+        "visible": 1
+      }
+    },
+    {
+      "case": {
+        "repo": "blinker",
+        "task": "d06b2416ea43c535b907b7d0a2b72fff3b2f3a0f",
+        "revision": "9c2f289f024e7aac20bf3dbdebfc4ec279df3458",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_signals.py::test_mute_signal"
+        ],
+        "split": "dev",
+        "query": "Added `muted` context manager for temproary switching signal off (#84)",
+        "calibration": {
+          "base": 1,
+          "gold": 0
+        }
+      },
+      "history": [
+        {
+          "order": 72,
+          "request_id": "c4579f81ac5490a5722678c01c0fc9e0589a4d5b",
+          "session_id": "c4579f81ac5490a5722678c01c0fc9e0589a4d5b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Added ``Signal.temporarily_connected_to`` context manager"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/blinker/_utilities.py\n+++ b/blinker/_utilities.py\n@@ -58,4 +58,14 @@ except:\n \n \n+try:\n+    from contextlib import contextmanager\n+except ImportError:\n+    def contextmanager(fn):\n+        def oops(*args, **kw):\n+            raise RuntimeError(\"Python 2.5 or above is required to use \"\n+                               \"context managers.\")\n+        oops.__name__ = fn.__name__\n+        return oops\n+\n class _symbol(object):\n \n--- a/blinker/base.py\n+++ b/blinker/base.py\n@@ -13,4 +13,5 @@ from weakref import WeakValueDictionary\n from blinker._utilities import (\n     WeakTypes,\n+    contextmanager,\n     defaultdict,\n     hashable_identity,\n@@ -95,4 +96,30 @@ class Signal(object):\n         return receiver\n \n+    @contextmanager\n+    def temporarily_connected_to(self, receiver, sender=ANY):\n+        \"\"\"Execute a block with the signal connected *receiver*.\n+\n+        This is a context manager for use in the ``with`` statement, and can\n+        be useful in unit tests.  *receiver* is connected to the signal for\n+        the duration of the ``with`` block, and will be disconnected\n+        automatically when exiting the block::\n+\n+          ready = Signal()\n+          receiver = lambda sender: pass\n+\n+          with ready.temporarily_connected_to(receiver):\n+             # do stuff\n+             ready.send(123)\n+\n+        \"\"\"\n+        self.connect(receiver, sender=sender, weak=False)\n+        try:\n+            yield None\n+        except:\n+            self.disconnect(receiver)\n+            raise\n+        else:\n+            self.disconnect(receiver)\n+\n     def send(self, *sender, **kwargs):\n         \"\"\"Emit this signal on behalf of *sender*, passing on \\*\\*kwargs.\n"
+            }
+          ]
+        },
+        {
+          "order": 57,
+          "request_id": "fa3be696ab410308191ed4af804a31d2ba60144d",
+          "session_id": "fa3be696ab410308191ed4af804a31d2ba60144d",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Added Signal.connect_via() decorator."
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/blinker/base.py\n+++ b/blinker/base.py\n@@ -111,4 +111,30 @@ class Signal(object):\n         return receiver\n \n+    def connect_via(self, sender, weak=False):\n+        \"\"\"Connect the decorated function as a receiver for *sender*.\n+\n+        :param sender: Any object or :obj:`ANY`.  The decorated function\n+          will only receive :meth:`send` emissions sent by *sender*.  If\n+          ``ANY``, the receiver will always be notified.  A function may be\n+          decorated multiple times with differing *sender* values.\n+\n+        :param weak: If true, the Signal will hold a weakref to the\n+          decorated function and automatically disconnect when *receiver*\n+          goes out of scope or is garbage collected.  Unlike\n+          :meth:`connect`, this defaults to False.\n+\n+        The decorated function will be invoked by :meth:`send` with\n+          `sender=` as a single positional argument and any \\*\\*kwargs that\n+          were provided to the call to :meth:`send`.\n+\n+\n+        .. versionadded:: 1.1\n+\n+        \"\"\"\n+        def decorator(fn):\n+            self.connect(fn, sender, weak)\n+            return fn\n+        return decorator\n+\n     @contextmanager\n     def connected_to(self, receiver, sender=ANY):\n"
+            }
+          ]
+        },
+        {
+          "order": 53,
+          "request_id": "d24501d9f717e930f059b38e3043790edaf35f0c",
+          "session_id": "d24501d9f717e930f059b38e3043790edaf35f0c",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Added Signal.receiver_connected and .receiver_disconnected per-Signal signals."
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/blinker/_utilities.py\n+++ b/blinker/_utilities.py\n@@ -137,2 +137,17 @@ def callable_reference(object, callback=None):\n         return BoundMethodWeakref(target=object, on_delete=callback)\n     return annotatable_weakref(object, callback)\n+\n+\n+class lazy_property(object):\n+    \"\"\"A @property that is only evaluated once.\"\"\"\n+\n+    def __init__(self, deferred):\n+        self._deferred = deferred\n+        self.__doc__ = deferred.__doc__\n+\n+    def __get__(self, obj, cls):\n+        if obj is None:\n+            return self\n+        value = self._deferred(obj)\n+        setattr(obj, self._deferred.__name__, value)\n+        return value\n--- a/blinker/base.py\n+++ b/blinker/base.py\n@@ -17,4 +17,5 @@ from blinker._utilities import (\n     defaultdict,\n     hashable_identity,\n+    lazy_property,\n     reference,\n     symbol,\n"
+            }
+          ]
+        },
+        {
+          "order": 33,
+          "request_id": "bee3b6ebded6daf436b4c1d7f688142d687ae405",
+          "session_id": "bee3b6ebded6daf436b4c1d7f688142d687ae405",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Added Signal._cleanup_bookeeping() to prune stale bookkeeping on demand."
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/blinker/base.py\n+++ b/blinker/base.py\n@@ -349,4 +349,30 @@ class Signal(object):\n             self._by_receiver[receiver_id].discard(sender_id)\n \n+    def _cleanup_bookkeeping(self):\n+        \"\"\"Prune unused sender/receiver bookeeping. Not threadsafe.\n+\n+        Connecting & disconnecting leave behind a small amount of bookeeping\n+        for the receiver and sender values. Typical workloads using Blinker,\n+        for example in most web apps, Flask, CLI scripts, etc., are not\n+        adversely affected by this bookkeeping.\n+\n+        With a long-running Python process performing dynamic signal routing\n+        with high volume- e.g. connecting to function closures, \"senders\" are\n+        all unique object instances, and doing all of this over and over- you\n+        may see memory usage will grow due to extraneous bookeeping. (An empty\n+        set() for each stale sender/receiver pair.)\n+\n+        This method will prune that bookeeping away, with the caveat that such\n+        pruning is not threadsafe. The risk is that cleanup of a fully\n+        disconnected receiver/sender pair occurs while another thread is\n+        connecting that same pair. If you are in the highly dynamic, unique\n+        receiver/sender situation that has lead you to this method, that\n+        failure mode is perhaps not a big deal for you.\n+        \"\"\"\n+        for mapping in (self._by_sender, self._by_receiver):\n+            for _id, bucket in list(mapping.items()):\n+                if not bucket:\n+                    mapping.pop(_id, None)\n+\n     def _clear_state(self):\n         \"\"\"Throw away all signal state.  Useful for unit tests.\"\"\"\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "633a2092a94944964489123fc3d557786f84488ad25561740aa66cb62e867dba",
+      "registered_purpose": "development",
+      "viewed_first_at": null,
+      "history_visibility": {
+        "checked": 4,
+        "visible": 4
+      }
+    },
+    {
+      "case": {
+        "repo": "boltons",
+        "task": "e00c10a809525027b8167fbb7ac233cfc25a01f5",
+        "revision": "efff866a3b66fdafc817894390742e1d8bc025e5",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_listutils.py::test_barrel_list_getitem_past_end",
+          "tests/test_listutils.py::test_barrel_list_insert_at_end",
+          "tests/test_listutils.py::test_barrel_list_pop_after_tail_drained",
+          "tests/test_listutils.py::test_barrel_list_matches_list",
+          "tests/test_setutils.py::test_bulk_difference_update",
+          "tests/test_setutils.py::test_bulk_intersection_update",
+          "tests/test_setutils.py::test_small_difference_update_unchanged"
+        ],
+        "split": "dev",
+        "query": "setutils, listutils: streamline bulk removal and fix list bounds (#440)",
+        "calibration": {
+          "base": 1,
+          "gold": 0
+        }
+      },
+      "history": [
+        {
+          "order": 138,
+          "request_id": "8177b933b418d91c7280909690f45589fbe004d2",
+          "session_id": "8177b933b418d91c7280909690f45589fbe004d2",
+          "messages": [
+            {
+              "role": "user",
+              "content": "improve OMD.addlist empty list handling, fixes #284"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/dictutils.py\n+++ b/boltons/dictutils.py\n@@ -192,4 +192,6 @@ class OrderedMultiDict(dict):\n         tuples and other sequences and iterables work.\n         \"\"\"\n+        if not v:\n+            return\n         self_insert = self._insert\n         values = super(OrderedMultiDict, self).setdefault(k, [])\n@@ -375,5 +377,7 @@ class OrderedMultiDict(dict):\n                 k = self.root[PREV][KEY]\n             else:\n-                raise KeyError('empty %r' % type(self))\n+                if default is _MISSING:\n+                    raise KeyError('empty %r' % type(self))\n+                return default\n         try:\n             self._remove(k)\n"
+            }
+          ]
+        },
+        {
+          "order": 39,
+          "request_id": "25e8d6b18ecba58d358c8f46a5cea554f99bdfb2",
+          "session_id": "25e8d6b18ecba58d358c8f46a5cea554f99bdfb2",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Match list insert before start in BarrelList"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/listutils.py\n+++ b/boltons/listutils.py\n@@ -140,5 +140,5 @@ class BarrelList(list):\n             list_idx, rel_idx = self._translate_index(index)\n             if list_idx is None:\n-                raise IndexError()\n+                list_idx, rel_idx = 0, 0\n             self.lists[list_idx].insert(rel_idx, item)\n             self._balance_list(list_idx)\n"
+            }
+          ]
+        },
+        {
+          "order": 36,
+          "request_id": "609cabe932a1ea1423b24568644945abb1b8bb84",
+          "session_id": "609cabe932a1ea1423b24568644945abb1b8bb84",
+          "messages": [
+            {
+              "role": "user",
+              "content": "fix IndexedSet slicing after removals: keep iter_slice bounds in apparent index space (#423)"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/setutils.py\n+++ b/boltons/setutils.py\n@@ -393,8 +393,14 @@ class IndexedSet(MutableSet):\n         \"iterate over a slice of the set\"\n         iterable = self\n-        if start is not None:\n-            start = self._get_real_index(start)\n-        if stop is not None:\n-            stop = self._get_real_index(stop)\n+        # start/stop are apparent (dead-slot-free) indices, the same space\n+        # islice consumes; mapping them through _get_real_index() (item_list\n+        # space) over-counted by the dead slots before each bound. Only\n+        # negatives need normalizing, as islice rejects them.\n+        # NB: a negative step slices the reversed stream with forward bounds\n+        # (x[2:4:-1] == reversed(x)[2:4]), behavior since 2013.\n+        if start is not None and start < 0:\n+            start = max(len(self) + start, 0)\n+        if stop is not None and stop < 0:\n+            stop = max(len(self) + stop, 0)\n         if step is not None and step < 0:\n             step = -step\n"
+            }
+          ]
+        },
+        {
+          "order": 12,
+          "request_id": "580a9c2d12755d472e534ca3e277e8f7e3ada49e",
+          "session_id": "580a9c2d12755d472e534ca3e277e8f7e3ada49e",
+          "messages": [
+            {
+              "role": "user",
+              "content": "setutils: cover _ComplementSet __ge__'s double-complement branch, drop duplicated NotImplemented checks (#446)"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/setutils.py\n+++ b/boltons/setutils.py\n@@ -817,6 +817,4 @@ class _ComplementSet:\n     def __le__(self, other):\n         inc, exc = _norm_args_notimplemented(other)\n-        if inc is NotImplemented:\n-            return NotImplemented\n         if inc is NotImplemented:\n             return NotImplemented\n@@ -834,6 +832,4 @@ class _ComplementSet:\n     def __lt__(self, other):\n         inc, exc = _norm_args_notimplemented(other)\n-        if inc is NotImplemented:\n-            return NotImplemented\n         if inc is NotImplemented:\n             return NotImplemented\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "3c3bbf2748aa543a703f06c0edd8425e3c35b4e169d7512b8398059d8452efae",
+      "registered_purpose": "development",
+      "viewed_first_at": null,
+      "history_visibility": {
+        "checked": 4,
+        "visible": 4
+      }
+    },
+    {
+      "case": {
+        "repo": "boltons",
+        "task": "17374731bcc404908726a65734f941d789f23a78",
+        "revision": "ce7c7d2b15ea189c1284a48d742a7862bfae8606",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_iterutils.py::test_research"
+        ],
+        "split": "dev",
+        "query": "Adds cache option to remap and use in research",
+        "calibration": {
+          "base": 1,
+          "gold": 0
+        }
+      },
+      "history": [
+        {
+          "order": 218,
+          "request_id": "6b5b7f847604d431b3a2487b8e1190b31ecae017",
+          "session_id": "6b5b7f847604d431b3a2487b8e1190b31ecae017",
+          "messages": [
+            {
+              "role": "user",
+              "content": "frozendict: use slots and cache hash exceptions"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/dictutils.py\n+++ b/boltons/dictutils.py\n@@ -968,6 +968,10 @@ def subdict(d, keep=None, drop=None):\n \n \n+class FrozenHashError(TypeError):\n+    pass\n+\n+\n class FrozenDict(dict):\n-    _hash = None\n+    __slots__ = ('_hash',)\n \n     def updated(self, *a, **kw):\n@@ -993,7 +997,16 @@ class FrozenDict(dict):\n \n     def __hash__(self):\n-        if self._hash is None:\n-            self._hash = hash(frozenset(self.items()))\n-        return self._hash\n+        try:\n+            ret = self._hash\n+        except AttributeError:\n+            try:\n+                ret = self._hash = hash(frozenset(self.items()))\n+            except Exception as e:\n+                ret = self._hash = FrozenHashError(e)\n+\n+        if ret.__class__ is FrozenHashError:\n+            raise ret\n+\n+        return ret\n \n     def __copy__(self):\n"
+            }
+          ]
+        },
+        {
+          "order": 94,
+          "request_id": "4a11fbe1c8358bf76edad2c9fefcf4e5809e85a1",
+          "session_id": "4a11fbe1c8358bf76edad2c9fefcf4e5809e85a1",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Adds noop function satisfying PEP 559 (#278)"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/funcutils.py\n+++ b/boltons/funcutils.py\n@@ -1076,3 +1076,25 @@ except ImportError:\n         return cls\n \n+def noop(*args, **kwargs):\n+    \"\"\"\n+    Simple function that should be used when no effect is desired.\n+    An alternative to checking for  an optional function type parameter.\n+\n+    e.g.\n+    def decorate(func, pre_func=None, post_func=None):\n+        if pre_func:\n+            pre_func()\n+        func()\n+        if post_func:\n+            post_func()\n+\n+    vs\n+\n+    def decorate(func, pre_func=noop, post_func=noop):\n+        pre_func()\n+        func()\n+        post_func()\n+    \"\"\"\n+    return None\n+\n # end funcutils.py\n"
+            }
+          ]
+        },
+        {
+          "order": 88,
+          "request_id": "3c1d3987a91fe2d48ee723dda6ca0bd3fb7f94a9",
+          "session_id": "3c1d3987a91fe2d48ee723dda6ca0bd3fb7f94a9",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Use constructor argument (#277)"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/formatutils.py\n+++ b/boltons/formatutils.py\n@@ -287,5 +287,5 @@ class DeferredValue(object):\n     def __init__(self, func, cache_value=True):\n         self.func = func\n-        self.cache_value = True\n+        self.cache_value = cache_value\n         self._value = _UNSET\n \n"
+            }
+          ]
+        },
+        {
+          "order": 23,
+          "request_id": "1f07518303de8a087cb945c5c0375cbeeb09ba71",
+          "session_id": "1f07518303de8a087cb945c5c0375cbeeb09ba71",
+          "messages": [
+            {
+              "role": "user",
+              "content": "add enter parameter to research to allow traversing custom data types"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/iterutils.py\n+++ b/boltons/iterutils.py\n@@ -269,8 +269,8 @@ def strip(iterable, strip_value=None):\n \n     \"\"\"\n-    return list(strip_iter(iterable,strip_value))\n+    return list(strip_iter(iterable, strip_value))\n \n \n-def strip_iter(iterable,strip_value=None):\n+def strip_iter(iterable, strip_value=None):\n     \"\"\"Strips values from the beginning and end of an iterable. Stripped items\n     will match the value of the argument strip_value. Functionality is\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "56a0975a0c1ee1e7edba0a75c297299655637ca6064568388ab5c15f7d2ee315",
+      "registered_purpose": "development",
+      "viewed_first_at": null,
+      "history_visibility": {
+        "checked": 4,
+        "visible": 4
+      }
+    },
+    {
+      "case": {
+        "repo": "boltons",
+        "task": "922e7b2bfae226efa569b4441abbe7a0fb3d47de",
+        "revision": "2ecf547be07e4458fa6b22129d208402392317c9",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_fileutils.py::test_fileperms_from_int_leading_zero_groups",
+          "tests/test_fileutils.py::test_fileperms_revoke",
+          "tests/test_fileutils.py::test_atomicsaver_flush_failure_cleans_up",
+          "tests/test_fileutils.py::test_iter_find_files_trailing_sep",
+          "tests/test_namedutils.py::test_non_identifier_alnum_name",
+          "tests/test_pathutils.py::test_shrinkuser_root_home"
+        ],
+        "split": "dev",
+        "query": "fileutils, pathutils, namedutils: fix FilePerms bits, find depth, AtomicSaver cleanup, root-home shrinkuser, non-identifier names; include docs in sdist (#484, #518, #485, #539, #504, #573, #557)",
+        "calibration": {
+          "base": 1,
+          "gold": 0
+        }
+      },
+      "history": [
+        {
+          "order": 65,
+          "request_id": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+          "session_id": "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c",
+          "messages": [
+            {
+              "role": "user",
+              "content": "fix(fileutils): accept os.PathLike in AtomicSaver"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/fileutils.py\n+++ b/boltons/fileutils.py\n@@ -387,5 +387,5 @@ class AtomicSaver:\n     # TODO: option to abort if target file modify date has changed since start?\n     def __init__(self, dest_path, **kwargs):\n-        self.dest_path = dest_path\n+        self.dest_path = os.fspath(dest_path)\n         self.overwrite = kwargs.pop('overwrite', True)\n         self.file_perms = kwargs.pop('file_perms', None)\n@@ -401,5 +401,5 @@ class AtomicSaver:\n         self.dest_dir = os.path.dirname(self.dest_path)\n         if not self.part_filename:\n-            self.part_path = dest_path + '.part'\n+            self.part_path = self.dest_path + '.part'\n         else:\n             self.part_path = os.path.join(self.dest_dir, self.part_filename)\n@@ -531,4 +531,5 @@ def iter_find_files(directory, patterns, ignored=None, include_dirs=False, max_d\n         ignored = [ignored]\n     ign_re = re.compile('|'.join([fnmatch.translate(p) for p in ignored]))\n+    directory = os.fspath(directory)\n     start_depth = len(directory.split(os.path.sep))\n     for root, dirs, files in os.walk(directory):\n"
+            }
+          ]
+        },
+        {
+          "order": 33,
+          "request_id": "970051b66474ac37383c5d990c169c794e20eb88",
+          "session_id": "970051b66474ac37383c5d990c169c794e20eb88",
+          "messages": [
+            {
+              "role": "user",
+              "content": "namedutils: reject empty type and field names (#462)"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/namedutils.py\n+++ b/boltons/namedutils.py\n@@ -161,8 +161,8 @@ def namedtuple(typename, field_names, verbose=False, rename=False):\n             seen.add(name)\n     for name in [typename] + field_names:\n-        if not all(c.isalnum() or c == '_' for c in name):\n-            raise ValueError('Type names and field names can only contain '\n-                             'alphanumeric characters and underscores: %r'\n-                             % name)\n+        if not name or not all(c.isalnum() or c == '_' for c in name):\n+            raise ValueError('Type names and field names must be non-empty '\n+                             'and can only contain alphanumeric characters '\n+                             'and underscores: %r' % name)\n         if _iskeyword(name):\n             raise ValueError('Type names and field names cannot be a '\n@@ -320,8 +320,8 @@ def namedlist(typename, field_names, verbose=False, rename=False):\n             seen.add(name)\n     for name in [typename] + field_names:\n-        if not all(c.isalnum() or c == '_' for c in name):\n-            raise ValueError('Type names and field names can only contain '\n-                             'alphanumeric characters and underscores: %r'\n-                             % name)\n+        if not name or not all(c.isalnum() or c == '_' for c in name):\n+            raise ValueError('Type names and field names must be non-empty '\n+                             'and can only contain alphanumeric characters '\n+                             'and underscores: %r' % name)\n         if _iskeyword(name):\n             raise ValueError('Type names and field names cannot be a '\n"
+            }
+          ]
+        },
+        {
+          "order": 9,
+          "request_id": "f387b64c4b7c4267ea94bcfcd229923ab2f598ea",
+          "session_id": "f387b64c4b7c4267ea94bcfcd229923ab2f598ea",
+          "messages": [
+            {
+              "role": "user",
+              "content": "strutils: fix backslash punctuation, non-UTF-8 strip_ansi, html2text tail, z plurals, multi-member gunzip, MultiReplace flags, bytes2human (#492, #501, #571, #586, #576, #567, #508, #525)"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/strutils.py\n+++ b/boltons/strutils.py\n@@ -44,7 +45,6 @@ import typing\n import unicodedata\n import uuid\n-import zlib\n from collections.abc import Mapping\n-from gzip import GzipFile\n+from gzip import GzipFile, decompress\n from html import entities as htmlentitydefs\n from html.parser import HTMLParser\n"
+            }
+          ]
+        },
+        {
+          "order": 8,
+          "request_id": "59bd0fbc60352f5fe1ca96b758f363fb67729a66",
+          "session_id": "59bd0fbc60352f5fe1ca96b758f363fb67729a66",
+          "messages": [
+            {
+              "role": "user",
+              "content": "mathutils: reject negative Bits lengths and clamp right shifts (#604, #495)"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/mathutils.py\n+++ b/boltons/mathutils.py\n@@ -162,4 +162,6 @@ class Bits:\n         if len_ is None:\n             len_ = len(f'{val:b}')\n+        if len_ < 0:\n+            raise ValueError(f'Bits length must be non-negative, not {len_!r}')\n         if val >= 2 ** len_:\n             raise ValueError(f'value {val} cannot be represented with {len_} bits')\n@@ -200,5 +202,5 @@ class Bits:\n \n     def __rshift__(self, other):\n-        return Bits(self.val >> other, self.len - other)\n+        return Bits(self.val >> other, max(0, self.len - other))\n \n     def __hash__(self):\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "cec49f8acf9dce72437833f2e61864b8a53f63a3d046725ea67e74c9ed8a1a47",
+      "registered_purpose": "development",
+      "viewed_first_at": null,
+      "history_visibility": {
+        "checked": 4,
+        "visible": 4
+      }
+    },
+    {
+      "case": {
+        "repo": "boltons",
+        "task": "8a49b74eb9854f781f64d3a5d55f82482fe49685",
+        "revision": "1c2db4664d24cea0f3f466772c730a5f78919b36",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_dictutils.py::test_update_extend_self"
+        ],
+        "split": "dev",
+        "query": "dictutils: keep every value when extending an OMD with itself (#605)",
+        "calibration": {
+          "base": 1,
+          "gold": 0
+        }
+      },
+      "history": [
+        {
+          "order": 149,
+          "request_id": "46599bc0d498dd8adc3aea833ce1445feed349dd",
+          "session_id": "46599bc0d498dd8adc3aea833ce1445feed349dd",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Support `ior` for `dictutils.OMD` (#341)"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/dictutils.py\n+++ b/boltons/dictutils.py\n@@ -387,4 +387,8 @@ class OrderedMultiDict(dict):\n         return not (self == other)\n \n+    def __ior__(self, other):\n+        self.update(other)\n+        return self\n+\n     def pop(self, k, default=_MISSING):\n         \"\"\"Remove all values under key *k*, returning the most-recently\n"
+            }
+          ]
+        },
+        {
+          "order": 18,
+          "request_id": "bbadc7ae1dcfbb0e71ec3a852e8bca3a6f75199b",
+          "session_id": "bbadc7ae1dcfbb0e71ec3a852e8bca3a6f75199b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "dictutils: fix OMD eq/update, OneToOne update and |=, ManyToMany add/update/replace (#599, #531, #523, #537, #601, #526, #528)"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/dictutils.py\n+++ b/boltons/dictutils.py\n@@ -307,6 +307,7 @@ class OrderedMultiDict(dict):\n             seen_add = seen.add\n             for k, v in E:\n-                if k not in seen and k in self:\n-                    del self[k]\n+                if k not in seen:\n+                    if k in self:\n+                        del self[k]\n                     seen_add(k)\n                 self_add(k, v)\n--- a/boltons/urlutils.py\n+++ b/boltons/urlutils.py\n@@ -1205,6 +1205,7 @@ class OrderedMultiDict(dict):\n             seen_add = seen.add\n             for k, v in E:\n-                if k not in seen and k in self:\n-                    del self[k]\n+                if k not in seen:\n+                    if k in self:\n+                        del self[k]\n                     seen_add(k)\n                 self_add(k, v)\n"
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "request_id": "2873144dc5646331e9466893424fd7b42334d25e",
+          "session_id": "2873144dc5646331e9466893424fd7b42334d25e",
+          "messages": [
+            {
+              "role": "user",
+              "content": "statsutils: keep data order for sorted measures, reset sort hint in clear_cache, handle all-zero histograms (#534, #570, #529)"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/statsutils.py\n+++ b/boltons/statsutils.py\n@@ -204,7 +207,9 @@ class Stats:\n         if not self._use_copy:\n             return sorted(self.data)\n-        elif not self._is_sorted:\n-            self.data.sort()\n-        return self.data\n+        if self._is_sorted:\n+            return self.data\n+        if self._sorted_data is None:\n+            self._sorted_data = sorted(self.data)\n+        return self._sorted_data\n \n     def clear_cache(self):\n"
+            }
+          ]
+        },
+        {
+          "order": 0,
+          "request_id": "1c2db4664d24cea0f3f466772c730a5f78919b36",
+          "session_id": "1c2db4664d24cea0f3f466772c730a5f78919b36",
+          "messages": [
+            {
+              "role": "user",
+              "content": "fileutils: keep the requested number of rotate_file generations (#483)"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/boltons/fileutils.py\n+++ b/boltons/fileutils.py\n@@ -719,4 +719,7 @@ def rotate_file(filename, *, keep: int = 5):\n             kept_names.append(f'{fn_root}.{i}')\n \n+    if os.path.exists(kept_names[-1]):\n+        os.remove(kept_names[-1])  # make room for the new last generation\n+\n     fns = [filename] + kept_names\n     for orig_name, kept_name in reversed(list(zip(fns, fns[1:]))):\n@@ -725,6 +728,3 @@ def rotate_file(filename, *, keep: int = 5):\n         os.rename(orig_name, kept_name)\n \n-    if os.path.exists(kept_names[-1]):\n-        os.remove(kept_names[-1])\n-\n     return\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "107e3a554f5e44244a6685ef057d5d6dc60b10104b18fcda7bacd79679558d5a",
+      "registered_purpose": "development",
+      "viewed_first_at": null,
+      "history_visibility": {
+        "checked": 4,
+        "visible": 4
+      }
+    },
+    {
+      "case": {
+        "repo": "jmespath",
+        "task": "1f0ad9f038d82ec0d13f08b0c29929bde30378a7",
+        "revision": "4c87771b8d3bc88efd945943b5438ea28603e054",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_lexer.py::TestRegexLexer::test_adds_quotes_when_invalid_json",
+          "tests/test_parser.py::TestErrorMessages::test_bad_lexer_values"
+        ],
+        "split": "dev",
+        "query": "Lexer cleanup and test fixes",
+        "calibration": {
+          "base": 1,
+          "gold": 0
+        }
+      },
+      "history": [
+        {
+          "order": 55,
+          "request_id": "0835c1eba492d2e36c1ea47f6dfee2e6a92c1ef5",
+          "session_id": "0835c1eba492d2e36c1ea47f6dfee2e6a92c1ef5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Switch to hand written lexer/parser"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/jmespath/__init__.py\n+++ b/jmespath/__init__.py\n@@ -4,8 +4,8 @@ __version__ = '0.3.1'\n \n \n-def compile(expression, debug=False):\n-    return parser.Parser(debug=debug).parse(expression)\n+def compile(expression):\n+    return parser.Parser().parse(expression)\n \n \n-def search(expression, data, debug=False):\n-    return parser.Parser(debug=debug).parse(expression).search(data)\n+def search(expression, data):\n+    return parser.Parser().parse(expression).search(data)\n--- a/jmespath/ast.py\n+++ b/jmespath/ast.py\n@@ -4,7 +4,7 @@ import json\n \n from jmespath.compat import with_repr_method\n-from jmespath.compat import with_str_method\n from jmespath.compat import string_type as STRING_TYPE\n from jmespath.compat import zip_longest\n+from jmespath.exceptions import JMESPathTypeError, UnknownFunctionError\n \n \n--- a/jmespath/lexer.py\n+++ b/jmespath/lexer.py\n@@ -105,9 +98,9 @@ class LexerDefinition(object):\n         if self._looks_like_json(actual_value):\n             try:\n-                t.value = loads(actual_value)\n+                return loads(actual_value)\n             except ValueError:\n-                raise LexerError(lexer_position=t.lexpos,\n-                                lexer_value=t.value,\n-                                message=(\"Bad token %s\" % t.value))\n+                raise LexerError(lexer_position=start,\n+                                lexer_value=value,\n+                                message=\"Bad token %s\" % value)\n         else:\n             potential_value = '\"%s\"' % actual_value\n--- a/perf/perftest.py\n+++ b/perf/perftest.py\n@@ -14,5 +14,5 @@ import sys\n \n from jmespath.parser import Parser\n-from jmespath.lexer import LexerDefinition\n+from jmespath.lexer import Lexer\n \n \n"
+            }
+          ]
+        },
+        {
+          "order": 43,
+          "request_id": "90210baa58bcb8316cfbd1e386222cc84861f937",
+          "session_id": "90210baa58bcb8316cfbd1e386222cc84861f937",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix lexer bug when lexing an empty string"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/jmespath/exceptions.py\n+++ b/jmespath/exceptions.py\n@@ -103,4 +103,10 @@ class JMESPathTypeError(JMESPathError):\n \n \n+class EmptyExpressionError(JMESPathError):\n+    def __init__(self):\n+        super(EmptyExpressionError, self).__init__(\n+            \"Invalid JMESPath expression: cannot be empty.\")\n+\n+\n class UnknownFunctionError(JMESPathError):\n     pass\n--- a/jmespath/lexer.py\n+++ b/jmespath/lexer.py\n@@ -2,5 +2,5 @@ import re\n from json import loads\n \n-from jmespath.exceptions import LexerError\n+from jmespath.exceptions import LexerError, EmptyExpressionError\n \n \n@@ -40,4 +40,6 @@ class Lexer(object):\n \n     def tokenize(self, expression):\n+        if not expression:\n+            raise EmptyExpressionError()\n         previous_column = 0\n         for match in self.master_regex.finditer(expression):\n"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "request_id": "64fba2305b03943dbe255df6b8e64746675ce4ab",
+          "session_id": "64fba2305b03943dbe255df6b8e64746675ce4ab",
+          "messages": [
+            {
+              "role": "user",
+              "content": "No longer using a regex based lexer"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/jmespath/lexer.py\n+++ b/jmespath/lexer.py\n@@ -1,3 +1,3 @@\n-import re\n+import string\n import warnings\n from json import loads\n"
+            }
+          ]
+        },
+        {
+          "order": 0,
+          "request_id": "4c87771b8d3bc88efd945943b5438ea28603e054",
+          "session_id": "4c87771b8d3bc88efd945943b5438ea28603e054",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Lexer bug fixes"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/jmespath/lexer.py\n+++ b/jmespath/lexer.py\n@@ -8,5 +8,5 @@ from jmespath.exceptions import LexerError, EmptyExpressionError\n START_IDENTIFIER = set(string.ascii_letters + '_')\n VALID_IDENTIFIER = set(string.ascii_letters + string.digits + '_')\n-START_NUMBER = set(string.digits)\n+START_NUMBER = set(string.digits + '-')\n VALID_NUMBER = set(string.digits)\n WHITESPACE = set(\" \\t\\n\\r\")\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "9537b3aee996fa9c473d8005766b358f3eb5268ef37fd3a049d81f7fd426a83a",
+      "registered_purpose": "development",
+      "viewed_first_at": null,
+      "history_visibility": {
+        "checked": 4,
+        "visible": 4
+      }
+    },
+    {
+      "case": {
+        "repo": "jmespath",
+        "task": "6ccaed4d9365df94b17ea8ea80ef498b3858ed8a",
+        "revision": "7b1a08ff3c9d38e61d94f52b2a089e1cdf5e38fe",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_search.py::TestSearchOptions::test_can_provide_custom_functions"
+        ],
+        "split": "dev",
+        "query": "Add support for custom functions",
+        "calibration": {
+          "base": 1,
+          "gold": 0
+        }
+      },
+      "history": [
+        {
+          "order": 49,
+          "request_id": "d2332759939b26f31083f7287e788e8b5c3b0e83",
+          "session_id": "d2332759939b26f31083f7287e788e8b5c3b0e83",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Inline token match functions for _match()"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/jmespath/parser.py\n+++ b/jmespath/parser.py\n@@ -380,6 +380,8 @@ class Parser(object):\n \n     def _match(self, token_type=None):\n-        if self._current_token() == token_type:\n-            self._advance()\n+        # inline'd self._current_token()\n+        if self._tokens[self._index]['type'] == token_type:\n+            # inline'd self._advance()\n+            self._index += 1\n         else:\n             t = self._lookahead_token(0)\n"
+            }
+          ]
+        },
+        {
+          "order": 43,
+          "request_id": "a3d6990905f7433a54c4de9685601dbd83493ffa",
+          "session_id": "a3d6990905f7433a54c4de9685601dbd83493ffa",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Add support for current node as its own expression"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/jmespath/parser.py\n+++ b/jmespath/parser.py\n@@ -216,4 +216,7 @@ class Parser(object):\n         return ast.slice(*parts)\n \n+    def _token_nud_current(self, token):\n+        return ast.current_node()\n+\n     def _token_nud_expref(self, token):\n         expression = self._expression(self.BINDING_POWER['expref'])\n"
+            }
+          ]
+        },
+        {
+          "order": 11,
+          "request_id": "6be33c4fdbf0dabb0d5ff1ea33d7bc5f33a956cc",
+          "session_id": "6be33c4fdbf0dabb0d5ff1ea33d7bc5f33a956cc",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Add support for using an ordered dictionary"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/jmespath/__init__.py\n+++ b/jmespath/__init__.py\n@@ -1,3 +1,4 @@\n from jmespath import parser\n+from jmespath.visitor import Options\n \n __version__ = '0.7.1'\n--- a/jmespath/parser.py\n+++ b/jmespath/parser.py\n@@ -505,6 +505,6 @@ class ParsedResult(object):\n         self.parsed = parsed\n \n-    def search(self, value):\n-        interpreter = visitor.TreeInterpreter()\n+    def search(self, value, options=None):\n+        interpreter = visitor.TreeInterpreter(options)\n         result = interpreter.visit(self.parsed, value)\n         return result\n--- a/jmespath/visitor.py\n+++ b/jmespath/visitor.py\n@@ -34,4 +34,18 @@ def _is_special_integer_case(x, y):\n \n \n+class Options(object):\n+    \"\"\"Options to control how a JMESPath function is evaluated.\"\"\"\n+    def __init__(self, dict_cls):\n+        #: The class to use when creating a dict.  The interpreter\n+        #  may create dictionaries during the evalution of a JMESPath\n+        #  expression.  For example, a multi-select hash will\n+        #  create a dictionary.  By default we use a dict() type.\n+        #  You can set this value to change what dict type is used.\n+        #  The most common reason you would change this is if you\n+        #  want to set a collections.OrderedDict so that you can\n+        #  have predictible key ordering.\n+        self.dict_cls = dict_cls\n+\n+\n class _Expression(object):\n     def __init__(self, expression):\n"
+            }
+          ]
+        },
+        {
+          "order": 1,
+          "request_id": "ee43f7dce6e85ee63945fab039aedab5bb06e084",
+          "session_id": "ee43f7dce6e85ee63945fab039aedab5bb06e084",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Allow custom functions to be provided via Options"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/jmespath/visitor.py\n+++ b/jmespath/visitor.py\n@@ -36,5 +36,5 @@ def _is_special_integer_case(x, y):\n class Options(object):\n     \"\"\"Options to control how a JMESPath function is evaluated.\"\"\"\n-    def __init__(self, dict_cls):\n+    def __init__(self, dict_cls=None, custom_functions=None):\n         #: The class to use when creating a dict.  The interpreter\n         #  may create dictionaries during the evalution of a JMESPath\n@@ -46,4 +46,5 @@ class Options(object):\n         #  have predictible key ordering.\n         self.dict_cls = dict_cls\n+        self.custom_functions = custom_functions\n \n \n@@ -88,9 +89,14 @@ class TreeInterpreter(Visitor):\n     def __init__(self, options=None):\n         super(TreeInterpreter, self).__init__()\n-        self._options = options\n         self._dict_cls = self.MAP_TYPE\n-        if options is not None and options.dict_cls is not None:\n+        if options is None:\n+            options = Options()\n+        self._options = options\n+        if options.dict_cls is not None:\n             self._dict_cls = self._options.dict_cls\n-        self._functions = functions.RuntimeFunctions()\n+        if options.custom_functions is not None:\n+            self._functions = self._options.custom_functions\n+        else:\n+            self._functions = functions.RuntimeFunctions()\n \n     def default_visit(self, node, *args, **kwargs):\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "ed405314dd9f18a1cfc3900bfa708c918136e9581bd94620761636537b56ef6f",
+      "registered_purpose": "development",
+      "viewed_first_at": null,
+      "history_visibility": {
+        "checked": 4,
+        "visible": 4
+      }
+    },
+    {
+      "case": {
+        "repo": "jmespath",
+        "task": "4a521f877596fbd22abad0f9a021c879aa97f900",
+        "revision": "577605065292796485610e22f767e63af7e33602",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_custom_functions.py::TestCustomFunctions::test_null_to_nonetype"
+        ],
+        "split": "dev",
+        "query": "bugfix: reverse type of null should be NoneType, not None",
+        "calibration": {
+          "base": 1,
+          "gold": 0
+        }
+      },
+      "history": [
+        {
+          "order": 107,
+          "request_id": "773d709fa8fea6c30b4033839812042feb232f26",
+          "session_id": "773d709fa8fea6c30b4033839812042feb232f26",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Refactor resolver/type checker into smaller functions"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/jmespath/ast.py\n+++ b/jmespath/ast.py\n@@ -426,4 +426,8 @@ class FunctionExpression(AST):\n     def _resolve_arguments_wrapper(self, function):\n         def _call_with_resolved_args(value):\n+            # Before calling the function, we have two things to do:\n+            # 1. Resolve the arguments (evaluate the arg expressions\n+            #    against the passed in input.\n+            # 2. Type check the arguments\n             method = self._get_value_method(value)\n             if method is not None:\n"
+            }
+          ]
+        },
+        {
+          "order": 84,
+          "request_id": "86c044a135140f724c824ba306cd8a04ac345a89",
+          "session_id": "86c044a135140f724c824ba306cd8a04ac345a89",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Add starts_with, ends_with, and reverse function"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/jmespath/functions.py\n+++ b/jmespath/functions.py\n@@ -218,4 +218,19 @@ class RuntimeFunctions(object):\n         return len(arg)\n \n+    @builtin_function({'types': ['string']}, {'types': ['string']})\n+    def _func_ends_with(self, search, suffix):\n+        return search.endswith(suffix)\n+\n+    @builtin_function({'types': ['string']}, {'types': ['string']})\n+    def _func_starts_with(self, search, suffix):\n+        return search.startswith(suffix)\n+\n+    @builtin_function({'types': ['array', 'string']})\n+    def _func_reverse(self, arg):\n+        if isinstance(arg, STRING_TYPE):\n+            return arg[::-1]\n+        else:\n+            return list(reversed(arg))\n+\n     @builtin_function({\"types\": ['number']})\n     def _func_ceil(self, arg):\n"
+            }
+          ]
+        },
+        {
+          "order": 61,
+          "request_id": "f23b1965bbb94ec66aecad0ab9f631f1072f9471",
+          "session_id": "f23b1965bbb94ec66aecad0ab9f631f1072f9471",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix invalid-type error messages"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/jmespath/functions.py\n+++ b/jmespath/functions.py\n@@ -318,5 +318,5 @@ class RuntimeFunctions(object):\n         # elements resolve to the same type as the first element.\n         required_type = self._convert_to_jmespath_type(\n-            self.interpreter.visit(expref.expression, array[0]))\n+            type(self.interpreter.visit(expref.expression, array[0])).__name__)\n         if required_type not in ['number', 'string']:\n             raise exceptions.JMESPathTypeError(\n@@ -346,5 +346,7 @@ class RuntimeFunctions(object):\n         def keyfunc(x):\n             result = interpreter.visit(expr_node, x)\n-            jmespath_type = self._convert_to_jmespath_type(result)\n+            actual_typename = type(result).__name__\n+            jmespath_type = self._convert_to_jmespath_type(actual_typename)\n+            # allowed_types is in term of jmespath types, not python types.\n             if jmespath_type not in allowed_types:\n                 raise exceptions.JMESPathTypeError(\n@@ -354,3 +356,3 @@ class RuntimeFunctions(object):\n \n     def _convert_to_jmespath_type(self, pyobject):\n-        return TYPES_MAP.get(type(pyobject).__name__, 'unknown')\n+        return TYPES_MAP.get(pyobject, 'unknown')\n"
+            }
+          ]
+        },
+        {
+          "order": 46,
+          "request_id": "c0ca20552670d69d1de4379f695383cf26766ccb",
+          "session_id": "c0ca20552670d69d1de4379f695383cf26766ccb",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Update jp.py to not use ordereddict"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/bin/jp.py\n+++ b/bin/jp.py\n@@ -7,5 +7,4 @@ import argparse\n import jmespath\n from jmespath import exceptions\n-from jmespath.compat import OrderedDict\n \n \n@@ -13,7 +12,4 @@ def main():\n     parser = argparse.ArgumentParser()\n     parser.add_argument('expression')\n-    parser.add_argument('-o', '--ordered', action='store_true',\n-                        help='Preserve the order of hash keys, which '\n-                             'are normally unordered.')\n     parser.add_argument('-f', '--filename',\n                         help=('The filename containing the input data.  '\n@@ -35,8 +31,5 @@ def main():\n     else:\n         data = sys.stdin.read()\n-        if args.ordered:\n-            data = json.loads(data, object_pairs_hook=OrderedDict)\n-        else:\n-            data = json.loads(data)\n+        data = json.loads(data)\n     try:\n         sys.stdout.write(json.dumps(\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "b1c4bb5e4d943c4dccb96230d90f8fd5ead5b67cfb7ae976ce9234283e16fd8d",
+      "registered_purpose": "development",
+      "viewed_first_at": null,
+      "history_visibility": {
+        "checked": 4,
+        "visible": 4
+      }
+    },
+    {
+      "case": {
+        "repo": "markupsafe",
+        "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+        "revision": "73e6a4886564a554c4a19983d29c97f9fc95457d",
+        "kind": "bug",
+        "nodes": [
+          "tests/test_markupsafe.py::test_escaping"
+        ],
+        "split": "dev",
+        "query": "collapse spaces after stripping tags"
+      },
+      "history": [
+        {
+          "order": 12,
+          "request_id": "e49d257126d09937b1bf5e2b2173238df729fb13",
+          "session_id": "e49d257126d09937b1bf5e2b2173238df729fb13",
+          "messages": [
+            {
+              "role": "user",
+              "content": "match newlines when stripping tags"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -14,6 +14,6 @@ if t.TYPE_CHECKING:\n __version__ = \"2.1.2.dev0\"\n \n-_strip_comments_re = re.compile(r\"<!--.*?-->\")\n-_strip_tags_re = re.compile(r\"<.*?>\")\n+_strip_comments_re = re.compile(r\"<!--.*?-->\", re.DOTALL)\n+_strip_tags_re = re.compile(r\"<.*?>\", re.DOTALL)\n \n \n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "077ca9015c2a252447fad0d589e7366a4288f1b3c59cb321495773fe80eb098b",
+      "registered_purpose": "development",
+      "viewed_first_at": "2026-12-08",
+      "history_visibility": {
+        "checked": 1,
+        "visible": 1
+      }
+    },
+    {
+      "case": {
+        "repo": "markupsafe",
+        "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+        "revision": "60e7eb97e65947a83fa290010f3dde71be8fed84",
+        "kind": "feature",
+        "nodes": [
+          "tests/test_markupsafe.py::test_format_map"
+        ],
+        "split": "dev",
+        "query": "implement `format_map`"
+      },
+      "history": [
+        {
+          "order": 1,
+          "request_id": "910ffffbcc991f5bc38345bb7134844700504db5",
+          "session_id": "910ffffbcc991f5bc38345bb7134844700504db5",
+          "messages": [
+            {
+              "role": "user",
+              "content": "start version 2.1.3"
+            },
+            {
+              "role": "assistant",
+              "content": "--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -12,5 +12,5 @@ if t.TYPE_CHECKING:\n \n \n-__version__ = \"2.1.2\"\n+__version__ = \"2.1.3.dev\"\n \n _strip_comments_re = re.compile(r\"<!--.*?-->\", re.DOTALL)\n"
+            }
+          ]
+        }
+      ],
+      "history_hash": "c2d891984362efe99d4f45f3dbe547a86e8f68320e162e149cfb365c8cb3afa5",
+      "registered_purpose": "development",
+      "viewed_first_at": "2026-12-08",
+      "history_visibility": {
+        "checked": 1,
+        "visible": 1
+      }
+    }
+  ]
+}

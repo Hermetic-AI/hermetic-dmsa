@@ -1,0 +1,715 @@
+{
+  "official_score": null,
+  "purpose": "把人工 oracle 标注接进独立队列报告（等长对照准入随行）",
+  "inputs": {
+    "cohort_rows": 8,
+    "label_cases": 16
+  },
+  "rows": [
+    {
+      "repo": "markupsafe",
+      "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "revision": "73e6a4886564a554c4a19983d29c97f9fc95457d",
+      "kind": "bug",
+      "split": "dev",
+      "noise": "relevant",
+      "history_hash": "077ca9015c2a252447fad0d589e7366a4288f1b3c59cb321495773fe80eb098b",
+      "oracle": {
+        "status": "oracle_only",
+        "oracle_ids": [
+          "e49d257126d09937b1bf5e2b2173238df729fb13"
+        ],
+        "reason": "control_group_not_labelled"
+      },
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "b1bf54b605ccf914c150ac02baa56c0131a7be638b55bf289094b63a826931ff",
+          "prompt_hashes": [
+            "b1bf54b605ccf914c150ac02baa56c0131a7be638b55bf289094b63a826931ff"
+          ],
+          "input_tokens": 2403,
+          "output_tokens": 177,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: unexpected indent at line 167 in src/markupsafe/__init__.py",
+          "final_error": "Python syntax: unexpected indent at line 167 in src/markupsafe/__init__.py",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_markupsafe.py::test_adding",
+            "tests/test_markupsafe.py::test_complex_custom_formatting",
+            "tests/test_markupsafe.py::test_custom_formatting"
+          ],
+          "pass": false,
+          "evidence_hash": "3bffc2e6c1293cc3c821eb6b38480eca528e3f4ceda1928bae96a1a770bdde45",
+          "evidence": "[request=e49d257126d09937b1bf5e2b2173238df729fb13 session=e49d257126d09937b1bf5e2b2173238df729fb13 message=5a7891d076dd89b413d2558e928b406a43a09e75e0da22b3b3295b53db4d33e5 chars=0:334 role=assistant outcome=unknown][path=a/src/markupsafe/__init__.py b/src/markupsafe/__init__.py][symbol=TYPE_CHECKING dev0]\n[anchors] src/markupsafe/__init__.py\n--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -14,6 +14,6 @@ if t.TYPE_CHECKING:\n __version__ = \"2.1.2.dev0\"\n \n-_strip_comments_re = re.compile(r",
+          "memory_tokens": 256,
+          "add_ms": 6.029800046235323,
+          "search_ms": 24.314100039191544
+        },
+        "dmsa": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "b1bf54b605ccf914c150ac02baa56c0131a7be638b55bf289094b63a826931ff",
+          "prompt_hashes": [
+            "b1bf54b605ccf914c150ac02baa56c0131a7be638b55bf289094b63a826931ff"
+          ],
+          "input_tokens": 2403,
+          "output_tokens": 177,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: unexpected indent at line 167 in src/markupsafe/__init__.py",
+          "final_error": "Python syntax: unexpected indent at line 167 in src/markupsafe/__init__.py",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_markupsafe.py::test_adding",
+            "tests/test_markupsafe.py::test_complex_custom_formatting",
+            "tests/test_markupsafe.py::test_custom_formatting"
+          ],
+          "pass": false,
+          "evidence_hash": "3bffc2e6c1293cc3c821eb6b38480eca528e3f4ceda1928bae96a1a770bdde45",
+          "evidence": "[request=e49d257126d09937b1bf5e2b2173238df729fb13 session=e49d257126d09937b1bf5e2b2173238df729fb13 message=5a7891d076dd89b413d2558e928b406a43a09e75e0da22b3b3295b53db4d33e5 chars=0:334 role=assistant outcome=unknown][path=a/src/markupsafe/__init__.py b/src/markupsafe/__init__.py][symbol=TYPE_CHECKING dev0]\n[anchors] src/markupsafe/__init__.py\n--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -14,6 +14,6 @@ if t.TYPE_CHECKING:\n __version__ = \"2.1.2.dev0\"\n \n-_strip_comments_re = re.compile(r",
+          "memory_tokens": 256,
+          "add_ms": 6.084699998609722,
+          "search_ms": 22.873600013554096
+        }
+      },
+      "delta": 0,
+      "equal_length_control": {
+        "admissible_for_equal_length_control": false,
+        "admissible_for_count_length_control": false,
+        "reason": "no_control_group_labelled",
+        "char_length_diff_ratio": null,
+        "count_length_diff_ratio": null,
+        "n_char_matched_alternatives": 0
+      }
+    },
+    {
+      "repo": "markupsafe",
+      "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "revision": "73e6a4886564a554c4a19983d29c97f9fc95457d",
+      "kind": "bug",
+      "split": "dev",
+      "noise": "noisy",
+      "history_hash": "55c78cbfc175c76ea9fa9375c2668bdc804637c49c4517378740d8942b241f4f",
+      "oracle": {
+        "status": "human_labelled",
+        "oracle_ids": [
+          "e49d257126d09937b1bf5e2b2173238df729fb13"
+        ],
+        "control_ids": [
+          "b7cd6523579ea5a08d89799f2a64ec2c2bc45eca",
+          "73e6a4886564a554c4a19983d29c97f9fc95457d"
+        ],
+        "oracle_confidence": "high"
+      },
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "66d618da053e0acc446769c94fd93dbb4be74fbc09484859543ab29ad79151c0",
+          "prompt_hashes": [
+            "66d618da053e0acc446769c94fd93dbb4be74fbc09484859543ab29ad79151c0"
+          ],
+          "input_tokens": 2403,
+          "output_tokens": 122,
+          "initial_status": "edited",
+          "initial_error": "",
+          "final_error": "",
+          "edit_status": "edited",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_markupsafe.py::test_adding",
+            "tests/test_markupsafe.py::test_complex_custom_formatting",
+            "tests/test_markupsafe.py::test_custom_formatting"
+          ],
+          "pass": false,
+          "evidence_hash": "3d88d3fab2d4ebbd85f7ece0685deaa29ca0a03aa2f049e4328252047e98c2e9",
+          "evidence": "[request=750e22b453480bced197396b03779d62e9ac209b session=750e22b453480bced197396b03779d62e9ac209b message=4e3da54937e5ea55b05ea4a770c306ff03a86dd97d74534ca91e94e334122711 chars=0:1662 role=assistant outcome=unknown][path=a/src/markupsafe/__init__.py b/src/markupsafe/__init__.py][symbol=TYPE_CHECKING _simple_escaping_wrapper Markup]\n[anchors] src/markupsafe/__init__.py; _simple_escaping_wrapper\n--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -1,4 +1,3 @@\n import functools\n-import re\n import string\n import sys\n@@ -17,7 +1",
+          "memory_tokens": 256,
+          "add_ms": 4.265680001117289,
+          "search_ms": 21.407200023531914
+        },
+        "dmsa": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "66d618da053e0acc446769c94fd93dbb4be74fbc09484859543ab29ad79151c0",
+          "prompt_hashes": [
+            "66d618da053e0acc446769c94fd93dbb4be74fbc09484859543ab29ad79151c0"
+          ],
+          "input_tokens": 2403,
+          "output_tokens": 122,
+          "initial_status": "edited",
+          "initial_error": "",
+          "final_error": "",
+          "edit_status": "edited",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_markupsafe.py::test_adding",
+            "tests/test_markupsafe.py::test_complex_custom_formatting",
+            "tests/test_markupsafe.py::test_custom_formatting"
+          ],
+          "pass": false,
+          "evidence_hash": "3d88d3fab2d4ebbd85f7ece0685deaa29ca0a03aa2f049e4328252047e98c2e9",
+          "evidence": "[request=750e22b453480bced197396b03779d62e9ac209b session=750e22b453480bced197396b03779d62e9ac209b message=4e3da54937e5ea55b05ea4a770c306ff03a86dd97d74534ca91e94e334122711 chars=0:1662 role=assistant outcome=unknown][path=a/src/markupsafe/__init__.py b/src/markupsafe/__init__.py][symbol=TYPE_CHECKING _simple_escaping_wrapper Markup]\n[anchors] src/markupsafe/__init__.py; _simple_escaping_wrapper\n--- a/src/markupsafe/__init__.py\n+++ b/src/markupsafe/__init__.py\n@@ -1,4 +1,3 @@\n import functools\n-import re\n import string\n import sys\n@@ -17,7 +1",
+          "memory_tokens": 256,
+          "add_ms": 3.7969000171869993,
+          "search_ms": 24.06150009483099
+        }
+      },
+      "delta": 0,
+      "equal_length_control": {
+        "admissible_for_equal_length_control": true,
+        "admissible_for_count_length_control": false,
+        "reason": "admitted",
+        "char_length_diff_ratio": 0.010869565217391304,
+        "count_length_diff_ratio": 0.5,
+        "n_char_matched_alternatives": 1
+      }
+    },
+    {
+      "repo": "markupsafe",
+      "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+      "revision": "60e7eb97e65947a83fa290010f3dde71be8fed84",
+      "kind": "feature",
+      "split": "dev",
+      "noise": "relevant",
+      "history_hash": "c2d891984362efe99d4f45f3dbe547a86e8f68320e162e149cfb365c8cb3afa5",
+      "oracle": {
+        "status": "oracle_only",
+        "oracle_ids": [
+          "910ffffbcc991f5bc38345bb7134844700504db5"
+        ],
+        "reason": "control_group_not_labelled"
+      },
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "cf3a85551eae066fc779fac18130bbdea6611771d8f82c982f9083ebacb216c0",
+          "prompt_hashes": [
+            "cf3a85551eae066fc779fac18130bbdea6611771d8f82c982f9083ebacb216c0"
+          ],
+          "input_tokens": 2344,
+          "output_tokens": 463,
+          "initial_status": "invalid_edit",
+          "initial_error": "range outside shown lines or invalid replacement in src/markupsafe/__init__.py: 197-205",
+          "final_error": "range outside shown lines or invalid replacement in src/markupsafe/__init__.py: 197-205",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_markupsafe.py::test_adding",
+            "tests/test_markupsafe.py::test_complex_custom_formatting",
+            "tests/test_markupsafe.py::test_custom_formatting"
+          ],
+          "pass": false,
+          "evidence_hash": "865b810b67d2f1f899945847645056d7a289cbd39affd8582eccd875cd1a2a45",
+          "evidence": "\n . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "memory_tokens": 256,
+          "add_ms": 4.1649000486359,
+          "search_ms": 19.69929994083941
+        },
+        "dmsa": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "cf3a85551eae066fc779fac18130bbdea6611771d8f82c982f9083ebacb216c0",
+          "prompt_hashes": [
+            "cf3a85551eae066fc779fac18130bbdea6611771d8f82c982f9083ebacb216c0"
+          ],
+          "input_tokens": 2344,
+          "output_tokens": 463,
+          "initial_status": "invalid_edit",
+          "initial_error": "range outside shown lines or invalid replacement in src/markupsafe/__init__.py: 197-205",
+          "final_error": "range outside shown lines or invalid replacement in src/markupsafe/__init__.py: 197-205",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_markupsafe.py::test_adding",
+            "tests/test_markupsafe.py::test_complex_custom_formatting",
+            "tests/test_markupsafe.py::test_custom_formatting"
+          ],
+          "pass": false,
+          "evidence_hash": "865b810b67d2f1f899945847645056d7a289cbd39affd8582eccd875cd1a2a45",
+          "evidence": "\n . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "memory_tokens": 256,
+          "add_ms": 4.839300061576068,
+          "search_ms": 22.2582999849692
+        }
+      },
+      "delta": 0,
+      "equal_length_control": {
+        "admissible_for_equal_length_control": false,
+        "admissible_for_count_length_control": false,
+        "reason": "no_control_group_labelled",
+        "char_length_diff_ratio": null,
+        "count_length_diff_ratio": null,
+        "n_char_matched_alternatives": 0
+      }
+    },
+    {
+      "repo": "markupsafe",
+      "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+      "revision": "60e7eb97e65947a83fa290010f3dde71be8fed84",
+      "kind": "feature",
+      "split": "dev",
+      "noise": "noisy",
+      "history_hash": "96d34fe969f76703d2260f0ccd5e3f080c2d5944838ca25488b69e5fa16b38a1",
+      "oracle": {
+        "status": "human_labelled",
+        "oracle_ids": [
+          "e49d257126d09937b1bf5e2b2173238df729fb13"
+        ],
+        "control_ids": [
+          "0e366be90424816156802b41997b37b5dadd0851"
+        ],
+        "oracle_confidence": "low"
+      },
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "cf3a85551eae066fc779fac18130bbdea6611771d8f82c982f9083ebacb216c0",
+          "prompt_hashes": [
+            "cf3a85551eae066fc779fac18130bbdea6611771d8f82c982f9083ebacb216c0"
+          ],
+          "input_tokens": 2344,
+          "output_tokens": 463,
+          "initial_status": "invalid_edit",
+          "initial_error": "range outside shown lines or invalid replacement in src/markupsafe/__init__.py: 197-205",
+          "final_error": "range outside shown lines or invalid replacement in src/markupsafe/__init__.py: 197-205",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_markupsafe.py::test_adding",
+            "tests/test_markupsafe.py::test_complex_custom_formatting",
+            "tests/test_markupsafe.py::test_custom_formatting"
+          ],
+          "pass": false,
+          "evidence_hash": "865b810b67d2f1f899945847645056d7a289cbd39affd8582eccd875cd1a2a45",
+          "evidence": "\n . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "memory_tokens": 256,
+          "add_ms": 3.675324987852946,
+          "search_ms": 19.02830007020384
+        },
+        "dmsa": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "cf3a85551eae066fc779fac18130bbdea6611771d8f82c982f9083ebacb216c0",
+          "prompt_hashes": [
+            "cf3a85551eae066fc779fac18130bbdea6611771d8f82c982f9083ebacb216c0"
+          ],
+          "input_tokens": 2344,
+          "output_tokens": 463,
+          "initial_status": "invalid_edit",
+          "initial_error": "range outside shown lines or invalid replacement in src/markupsafe/__init__.py: 197-205",
+          "final_error": "range outside shown lines or invalid replacement in src/markupsafe/__init__.py: 197-205",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_markupsafe.py::test_adding",
+            "tests/test_markupsafe.py::test_complex_custom_formatting",
+            "tests/test_markupsafe.py::test_custom_formatting"
+          ],
+          "pass": false,
+          "evidence_hash": "865b810b67d2f1f899945847645056d7a289cbd39affd8582eccd875cd1a2a45",
+          "evidence": "\n . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "memory_tokens": 256,
+          "add_ms": 4.450150008779019,
+          "search_ms": 21.459099953062832
+        }
+      },
+      "delta": 0,
+      "equal_length_control": {
+        "admissible_for_equal_length_control": false,
+        "admissible_for_count_length_control": true,
+        "reason": "blocked_char_length_out_of_tolerance",
+        "char_length_diff_ratio": 0.3804347826086957,
+        "count_length_diff_ratio": 0.0,
+        "n_char_matched_alternatives": 0
+      }
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+      "revision": "37f09970fa32a330a6660ded3abdb264086531b5",
+      "kind": "bug",
+      "split": "holdout",
+      "noise": "relevant",
+      "history_hash": "f0a1bcd0ed54446ec036675bc93c99cb81636841bb794be13736e1097df03bdf",
+      "oracle": {
+        "status": "oracle_only",
+        "oracle_ids": [
+          "37f09970fa32a330a6660ded3abdb264086531b5"
+        ],
+        "reason": "control_group_not_labelled"
+      },
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "0a12da4ede6eee92cecae98cb847d419f88c70650879187a8c9d4a340a778fd6",
+          "prompt_hashes": [
+            "0a12da4ede6eee92cecae98cb847d419f88c70650879187a8c9d4a340a778fd6"
+          ],
+          "input_tokens": 2262,
+          "output_tokens": 209,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: expected an indented block after 'try' statement on line 119 at line 120 in src/itsdangerous/timed.py",
+          "final_error": "Python syntax: expected an indented block after 'try' statement on line 119 at line 120 in src/itsdangerous/timed.py",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_max_age",
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_return_payload",
+            "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_future_age"
+          ],
+          "pass": false,
+          "evidence_hash": "64d016905aa43592e68a6fb760ecae33a7a7c66d0564aeb1b6baf6bdd153a662",
+          "evidence": "[request=37f09970fa32a330a6660ded3abdb264086531b5 session=37f09970fa32a330a6660ded3abdb264086531b5 message=d9fe6477f682a96f20acb94c53af1800660841107bf5f21c8ca7195427c3a42c chars=0:1010 role=assistant outcome=unknown][path=a/src/itsdangerous/timed.py b/src/itsdangerous/timed.py][symbol=TimestampSigner timestamp_to_datetime get_timestamp ValueError sig_error ts_int]\n[anchors] src/itsdangerous/timed.py; timestamp_to_datetime\n--- a/src/itsdangerous/timed.py\n+++ b/src/itsdangerous/timed.py\n@@ -39,5 +39,6 @@ class TimestampSigner(Signer):\n     def timestamp_to_datetime(self, ts: int) -> datetime:\n\n",
+          "memory_tokens": 256,
+          "add_ms": 4.602600005455315,
+          "search_ms": 20.962600014172494
+        },
+        "dmsa": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "0a12da4ede6eee92cecae98cb847d419f88c70650879187a8c9d4a340a778fd6",
+          "prompt_hashes": [
+            "0a12da4ede6eee92cecae98cb847d419f88c70650879187a8c9d4a340a778fd6"
+          ],
+          "input_tokens": 2262,
+          "output_tokens": 209,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: expected an indented block after 'try' statement on line 119 at line 120 in src/itsdangerous/timed.py",
+          "final_error": "Python syntax: expected an indented block after 'try' statement on line 119 at line 120 in src/itsdangerous/timed.py",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_max_age",
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_return_payload",
+            "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_future_age"
+          ],
+          "pass": false,
+          "evidence_hash": "64d016905aa43592e68a6fb760ecae33a7a7c66d0564aeb1b6baf6bdd153a662",
+          "evidence": "[request=37f09970fa32a330a6660ded3abdb264086531b5 session=37f09970fa32a330a6660ded3abdb264086531b5 message=d9fe6477f682a96f20acb94c53af1800660841107bf5f21c8ca7195427c3a42c chars=0:1010 role=assistant outcome=unknown][path=a/src/itsdangerous/timed.py b/src/itsdangerous/timed.py][symbol=TimestampSigner timestamp_to_datetime get_timestamp ValueError sig_error ts_int]\n[anchors] src/itsdangerous/timed.py; timestamp_to_datetime\n--- a/src/itsdangerous/timed.py\n+++ b/src/itsdangerous/timed.py\n@@ -39,5 +39,6 @@ class TimestampSigner(Signer):\n     def timestamp_to_datetime(self, ts: int) -> datetime:\n\n",
+          "memory_tokens": 256,
+          "add_ms": 4.649400012567639,
+          "search_ms": 21.14419999998063
+        }
+      },
+      "delta": 0,
+      "equal_length_control": {
+        "admissible_for_equal_length_control": false,
+        "admissible_for_count_length_control": false,
+        "reason": "no_control_group_labelled",
+        "char_length_diff_ratio": null,
+        "count_length_diff_ratio": null,
+        "n_char_matched_alternatives": 0
+      }
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+      "revision": "37f09970fa32a330a6660ded3abdb264086531b5",
+      "kind": "bug",
+      "split": "holdout",
+      "noise": "noisy",
+      "history_hash": "2ddb73c61281025299900b5921c444bde17e8a1f27fb8eb41688c85ec1b23acd",
+      "oracle": {
+        "status": "human_labelled",
+        "oracle_ids": [
+          "37f09970fa32a330a6660ded3abdb264086531b5"
+        ],
+        "control_ids": [
+          "506ca21d8cc1d16313270c37b6990c9e7762f68e"
+        ],
+        "oracle_confidence": "high"
+      },
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "0a12da4ede6eee92cecae98cb847d419f88c70650879187a8c9d4a340a778fd6",
+          "prompt_hashes": [
+            "0a12da4ede6eee92cecae98cb847d419f88c70650879187a8c9d4a340a778fd6"
+          ],
+          "input_tokens": 2262,
+          "output_tokens": 209,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: expected an indented block after 'try' statement on line 119 at line 120 in src/itsdangerous/timed.py",
+          "final_error": "Python syntax: expected an indented block after 'try' statement on line 119 at line 120 in src/itsdangerous/timed.py",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_max_age",
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_return_payload",
+            "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_future_age"
+          ],
+          "pass": false,
+          "evidence_hash": "64d016905aa43592e68a6fb760ecae33a7a7c66d0564aeb1b6baf6bdd153a662",
+          "evidence": "[request=37f09970fa32a330a6660ded3abdb264086531b5 session=37f09970fa32a330a6660ded3abdb264086531b5 message=d9fe6477f682a96f20acb94c53af1800660841107bf5f21c8ca7195427c3a42c chars=0:1010 role=assistant outcome=unknown][path=a/src/itsdangerous/timed.py b/src/itsdangerous/timed.py][symbol=TimestampSigner timestamp_to_datetime get_timestamp ValueError sig_error ts_int]\n[anchors] src/itsdangerous/timed.py; timestamp_to_datetime\n--- a/src/itsdangerous/timed.py\n+++ b/src/itsdangerous/timed.py\n@@ -39,5 +39,6 @@ class TimestampSigner(Signer):\n     def timestamp_to_datetime(self, ts: int) -> datetime:\n\n",
+          "memory_tokens": 256,
+          "add_ms": 4.937975027132779,
+          "search_ms": 22.159700049087405
+        },
+        "dmsa": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "0a12da4ede6eee92cecae98cb847d419f88c70650879187a8c9d4a340a778fd6",
+          "prompt_hashes": [
+            "0a12da4ede6eee92cecae98cb847d419f88c70650879187a8c9d4a340a778fd6"
+          ],
+          "input_tokens": 2262,
+          "output_tokens": 209,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: expected an indented block after 'try' statement on line 119 at line 120 in src/itsdangerous/timed.py",
+          "final_error": "Python syntax: expected an indented block after 'try' statement on line 119 at line 120 in src/itsdangerous/timed.py",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_max_age",
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_return_payload",
+            "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_future_age"
+          ],
+          "pass": false,
+          "evidence_hash": "64d016905aa43592e68a6fb760ecae33a7a7c66d0564aeb1b6baf6bdd153a662",
+          "evidence": "[request=37f09970fa32a330a6660ded3abdb264086531b5 session=37f09970fa32a330a6660ded3abdb264086531b5 message=d9fe6477f682a96f20acb94c53af1800660841107bf5f21c8ca7195427c3a42c chars=0:1010 role=assistant outcome=unknown][path=a/src/itsdangerous/timed.py b/src/itsdangerous/timed.py][symbol=TimestampSigner timestamp_to_datetime get_timestamp ValueError sig_error ts_int]\n[anchors] src/itsdangerous/timed.py; timestamp_to_datetime\n--- a/src/itsdangerous/timed.py\n+++ b/src/itsdangerous/timed.py\n@@ -39,5 +39,6 @@ class TimestampSigner(Signer):\n     def timestamp_to_datetime(self, ts: int) -> datetime:\n\n",
+          "memory_tokens": 256,
+          "add_ms": 3.9468000177294016,
+          "search_ms": 23.347999900579453
+        }
+      },
+      "delta": 0,
+      "equal_length_control": {
+        "admissible_for_equal_length_control": false,
+        "admissible_for_count_length_control": true,
+        "reason": "blocked_char_length_out_of_tolerance",
+        "char_length_diff_ratio": 0.4240750966316952,
+        "count_length_diff_ratio": 0.0,
+        "n_char_matched_alternatives": 0
+      }
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "6c58e969a513646c8e37260417929770a4ab1b67",
+      "revision": "f966a62e4c0031b885566b529cc33fe9f6ae9f18",
+      "kind": "feature",
+      "split": "holdout",
+      "noise": "relevant",
+      "history_hash": "d6f068c1138a87c3fd023227d74b46111f57f4624f2a4b2cbe687efde57a91f3",
+      "oracle": {
+        "status": "human_labelled",
+        "oracle_ids": [
+          "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+        ],
+        "control_ids": [
+          "8b06e134dbd6e8e6995c6adf025f5692dece9bf0"
+        ],
+        "oracle_confidence": "high"
+      },
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "ec5ca8549e02f7d3e457c5a31eb6c5f08277cee8677f699b2dda4d296ac20c6b",
+          "prompt_hashes": [
+            "ec5ca8549e02f7d3e457c5a31eb6c5f08277cee8677f699b2dda4d296ac20c6b"
+          ],
+          "input_tokens": 2221,
+          "output_tokens": 429,
+          "initial_status": "invalid_edit",
+          "initial_error": "range outside shown lines or invalid replacement in src/itsdangerous/serializer.py: 9-15",
+          "final_error": "range outside shown lines or invalid replacement in src/itsdangerous/serializer.py: 9-15",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_max_age",
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_return_payload",
+            "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_malformed_timestamp"
+          ],
+          "pass": false,
+          "evidence_hash": "9d714275b4b8f020b671d8324421b8223230ca6bbc64eea1da7712a0cc4dd14b",
+          "evidence": "[request=f966a62e4c0031b885566b529cc33fe9f6ae9f18 session=f966a62e4c0031b885566b529cc33fe9f6ae9f18 message=c0a91e4f3fe72b235f0f5ed354ed7fdab53e14c74bb2918b29e487d222b4d985 chars=0:1599 role=assistant outcome=unknown][path=a/src/itsdangerous/serializer.py b/src/itsdangerous/serializer.py a/src/itsdangerous/signer.py][symbol=signer_kwargs key_derivation fallback_signers signer_class SHA1 SHA512]\n[anchors] src/itsdangerous/serializer.py; src/itsdangerous/signer.py; __init__\n--- a/src/itsdangerous/serializer.py\n+++ b/src/itsdangerous/serializer.py\n@@ -33,7 +33,\n",
+          "memory_tokens": 256,
+          "add_ms": 4.649450012948364,
+          "search_ms": 35.9334999229759
+        },
+        "dmsa": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "ec5ca8549e02f7d3e457c5a31eb6c5f08277cee8677f699b2dda4d296ac20c6b",
+          "prompt_hashes": [
+            "ec5ca8549e02f7d3e457c5a31eb6c5f08277cee8677f699b2dda4d296ac20c6b"
+          ],
+          "input_tokens": 2221,
+          "output_tokens": 429,
+          "initial_status": "invalid_edit",
+          "initial_error": "range outside shown lines or invalid replacement in src/itsdangerous/serializer.py: 9-15",
+          "final_error": "range outside shown lines or invalid replacement in src/itsdangerous/serializer.py: 9-15",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_max_age",
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_return_payload",
+            "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_malformed_timestamp"
+          ],
+          "pass": false,
+          "evidence_hash": "9d714275b4b8f020b671d8324421b8223230ca6bbc64eea1da7712a0cc4dd14b",
+          "evidence": "[request=f966a62e4c0031b885566b529cc33fe9f6ae9f18 session=f966a62e4c0031b885566b529cc33fe9f6ae9f18 message=c0a91e4f3fe72b235f0f5ed354ed7fdab53e14c74bb2918b29e487d222b4d985 chars=0:1599 role=assistant outcome=unknown][path=a/src/itsdangerous/serializer.py b/src/itsdangerous/serializer.py a/src/itsdangerous/signer.py][symbol=signer_kwargs key_derivation fallback_signers signer_class SHA1 SHA512]\n[anchors] src/itsdangerous/serializer.py; src/itsdangerous/signer.py; __init__\n--- a/src/itsdangerous/serializer.py\n+++ b/src/itsdangerous/serializer.py\n@@ -33,7 +33,\n",
+          "memory_tokens": 256,
+          "add_ms": 5.922874988755211,
+          "search_ms": 28.86750001925975
+        }
+      },
+      "delta": 0,
+      "equal_length_control": {
+        "admissible_for_equal_length_control": false,
+        "admissible_for_count_length_control": true,
+        "reason": "blocked_char_length_out_of_tolerance",
+        "char_length_diff_ratio": 0.11225040474905558,
+        "count_length_diff_ratio": 0.0,
+        "n_char_matched_alternatives": 0
+      }
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "6c58e969a513646c8e37260417929770a4ab1b67",
+      "revision": "f966a62e4c0031b885566b529cc33fe9f6ae9f18",
+      "kind": "feature",
+      "split": "holdout",
+      "noise": "noisy",
+      "history_hash": "06301debb2205cc787b3024190224dd9fcb12137a51e757996c8b14455e5cc13",
+      "oracle": {
+        "status": "human_labelled",
+        "oracle_ids": [
+          "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+        ],
+        "control_ids": [
+          "8b06e134dbd6e8e6995c6adf025f5692dece9bf0"
+        ],
+        "oracle_confidence": "high"
+      },
+      "arms": {
+        "baseline": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "1fc3aef950c33b042d43771c7b3b0e399b0f8354a767d76b7c41622bad8da10e",
+          "prompt_hashes": [
+            "1fc3aef950c33b042d43771c7b3b0e399b0f8354a767d76b7c41622bad8da10e"
+          ],
+          "input_tokens": 2222,
+          "output_tokens": 497,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: unterminated string literal (detected at line 169) at line 169 in src/itsdangerous/jws.py",
+          "final_error": "Python syntax: unterminated string literal (detected at line 169) at line 169 in src/itsdangerous/jws.py",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_max_age",
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_return_payload",
+            "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_malformed_timestamp"
+          ],
+          "pass": false,
+          "evidence_hash": "9309a7c89cc7ecd7e534d9efe0691574f9b1d83bb9612af444db6950208d9a98",
+          "evidence": "[request=ccc67a137fb912eb65c6959107d0d5bc69db3890 session=ccc67a137fb912eb65c6959107d0d5bc69db3890 message=acde09b521bbb92d3e3212712897044ec239bce4ee8be14dc15d37c0e879391e chars=0:1798 role=assistant outcome=reported_success][path=a/src/itsdangerous/jws.py b/src/itsdangerous/jws.py a/src/itsdangerous/serializer.py][symbol=header_fields TimestampSigner SignatureExpired url_safe JSONWebSignatureSerializer dumps]\n[anchors] src/itsdangerous/jws.py; src/itsdangerous/serializer.py; src/itsdangerous/timed.py; src/itsdangerous/url_safe.py; dumps; TimestampSigner; +1\n--- a/src/itsdangerous/jws.py\n+++ b/src/its",
+          "memory_tokens": 256,
+          "add_ms": 4.647412497433834,
+          "search_ms": 25.53230000194162
+        },
+        "dmsa": {
+          "first_limit": 512,
+          "first_complete": true,
+          "final_complete": true,
+          "prompt_hash": "1fc3aef950c33b042d43771c7b3b0e399b0f8354a767d76b7c41622bad8da10e",
+          "prompt_hashes": [
+            "1fc3aef950c33b042d43771c7b3b0e399b0f8354a767d76b7c41622bad8da10e"
+          ],
+          "input_tokens": 2222,
+          "output_tokens": 497,
+          "initial_status": "invalid_edit",
+          "initial_error": "Python syntax: unterminated string literal (detected at line 169) at line 169 in src/itsdangerous/jws.py",
+          "final_error": "Python syntax: unterminated string literal (detected at line 169) at line 169 in src/itsdangerous/jws.py",
+          "edit_status": "invalid_edit",
+          "test_exit": 1,
+          "old_exit": 0,
+          "old_nodes": [
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_max_age",
+            "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_return_payload",
+            "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_malformed_timestamp"
+          ],
+          "pass": false,
+          "evidence_hash": "9309a7c89cc7ecd7e534d9efe0691574f9b1d83bb9612af444db6950208d9a98",
+          "evidence": "[request=ccc67a137fb912eb65c6959107d0d5bc69db3890 session=ccc67a137fb912eb65c6959107d0d5bc69db3890 message=acde09b521bbb92d3e3212712897044ec239bce4ee8be14dc15d37c0e879391e chars=0:1798 role=assistant outcome=reported_success][path=a/src/itsdangerous/jws.py b/src/itsdangerous/jws.py a/src/itsdangerous/serializer.py][symbol=header_fields TimestampSigner SignatureExpired url_safe JSONWebSignatureSerializer dumps]\n[anchors] src/itsdangerous/jws.py; src/itsdangerous/serializer.py; src/itsdangerous/timed.py; src/itsdangerous/url_safe.py; dumps; TimestampSigner; +1\n--- a/src/itsdangerous/jws.py\n+++ b/src/its",
+          "memory_tokens": 256,
+          "add_ms": 4.791749990545213,
+          "search_ms": 24.05540004838258
+        }
+      },
+      "delta": 0,
+      "equal_length_control": {
+        "admissible_for_equal_length_control": false,
+        "admissible_for_count_length_control": true,
+        "reason": "blocked_char_length_out_of_tolerance",
+        "char_length_diff_ratio": 0.11225040474905558,
+        "count_length_diff_ratio": 0.0,
+        "n_char_matched_alternatives": 0
+      }
+    }
+  ],
+  "per_slice": {
+    "bug/relevant": {
+      "rows": 2,
+      "human_labelled": 0,
+      "equal_length_admissible": 0
+    },
+    "bug/noisy": {
+      "rows": 2,
+      "human_labelled": 2,
+      "equal_length_admissible": 1
+    },
+    "feature/relevant": {
+      "rows": 2,
+      "human_labelled": 1,
+      "equal_length_admissible": 0
+    },
+    "feature/noisy": {
+      "rows": 2,
+      "human_labelled": 2,
+      "equal_length_admissible": 0
+    }
+  },
+  "claims": {
+    "statement": "oracle.status=human_labelled 的行可用人工最佳历史证据；第四臂（同源等长对照）仅在 equal_length_control.admissible_for_equal_length_control 为真的行上成立，被条件挡下的行只能主张条数等长或语义相关对照。"
+  }
+}

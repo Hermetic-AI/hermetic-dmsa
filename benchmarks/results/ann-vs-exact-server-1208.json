@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "bench": "ann-vs-exact",
+  "evaluation_type": "synthetic_proxy_not_official",
+  "official_score": null,
+  "support": "synthetic_mechanism_only",
+  "qdrant_backend": "server",
+  "embedder": {
+    "name": "dmsa-bench-hash-v1",
+    "dimension": 64
+  },
+  "top_k": 5,
+  "dense_scan_limit_max": 100000,
+  "paired": {
+    "corpus_chunks": 2000,
+    "queries": 20,
+    "gold_per_query": 2,
+    "exact_recall_at_k": 0.975,
+    "ann_recall_at_k": 0.975,
+    "top_k_overlap_mean": 0.97,
+    "queries_with_different_top_k": 4,
+    "exact_latency": {
+      "p50_ms": 40.492,
+      "p95_ms": 75.681
+    },
+    "ann_latency": {
+      "p50_ms": 36.65,
+      "p95_ms": 43.124
+    }
+  },
+  "curves": {
+    "10000": {
+      "target_chunks": 10000,
+      "actual_chunks": 10000,
+      "load_seconds": 16.6,
+      "queries": 40,
+      "exact": {
+        "p50_ms": 387.377,
+        "p95_ms": 427.065,
+        "status": "ok"
+      },
+      "ann": {
+        "p50_ms": 33.398,
+        "p95_ms": 42.442,
+        "status": "ok"
+      },
+      "ann_recall_at_k": 0.975,
+      "exact_recall_at_k": 0.975
+    },
+    "100000": {
+      "target_chunks": 100000,
+      "actual_chunks": 100000,
+      "load_seconds": 196.08,
+      "queries": 40,
+      "exact": {
+        "p50_ms": 4475.277,
+        "p95_ms": 4530.625,
+        "status": "ok"
+      },
+      "ann": {
+        "p50_ms": 33.351,
+        "p95_ms": 43.166,
+        "status": "ok"
+      },
+      "ann_recall_at_k": 0.975,
+      "exact_recall_at_k": 0.975
+    },
+    "1000000": {
+      "target_chunks": 1000000,
+      "actual_chunks": 1000000,
+      "load_seconds": 2570.3,
+      "queries": 40,
+      "exact": {
+        "p50_ms": 201.406,
+        "p95_ms": 212.617,
+        "status": "dense_scope_too_large_by_design"
+      },
+      "ann": {
+        "p50_ms": 33.521,
+        "p95_ms": 43.797,
+        "status": "ok"
+      },
+      "ann_recall_at_k": 0.0
+    }
+  },
+  "verdict": "确定性哈希嵌入合成语料上 ANN 与精确扫描同题对照, 并给出各规模查询 P95; 真实语料召回一致性与 1.8B token 容量未测, 不作为生产容量结论"
+}

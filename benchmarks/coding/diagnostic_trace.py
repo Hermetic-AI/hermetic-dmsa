@@ -28,6 +28,7 @@ def trace_selector(
     store: Any, scope: str, query: str, ranks: dict[str, float], policy: Any, as_of: Any
 ) -> dict[str, Any]:
     """逐门复现 selector.discriminate, 返回每一门的真实计数与首个卡点。"""
+    from dmsa.memory.coding.extraction import line_verdict
     from dmsa.memory.coding.temporal import as_of_filter
     from dmsa.memory.coding.trust_store import evicted_ids
     from dmsa.memory.kernel import selector
@@ -121,12 +122,12 @@ def trace_selector(
         for line in body.splitlines():
             scanned += 1
             checks = selector.CHECK.findall(line)
-            states = selector.VERDICT.findall(line)
-            shape[f"checks={len(checks)},states={len(states)}"] += 1
-            if len(checks) == len(states) == 1:
+            state = line_verdict(line)
+            shape[f"checks={len(checks)},state={state or 'none'}"] += 1
+            if len(checks) == 1 and state:
                 matched += 1
                 observations.setdefault((checks[0], entry["field"]), []).append(
-                    (card, states[0].upper(), cid)
+                    (card, state, cid)
                 )
             elif len(unmatched) < SAMPLE_LIMIT:
                 unmatched.append(line)

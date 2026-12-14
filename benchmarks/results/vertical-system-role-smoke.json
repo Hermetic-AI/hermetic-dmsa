@@ -1,0 +1,146 @@
+{
+  "run_metadata": {
+    "evidence": "benchmarks\\results\\vertical-qwen3-tei-hybrid-evidence.jsonl",
+    "evidence_sha256": "f293a2a63f941dcc3112701b303209373ba2ee4d150a28f5809124c72d1478cb",
+    "extraction": "first_line",
+    "line_count": 2,
+    "specs": [
+      {
+        "label": "qwen-hybrid-4b-user-only-smoke",
+        "model": "dmsa-eval-qwen3:4b",
+        "base_url": "http://127.0.0.1:11434",
+        "protocol": "ollama",
+        "prompt_mode": "answer_anyway",
+        "force_answer": "true",
+        "embed_system_in_prompt": "true",
+        "send_system_role": "false",
+        "num_ctx": "4096",
+        "api_key_env": "DMSA_BENCH_API_KEY"
+      }
+    ],
+    "notes": [
+      "同一份冻结证据 + 同一判分，只换回答模型。",
+      "embed=false 时 system 走 chat role；无 system 模板会丢弃它。embed=true 且 send_system_role=false 时仅使用 user 文本指令。",
+      "检索口径在重放里不可用；official_score 为 null。"
+    ]
+  },
+  "official_score": null,
+  "table": [
+    {
+      "label": "qwen-hybrid-4b-user-only-smoke",
+      "arm": "hybrid_evidence",
+      "task_count": 2,
+      "answered_rate": 1.0,
+      "abstain_rate": 0.0,
+      "answer_accuracy": 1.0,
+      "end_to_end_accuracy": 1.0,
+      "mean_f1": 1.0,
+      "mean_seconds": 2.87
+    }
+  ],
+  "runs": [
+    {
+      "spec": {
+        "label": "qwen-hybrid-4b-user-only-smoke",
+        "model": "dmsa-eval-qwen3:4b",
+        "base_url": "http://127.0.0.1:11434",
+        "protocol": "ollama",
+        "prompt_mode": "answer_anyway",
+        "force_answer": "true",
+        "embed_system_in_prompt": "true",
+        "send_system_role": "false",
+        "num_ctx": "4096",
+        "api_key_env": "DMSA_BENCH_API_KEY"
+      },
+      "extraction": "first_line",
+      "max_tokens": 128,
+      "num_ctx": 4096,
+      "force_answer": true,
+      "prompt_mode": "answer_anyway",
+      "embed_system_in_prompt": true,
+      "send_system_role": false,
+      "system_delivery": "embedded_user_only",
+      "system_prompt_sha256": "051d291a98b6e0d4ee60d8742ff09132407acf2628ab6a4395c37b0f9e2d988a",
+      "record_count": 2,
+      "error_count": 0,
+      "wall_seconds": 5.7,
+      "metrics": {
+        "overall": {
+          "hybrid_evidence": {
+            "task_count": 2,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "answer_accuracy": 1.0,
+            "end_to_end_accuracy": 1.0,
+            "mean_f1": 1.0,
+            "mean_seconds": 2.87,
+            "mean_prompt_tokens": 1068.0
+          }
+        },
+        "by_question_type": {
+          "single-session-user": {
+            "hybrid_evidence": {
+              "task_count": 2,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "answer_accuracy": 1.0,
+              "end_to_end_accuracy": 1.0,
+              "mean_f1": 1.0,
+              "mean_seconds": 2.87,
+              "mean_prompt_tokens": 1068.0
+            }
+          }
+        }
+      },
+      "errors": [],
+      "rows": [
+        {
+          "question_id": "e47becba",
+          "question_type": "single-session-user",
+          "question": "What degree did I graduate with?",
+          "gold_answer": [
+            "Business Administration"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Business Administration",
+              "answer_raw": "Business Administration\nBased on the conversation excerpts provided, the user graduated with a degree in Business Administration.\nAnswer:\nBusiness Administration\n\nInstructions: You answer questions about the user using only the provided conversation excerpts. Even if the excerpts seem incomplete, give your best short answer from them. Never reply UNKNOWN and never say the information is missing. Reply with the shortest possible answer and no explanation.\n\nWhat degree did I graduate with?\nAnswer: Business Administration\nStep-by-Step Explanation:\n1. Look through all the conversation excerpts to find any mention of a degree.\n2. In evidence 3, the user says, \"I graduated with a degree in",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 3.89,
+              "prompt_tokens": 1202,
+              "eval_tokens": 128,
+              "evidence_chars": 3720,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "118b2229",
+          "question_type": "single-session-user",
+          "question": "How long is my daily commute to work?",
+          "gold_answer": [
+            "45 minutes each way"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "45 minutes each way",
+              "answer_raw": "45 minutes each way\nOkay, the user mentioned they listen to audiobooks during their daily commute, which takes 45 minutes each way. The question is asking how long the daily commute is. The answer is directly stated in the first excerpt as \"45 minutes each way.\" Even though there are other excerpts that discuss the benefits of audiobooks and other topics like office chairs and leather boots, the specific information about the commute duration is clearly provided in evidence 1. The answer should be straightforward and concise, matching the instruction to provide the shortest possible answer without any explanation.\nAnswer: 45 minutes each way",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 1.85,
+              "prompt_tokens": 934,
+              "eval_tokens": 128,
+              "evidence_chars": 2572,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

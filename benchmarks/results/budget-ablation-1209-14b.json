@@ -1,0 +1,651 @@
+{
+  "purpose": "首轮输出预算与证据预算的隔离臂实测",
+  "model": {
+    "model_name": "qwen3:14b",
+    "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+    "modified_at": "2026-12-06T14:53:46.5804898+08:00",
+    "size": 9276198565,
+    "quantization": "Q4_K_M",
+    "loaded": true,
+    "size_vram": 5284061525
+  },
+  "model_digest_used": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+  "num_ctx": 4096,
+  "flush": "deep",
+  "arms": {
+    "base": {
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "out512": {
+      "evidence_budget": 256,
+      "first_limit": 512,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "out768": {
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "ev512": {
+      "evidence_budget": 512,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "ev768": {
+      "evidence_budget": 768,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "ev512_out512": {
+      "evidence_budget": 512,
+      "first_limit": 512,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "ev768_out512": {
+      "evidence_budget": 768,
+      "first_limit": 512,
+      "evidence_mode": "keep",
+      "perturbation": "none"
+    },
+    "ev512_out512_window": {
+      "evidence_budget": 512,
+      "first_limit": 512,
+      "evidence_mode": "augment",
+      "perturbation": "none"
+    },
+    "ev512_out512_prune": {
+      "evidence_budget": 512,
+      "first_limit": 512,
+      "evidence_mode": "prune",
+      "perturbation": "none"
+    },
+    "ev512_window": {
+      "evidence_budget": 512,
+      "first_limit": 256,
+      "evidence_mode": "augment",
+      "perturbation": "none"
+    },
+    "ev512_prune": {
+      "evidence_budget": 512,
+      "first_limit": 256,
+      "evidence_mode": "prune",
+      "perturbation": "none"
+    },
+    "base_window": {
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "augment",
+      "perturbation": "none"
+    },
+    "base_prune": {
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "prune",
+      "perturbation": "none"
+    },
+    "base_nl_strip": {
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "strip_trailing_newlines"
+    },
+    "base_nl_extra": {
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "append_newline"
+    },
+    "base_nl_lead": {
+      "evidence_budget": 256,
+      "first_limit": 256,
+      "evidence_mode": "keep",
+      "perturbation": "prepend_newline"
+    }
+  },
+  "items": "factorial",
+  "plan_verification": {
+    "historical_plan_sha256": "1faeaeb0f7216137b183498d42113729982b1bbd7fc5d76fe9c89a40842637a5",
+    "recomputed_plan_sha256": "1faeaeb0f7216137b183498d42113729982b1bbd7fc5d76fe9c89a40842637a5",
+    "identical": true
+  },
+  "evidence_reproduction": [
+    {
+      "project": "boltons",
+      "task": "673e010",
+      "noise": "relevant",
+      "raw_tokens": 1583,
+      "reproduces_history": true
+    },
+    {
+      "project": "boltons",
+      "task": "673e010",
+      "noise": "noisy",
+      "raw_tokens": 2420,
+      "reproduces_history": false
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b3",
+      "noise": "relevant",
+      "raw_tokens": 2036,
+      "reproduces_history": true
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b3",
+      "noise": "noisy",
+      "raw_tokens": 2036,
+      "reproduces_history": true
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761bea",
+      "noise": "relevant",
+      "raw_tokens": 1439,
+      "reproduces_history": false
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761bea",
+      "noise": "noisy",
+      "raw_tokens": 1549,
+      "reproduces_history": false
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34f",
+      "noise": "relevant",
+      "raw_tokens": 1119,
+      "reproduces_history": false
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34f",
+      "noise": "noisy",
+      "raw_tokens": 1547,
+      "reproduces_history": false
+    }
+  ],
+  "by_arm": {
+    "out768": {
+      "rows": 8,
+      "first_complete": 4,
+      "applicable": 4,
+      "passed": 0,
+      "unscorable": 0,
+      "incomplete_generation": 0,
+      "schema_fallback": 0,
+      "prompt_truncated": 0,
+      "categories": {
+        "undecidable_unparseable": 4,
+        "used_file_only": 2,
+        "evidence_present_but_unused": 2
+      },
+      "evidence_truncated": 8
+    }
+  },
+  "failure_modes": {
+    "out768": {
+      "rows": 8,
+      "first": {
+        "malformed_json": 4,
+        "applied": 4
+      },
+      "final": {
+        "malformed_json": 4,
+        "applied": 4
+      },
+      "applied": 4,
+      "passed": 0,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.5,
+        "malformed_json": 0.5
+      },
+      "final_rate": {
+        "applied": 0.5,
+        "malformed_json": 0.5
+      }
+    }
+  },
+  "failure_modes_other_prefixes": {},
+  "rows": [
+    {
+      "project": "boltons",
+      "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+      "noise": "noisy",
+      "split": "dev",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "evidence_digest": "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+      "perturbed_evidence_digest": "29e22fc84acbf4f6488390a5f858ead082447e64e6882defa5ac0fc09f5e086c",
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": false,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "input_tokens": 2819,
+      "output_tokens": 768,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "1561d81225e37abb5fad1c38f71e072d635371186723d2d2e828950c7c4cc0a5",
+          "prompt_tokens": 2819,
+          "eval_count": 768,
+          "done_reason": "length",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "undecidable_unparseable",
+          "edits": []
+        }
+      ],
+      "test_log": ""
+    },
+    {
+      "project": "boltons",
+      "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+      "noise": "relevant",
+      "split": "dev",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "evidence_digest": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+      "perturbed_evidence_digest": "4b5ee6a4d1b68f6e160fe20f8da90c3b2743af81bae46f1225eceeb5d42f85fb",
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": false,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "input_tokens": 2819,
+      "output_tokens": 768,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "d28387bf1486a7d3a1ea6696a24d4be17b107fd8687b7622a650d2045b3c4303",
+          "prompt_tokens": 2819,
+          "eval_count": 768,
+          "done_reason": "length",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "undecidable_unparseable",
+          "edits": []
+        }
+      ],
+      "test_log": ""
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "noise": "noisy",
+      "split": "dev",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "evidence_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "perturbed_evidence_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2940,
+      "output_tokens": 48,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "f92dabcda5c777bbd34e7cfa332af87bb77c26ba4274e761bf06bb92722cd00f",
+          "prompt_tokens": 2940,
+          "eval_count": 48,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "src/humanize/number.py",
+              "first": 283,
+              "last": 283,
+              "replacement_chars": 43,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": true,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "           [100%]\r\n================================== FAILURES ===================================\r\nE   AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n      \r\n      - 1.0 septillion\r\n      ?       ^\r\n      + 1000.0 sextillion\r\n      ?  +++     ^\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpf1gv6p9_\\tests\\test_number.py:176: AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpf1gv6p9_::test_intword_rounding_rollover\r\n1 failed in 1.71s\r\n"
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "noise": "relevant",
+      "split": "dev",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "evidence_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "perturbed_evidence_digest": "c41b5337c712deff45842e6a61c5ba135e0c8d541b2b3bd676cc0db9a97ea667",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2940,
+      "output_tokens": 48,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "f92dabcda5c777bbd34e7cfa332af87bb77c26ba4274e761bf06bb92722cd00f",
+          "prompt_tokens": 2940,
+          "eval_count": 48,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "used_file_only",
+          "edits": [
+            {
+              "file": "src/humanize/number.py",
+              "first": 283,
+              "last": 283,
+              "replacement_chars": 43,
+              "file_in_evidence_paths": true,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": true,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "           [100%]\r\n================================== FAILURES ===================================\r\nE   AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n      \r\n      - 1.0 septillion\r\n      ?       ^\r\n      + 1000.0 sextillion\r\n      ?  +++     ^\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmph7cwafif\\tests\\test_number.py:176: AssertionError: assert '1000.0 sextillion' == '1.0 septillion'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmph7cwafif::test_intword_rounding_rollover\r\n1 failed in 1.76s\r\n"
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "evidence_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+      "perturbed_evidence_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2609,
+      "output_tokens": 105,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "5084bedf69b1956d12c61d32495356d56bd13a8c2948da8871a59c0240beaf65",
+          "prompt_tokens": 2609,
+          "eval_count": 105,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "evidence_present_but_unused",
+          "edits": [
+            {
+              "file": "src/marshmallow/fields.py",
+              "first": 711,
+              "last": 713,
+              "replacement_chars": 275,
+              "file_in_evidence_paths": false,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpeqrsxkgq\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpeqrsxkgq::TestPluckFiekd::test_pluck_empty_data_key[False]\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpeqrsxkgq::TestPluckFiekd::test_pluck_empty_data_key[True]\r\n2 failed in 1.76s\r\n"
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "evidence_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+      "perturbed_evidence_digest": "f3073757024f873645f919d82fb3513305cbdc0ec3891b96cc869c44f1d1e015",
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2609,
+      "output_tokens": 105,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "5084bedf69b1956d12c61d32495356d56bd13a8c2948da8871a59c0240beaf65",
+          "prompt_tokens": 2609,
+          "eval_count": 105,
+          "done_reason": "stop",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "evidence_present_but_unused",
+          "edits": [
+            {
+              "file": "src/marshmallow/fields.py",
+              "first": 711,
+              "last": 713,
+              "replacement_chars": 275,
+              "file_in_evidence_paths": false,
+              "file_shown_in_prompt": true,
+              "replacement_lines_in_evidence": 0,
+              "replacement_in_prompt": false,
+              "lines_shown": true,
+              "hunk_overlap": false
+            }
+          ]
+        }
+      ],
+      "test_log": "0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp6ugr5zsf\\src\\marshmallow\\schema.py:942: marshmallow.exceptions.ValidationError: {'child': {0: {'value': ['Unknown field.']}, 1: {'value': ['Unknown field.']}}}\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmp6ugr5zsf::TestPluckFiekd::test_pluck_empty_data_key[False]\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmp6ugr5zsf::TestPluckFiekd::test_pluck_empty_data_key[True]\r\n2 failed in 1.75s\r\n"
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "noise": "noisy",
+      "split": "holdout",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "evidence_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+      "perturbed_evidence_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": false,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "input_tokens": 2576,
+      "output_tokens": 768,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "3c295515e80e685eb0dec32c2458f8b36fd7a3fbb11178730030a74065ef7f22",
+          "prompt_tokens": 2576,
+          "eval_count": 768,
+          "done_reason": "length",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "undecidable_unparseable",
+          "edits": []
+        }
+      ],
+      "test_log": ""
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "noise": "relevant",
+      "split": "holdout",
+      "arm": "out768",
+      "repeat": 0,
+      "evidence_budget": 256,
+      "first_limit": 768,
+      "evidence_mode": "keep",
+      "perturbation": "none",
+      "flush": "deep",
+      "model": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "evidence_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+      "perturbed_evidence_digest": "757b045f01ba97890adb0b0709568751c9b42222669c8e35ebd48a8ba21c1d46",
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": false,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "input_tokens": 2576,
+      "output_tokens": 768,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "pass": false,
+      "attempts": [
+        {
+          "prompt_hash": "3c295515e80e685eb0dec32c2458f8b36fd7a3fbb11178730030a74065ef7f22",
+          "prompt_tokens": 2576,
+          "eval_count": 768,
+          "done_reason": "length",
+          "schema_fallback": null,
+          "prompt_truncated": false,
+          "evidence_tokens": 256,
+          "evidence_truncated": true,
+          "hunks": 0,
+          "hunks_actionable": 0,
+          "category": "undecidable_unparseable",
+          "edits": []
+        }
+      ],
+      "test_log": ""
+    }
+  ],
+  "caveats": "基线臂 base 在本轮模型下重新生成，不与 public-frozen-fresh.json 的历史数字混用；judged=false 的行没有跑上游测试，因为补丁未应用时不可能通过。"
+}

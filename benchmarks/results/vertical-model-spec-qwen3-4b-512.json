@@ -1,0 +1,14 @@
+[
+  {
+    "label": "qwen3-4b-chat-role-512",
+    "model": "qwen3:4b",
+    "base_url": "http://127.0.0.1:11434",
+    "protocol": "ollama",
+    "prompt_mode": "answer_anyway",
+    "force_answer": "true",
+    "embed_system_in_prompt": "false",
+    "send_system_role": "true",
+    "stop_at_newline": "false",
+    "num_ctx": "4096"
+  }
+]

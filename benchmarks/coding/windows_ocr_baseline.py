@@ -1,4 +1,4 @@
-"""用 Windows OCR 的真实词框回放两张相似截图。"""
+"""用 Windows OCR 的真实词框回放多张相似截图，按渲染档统计字段正确率。"""
 
 import argparse
 import asyncio
@@ -21,7 +21,13 @@ from winrt.windows.media.ocr import OcrEngine
 from winrt.windows.storage import FileAccessMode, StorageFile
 
 from benchmarks.coding.source_read_trials import write
-from benchmarks.coding.visual_baseline import part, screenshot
+from benchmarks.coding.visual_baseline import part
+from benchmarks.coding.visual_tiers import (
+    annotate,
+    expected_fields,
+    field_accuracy,
+    fixtures,
+)
 from dmsa.errors import DMSAError
 from dmsa.mcp_server.http.app import create_app
 from dmsa.memory import CodingMemory
@@ -54,12 +60,17 @@ async def recognize(images: dict[str, bytes]) -> tuple[dict, str]:
 
 
 def run(output: Path, *, production: bool = False) -> None:
-    """核对真实词框、裁图像素及响应字节，可选走实际生产回退。"""
+    """核对真实词框、裁图像素与响应字节，按渲染档标注字段降级，可选走生产回退。"""
     if production and (sys.platform != "win32" or shutil.which("tesseract")):
         raise DMSAError("production Windows fallback requires Windows without Tesseract")
-    images = {value: screenshot(value) for value in ("CODE41", "CODE87")}
+    kit = fixtures()
+    images = {key: item["png"] for key, item in kit.items()}
     words, language = asyncio.run(recognize(images))
     indexed = {hashlib.sha256(images[k]).hexdigest(): v for k, v in words.items()}
+    annotations = {
+        key: annotate(expected_fields(item["value"]), words[key])
+        for key, item in kit.items()
+    }
     rows = []
     add_ms = []
     with tempfile.TemporaryDirectory() as td:
@@ -91,7 +102,8 @@ def run(output: Path, *, production: bool = False) -> None:
                     )
                     resp.raise_for_status()
                     add_ms.append((perf_counter() - started) * 1000)
-                for value, original in images.items():
+                for key, item in kit.items():
+                    value, original = item["value"], item["png"]
                     for mode, query in (
                         ("ocr_crop", "What is the number " + value + "?"),
                         ("ocr_full", "What is the layout of number " + value + "?"),
@@ -108,7 +120,7 @@ def run(output: Path, *, production: bool = False) -> None:
                         )
                         returned = base64.b64decode(uri.partition(",")[2]) if uri else b""
                         crop_ok = False
-                        matches = [b for b in words[value] if b[0] == value]
+                        matches = [b for b in words[key] if b[0] == value]
                         if returned and len(matches) == 1:
                             _, x, y, w, h = matches[0]
                             im = Image.open(io.BytesIO(original)).convert("RGB")
@@ -125,8 +137,11 @@ def run(output: Path, *, production: bool = False) -> None:
                         rows.append(
                             {
                                 "value": value,
+                                "render": item["render"],
                                 "mode": mode,
                                 "hit_count": len(hits),
+                                "ocr_degraded": annotations[key]["ocr_degraded"],
+                                "fields_missing": annotations[key]["fields_missing"],
                                 "ocr_value_found": len(matches) == 1,
                                 "exact_original": returned == original,
                                 "exact_detected_crop": crop_ok,
@@ -142,6 +157,8 @@ def run(output: Path, *, production: bool = False) -> None:
     write(
         output,
         {
+            "official_score": None,
+            "metric_scope": "本地代理指标：无官方成绩，official_score 为 null",
             "ocr": "production OCR fallback"
             if production
             else "Windows OCR injected for experiment",
@@ -149,8 +166,15 @@ def run(output: Path, *, production: bool = False) -> None:
             "language": language,
             "add_ms": add_ms,
             "boxes": words,
+            "ocr_annotations": annotations,
+            "field_accuracy_by_tier": field_accuracy(annotations),
             "images": {
-                k: {"sha256": hashlib.sha256(v).hexdigest(), "bytes": len(v)}
+                k: {
+                    "sha256": hashlib.sha256(v).hexdigest(),
+                    "bytes": len(v),
+                    "value": kit[k]["value"],
+                    "render": kit[k]["render"],
+                }
                 for k, v in images.items()
             },
             "rows": rows,
@@ -161,7 +185,10 @@ def run(output: Path, *, production: bool = False) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "output", type=Path, nargs="?", default=Path("benchmarks/results/visual-windows-ocr.json")
+        "output",
+        type=Path,
+        nargs="?",
+        default=Path("benchmarks/results/visual-windows-ocr-tiers.json"),
     )
     parser.add_argument("--production", action="store_true")
     options = parser.parse_args()

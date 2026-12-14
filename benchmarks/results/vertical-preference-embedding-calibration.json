@@ -1,0 +1,24 @@
+{
+  "shared_cases": 0,
+  "raw_agreement": null,
+  "cohen_kappa": null,
+  "confusion": {},
+  "disagreements": [],
+  "meets_threshold": false,
+  "shared_with_similarity": 0,
+  "consensus_cases": 0,
+  "positive_cases": 0,
+  "negative_cases": 0,
+  "best": null,
+  "calibrated": false,
+  "threshold": null,
+  "note": "缺少 ALIGNED 正例或 VIOLATED/UNRELATED 负例，无法校准。",
+  "official_score": null,
+  "provenance": {
+    "left": "benchmarks\\results\\vertical-preference-annotator-a.jsonl",
+    "right": "benchmarks\\results\\vertical-preference-annotator-b.jsonl",
+    "judge": "benchmarks\\results\\vertical-preference-judge-v3-8b.json",
+    "same_label_source": false,
+    "smoke_test_only": false
+  }
+}

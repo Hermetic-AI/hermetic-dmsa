@@ -28,8 +28,12 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-def parents(repo, case, root):
-    """在父版本中预检一组既有测试，验收和解题分开。"""
+def parents(repo, case, root, audit=None):
+    """在父版本中预检一组既有测试，验收和解题分开。
+
+    ``audit`` 给定时记录预检明细（``candidates`` 候选旧测试数、``precheck_exit``
+    预检退出码），供调用方区分「确无旧测试」与「旧测试存在但环境异常」。
+    """
     nodes = []
     for path in sorted({n.split("::")[0] for n in case["nodes"]}):
         source = root / path
@@ -38,9 +42,13 @@ def parents(repo, case, root):
             nodes.extend(n for n in candidates if n not in case["nodes"])
     # 使用固定小样本，排除预先就红的旧测试。
     chosen = sorted(nodes)[:3]
+    if audit is not None:
+        audit["candidates"] = len(nodes)
     if not chosen:
         return []
     code, _ = independent_tests(repo, case["revision"], root, chosen)
+    if audit is not None:
+        audit["precheck_exit"] = code
     if code == 0:
         return chosen
     return [n for n in chosen if independent_tests(repo, case["revision"], root, [n])[0] == 0]

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "bench": "real-repo-noise",
+  "evaluation_type": "proxy_not_official",
+  "official_score": null,
+  "support": "real_repo_mined_pairs",
+  "lab": "F:\\Jensen\\code\\agent-memory\\.experiments\\goal-independent",
+  "repo_heads": {
+    "cattrs": "150d96fa9ed27bafd5e7be744e236e6e1efc214d",
+    "itsdangerous": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "markupsafe": "4e111271b1494995708a9e878a10829b5e10c7ba"
+  },
+  "skipped_repos": {
+    "flask": "fatal: Needed a single revision",
+    "flask-shallow": "fatal: Needed a single revision",
+    "werkzeug": "fatal: Needed a single revision",
+    "werkzeug-shallow": "fatal: Needed a single revision"
+  },
+  "quota_per_kind": 4,
+  "top_k": 5,
+  "kinds": {
+    "homonym": {
+      "pairs": 4,
+      "misleading_rate": 0.25,
+      "misleading_pairs": 1,
+      "gold_recall_at_k": 1.0,
+      "mean_gold_rank": 1.25,
+      "mean_noise_rank": 1.75,
+      "worst_noise": {
+        "kind": "homonym",
+        "tag": "homonym-0",
+        "noise_rank": 1,
+        "gold_rank": 2,
+        "noise_id": "bad39d68e5efa02e9e8d491fa4d13cbe7f1d62a938f9c77a8ec2a40397fed763",
+        "query": "types 模块里的 __call__ 是做什么的"
+      },
+      "both_sides_missed": 0,
+      "mined": 4
+    },
+    "outdated": {
+      "pairs": 4,
+      "misleading_rate": 0.0,
+      "misleading_pairs": 0,
+      "gold_recall_at_k": 1.0,
+      "mean_gold_rank": 1.0,
+      "mean_noise_rank": 1.5,
+      "worst_noise": {
+        "kind": "outdated",
+        "tag": "outdated-0",
+        "noise_rank": 2,
+        "gold_rank": 1,
+        "noise_id": "74f118fffa45cb2f6f868c383c2ee0f9c2bdceecc8ccd94cd66b5f23fca54495",
+        "query": "Benchmark enums (#704)"
+      },
+      "both_sides_missed": 0,
+      "mined": 4
+    },
+    "opposite_condition": {
+      "pairs": 1,
+      "misleading_rate": 0.0,
+      "misleading_pairs": 0,
+      "gold_recall_at_k": 0.0,
+      "mean_gold_rank": 0.0,
+      "mean_noise_rank": 0.0,
+      "worst_noise": null,
+      "both_sides_missed": 1,
+      "mined": 1
+    }
+  },
+  "mined_pairs": {
+    "homonym": [
+      {
+        "kind": "homonym",
+        "symbol": "__call__",
+        "gold_path": "src/cattrs/types.py",
+        "noise_path": "src/markupsafe/__init__.py",
+        "query": "types 模块里的 __call__ 是做什么的",
+        "gold_msg": "```python path=src/cattrs/types.py\ndef __call__(self, _: In, /, cl=...) -> T: ...\n```",
+        "noise_msg": "```python path=src/markupsafe/__init__.py\ndef __call__(self, s: t.Any, /) -> Markup: ...\n```"
+      },
+      {
+        "kind": "homonym",
+        "symbol": "__html__",
+        "gold_path": "src/markupsafe/__init__.py",
+        "noise_path": "tests/test_exception_custom_html.py",
+        "query": "__init__ 模块里的 __html__ 是做什么的",
+        "gold_msg": "```python path=src/markupsafe/__init__.py\ndef __html__(self, /) -> str: ...\n```",
+        "noise_msg": "```python path=tests/test_exception_custom_html.py\ndef __html__(self) -> str:\n        raise ValueError(123)\n```"
+      },
+      {
+        "kind": "homonym",
+        "symbol": "__html_format__",
+        "gold_path": "src/markupsafe/__init__.py",
+        "noise_path": "tests/test_markupsafe.py",
+        "query": "__init__ 模块里的 __html_format__ 是做什么的",
+        "gold_msg": "```python path=src/markupsafe/__init__.py\ndef __html_format__(self, format_spec: str, /) -> te.Self:\n        if format_spec:\n            raise ValueError(\"Unsupported format specification for Markup.\")\n\n        return self\n```",
+        "noise_msg": "```python path=tests/test_markupsafe.py\ndef __html_format__(self, spec: str) -> Markup:\n            return Markup(\"<FORMAT>\")\n```"
+      },
+      {
+        "kind": "homonym",
+        "symbol": "__init__",
+        "gold_path": "src/cattrs/converters.py",
+        "noise_path": "src/cattrs/dispatch.py",
+        "query": "converters 模块里的 __init__ 是做什么的",
+        "gold_msg": "```python path=src/cattrs/converters.py\ndef __init__(\n        self,\n        dict_factory: Callable[[], Any] = dict,\n        unstruct_strat: UnstructureStrategy = UnstructureStrategy.AS_DICT,\n        prefer_attrib_converters: bool = False,\n        detailed_validation: bool = True,\n        unstructure_fallback_factory: HookFactory[UnstructureHook] = lambda _: identity,\n        structure_fallback_factory: HookFactory[StructureHook] = lambda t: raise_error(\n            None, t\n        ),\n    ) -> None:\n        \"\"\"\n        :param detailed_validation: Whether to use a slightly slower mode for detailed\n            validation errors.\n        :param unstructure_fallback_factory: A hook factory to be called when no\n            registered unstructuring hooks match.\n        :param structure_fallback_factory: A hook factory to be called when no\n            registered structuring hooks match.\n```",
+        "noise_msg": "```python path=src/cattrs/dispatch.py\ndef __init__(\n        self, fallback_factory: HookFactory[Hook], converter: BaseConverter\n    ) -> None:\n        self._fallback_factory = fallback_factory\n        self._direct_dispatch = {}\n        self._function_dispatch = FunctionDispatch(converter)\n        self._single_dispatch = singledispatch(_DispatchNotFound)\n        self.dispatch = lru_cache(maxsize=None)(self.dispatch_without_caching)\n```"
+      }
+    ],
+    "outdated": [
+      {
+        "kind": "outdated",
+        "repo": "cattrs",
+        "path": "bench/test_attrs_collections.py",
+        "symbol": "test_structure_attrs_mappings",
+        "old_rev": "500bc0a692bc16fe8bb2aafff1c4f252cf964711",
+        "query": "Benchmark enums (#704)",
+        "gold_msg": "```python path=bench/test_attrs_collections.py\ndef test_structure_attrs_mappings(benchmark, converter_cls):\n    \"\"\"\n    Benchmark an attrs class containing mappings.\n    \"\"\"\n\n    @frozen\n    class FrozenCls:\n        a: int\n\n    @define\n    class C:\n        a: Mapping[int, str]\n        b: dict[float, bytes]\n        c: MutableMapping[int, FrozenCls]\n```",
+        "noise_msg": "```python path=bench/test_attrs_collections.py\ndef test_structure_attrs_mappings(benchmark, converter_cls):\n    \"\"\"\n    Benchmark an attrs class containing mappings.\n    \"\"\"\n\n    @attr.frozen\n    class FrozenCls:\n        a: int\n\n    @attr.define\n    class C:\n        a: Mapping[int, str]\n        b: Dict[float, bytes]\n        c: MutableMapping[int, FrozenCls]\n```"
+      },
+      {
+        "kind": "outdated",
+        "repo": "cattrs",
+        "path": "bench/test_attrs_collections.py",
+        "symbol": "test_unstructure_attrs_lists",
+        "old_rev": "500bc0a692bc16fe8bb2aafff1c4f252cf964711",
+        "query": "Benchmark enums (#704)",
+        "gold_msg": "```python path=bench/test_attrs_collections.py\n    Benchmark a large (30 attributes) attrs class containing lists of\n    primitives.\n    \"\"\"\n\n    class E(IntEnum):\n        ONE = 1\n        TWO = 2\n\n    @define\n    class C:\n        a: list[int]\n        b: list[float]\n        c: list[str]\n        d: list[bytes]\n        e: list[E]\n        f: list[int]\n        g: list[float]\n```",
+        "noise_msg": "```python path=bench/test_attrs_collections.py\n    Benchmark a large (30 attributes) attrs class containing lists of\n    primitives.\n    \"\"\"\n\n    class E(IntEnum):\n        ONE = 1\n        TWO = 2\n\n    @attr.define\n    class C:\n        a: List[int]\n        b: List[float]\n        c: List[str]\n        d: List[bytes]\n        e: List[E]\n        f: List[int]\n        g: List[float]\n```"
+      },
+      {
+        "kind": "outdated",
+        "repo": "cattrs",
+        "path": "bench/test_attrs_collections.py",
+        "symbol": "test_unstructure_attrs_mappings",
+        "old_rev": "500bc0a692bc16fe8bb2aafff1c4f252cf964711",
+        "query": "Benchmark enums (#704)",
+        "gold_msg": "```python path=bench/test_attrs_collections.py\ndef test_unstructure_attrs_mappings(benchmark, converter_cls, unstructure_strat):\n    \"\"\"\n    Benchmark an attrs class containing mappings.\n    \"\"\"\n\n    @frozen\n    class FrozenCls:\n        a: int\n\n    @define\n    class C:\n        a: Mapping[int, str]\n        b: dict[float, bytes]\n        c: MutableMapping[int, FrozenCls]\n```",
+        "noise_msg": "```python path=bench/test_attrs_collections.py\ndef test_unstructure_attrs_mappings(benchmark, converter_cls, unstructure_strat):\n    \"\"\"\n    Benchmark an attrs class containing mappings.\n    \"\"\"\n\n    @attr.frozen\n    class FrozenCls:\n        a: int\n\n    @attr.define\n    class C:\n        a: Mapping[int, str]\n        b: Dict[float, bytes]\n        c: MutableMapping[int, FrozenCls]\n```"
+      },
+      {
+        "kind": "outdated",
+        "repo": "cattrs",
+        "path": "bench/test_attrs_nested.py",
+        "symbol": "test_unstruct_attrs_deep_nest",
+        "old_rev": "e93b6ec2fcfb8f5af5172a665112e03624905ac8",
+        "query": "Benchmark enums (#704)",
+        "gold_msg": "```python path=bench/test_attrs_nested.py\ndef test_unstruct_attrs_deep_nest(benchmark, converter_cls, unstructure_strat):\n    c = converter_cls(unstruct_strat=unstructure_strat)\n\n    @define\n    class InnerA:\n        a: int\n        b: float\n        c: str\n        d: bytes\n\n    @define\n    class InnerB:\n```",
+        "noise_msg": "```python path=bench/test_attrs_nested.py\ndef test_unstruct_attrs_deep_nest(benchmark, converter_cls, unstructure_strat):\n    c = converter_cls(unstruct_strat=unstructure_strat)\n\n    @attr.define\n    class InnerA:\n        a: int\n        b: float\n        c: str\n        d: bytes\n\n    @attr.define\n    class InnerB:\n```"
+      }
+    ],
+    "opposite_condition": [
+      {
+        "kind": "opposite_condition",
+        "repo": "markupsafe",
+        "path": "tests/conftest.py",
+        "query": "style changes",
+        "gold_msg": "```python path=tests/conftest.py\nif sys.version_info >= (3, 13):\n```",
+        "noise_msg": "```python path=tests/conftest.py\nif sys.version_info < (3, 13):\n```"
+      }
+    ]
+  },
+  "verdict": "真实仓历史挖出的三类干扰配对在默认检索策略下的检索侧误导率; homonym 的 gold 由查询点名的模块决定; 每对独立 scope 的最小对照, 不估计真实分布, 不等于解题器任务损失; official_score 恒为 null"
+}

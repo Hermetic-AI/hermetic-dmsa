@@ -1,0 +1,533 @@
+{
+  "generated_by": "one-off probe script (not part of the package)",
+  "data_root": "F:\\ds",
+  "entries": [
+    {
+      "name": "ai-hyz__MemoryAgentBench",
+      "path": "F:\\ds\\hf\\ai-hyz__MemoryAgentBench",
+      "files": 17,
+      "bytes": 76578883
+    },
+    {
+      "name": "bowen-upenn__PersonaMem-v1",
+      "path": "F:\\ds\\hf\\bowen-upenn__PersonaMem-v1",
+      "files": 19,
+      "bytes": 251921319
+    },
+    {
+      "name": "Ethan-Bei__Mem-Gallery",
+      "path": "F:\\ds\\hf\\Ethan-Bei__Mem-Gallery",
+      "files": 1551,
+      "bytes": 547105560
+    },
+    {
+      "name": "justis-xu__memory-eval-zh",
+      "path": "F:\\ds\\hf\\justis-xu__memory-eval-zh",
+      "files": 8,
+      "bytes": 486084178
+    },
+    {
+      "name": "Mohammadta__BEAM",
+      "path": "F:\\ds\\hf\\Mohammadta__BEAM",
+      "files": 13,
+      "bytes": 105554303
+    },
+    {
+      "name": "Mohammadta__BEAM-10M",
+      "path": "F:\\ds\\hf\\Mohammadta__BEAM-10M",
+      "files": 11,
+      "bytes": 343844484
+    },
+    {
+      "name": "princeton-nlp__SWE-bench",
+      "path": "F:\\ds\\hf\\princeton-nlp__SWE-bench",
+      "files": 4,
+      "bytes": 120090233
+    },
+    {
+      "name": "princeton-nlp__SWE-bench_Verified",
+      "path": "F:\\ds\\hf\\princeton-nlp__SWE-bench_Verified",
+      "files": 2,
+      "bytes": 2100015
+    },
+    {
+      "name": "SWE-bench__SWE-bench_Multimodal",
+      "path": "F:\\ds\\hf\\SWE-bench__SWE-bench_Multimodal",
+      "files": 4,
+      "bytes": 11310418
+    },
+    {
+      "name": "THUDM__LongBench-v2",
+      "path": "F:\\ds\\hf\\THUDM__LongBench-v2",
+      "files": 2,
+      "bytes": 465495161
+    },
+    {
+      "name": "Tongyi-ConvAI__VibeMemBench",
+      "path": "F:\\ds\\hf\\Tongyi-ConvAI__VibeMemBench",
+      "files": 3659,
+      "bytes": 2327887859
+    },
+    {
+      "name": "xiaowu0162__longmemeval-cleaned",
+      "path": "F:\\ds\\hf\\xiaowu0162__longmemeval-cleaned",
+      "files": 13,
+      "bytes": 3029877282
+    },
+    {
+      "name": "AML-memory__agent-memory-leaderboard",
+      "path": "F:\\ds\\github\\AML-memory__agent-memory-leaderboard",
+      "files": 22,
+      "bytes": 1887585
+    },
+    {
+      "name": "AQ-MedAI__MedMemoryBench",
+      "path": "F:\\ds\\github\\AQ-MedAI__MedMemoryBench",
+      "files": 3158,
+      "bytes": 1155138775
+    },
+    {
+      "name": "harveyai__harvey-labs_v2",
+      "path": "F:\\ds\\github\\harveyai__harvey-labs_v2",
+      "files": 58875,
+      "bytes": 3005796889
+    },
+    {
+      "name": "HUST-AI-HYZ__MemoryAgentBench",
+      "path": "F:\\ds\\github\\HUST-AI-HYZ__MemoryAgentBench",
+      "files": 1086,
+      "bytes": 6990497
+    },
+    {
+      "name": "import-myself__Membench",
+      "path": "F:\\ds\\github\\import-myself__Membench",
+      "files": 63,
+      "bytes": 713146889
+    },
+    {
+      "name": "jiayuanz3__SWEContextBench",
+      "path": "F:\\ds\\github\\jiayuanz3__SWEContextBench",
+      "files": 1076,
+      "bytes": 154892582
+    },
+    {
+      "name": "mem0ai__memory-benchmarks",
+      "path": "F:\\ds\\github\\mem0ai__memory-benchmarks",
+      "files": 72,
+      "bytes": 15318130
+    },
+    {
+      "name": "MemTensor__OmniMemEval",
+      "path": "F:\\ds\\github\\MemTensor__OmniMemEval",
+      "files": 297,
+      "bytes": 4626395
+    },
+    {
+      "name": "mohammadtavakoli78__BEAM",
+      "path": "F:\\ds\\github\\mohammadtavakoli78__BEAM",
+      "files": 2655,
+      "bytes": 3691101761
+    },
+    {
+      "name": "OpenHelix-Team__RoboMemArena",
+      "path": "F:\\ds\\github\\OpenHelix-Team__RoboMemArena",
+      "files": 1226,
+      "bytes": 451192215
+    },
+    {
+      "name": "snap-research__locomo",
+      "path": "F:\\ds\\github\\snap-research__locomo",
+      "files": 98,
+      "bytes": 14728322
+    },
+    {
+      "name": "swagshaw__voxmem",
+      "path": "F:\\ds\\github\\swagshaw__voxmem",
+      "files": 48,
+      "bytes": 37609659
+    },
+    {
+      "name": "TeleAI-UAGI__Awesome-Agent-Memory",
+      "path": "F:\\ds\\github\\TeleAI-UAGI__Awesome-Agent-Memory",
+      "files": 21,
+      "bytes": 1621260
+    },
+    {
+      "name": "wangzhiran2015__Memora",
+      "path": "F:\\ds\\github\\wangzhiran2015__Memora",
+      "files": 27736,
+      "bytes": 122474309
+    },
+    {
+      "name": "xiaowu0162__LongMemEval",
+      "path": "F:\\ds\\github\\xiaowu0162__LongMemEval",
+      "files": 25,
+      "bytes": 1158479
+    },
+    {
+      "name": "xrenaf__MEMLENS",
+      "path": "F:\\ds\\github\\xrenaf__MEMLENS",
+      "files": 47,
+      "bytes": 441337
+    },
+    {
+      "name": "Yanjun-Zhao__Mem-Gallery",
+      "path": "F:\\ds\\github\\Yanjun-Zhao__Mem-Gallery",
+      "files": 5,
+      "bytes": 971444
+    }
+  ],
+  "measured": {
+    "longmemeval_s_records": 500,
+    "longmemeval_oracle_records": 500,
+    "longmemeval_m_records": 500,
+    "longmemeval_s_zh_records": 470,
+    "locomo10.json": {
+      "conversations": 10,
+      "qa_total": 1986,
+      "categories": {
+        "2": 321,
+        "3": 96,
+        "1": 282,
+        "4": 841,
+        "5": 446
+      }
+    },
+    "locomo10_zh.json": {
+      "conversations": 10,
+      "qa_total": 1986,
+      "categories": {
+        "2": 321,
+        "3": 96,
+        "1": 282,
+        "4": 841,
+        "5": 446
+      }
+    },
+    "personamem": {
+      "questions_32k.csv": {
+        "questions": 589,
+        "contexts": 37,
+        "question_types": 7
+      },
+      "questions_128k.csv": {
+        "questions": 2727,
+        "contexts": 60,
+        "question_types": 7
+      },
+      "questions_1M.csv": {
+        "questions": 2674,
+        "contexts": 31,
+        "question_types": 7
+      }
+    },
+    "memoryagentbench": {
+      "Accurate_Retrieval-00000-of-00001.parquet": {
+        "rows": 22,
+        "columns": [
+          "context",
+          "questions",
+          "answers",
+          "metadata"
+        ],
+        "bytes": 20024386
+      },
+      "Conflict_Resolution-00000-of-00001.parquet": {
+        "rows": 8,
+        "columns": [
+          "context",
+          "questions",
+          "answers",
+          "metadata"
+        ],
+        "bytes": 1491588
+      },
+      "Long_Range_Understanding-00000-of-00001.parquet": {
+        "rows": 110,
+        "columns": [
+          "context",
+          "questions",
+          "answers",
+          "metadata"
+        ],
+        "bytes": 49342452
+      },
+      "Test_Time_Learning-00000-of-00001.parquet": {
+        "rows": 6,
+        "columns": [
+          "context",
+          "questions",
+          "answers",
+          "metadata"
+        ],
+        "bytes": 3947476
+      }
+    },
+    "beam": {
+      "100K-00000-of-00001.parquet": {
+        "rows": 20,
+        "columns": [
+          "conversation_id",
+          "conversation_seed",
+          "narratives",
+          "user_profile",
+          "conversation_plan",
+          "user_questions",
+          "chat",
+          "probing_questions"
+        ]
+      },
+      "1M-00000-of-00001.parquet": {
+        "rows": 35,
+        "columns": [
+          "conversation_id",
+          "conversation_seed",
+          "narratives",
+          "user_profile",
+          "conversation_plan",
+          "user_questions",
+          "chat",
+          "probing_questions"
+        ]
+      },
+      "500K-00000-of-00001.parquet": {
+        "rows": 35,
+        "columns": [
+          "conversation_id",
+          "conversation_seed",
+          "narratives",
+          "user_profile",
+          "conversation_plan",
+          "user_questions",
+          "chat",
+          "probing_questions"
+        ]
+      },
+      "BEAM-10M/10M-00000-of-00002.parquet": {
+        "rows": 5,
+        "columns": [
+          "conversation_id",
+          "conversation_seed",
+          "narratives",
+          "user_profile",
+          "conversation_plan",
+          "user_questions",
+          "chat",
+          "probing_questions",
+          "plans"
+        ]
+      },
+      "BEAM-10M/10M-00001-of-00002.parquet": {
+        "rows": 5,
+        "columns": [
+          "conversation_id",
+          "conversation_seed",
+          "narratives",
+          "user_profile",
+          "conversation_plan",
+          "user_questions",
+          "chat",
+          "probing_questions",
+          "plans"
+        ]
+      }
+    },
+    "longbench_v2": {
+      "items": 503,
+      "bytes": 465490535
+    },
+    "vibemembench": {
+      "test_rows": 111,
+      "test_columns": [
+        "base_commit",
+        "created_at",
+        "image_name",
+        "instance_id",
+        "interface",
+        "language",
+        "license",
+        "patch",
+        "pr_description",
+        "problem_statement",
+        "repo",
+        "test_patch",
+        "FAIL_TO_PASS",
+        "PASS_TO_PASS",
+        "install_config",
+        "meta"
+      ],
+      "history_files": 3634,
+      "history_bytes": 2322978884
+    },
+    "mem_gallery": {
+      "dialog_files": 20,
+      "sample_keys": [
+        "character_profile",
+        "human-annotated QAs",
+        "multi_session_dialogues"
+      ]
+    },
+    "harvey_labs": {
+      "tasks_entries": 27,
+      "tasks_sample": [
+        "antitrust-competition",
+        "arbitration-international-dispute-resolution",
+        "banking-finance",
+        "bankruptcy-restructuring",
+        "capital-markets",
+        "contracts",
+        "corporate-governance",
+        "corporate-ma",
+        "data-privacy-cybersecurity",
+        "diligence"
+      ],
+      "docs_entries": 4
+    },
+    "medmemorybench": {
+      "data_entries": [
+        "MedMemoryBench",
+        "MedMemoryBench_EN",
+        "locomo"
+      ],
+      "medmemorybench_entries": [
+        "persona_1",
+        "persona_10",
+        "persona_11",
+        "persona_12",
+        "persona_13",
+        "persona_14",
+        "persona_15",
+        "persona_16",
+        "persona_17",
+        "persona_18"
+      ]
+    },
+    "membench": {
+      "memdata_entries": [
+        "FirstAgent",
+        "ThirdAgent"
+      ],
+      "first_agent_entries": [
+        "RecMultiSession.json",
+        "aggregative.json",
+        "comparative.json",
+        "conditional.json",
+        "highlevel.json",
+        "highlevel_rec.json",
+        "knowledge_update.json",
+        "lowlevel_rec.json",
+        "noisy.json",
+        "post_processing.json"
+      ]
+    },
+    "memora": {
+      "data_entries": [
+        "README.md",
+        "monthly",
+        "quarterly",
+        "weekly"
+      ],
+      "monthly_entries": [
+        "academic_researcher",
+        "business_executive",
+        "content_writer",
+        "creative_designer",
+        "financial_analyst",
+        "management_consultant",
+        "marketing_manager",
+        "sales_manager",
+        "software_engineer",
+        "startup_founder"
+      ]
+    },
+    "swe_bench": {
+      "hf\\princeton-nlp__SWE-bench\\data\\dev-00000-of-00001.parquet": {
+        "rows": 225,
+        "columns": [
+          "repo",
+          "instance_id",
+          "base_commit",
+          "patch",
+          "test_patch",
+          "problem_statement",
+          "hints_text",
+          "created_at",
+          "version",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit"
+        ]
+      },
+      "hf\\princeton-nlp__SWE-bench\\data\\test-00000-of-00001.parquet": {
+        "rows": 2294,
+        "columns": [
+          "repo",
+          "instance_id",
+          "base_commit",
+          "patch",
+          "test_patch",
+          "problem_statement",
+          "hints_text",
+          "created_at",
+          "version",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit"
+        ]
+      },
+      "hf\\princeton-nlp__SWE-bench\\data\\train-00000-of-00001.parquet": {
+        "rows": 19008,
+        "columns": [
+          "repo",
+          "instance_id",
+          "base_commit",
+          "patch",
+          "test_patch",
+          "problem_statement",
+          "hints_text",
+          "created_at",
+          "version",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit"
+        ]
+      }
+    },
+    "robomemarena": {
+      "evaluation_entries": [
+        ".gitignore",
+        "README.md",
+        "async_vlm26_reference",
+        "bddl",
+        "docs",
+        "libero_fork",
+        "openpi_minimal_runtime",
+        "reference_evaluation",
+        "scripts",
+        "tests"
+      ],
+      "bddl_entries": [
+        "10_pour_wine_bottle_into_mug.bddl",
+        "11_cookies_top_butter_middle.bddl",
+        "12_cookies_chocolate_middle_drawer.bddl",
+        "13_butter_cookies_middle_drawer.bddl",
+        "14_cookies_chocolate_drawers.bddl",
+        "15_butter_milk_frypan.bddl",
+        "16_pour_milk_in_red_coffee_mug_twice_and_place_milk_in_bowl_drainer.bddl",
+        "17_butter_chocolate_middle_drawer.bddl",
+        "18_chocolate_butter_cabinet.bddl",
+        "19_tomato_milk_orange_cabinet.bddl"
+      ]
+    },
+    "swecontextbench": {
+      "cases_entries": 5,
+      "cases_sample": [
+        "SWEContextBench Full",
+        "SWEContextBench Lite",
+        "SWEContextBench Lite Past Experience",
+        "SWEContextBench Multilingual",
+        "SWEContextBench Verified"
+      ]
+    }
+  }
+}

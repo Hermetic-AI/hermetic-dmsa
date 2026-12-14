@@ -13,7 +13,7 @@ from dmsa.memory import CodingMemoryValidationError, SourceReader
 
 @pytest.mark.parametrize(
     ("limit", "calls"),
-    [(256, [256, 256]), (384, [384, 128]), (512, [512]), (768, [768])],
+    [(256, [256, 256]), (384, [384, 128]), (512, [512]), (768, [768]), (1024, [1024])],
 )
 def test_explicit_budget_and_final_json(tmp_path, monkeypatch, limit, calls):
     observed = []

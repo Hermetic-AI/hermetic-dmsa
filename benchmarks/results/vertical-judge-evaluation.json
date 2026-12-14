@@ -1,0 +1,28 @@
+{
+  "shared_cases": 0,
+  "raw_agreement": null,
+  "cohen_kappa": null,
+  "confusion": {},
+  "disagreements": [],
+  "meets_threshold": false,
+  "judge_cases": 0,
+  "consensus_cases": 0,
+  "judge_matches": 0,
+  "judge_accuracy_on_consensus": null,
+  "judge_agreement_threshold": 0.9,
+  "verified": false,
+  "adopted_into_primary_metrics": false,
+  "note": "未达到双 90% 门槛或缺少共识样本；judge 不进主指标。",
+  "left_labeled_cases": 0,
+  "right_labeled_cases": 0,
+  "annotation_status": "pending_human_dual_labels",
+  "provenance": {
+    "left": "benchmarks\\results\\vertical-preference-annotator-a.jsonl",
+    "right": "benchmarks\\results\\vertical-preference-annotator-b.jsonl",
+    "judge": "benchmarks\\results\\vertical-preference-judge-v3-8b.json",
+    "same_label_source": false,
+    "smoke_test_only": false,
+    "note": "空 label 表示未标注；同一文件不能算作两位独立标注者。"
+  },
+  "official_score": null
+}

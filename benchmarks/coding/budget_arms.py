@@ -46,6 +46,9 @@ ARMS: dict[str, tuple[int, int, str, str]] = {
     "base": (BUDGET, 256, "keep", "none"),
     "out512": (BUDGET, 512, "keep", "none"),
     "out768": (BUDGET, 768, "keep", "none"),
+    # 14B 实测 768 首轮预算仍有 4/8 首轮写不完（done_reason=length，
+    # 见 benchmarks/results/budget-ablation-1209-14b.json），补 1024 档。
+    "out1024": (BUDGET, 1024, "keep", "none"),
     "ev512": (512, 256, "keep", "none"),
     "ev768": (768, 256, "keep", "none"),
     "ev512_out512": (512, 512, "keep", "none"),

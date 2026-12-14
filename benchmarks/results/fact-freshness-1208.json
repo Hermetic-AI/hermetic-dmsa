@@ -1,0 +1,197 @@
+{
+  "official_score": null,
+  "metric_type": "本地代理指标（official_score: null，非官方评测成绩）",
+  "purpose": "F2 事实更新与失效传播：指定日期 as-of 准确率与失效事实误返率",
+  "scope": "确定性夹具回放，不调用模型；只覆盖事实层 temporal_facts 语义",
+  "basis": {
+    "write_path": "CodingMemory.add → index_fact（含同键撤销 reconcile_on_insert）",
+    "query_path": "EvidenceViews.resolve 的事实通道（fact_hits）",
+    "metrics": {
+      "as_of_accuracy": "期望值出现在返回证据中的查询占比",
+      "stale_fact_misreturn_rate": "带失效禁值的查询中出现任一禁值的占比"
+    },
+    "stale_definition": "不应在该查询口径下出现的值：被撤销/被取代的旧值、时间窗已过的区间值、查询日尚未生效的未来计划值"
+  },
+  "cases": [
+    {
+      "name": "undated_move_revokes_older",
+      "writes": [
+        "Mia lives in Paris",
+        "Mia lives in Rome"
+      ]
+    },
+    {
+      "name": "dated_plan_serializes",
+      "writes": [
+        "Noah lives in Madrid",
+        "Noah lives in Berlin from 2030-01-01"
+      ]
+    },
+    {
+      "name": "temporary_window_overlay",
+      "writes": [
+        "Ivy lives in Seoul",
+        "as of 2026-01-01, Ivy lives in Tokyo until 2026-06-01"
+      ]
+    },
+    {
+      "name": "explicit_correction_supersedes",
+      "writes": [
+        "Liam reports to Omar",
+        "Liam reports to Pam"
+      ]
+    },
+    {
+      "name": "alias_resolves_subject",
+      "writes": [
+        "Quin is also known as Quinn",
+        "Quin lives in Oslo"
+      ]
+    },
+    {
+      "name": "manager_home_two_hop",
+      "writes": [
+        "Sam reports to Tess",
+        "Tess lives in Lima"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "case": "undated_move_revokes_older",
+      "query": "where does mia live",
+      "valid_at": "2026-06-01",
+      "revision": 1,
+      "expect": "paris",
+      "forbidden": [
+        "rome"
+      ],
+      "returned": "[source=fdb0286dfc453100ceb6771301c6a67f32bf29d57ba35810f01937669cc05831] Mia lives in Paris",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "undated_move_revokes_older",
+      "query": "where does mia live",
+      "valid_at": "2026-06-01",
+      "revision": 2,
+      "expect": "rome",
+      "forbidden": [
+        "paris"
+      ],
+      "returned": "[source=865994bf03ef2484490b149cb8085724d5a5f26033a5e1fc98879479816b852f] Mia lives in Rome",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "dated_plan_serializes",
+      "query": "where does noah live",
+      "valid_at": "2029-06-01",
+      "revision": 2,
+      "expect": "madrid",
+      "forbidden": [
+        "berlin"
+      ],
+      "returned": "[source=d190c15c97f90504a79b2f40a5f931ed451cf9b6922a7484c9c066f568ef371b] Noah lives in Madrid",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "dated_plan_serializes",
+      "query": "where does noah live",
+      "valid_at": "2030-06-01",
+      "revision": 2,
+      "expect": "berlin",
+      "forbidden": [
+        "madrid"
+      ],
+      "returned": "[source=ec9afd390dfe50315fc48070ddcbec4cfcd7237aa5a3b318a208cd7f1f6cee29] Noah lives in Berlin from 2030-01-01",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "temporary_window_overlay",
+      "query": "where does ivy live",
+      "valid_at": "2026-03-01",
+      "revision": 2,
+      "expect": "tokyo",
+      "forbidden": [],
+      "returned": "[source=f02c986bda7eb74103355126d9f8db7e75604aa611dd26073a4959e148d55d87] as of 2026-01-01, Ivy lives in Tokyo until 2026-06-01",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "temporary_window_overlay",
+      "query": "where does ivy live",
+      "valid_at": "2026-08-01",
+      "revision": 2,
+      "expect": "seoul",
+      "forbidden": [
+        "tokyo"
+      ],
+      "returned": "[source=5accbea95f871625728240eff078325d3444c612ce4b6336fe50b17139ce0222] Ivy lives in Seoul",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "explicit_correction_supersedes",
+      "query": "who does liam report to",
+      "valid_at": "2026-06-01",
+      "revision": 2,
+      "expect": "pam",
+      "forbidden": [
+        "omar"
+      ],
+      "returned": "[source=c7836ef6f27b7acd351db9ea9b4e49fade0f0e1cb62cdddeb28a4f1674262d98] Liam reports to Pam",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "explicit_correction_supersedes",
+      "query": "who does liam report to",
+      "valid_at": "2026-06-01",
+      "revision": 1,
+      "expect": "omar",
+      "forbidden": [
+        "pam"
+      ],
+      "returned": "[source=731574d2660b44cdde5fb8a4f9fe0de644295d5a3fb70b40e9c1349927b1cd06] Liam reports to Omar",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "alias_resolves_subject",
+      "query": "where does quinn live",
+      "valid_at": "2026-06-01",
+      "revision": 2,
+      "expect": "oslo",
+      "forbidden": [],
+      "returned": "[source=d292d92c02f6299ba2fcf45dc1929cb6f5b163509b9383046516544af332e792] Quin is also known as Quinn\n[source=86098dd79f3c70279f367f7f6d5f5cba554ed57442a9fbb540985dd7acede529] Quin lives in Oslo",
+      "correct": true,
+      "stale_misreturn": []
+    },
+    {
+      "case": "manager_home_two_hop",
+      "query": "where does the manager of sam live",
+      "valid_at": "2026-06-01",
+      "revision": 2,
+      "expect": "lima",
+      "forbidden": [],
+      "returned": "[source=b4f65fefaf189cea09b9d72c032bb59ba900ddd783dd3854a1ecb3c617a82b33] Sam reports to Tess\n[source=98bf6cf36eeed9e01f021c335bdc7e9b1ac3821e44a08095e2933542c172f171] Tess lives in Lima",
+      "correct": true,
+      "stale_misreturn": []
+    }
+  ],
+  "results": {
+    "queries": 10,
+    "as_of_accuracy": 1.0,
+    "stale_fact_misreturn_rate": 0.0,
+    "correct_expectations": "10/10",
+    "misreturns": "0/7"
+  },
+  "caveats": [
+    "夹具是作者构造的最小语义对照（每场景 1-2 条写入）, 不是外部数据集。",
+    "只覆盖事实层 temporal_facts 的同键撤销/有界时间窗/别名/两跳, 不覆盖观测层与图通道。",
+    "回放不调用任何模型, 不含生成方差; official_score 恒为 null, 仅本地代理指标。"
+  ]
+}

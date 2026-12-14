@@ -1,0 +1,114 @@
+{
+  "run_metadata": {
+    "evidence": "benchmarks\\results\\vertical-qwen3-hybrid-model-sample-evidence.jsonl",
+    "evidence_sha256": "c0493b31d7ade3ef69ae01270e93e84a00b1f888bacb1cc6dfc9ac84f641b6d0",
+    "extraction": "first_line",
+    "line_count": 1,
+    "specs": [
+      {
+        "label": "qwen-hybrid-32b-forced",
+        "model": "qwen3:32b",
+        "base_url": "http://127.0.0.1:11434",
+        "protocol": "ollama",
+        "prompt_mode": "answer_anyway",
+        "force_answer": "true",
+        "num_ctx": "4096",
+        "api_key_env": "DMSA_BENCH_API_KEY"
+      }
+    ],
+    "notes": [
+      "同一份冻结证据 + 同一判分，只换回答模型。",
+      "检索口径在重放里不可用；official_score 为 null。"
+    ]
+  },
+  "official_score": null,
+  "table": [
+    {
+      "label": "qwen-hybrid-32b-forced",
+      "arm": "hybrid_evidence",
+      "task_count": 1,
+      "answered_rate": 1.0,
+      "abstain_rate": 0.0,
+      "answer_accuracy": 1.0,
+      "end_to_end_accuracy": 1.0,
+      "mean_f1": 0.4,
+      "mean_seconds": 92.55
+    }
+  ],
+  "runs": [
+    {
+      "spec": {
+        "label": "qwen-hybrid-32b-forced",
+        "model": "qwen3:32b",
+        "base_url": "http://127.0.0.1:11434",
+        "protocol": "ollama",
+        "prompt_mode": "answer_anyway",
+        "force_answer": "true",
+        "num_ctx": "4096",
+        "api_key_env": "DMSA_BENCH_API_KEY"
+      },
+      "extraction": "first_line",
+      "max_tokens": 128,
+      "num_ctx": 4096,
+      "force_answer": true,
+      "prompt_mode": "answer_anyway",
+      "record_count": 1,
+      "error_count": 0,
+      "wall_seconds": 92.6,
+      "metrics": {
+        "overall": {
+          "hybrid_evidence": {
+            "task_count": 1,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "answer_accuracy": 1.0,
+            "end_to_end_accuracy": 1.0,
+            "mean_f1": 0.4,
+            "mean_seconds": 92.55,
+            "mean_prompt_tokens": 1221.0
+          }
+        },
+        "by_question_type": {
+          "single-session-user": {
+            "hybrid_evidence": {
+              "task_count": 1,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "answer_accuracy": 1.0,
+              "end_to_end_accuracy": 1.0,
+              "mean_f1": 0.4,
+              "mean_seconds": 92.55,
+              "mean_prompt_tokens": 1221.0
+            }
+          }
+        }
+      },
+      "errors": [],
+      "rows": [
+        {
+          "question_id": "e47becba",
+          "question_type": "single-session-user",
+          "question": "What degree did I graduate with?",
+          "gold_answer": [
+            "Business Administration"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You graduated with a degree in Business Administration.",
+              "answer_raw": "You graduated with a degree in Business Administration.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 92.55,
+              "prompt_tokens": 1221,
+              "eval_tokens": 10,
+              "evidence_chars": 3720,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.4
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

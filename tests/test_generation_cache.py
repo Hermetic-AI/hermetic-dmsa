@@ -86,8 +86,8 @@ def test_fallback_ladder_recovers_a_malformed_primary(tmp_path, monkeypatch):
 
     monkeypatch.setattr(generation_cache, "urlopen", fake_urlopen)
     key, output = _run(tmp_path)
-    assert output[FALLBACK_KEY] == "max_length_600"
-    assert output["marker"] == "cap600"
+    assert output[FALLBACK_KEY] == "max_length_610"
+    assert output["marker"] == "cap610"
     assert (tmp_path / (key + ".json")).exists()
     assert len(bodies) == generation_cache.ATTEMPTS + 1
 
@@ -99,14 +99,14 @@ def test_fallback_walks_down_when_the_first_cap_also_fails(tmp_path, monkeypatch
     def fake_urlopen(request, timeout):
         cap = _cap_of(request)
         seen.append(cap)
-        if cap in (None, 600):
+        if cap in (None, 610):
             return io.BytesIO(json.dumps(_malformed()).encode())
         return io.BytesIO(json.dumps(_ok(f"cap{cap}")).encode())
 
     monkeypatch.setattr(generation_cache, "urlopen", fake_urlopen)
     _, output = _run(tmp_path)
     assert output[FALLBACK_KEY] == "max_length_400"
-    assert seen == [None, None, None, 600, 400]
+    assert seen == [None, None, None, 610, 400]
 
 
 def test_exhausted_ladder_raises_with_the_tried_labels(tmp_path, monkeypatch):
@@ -120,7 +120,7 @@ def test_exhausted_ladder_raises_with_the_tried_labels(tmp_path, monkeypatch):
         _run(tmp_path)
     text = str(excinfo.value)
     assert "fallback ladder exhausted" in text
-    assert "max_length_600" in text
+    assert "max_length_610" in text
     assert "max_length_200" in text
 
 
@@ -140,7 +140,7 @@ def test_schema_without_replacement_keeps_the_original_failure(tmp_path, monkeyp
 
 
 def test_cached_fallback_entry_is_reused_after_the_failing_primary(tmp_path, monkeypatch):
-    """边界：收紧档已缓存时，第二次调用只重发会失败的原样请求，不再重跑收紧档。"""
+    """边界：收紧档已缓存且原样档被标记已知失败时，第二次调用零请求直接复用。"""
     calls: list[int | None] = []
 
     def fake_urlopen(request, timeout):
@@ -152,11 +152,59 @@ def test_cached_fallback_entry_is_reused_after_the_failing_primary(tmp_path, mon
 
     monkeypatch.setattr(generation_cache, "urlopen", fake_urlopen)
     _run(tmp_path)
-    first = len(calls)
+    assert len(calls) == generation_cache.ATTEMPTS + 1
     key, output = _run(tmp_path)
-    assert len(calls) - first == generation_cache.ATTEMPTS
-    assert output[FALLBACK_KEY] == "max_length_600"
+    assert len(calls) == generation_cache.ATTEMPTS + 1
+    assert output[FALLBACK_KEY] == "max_length_610"
     assert (tmp_path / (key + ".json")).exists()
+
+
+def test_known_failure_marker_records_and_skips_doomed_primary(tmp_path, monkeypatch):
+    """正常路径：原样档 3 次全败后写标记文件，重跑跳过原样档、从收紧档起步。"""
+    first: list[int | None] = []
+
+    def fake_urlopen(request, timeout):
+        cap = _cap_of(request)
+        first.append(cap)
+        if cap in (None, 610):
+            return io.BytesIO(json.dumps(_malformed()).encode())
+        return io.BytesIO(json.dumps(_ok(f"cap{cap}")).encode())
+
+    monkeypatch.setattr(generation_cache, "urlopen", fake_urlopen)
+    _, first_output = _run(tmp_path)
+    assert first_output[FALLBACK_KEY] == "max_length_400"
+    assert first == [None, None, None, 610, 400]
+    marker = json.loads((tmp_path / generation_cache.KNOWN_FAILURES).read_text("utf8"))
+    assert len(marker) == 1
+    assert next(iter(marker.values()))["label"] == "primary"
+    second: list[int | None] = []
+    monkeypatch.setattr(
+        generation_cache,
+        "urlopen",
+        lambda request, timeout: second.append(_cap_of(request))
+        or io.BytesIO(json.dumps(_malformed()).encode()),
+    )
+    _, output = _run(tmp_path)
+    assert second == [610]
+    assert output[FALLBACK_KEY] == "max_length_400"
+
+
+def test_known_failure_marker_skips_attempts_without_any_fallback(tmp_path, monkeypatch):
+    """边界：无可收紧档时标记命中直接报错，不再重发注定失败的原样请求。"""
+    calls: list[int] = []
+
+    def fake_urlopen(request, timeout):
+        calls.append(1)
+        return io.BytesIO(json.dumps(_malformed()).encode())
+
+    monkeypatch.setattr(generation_cache, "urlopen", fake_urlopen)
+    with pytest.raises(DMSAError) as excinfo:
+        _run(tmp_path, schema=NO_REPLACEMENT)
+    assert calls == [1] * generation_cache.ATTEMPTS
+    with pytest.raises(DMSAError) as excinfo:
+        _run(tmp_path, schema=NO_REPLACEMENT)
+    assert calls == [1] * generation_cache.ATTEMPTS
+    assert "fallback ladder" not in str(excinfo.value)
 
 
 def test_primary_success_never_marks_a_fallback(tmp_path, monkeypatch):
@@ -170,3 +218,59 @@ def test_primary_success_never_marks_a_fallback(tmp_path, monkeypatch):
     assert FALLBACK_KEY not in output
     cached = json.loads((tmp_path / (key + ".json")).read_text("utf8"))
     assert FALLBACK_KEY not in cached
+
+
+def test_network_timeouts_are_retried_and_do_not_poison_the_marker(tmp_path, monkeypatch):
+    """异常路径：请求超时属瞬时失败，可重试成功，且不写已知失败标记。"""
+    calls: list[int] = []
+
+    def fake_urlopen(request, timeout):
+        calls.append(timeout)
+        if len(calls) < 3:
+            raise TimeoutError("timed out")
+        return io.BytesIO(json.dumps(_ok()).encode())
+
+    monkeypatch.setattr(generation_cache, "urlopen", fake_urlopen)
+    _, output = _run(tmp_path)
+    assert output["prompt_eval_count"] == 7
+    assert calls == [generation_cache.ATTEMPT_TIMEOUT] * 3
+    assert not (tmp_path / generation_cache.KNOWN_FAILURES).exists()
+
+
+def test_unreachable_endpoint_raises_without_recording_a_known_failure(tmp_path, monkeypatch):
+    """异常路径：全部请求不可达时报错，不把瞬时网络故障记成主路径已知失败。"""
+    calls: list[int] = []
+
+    def fake_urlopen(request, timeout):
+        calls.append(1)
+        raise OSError("connection refused")
+
+    monkeypatch.setattr(generation_cache, "urlopen", fake_urlopen)
+    with pytest.raises(DMSAError) as excinfo:
+        _run(tmp_path, schema=NO_REPLACEMENT)
+    assert "unreachable" in str(excinfo.value)
+    assert len(calls) == generation_cache.ATTEMPTS
+    assert not (tmp_path / generation_cache.KNOWN_FAILURES).exists()
+    with pytest.raises(DMSAError):
+        _run(tmp_path, schema=NO_REPLACEMENT)
+    assert len(calls) == 2 * generation_cache.ATTEMPTS
+
+
+def test_mixed_network_and_missing_usage_never_marks_the_primary(tmp_path, monkeypatch):
+    """边界：网络失败与缺 usage 混合时结论不确定，收紧档可用但不写标记。"""
+    first: list[str] = []
+
+    def fake_urlopen(request, timeout):
+        first.append("net")
+        if len(first) < 3:
+            raise TimeoutError("timed out")
+        cap = _cap_of(request)
+        if cap is None:
+            first.append("bad")
+            return io.BytesIO(json.dumps(_malformed()).encode())
+        return io.BytesIO(json.dumps(_ok(f"cap{cap}")).encode())
+
+    monkeypatch.setattr(generation_cache, "urlopen", fake_urlopen)
+    _, output = _run(tmp_path)
+    assert output[FALLBACK_KEY] == "max_length_610"
+    assert not (tmp_path / generation_cache.KNOWN_FAILURES).exists()

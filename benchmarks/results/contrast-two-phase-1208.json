@@ -1,0 +1,5794 @@
+{
+  "official_score": null,
+  "metric_type": "本地代理指标（official_score: null，非官方评测成绩）",
+  "purpose": "批量单相位回执升级为双相位对照语料（task 相位=解决点真实判定）",
+  "requirement": "P0 第 10 项测量前提：判别器可见的相反对证据需要双相位结构",
+  "basis": "v1 回执即真实 pytest 运行记录；升级只按 check 摘取真实判定行拼装",
+  "chains": 17,
+  "upgraded": [
+    "attrs/000c563473400aa086f6486a9c38ace0e77ea219.json",
+    "attrs/112dd1d49848da7a956c78415e0f571e0dc70d90.json",
+    "attrs/48b8611c27779811d161200e17de8da24aae7feb.json",
+    "attrs/6e3786c599279f24e91b0d57ef448f7a85d7a69f.json",
+    "attrs/74007f67d203f902e88bdecba169786bf44a8aa2.json",
+    "attrs/862696afb52fb7c0d47d45e05ec4feb844c11001.json",
+    "attrs/937b1e232803cc4ec9b9375ef525fc57c24ec498.json",
+    "attrs/c44b8b0052ca3a4594219efa702129e1537d8966.json",
+    "click/0d1b8eab4d44047b52746639d7836cc849626e59.json",
+    "click/1fb4659c80efe664b126d07bf3c06f09845ad995.json",
+    "click/3852f410d6227bed2872768aa316d96a769382bb.json",
+    "click/5a77d69224936898e81010bb1c78fcb28e534318.json",
+    "click/701b313160be12752e49b3f7cea32402c0969a69.json",
+    "click/8bc912710774c7b4c84f5d4effd0c764f3e2bbb9.json",
+    "click/8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e.json",
+    "click/9f0bcdf0d868edfc71435cd0aac2dcc08cf94828.json",
+    "click/b8a4486d52083981babc1642449420db6b09662e.json",
+    "click/b90faad1788bc030bb3320938f07c9189f42d7d0.json",
+    "click/c2ed41490baa08002714ab79afa4a41f2d67c02c.json",
+    "click/c53d3732b98c764932e146c007146ad402acb229.json",
+    "click/cc3942a4b1a092db68e8ca1e1343ae70b4115c4d.json",
+    "click/d036881798e34289a49b18a5c550c7cf687e5a7a.json",
+    "click/d7fac6e16099005c642f4dcb71d84a091a787073.json",
+    "click/e252437313eb364212fdb2d200902e2e8d28f3f9.json",
+    "click/e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc.json",
+    "click/e798f64ffde20c549e2e0df5834e4194c74adb0a.json",
+    "click/f25f697a439acc2b0d84aa8f5413330f4e2e75cf.json",
+    "click/fbdd434028fe07ecf35084c945b43b938dfd639f.json",
+    "more-itertools/0ab351d380cccb5b6989ca437cf92aa8fdfafe81.json",
+    "more-itertools/147aaced344428f856bf5e4977366d08524b0708.json",
+    "more-itertools/196acd2325ff478338e97870173c74c15e9d41b2.json",
+    "more-itertools/1c9fd8f504895089aa42ee8d01c3ce6779f9b6d0.json",
+    "more-itertools/364105758895b1e5857b8c94322e375487e46c01.json",
+    "more-itertools/41dda9e791ec742a8e7fc8a7481e53907b03fe87.json",
+    "more-itertools/43decdd76072519fbf1392fb3d066ad26601c147.json",
+    "more-itertools/52cfcfedc31060138c1a9f691bc6aa20b457ec12.json",
+    "more-itertools/67d310481f0d459dbd67a885d5b6883b83438847.json",
+    "more-itertools/8aebbe6c2e96624ec26699241341d7ab0db8351c.json",
+    "more-itertools/93c1cf8484f00a63f940be94b9e78c8347992a8b.json",
+    "more-itertools/98562cab0718e79404bb64bdd355541c90c6bdcb.json",
+    "more-itertools/c3fa79983245cba4c056bfb4def9eab91bd7300e.json",
+    "more-itertools/d63a26e56eac21ef874d243d2230123464539ed5.json",
+    "more-itertools/d64a7d6971bfd31c5719d02f0001e58de85683d1.json",
+    "more-itertools/fa60e38e7e63791f98c5dd41db011112781b7d08.json",
+    "more-itertools/fb89af02fdb706f74a65f2390d446df6943d3f8b.json",
+    "packaging/00b7e7585715c808687ca2be0cd5fffefc38408f.json",
+    "packaging/2aada00b158feb36109d77dc91d62baa91f7d400.json",
+    "packaging/2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c.json",
+    "packaging/2f933f2a60e7b84d503b84a1713a8d112cfe49c1.json",
+    "packaging/fdef61f4499e1df036ac7c9c4721a87248ce0d7f.json"
+  ],
+  "copied_verbatim": [
+    "attrs/09161fc9181bf94aa3bbc5509c663d736a9553dc.json",
+    "attrs/0f758fe54a8742110f730ebbaf146e79f3937c8d.json",
+    "attrs/1315e42fe51743fe1c3529da6792dcda2ef6cc1f.json",
+    "attrs/1921da6eac6231b7bc058b076c0648b2d1b5c042.json",
+    "attrs/1e07f46897488350bb44ed88f1c70d4d7461dde0.json",
+    "attrs/269b9f5c6c6ccfd05e360d07d0d3b45e07bb6521.json",
+    "attrs/26d8dd79570c8ca8cd92427a8b5074721f27995d.json",
+    "attrs/278d3a5bc6b271baccd0244b20b8a4016a6e35c4.json",
+    "attrs/3d42a6978ac60b487135db39218cfb742b100899.json",
+    "attrs/447f8a4e2194487fdd71cce1e91dd7456c509f12.json",
+    "attrs/45de9beb093d2142517ab7d1ebda6522e3d3c4ac.json",
+    "attrs/4b1d869e9ad36c0e8f97f6a407d1fbe4c97f23c9.json",
+    "attrs/577c782c328d79db38361ac7a302cfd919748521.json",
+    "attrs/61e8179545c7968b600baf8083abee9f72028aa7.json",
+    "attrs/689a0e64012d1e576ebd99e786a254bc537582c6.json",
+    "attrs/8460190b29de93621012599ef65605a83baf591b.json",
+    "attrs/a14e1859b820b4e090ccc7c2bc73e61fbdbaefb2.json",
+    "attrs/a365cdc5fe17cb8147042e3c554f4b920f4bbd9c.json",
+    "attrs/a572c3a4c558a8b9b48cf989fcd956ab1a279439.json",
+    "attrs/a71fbbad8950e127ebe4509b4ff0d730fb02a8b2.json",
+    "attrs/af9c510912ce604a94896cc35c27368d5baf6ae6.json",
+    "attrs/b78abadbbff85fdf16d31f6a98abaddc1e73627c.json",
+    "attrs/c4c6fdd658dde6b0cac11875d296665c89328953.json",
+    "attrs/c8b342d34fecee40e5d2cb20b527c3f526f87bad.json",
+    "attrs/cbaef3f8f5ec3d6049b42c8c27f542c1571bb4c8.json",
+    "attrs/dbb25ce34787a30e2ffa65685f6c689a269c3521.json",
+    "attrs/e1b2c9491bd7d73e6049d8ad54828cc785577103.json",
+    "attrs/f5683b852b1e7ec1f26aabbb55aad332de79066d.json",
+    "attrs/f7e4e910737e864627ddae4a7b10d8e507dd21f6.json",
+    "attrs/fd7538f0e23a49ec34b636484de2d1b4b690c7fb.json",
+    "babel/01a520a0fb0643db88deeeb69ad2bda7283c5d5b.json",
+    "babel/0b713d9549b7795d332b103cf09142da4c7736a0.json",
+    "babel/0d2b26317c5a50d614bc059be9766b7c7aa35b27.json",
+    "babel/0f78ea8c227c46ec44c79104bfc129f1685c73d3.json",
+    "babel/1a45abace1d4535a0c5edeb9bf822bc1c1c57589.json",
+    "babel/1fcf0d1a78ea872c2435eee0005c2651eade082b.json",
+    "babel/218c96ee305aad95bccb6402af4b4be60ad17ab1.json",
+    "babel/24764530837d299d5d8a1abf1ed38306c3a64825.json",
+    "babel/25208106e0184a631c0e490258668ffd6aaa1bf0.json",
+    "babel/2ebc47e63211df8b7636ed8e74bb99ac5bd36c25.json",
+    "babel/2f5219a7e3a96bba250ec093640d941b09f458d3.json",
+    "babel/313277af993cebfbae49d385327fc7f45e32f737.json",
+    "babel/344a3b47a77ab6681545e3e54fa7bf03adbc3a97.json",
+    "babel/3a6092f69a8d905057beaf4d211c24fecf0afd76.json",
+    "babel/3bcc34e89fd21431fda14a2719d516aa24ccf05c.json",
+    "babel/3fd4be962b1b0084c0ae66d8b1bedb13f2774227.json",
+    "babel/4bda1312877107fe1c9aa1ef98608f9d9f039c9a.json",
+    "babel/5471e67ab438664154e26cab86d5686060c69d16.json",
+    "babel/605544193ae26637daec6416b93883f7ddabd181.json",
+    "babel/63c168eee48248b35b72f6a23ec5b7617a13a483.json",
+    "babel/69c5db8c21090a1f6a71211140c150024a4a189d.json",
+    "babel/6bbdc0e8e91a547c9f89c175d365c9abeeb45fb2.json",
+    "babel/6f1e45a3f7383edf0af4c3933f913c9062617493.json",
+    "babel/75392926761db86860b537162dd0371f2775e82c.json",
+    "babel/80f1e49727e8c1235f9da26b60ff202b77a8fab6.json",
+    "babel/853db81022719002147f6d6f59be1dde95dceb16.json",
+    "babel/93846a21b0ee321cf5004b110c024bf699475ee3.json",
+    "babel/94e533f5d0000b6a956ba11936f4c94ebef2f97c.json",
+    "babel/98aaa44c390ec5e6ed92f1bfd9c86cd94124bbec.json",
+    "babel/9ef53c6a6ab5fc604b58ccb19dc63ebcf8edd28b.json",
+    "babel/a18709c3efc94b52f304c4409cbd95d20ad7e7d5.json",
+    "babel/add1bc0667593d3b12c70c815c2c96f1b6c521d0.json",
+    "babel/aeca9fa259ad50e790b51a8475bfa415888932ee.json",
+    "babel/aee6d698b541dc50439280d7e093092cc0d4b832.json",
+    "babel/b089b747ae9636b2622d295e0da0b5bbd3e72f03.json",
+    "babel/bbe3d954c316188f5e368314244189a988ab36c4.json",
+    "babel/c0fb56e6a5a7fa9268b5164db0ff0fc28524d648.json",
+    "babel/c210d07c664de500d6d13f33d067abc9a8432ccd.json",
+    "babel/c2e6c6e538418f4c195275c1afff831c4706c2e1.json",
+    "babel/cb0c7a79bf28b61593faa2dbf60b1274bd7a556f.json",
+    "babel/cd766b7848abbbee76fb37f5d1914b9b3d554f8f.json",
+    "babel/d02d6a89ae476976c2c18a16edbd5b6b280b7c85.json",
+    "babel/d425f86a08d5f459d7380d7c196ecb33af564f5c.json",
+    "babel/d4e65e25487b3e80e20898ea679db4db2fa1d696.json",
+    "babel/d8ea801854b0372b367f7c1b5359e3c68e59c746.json",
+    "babel/dc80d4ce25986ede0eb20378294926ba9a14fb20.json",
+    "babel/e01a2360399cb3305dc6bac3240780413289aafa.json",
+    "babel/e91c3467b0f3bdc4433eab6820819fe69784c2bf.json",
+    "babel/ef3fe77c144b4d7c0f786ea906d9785cf60ffdda.json",
+    "babel/f1c8633a7d765f07b94e0a6097b3f0c7912b955f.json",
+    "babel/f8fb2628e02ad1f58724914d2d58af93b1e1d42b.json",
+    "babel/fb8dbba89cfc8d8a54d4c34c60b38fd504c4906e.json",
+    "click/0039359443e73ab1034c63a1f6d58aba22c0ebc8.json",
+    "click/047adef258fc25566163ffc3efd14effc0ef7352.json",
+    "click/05f6fd0df4ecbd104eb7a229f9f185c2484dee69.json",
+    "click/19fd4d6e18bc9fce451f92f422696b11169faa57.json",
+    "click/22177f857a34e3c35ba957553853a37f23feb37e.json",
+    "click/271effb3d96da5575eb527216ce3552bd7628fab.json",
+    "click/399919f740bfd26cb30d544877fafd03cfcd9091.json",
+    "click/405a5481e4dbd5022799993d787bd8446137d9a3.json",
+    "click/4d3db84b251518e97299a38a5ca4bab3d01873a2.json",
+    "click/665736bc85a19a7a2357c071394b4a545617faa3.json",
+    "click/684b3f5b5150761ec1c930bef300eb6169f483d8.json",
+    "click/88328fc8743d43566081d9f17acad5f5552f5a87.json",
+    "click/9207bdc073181b0699938a7d7b4d0b7dde23fe4f.json",
+    "click/94f17e276fbdd7348b88b05170923ecacb7b32bf.json",
+    "click/a3321c9ca14ddb951f04ac981f275b0de2f46208.json",
+    "click/ad39d749be85af02bf191636062eef51323ad5ab.json",
+    "click/aef225df47377a1bc3d967327b501f577dd5462c.json",
+    "click/b7e5fd4cc7de70280eccd39f2bb956df617e5519.json",
+    "click/d340b0c1202284a1b9d0ca892549208527d586ce.json",
+    "click/ea76281c3f5ad062e9f24eb5deaa961ac6a5c0e7.json",
+    "click/f3a4363d1e8383df496adb31f2a6ed037f85380c.json",
+    "click/f58ca3e81424a35626c8a475eb59ab95589008ce.json",
+    "click/f67c2bb6c2f055c1c7a57cd46c3697fc26a7742e.json",
+    "click/f8c5a8efc17d01a9fb10bba961def4c3215ce369.json",
+    "click/fc518e41218b447e875fe27244ae692c269bcb77.json",
+    "more-itertools/031c1a62bd3d7ee5820e10769fd544e060cdcd35.json",
+    "more-itertools/03a08ec2459bd616362c8d7414bf9388d71a0a0f.json",
+    "more-itertools/120ee0a59927a25c93a7f9b105d868b0cc3b8b22.json",
+    "more-itertools/1fd388bc237923e92574ae272cd8c71eab4b886c.json",
+    "more-itertools/205dcb9f4f255bef37b830f73f8a62901b0a841e.json",
+    "more-itertools/315fc8fe2d6473233124e3784562026f5a3a1476.json",
+    "more-itertools/319b24382341582defc71a15c7f74e144253d614.json",
+    "more-itertools/37ae0d6dd5e9bcc6f36979c94738d667d64d8968.json",
+    "more-itertools/71b46b06fb48abcd2f7a26d74c148a650d340386.json",
+    "more-itertools/752799b5c88e0823f1bd93e073edab0a6a7e5648.json",
+    "more-itertools/867798d4cec55164b8cb184911b30e65097b40b8.json",
+    "more-itertools/923ee9312265de2bcca0a192526fe6659d681335.json",
+    "more-itertools/9f29db1aaf2a2705cf47b654ccf465d6b5e831ee.json",
+    "more-itertools/a2c619c1de84bb180e91b61648e66a55b044708e.json",
+    "more-itertools/acdb1d9e0642996136bd6514642c76d8704ccfed.json",
+    "more-itertools/b0106bae267a9b257ee1cb9241df706b68a81a0e.json",
+    "more-itertools/bafe069b729fc6456a603bd3a87483e50c36c852.json",
+    "more-itertools/da864da6d8beaa49d693b719cbc21a5d88dfb475.json",
+    "more-itertools/dc2664b4a7c66209485c9f5e359137bf4b365eb3.json",
+    "more-itertools/e6ce1b0f65a57c459fc5004ad84158447b65b0ac.json",
+    "more-itertools/ec3e6a1988be5a19de21242543013dd4ce270a13.json",
+    "more-itertools/f7b44bba5c4a73ed42bab52cb8ede9d742d95e16.json",
+    "more-itertools/fbd55137fe47b44f55190c3714c75f1b21bf834d.json",
+    "more-itertools/feaddee0ff87a1f6dd648efa1d447acb2e6a0962.json",
+    "packaging/0625596e502163179b9a82796aee82c178efc16d.json",
+    "packaging/0d799f1ae4ae15be8636ffb514dc014aa81c0b8e.json",
+    "packaging/0efe21aa398df645c259ee31e54a8a4400b1fc6b.json",
+    "packaging/14323fc12e3aef787413bf4e37eb3a4c6e8345df.json",
+    "packaging/20d631af92bc027d4727b893f9e32d1c0fda0a6c.json",
+    "packaging/23669b1b69fb5fffbc773a68fc099166fc847356.json",
+    "packaging/284ff8900e59115dc86f85ca4e9d87d95e7dbc75.json",
+    "packaging/2a23b52ea95a064fb0183523d542486dfc2f86a7.json",
+    "packaging/2c87a33f665828b7aa0f650b1b50243b3ab95695.json",
+    "packaging/2d57ce2b15a85be2c2b07ad5831ed4921429edcb.json",
+    "packaging/31b2d0131910196c9ef494a6ce2d0b12354efad6.json",
+    "packaging/3a124d720dcad5d47183ff64503ac1335507fce2.json",
+    "packaging/491af5d517cdf6d72c2cf754f6eafd247ab8f559.json",
+    "packaging/4d7875f85e64aa9d56fe69af5eb017e796659fd1.json",
+    "packaging/54c697714e19da8659b67b5e96eb12a1f8250f9d.json",
+    "packaging/63af696867fd7ffd209c168fd600364aa4f9e4c7.json",
+    "packaging/6a69a83d8d89c6a01d554a8ad1b420cbb45fb4bc.json",
+    "packaging/72475e5f85c951804ac3273f13e0541edb1ec512.json",
+    "packaging/72f951fde68ca849f2ad5f2db819ba26fae7d76d.json",
+    "packaging/78d8673da4d275bb7aee0126a5edc3cf90976af1.json",
+    "packaging/7f843b213ba9a19b6d2d45be5c1be2397443996b.json",
+    "packaging/80fe325abd60f27b7879efe7caef115ca65a76d7.json",
+    "packaging/882c95dccf1228673a10d81ab4d4ed398d942ed4.json",
+    "packaging/8c37b0476f9406aa4578b853bbbcf7af1967d703.json",
+    "packaging/8e21512a575ff7cab33e15f77d5f67f278271f07.json",
+    "packaging/8efde605cc2666f4ab75e028b578b395ba288401.json",
+    "packaging/905c90c1eb8c77dede11899194ca4b0f5eaf188d.json",
+    "packaging/9377ef40591513b0de635a9607491f32daf6d13f.json",
+    "packaging/959bb79c06cb883bf1ecd1ddc94a079294907e0f.json",
+    "packaging/9c652e4b4ced3c94f133a1b91c726023f0950b4f.json",
+    "packaging/a00861f4cb12f5705a95e277862cdcd7387abfde.json",
+    "packaging/a03bde12d560b16b175c336c373040347773ce03.json",
+    "packaging/a33b2941bf334823ab48b059611158d37da5846e.json",
+    "packaging/a48d678b3cf6a8bb26abc1a0d91830a25257f420.json",
+    "packaging/ae9d39c13b5f5485b6295eb100b08ef9c3dde852.json",
+    "packaging/b1c439b0f1fb1a8c541a5f0770946983c5d38b8c.json",
+    "packaging/bddb69038b25b974bdf27d06d500dc05b1f8f97e.json",
+    "packaging/c411a96fea8dd0091db7044c52d26bfb2e70cfa8.json",
+    "packaging/cd91074b050056e2013c08611370abb4138165e7.json",
+    "packaging/d17cfaf0b77a5690f03087359e7c8d665a3c728d.json",
+    "packaging/f7c930eb18b556930564c1131fde78e576352ddc.json",
+    "packaging/f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6.json",
+    "packaging/fa52d7237a74effdadd4ad2627d4ca413234cac2.json",
+    "packaging/fb82782df51f9a33bf9d2a489361a3784bb739ff.json",
+    "packaging/fe18f139c5b3d73cd9fdd9b25f1eda1b6fd7ba15.json",
+    "platformdirs/104d28b48c59b327a7832b23509187eef2764af8.json",
+    "platformdirs/170391e57aa5e7ad122f941d151db9899a097848.json",
+    "platformdirs/1a40121189bbc6185293fdb82113cbf50ce94d5a.json",
+    "platformdirs/22898d349425ac45f1bf5cc5412791b315abc747.json",
+    "platformdirs/29993a03cba3c8edca70a76b8ffa4ac96a2b3e84.json",
+    "platformdirs/2b934a7b0c2f578dab8021901ef97cc5b3803244.json",
+    "platformdirs/2ba683bae8479cad54ed294fb033e70e99e5a2cd.json",
+    "platformdirs/3b870de8dcc4b4babc374e2416b39378409c8bf3.json",
+    "platformdirs/3ce0f50532b5c1be1e0fa1c57f39c4e8c404852d.json",
+    "platformdirs/3ee973f7ee5591f40cb19f189b0b5d8beeee2d1b.json",
+    "platformdirs/43fef5f7cd0ec148aa39222ebc323d7beb10d44a.json",
+    "platformdirs/4440e9f6c1c046dd59121701b0b372422655422c.json",
+    "platformdirs/45969c35af9f9e1431bf6534177df31473d5f5e0.json",
+    "platformdirs/46843f1a57258c7e287e7d9ff7eea1022f079a5a.json",
+    "platformdirs/473a0fed832509d93d00718e75f9c0c3d5b4376b.json",
+    "platformdirs/4e0605effafeeb3de3c7153c911a09efaf1471d2.json",
+    "platformdirs/56c0e310ed2c7ab31ecdfd834dda7c39698fa12c.json",
+    "platformdirs/5e8fe0d5ba85b79ecf7cbcf9bff2a4eb92bdec4d.json",
+    "platformdirs/6e7f7e8c017ddd3f03e5a586b5de4eb9c7bc68fa.json",
+    "platformdirs/749ac3f33ffc5af04fb8bb046bbbcc4d5aa562c9.json",
+    "platformdirs/790ff1834cff89c2f4b1a02ebf5eaae27431ea2d.json",
+    "platformdirs/7a47ac4ee69da98c44266b16f40ae038f2ddf2f3.json",
+    "platformdirs/7fbe87dd47d7dde680f99f0ed750f6d906bf1b1b.json",
+    "platformdirs/816747efdd59fbe2c707192607343b80edd02e26.json",
+    "platformdirs/870073ebd20639f31eb0556d7c999506e5eae113.json",
+    "platformdirs/9a8eb24e64cd07a3994d71fed0784feadd82a1a2.json",
+    "platformdirs/9f5ff8a313c9174e879bd8de4670c5d21fcf12e8.json",
+    "platformdirs/a26e1f05d6de0297a7ef646f528fd3a022feb88d.json",
+    "platformdirs/a3c9e1e6a12bc52c7849055bb78023cd0589a713.json",
+    "platformdirs/a6a095b163f05aec836a7560e7acaec6044f36bd.json",
+    "platformdirs/a94826ea9de5b7371a5268f3ec0eb72976e61301.json",
+    "platformdirs/b0b5330e04741ff47bf68a6d7a7c1f101df5e294.json",
+    "platformdirs/b86a670e111fdab666331cc89045d4ab61fec5b1.json",
+    "platformdirs/b8f11d13203d10e0dc7d1a169ec7563d91052822.json",
+    "platformdirs/c69a552803605c800ea00695cf749953de114652.json",
+    "platformdirs/d035fd224d09e676deb58530b5dcd0602f2f72db.json",
+    "platformdirs/d7abc29292e9007b47eb46d962b58be270ed10d3.json",
+    "platformdirs/dbe149743df087fa089ad69418c0736b0d86f53b.json",
+    "platformdirs/df8b79b71445e3d28bd7c6b0be1c3e31a0fa2f3b.json",
+    "platformdirs/e3cf124b8d399e76a4392573ef1d8d08041be900.json",
+    "platformdirs/e8c70dddfaf61190c2352e097efe9a1e25905883.json",
+    "platformdirs/f444c379bccad62db4e10f9406e7d961a947f9a3.json",
+    "platformdirs/f6b900e4e9b993321dba11fff38a14ecd6e1af08.json",
+    "platformdirs/f88693c08b379989e4fb548b3a2c4ecc462dfbfa.json"
+  ],
+  "resolutions": {
+    "attrs": {
+      "tests/test_cmp.py::TestDundersFullOrdering::test_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersFullOrdering::test_eq": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersFullOrdering::test_ge": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersFullOrdering::test_gt": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersFullOrdering::test_le": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersFullOrdering::test_lt": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersFullOrdering::test_ne": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersPartialOrdering::test_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersPartialOrdering::test_eq": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersPartialOrdering::test_ge": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersPartialOrdering::test_gt": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersPartialOrdering::test_le": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersPartialOrdering::test_lt": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersPartialOrdering::test_ne": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersUnnamedClass::test_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersUnnamedClass::test_eq": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestDundersUnnamedClass::test_ne": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_equal_different_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_equal_same_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_ge_different_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_ge_same_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_ge_unorderable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_gt_different_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_gt_same_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_gt_unorderable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_le_different_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_le_same_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_le_unorderable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_lt_different_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_lt_same_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_lt_unorderable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_not_ge_same_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_not_gt_same_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_not_le_same_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_not_lt_same_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestEqOrder::test_unequal_same_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestNotImplementedIsPropagated::test_not_implemented_is_propagated": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_cmp.py::TestTotalOrderingException::test_eq_must_specified": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddHash::test_cache_hash_serialization_hash_cleared": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddHash::test_cache_hashing": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddHash::test_copy_hash_cleared": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddHash::test_copy_two_arg_reduce": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddHash::test_enforce_no_cache_hash_without_hash": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddHash::test_enforce_no_cached_hash_without_init": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddHash::test_enforces_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddHash::test_hash_attribute": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddHash::test_hash_attribute_mirrors_eq": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddHash::test_hash_default": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddHash::test_hash_mirrors_eq": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddHash::test_hash_works": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddInit::test_default": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddInit::test_factory": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddInit::test_factory_hashable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddInit::test_factory_takes_self": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddInit::test_init": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddInit::test_no_init_default": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddInit::test_no_init_order": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddInit::test_sets_attributes": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddInit::test_underscores": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddInit::test_validator": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddInit::test_validator_others": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddInit::test_validator_slots": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddRepr::test_custom_repr_works": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddRepr::test_infinite_recursion": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddRepr::test_infinite_recursion_long_cycle": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddRepr::test_repr": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddRepr::test_repr_uninitialized_member": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddRepr::test_repr_works": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddRepr::test_str": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddRepr::test_str_no_repr": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestAddRepr::test_underscores": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_eq_ignore_attrib": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_equal": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_equal_callable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_ge": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_ge_callable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_ge_unordable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_gt": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_gt_callable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_gt_unordable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_le": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_le_callable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_le_unordable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_lt": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_lt_callable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_lt_unordable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_unequal_different_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_unequal_same_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestEqOrder::test_unequal_same_class_callable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestFilenames::test_filenames": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestNothing::test_copy": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestNothing::test_deepcopy": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestNothing::test_eq": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_dunders.py::TestNothing::test_false": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_adds_all_by_default": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_clean_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_empty": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_factory_sugar": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_immutable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_inherited_does_not_affect_hashing_and_equality": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_name_not_overridden": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_post_init": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_pre_init": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_pre_init_args": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_pre_init_kwargs": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_pre_init_kwargs_only": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_pre_post_init_order": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_repr_fake_qualname": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_repr_qualname": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_respects_add_arguments": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_respects_init_attrs_init": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_sets_attrs": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_sugar_callable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_sugar_factory_mutex": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAttributes::test_types": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_detect_auto_eq": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_detect_auto_hash": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_detect_auto_init": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_detect_auto_order": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_detect_auto_repr": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_detects_setstate_getstate": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_determine_detects_non_presence_correctly": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_hash_uses_eq": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_make_all_by_default": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_override_eq": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_override_hash": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_override_init": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_override_order": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_override_repr": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestAutoDetect::test_total_ordering": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestClassBuilder::test_attaches_meta_dunders": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestClassBuilder::test_copy": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestClassBuilder::test_copy_custom_setstate": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestClassBuilder::test_handles_missing_meta_on_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestClassBuilder::test_no_references_to_original": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestClassBuilder::test_repr": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestClassBuilder::test_repr_str": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestClassBuilder::test_returns_self": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestClassBuilder::test_weakref_setstate": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestConverter::test_convert_before_validate": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestConverter::test_convert_property": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestConverter::test_converter": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestConverter::test_converter_factory_property": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestConverter::test_converter_wrapped_takes_field": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestConverter::test_converter_wrapped_takes_self": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestConverter::test_frozen": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestCountingAttr::test_default_decorator_already_set": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestCountingAttr::test_default_decorator_sets": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestCountingAttr::test_returns_Attr": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestCountingAttr::test_validator_decorator": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestCountingAttr::test_validator_decorator_single": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestCountingAttr::test_validators_lists_to_wrapped_tuples": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestDetermineAttribEqOrder::test_default": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestDetermineAttribEqOrder::test_eq_boolean_order_callable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestDetermineAttribEqOrder::test_eq_callable_order_boolean": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestDetermineAttribEqOrder::test_eq_callable_order_callable": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestDetermineAttribEqOrder::test_mix": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestDetermineAttribEqOrder::test_order_mirrors_eq_by_default": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestDetermineAttribEqOrder::test_order_without_eq": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestDetermineAttrsEqOrder::test_default": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestDetermineAttrsEqOrder::test_mix": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestDetermineAttrsEqOrder::test_order_mirrors_eq_by_default": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestDetermineAttrsEqOrder::test_order_without_eq": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestDocs::test_docs": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestFields::test_fields": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestFields::test_fields_properties": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestFields::test_generics": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestFields::test_handler_non_attrs_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestFields::test_handler_non_attrs_generic_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestFields::test_instance": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestFieldsDict::test_fields_dict": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestFieldsDict::test_handler_non_attrs_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestFieldsDict::test_instance": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestInitAlias::test_default_and_specify": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestInitAlias::test_evolve": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestKeywordOnlyAttributes::test_adds_keyword_only_arguments": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestKeywordOnlyAttributes::test_ignores_kw_only_when_init_is_false": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestKeywordOnlyAttributes::test_init_false_attribute_after_keyword_attribute": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestKeywordOnlyAttributes::test_init_false_attribute_after_keyword_attribute_with_inheritance": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestKeywordOnlyAttributes::test_keyword_only_attributes_allow_subclassing": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestKeywordOnlyAttributes::test_keyword_only_attributes_can_come_in_any_order": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestKeywordOnlyAttributes::test_keyword_only_attributes_presence": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestKeywordOnlyAttributes::test_keyword_only_attributes_unexpected": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestKeywordOnlyAttributes::test_keyword_only_class_level": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestKeywordOnlyAttributes::test_keyword_only_class_level_subclassing": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_additional_class_body": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_annotations": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_annotations_resolve": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_attr_args": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_bases": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_catches_wrong_attrs_type": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_clean_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_dict": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_generic_dynamic_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_make_class_ordered": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_missing_sys_getframe": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_normalized_unicode_attr_args": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_simple": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeClass::test_unnormalized_unicode_attr_args": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMakeOrder::test_subclasses_cannot_be_compared": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMatchArgs::test_explicit_match_args": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMatchArgs::test_make_class": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMatchArgs::test_match_args": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMatchArgs::test_match_args_argument": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMatchArgs::test_match_args_attr_set": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMatchArgs::test_match_args_kw_only": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMetadata::test_empty_countingattr_metadata_independent": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMetadata::test_empty_metadata_singleton": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMetadata::test_metadata": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMetadata::test_metadata_immutability": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMetadata::test_metadata_present": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestMetadata::test_not_none_metadata": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_conflicting_defaults": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_empty": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_inherited": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_kw_only": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_mro": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_multiple_inheritance_old": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_multiple_inheritance_proper_mro": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_no_modifications": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_normal": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_overwrite_proper_mro": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_these": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_these_leave_body": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_these_ordered": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestTransformAttrs::test_transforms_to_attribute": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestValidate::test_multiple_empty": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestValidate::test_multiple_validators": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestValidate::test_propagates": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestValidate::test_run_validators": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ],
+      "tests/test_make.py::TestValidate::test_success": [
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "PASSED",
+        false
+      ]
+    },
+    "click": {
+      "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_explicit_envvar_case_sensitivity": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_get_help_record_never_none": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_has_no_auto_envvar": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_help": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_help_deprecated_without_help_lists_all": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_help_empty_string_lists_all": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_help_optional_metavar": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_help_options_only_no_arguments_section": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_help_undocumented_arguments_only_no_section": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_metavar_marks_optional": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_metavar_renders_what_a_declaration_may_not": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_name_can_collide_with_an_option": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_name_case_transform_can_collide": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_name_check_applies_when_not_exposed": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_name_keeps_its_normalization_form": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_names": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_normalizes_an_identifier_decl": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_argument_requires_its_one_declaration": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_bad_defaults_for_nargs": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_bytes_args": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_deprecated_empty_help_no_leading_space": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_deprecated_required": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_deprecated_usage": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_deprecated_usage_help_record": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_deprecated_usage_help_record_without_help": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_deprecated_warning": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_duplicate_names_warning": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_eat_options": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_empty_nargs": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_file_args": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_file_atomics": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_good_defaults_for_nargs": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_implicit_non_required": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_missing_arg": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_multiple_not_allowed": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_multiple_param_decls_not_allowed": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_nargs_envvar": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_nargs_envvar_only_if_values_empty": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_nargs_err": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_nargs_mismatch_with_tuple_type": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_nargs_specified_plus_star_ordering": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_nargs_star": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_nargs_star_ordering": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_nargs_tup": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_nargs_tup_composite": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_nested_subcommand_help": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_option_explicit_name_keeps_its_case": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_parameter_name_identifier_check_follows_the_unicode_table": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_parameter_name_is_an_identifier_or_deprecated": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_parameter_name_is_not_nfkc_normalized": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_parameter_name_not_an_identifier_is_deprecated": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_parameter_name_transform": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_path_allow_dash": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_required_argument": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_stdout_default": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_subcommand_help": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_arguments.py::test_when_argument_decorator_is_used_multiple_times_cls_is_preserved": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_basic_functionality": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_basic_group": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_boolean_conversion": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_boolean_flag": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_boolean_switch": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_cast_multi_default": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_choice_argument": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_choice_argument_custom_type": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_choice_argument_enum": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_choice_argument_none": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_choice_argument_optional_metavar": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_choice_option": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_custom_version_option": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_custom_version_option_receives_context": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_datetime_argument_optional_metavar": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_datetime_option_custom": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_datetime_option_default": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_evaluation_order": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_file_lazy_mode": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_file_option": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_flag_value_dual_options": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_float_option": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_group_commands_dict": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_group_from_list": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_help_invalid_default": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_hidden_command": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_hidden_group": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_hidden_option": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_int_option": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_option_reusing_help_flag": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_param_named_help": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_param_squatting_help_option_name": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_path_option": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_repr": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_required_option": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_return_values": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_string_option": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_summary_line": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_uuid_option": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_version_option_ambiguous_import_name_errors": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_version_option_resolves_import_name_to_distribution": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_basic.py::test_version_option_unknown_package_errors": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_imports.py::test_light_imports": [
+        "d7fac6e16099005c642f4dcb71d84a091a787073",
+        "FAILED",
+        true
+      ],
+      "tests/test_options.py::test_aliases_for_flags": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_argument_custom_class": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_argument_sharing_param_name_warning": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_auto_envvar_flattens_name_case": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_auto_envvar_ignores_decl_case": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_auto_envvar_prefix_is_upper_cased": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_auto_envvar_upper_can_change_length": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_auto_envvar_uses_the_transformed_name": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_bad_defaults_for_multiple": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_bool_flag_auto_detection": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_bool_flag_group_competition": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_bool_flag_group_competition_with_default_map": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_bool_flag_group_competition_with_envvar": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_bool_flag_group_parameter_source": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_bool_flag_pair_default": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_bool_flag_with_type": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_boolean_envvar_bad_values": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_boolean_envvar_normalization": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_boolean_flag_envvar": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_callable_flag_value_default_map": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_callable_flag_value_get_default_override": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_callable_flag_value_not_instantiated": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_callable_flag_value_show_default": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_callback_validates_prompt": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_case_insensitive_choice": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_case_insensitive_choice_returned_exactly": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_choice_default_rendering": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_count_default_type_help": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_counting": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_custom_type_container_flag_value": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_custom_type_flag_value_dual_options": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_custom_type_flag_value_standalone_option": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_custom_validation": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_default_dual_option_callback": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_default_type_error_raises": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_deprecated_empty_help_no_leading_space": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_deprecated_prompt": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_deprecated_required": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_deprecated_usage": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_deprecated_warning": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_do_not_show_default_empty_multiple": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_do_not_show_no_default": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_duplicate_names_warning": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_dynamic_default_help_special_method": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_dynamic_default_help_text": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_dynamic_default_help_unset": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_empty_envvar": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_envvar_container_type": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_envvar_flag_value": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_envvar_string_flag_value": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_explicit_envvar_case_sensitivity": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_explicit_envvar_list_keeps_each_spelling": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_file_type_help_default": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_flag_auto_detection": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_flag_duplicate_names": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_flag_group_competition_duplicate_option_name": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_flag_group_competition_four_flags": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_flag_group_competition_non_boolean": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_flag_group_competition_repeated_cmdline": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_flag_group_unset_vs_none_vs_explicit": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_flag_value_and_default": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_flag_value_not_stringified_for_custom_types": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_good_defaults_for_multiple": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_help_option_custom_names_and_class": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_help_spec": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_hide_false_default_boolean_flag_value": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_init_bad_default_list": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_init_good_default_list": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_intrange_default_help_text": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_invalid_flag_combinations": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_invalid_flag_definition": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_invalid_nargs": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_invalid_option": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_legacy_options": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_missing_choice": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_missing_envvar": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_missing_option_string_cast": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_missing_required_flag": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_multiple_default_composite_type": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_multiple_default_help": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_multiple_default_type": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_multiple_envvar": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_multiple_option_with_optional_value": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_multiple_required": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_nargs_envvar": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_nargs_tup_composite_mult": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_non_flag_with_non_negatable_default": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_custom_class": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_custom_class_can_override_type_cast_value_and_never_sees_unset": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_custom_class_reusable": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_explicit_name_carries_a_refused_declaration": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_help_preserve_paragraphs": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_name_case_transform_can_collide": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_name_case_variants_share_one_parameter": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_name_check_applies_when_not_exposed": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_name_keeps_its_normalization_form": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_name_may_be_a_python_keyword": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_name_must_be_an_identifier": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_names": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_prompt_still_guards_against_a_nameless_option": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_option_with_optional_value": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_options_sharing_name_no_warning": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_parse_multiple_default_composite_type": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_prefixes": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_required_option": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_show_default_boolean_flag_name": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_show_default_container_defaults": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_show_default_default_map": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_show_default_precedence": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_show_default_string": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_show_default_with_empty_string": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_show_envvar": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_show_envvar_auto_prefix": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_show_envvar_auto_prefix_dash_in_command": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_show_true_default_boolean_flag_value": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_string_show_default_shows_custom_string_in_prompt": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_suggest_possible_options": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_toupper_envvar_prefix": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_type_from_default_container": [
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_type_from_flag_value": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_unknown_options": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_usage_show_choices": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_options.py::test_winstyle_options": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_absolute_path": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_add_completion_class": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_add_completion_class_decorator": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_add_completion_class_with_name": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_add_different_name": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_argument_default": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_argument_nargs": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_argument_order": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_chained": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_choice_case_sensitive": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_choice_conflicting_prefix": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_choice_special_characters": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_command": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_completion_item_data": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_context_settings": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_double_dash": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_files_closed": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_fish_format_completion_escapes_help": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_flag_option_with_nargs_option": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_full_complete": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_full_source": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_full_source_powershell": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_group": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_group_command_same_option": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_help_option": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_hidden": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_nested_group": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_option_count": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_option_custom": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_option_flag": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_option_multiple": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_option_nargs": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_option_optional": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_path_types": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_powershell_format_completion_escapes_help": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_source_uses_lf_line_endings": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_type_choice": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_shell_completion.py::test_zsh_full_complete_with_colons": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_args": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_capture_fd_windows_error": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_capture_invalid_mode": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_capture_sys_fileno_raises": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_catch_exceptions": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_catch_exceptions_cli_runner": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_command_standalone_mode_returns_value": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_echo_stdin_prompts": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_echo_stdin_stream": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_env": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_exit_code_and_output_from_sys_exit": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_file_stdin_attrs": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_getchar": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_isolated_runner": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_isolated_runner_custom_tempdir": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_isolation_flushes_unflushed_stderr": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_isolation_stderr_errors": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_pdb_explicit_streams_honored": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_pdb_init_restored_after_invoke": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_pdb_uses_real_streams": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_prompts": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_runner": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_runner_with_stream": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_setting_prog_name_in_extra": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_stderr": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_tempdir_isolation_is_thread_safe": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_tempdir_replacement_pattern": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_with_color": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_with_color_but_pause_not_blocking": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_with_color_errors": [
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "PASSED",
+        false
+      ],
+      "tests/test_testing.py::test_with_echo_via_pager": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_utils/test_open_file.py::test_open_file": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_utils/test_open_file.py::test_open_file_ignore_errors_stdin": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_utils/test_open_file.py::test_open_file_ignore_invalid_utf8": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_utils/test_open_file.py::test_open_file_ignore_no_encoding": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_utils/test_open_file.py::test_open_file_pathlib_dash": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ],
+      "tests/test_utils/test_open_file.py::test_open_file_respects_ignore": [
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "PASSED",
+        false
+      ]
+    },
+    "more-itertools": {
+      "tests/test_more.py::AdjacentTests::test_call_once": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AdjacentTests::test_consecutive_true": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AdjacentTests::test_distance": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AdjacentTests::test_empty_iterable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AdjacentTests::test_grouping": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AdjacentTests::test_large_distance": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AdjacentTests::test_length_one": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AdjacentTests::test_negative_distance": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AdjacentTests::test_typical": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AdjacentTests::test_zero_distance": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AllUniqueTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AllUniqueTests::test_infinite": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AllUniqueTests::test_key": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AllUniqueTests::test_non_hashable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AllUniqueTests::test_partially_hashable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AlwaysReversibleTests::test_nonseq_reversed": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::AlwaysReversibleTests::test_regular_reversed": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::BucketTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::BucketTests::test_in": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::BucketTests::test_list": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::BucketTests::test_list_validator": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::BucketTests::test_validator": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CallbackIterTests::test_abort": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CallbackIterTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CallbackIterTests::test_callback_kwd": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CallbackIterTests::test_exception": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CallbackIterTests::test_no_result": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CallbackIterTests::test_partial_consumption": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ChunkedTests::test_even": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ChunkedTests::test_odd": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ChunkedTests::test_strict_being_true": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ChunkedTests::test_strict_false": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CircularShiftsTests::test_duplicates": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CircularShiftsTests::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CircularShiftsTests::test_simple_circular_shifts": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CollateTests::test_alias": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CollateTests::test_default": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CollateTests::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CollateTests::test_key": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CollateTests::test_one": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CollateTests::test_reverse": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CombinationIndexTests::test_invalid_large": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CombinationIndexTests::test_invalid_match": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CombinationIndexTests::test_invalid_order": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CombinationIndexTests::test_long": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CombinationIndexTests::test_multiplicity": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CombinationIndexTests::test_null": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CombinationIndexTests::test_r_equal_to_n": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CombinationIndexTests::test_r_less_than_n": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ConsecutiveGroupsTest::test_custom_ordering": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ConsecutiveGroupsTest::test_exotic_ordering": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ConsecutiveGroupsTest::test_numbers": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ConsumerTests::test_consumer": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CountCycleTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CountCycleTests::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CountCycleTests::test_negative": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CountableTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::CountableTests::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DifferenceTest::test_custom": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DifferenceTest::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DifferenceTest::test_initial": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DifferenceTest::test_normal": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DifferenceTest::test_one": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DifferenceTest::test_roundtrip": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DistinctCombinationsTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DistinctCombinationsTests::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DistinctCombinationsTests::test_negative": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DistinctPermutationsTests::test_distinct_permutations": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DistinctPermutationsTests::test_other_iterables": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DistinctPermutationsTests::test_r": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DistributeTest::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DistributeTest::test_invalid_n": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DistributeTest::test_large_n": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DivideTest::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DivideTest::test_invalid_n": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::DivideTest::test_large_n": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ExactlyNTests::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ExactlyNTests::test_false": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ExactlyNTests::test_true": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::FilterExceptTests::test_false": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::FilterExceptTests::test_multiple": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::FilterExceptTests::test_no_exceptions_pass": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::FilterExceptTests::test_no_exceptions_raise": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::FilterExceptTests::test_raise": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::FirstTests::test_default": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::FirstTests::test_empty_stop_iteration": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::FirstTests::test_many": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::FirstTests::test_one": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::GroupByTransformTests::test_default_funcs": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::GroupByTransformTests::test_no_valuefunc": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::GroupByTransformTests::test_reducefunc": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::GroupByTransformTests::test_valuefunc": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IchunkedTests::test_even": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IchunkedTests::test_laziness": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IchunkedTests::test_negative": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IchunkedTests::test_odd": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IchunkedTests::test_out_of_order": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IchunkedTests::test_zero": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IlenTests::test_ilen": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::InterleaveLongestTests::test_even": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::InterleaveLongestTests::test_mixed_types": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::InterleaveLongestTests::test_short": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::InterleaveTests::test_even": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::InterleaveTests::test_mixed_types": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::InterleaveTests::test_short": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IntersperseTest::test_even": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IntersperseTest::test_n": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IntersperseTest::test_n_zero": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IntersperseTest::test_nested": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IntersperseTest::test_not_iterable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IntersperseTest::test_odd": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IsSortedTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IsliceExtendedTests::test_all": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IsliceExtendedTests::test_invalid_slice": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IsliceExtendedTests::test_slicing": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IsliceExtendedTests::test_slicing_extensive": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::IsliceExtendedTests::test_zero_step": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::LastTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::LastTests::test_default": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::LastTests::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::LocateTests::test_custom_pred": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::LocateTests::test_default_pred": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::LocateTests::test_no_matches": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::LocateTests::test_window_size": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::LocateTests::test_window_size_large": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::LocateTests::test_window_size_zero": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::MakeDecoratorTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::MakeDecoratorTests::test_result_index": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::MakeDecoratorTests::test_wrap_class": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::MapExceptTests::test_multiple": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::MapExceptTests::test_no_exceptions_pass": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::MapExceptTests::test_no_exceptions_raise": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::MapExceptTests::test_raise": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::MapReduceTests::test_default": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::MapReduceTests::test_reducefunc": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::MapReduceTests::test_ret": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::MapReduceTests::test_valuefunc": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::MarkEndsTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NthOrLastTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NthOrLastTests::test_default_value": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NthOrLastTests::test_empty_iterable_no_default": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NthProductTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NthProductTests::test_invalid_index": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NthProductTests::test_long": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NthProductTests::test_negative": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_arg_count": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_bad_key": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_bool": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_contains": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_count": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_eq": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_get_item_by_index": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_get_item_by_slice": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_hash": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_index": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_iter_twice": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_len": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_parent_classes": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_pickle": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_repr": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_reversed": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::NumericRangeTests::test_zero_step": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::OneTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::OneTests::test_too_long": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::OneTests::test_too_long_default_message": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::OneTests::test_too_short": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::OnlyTests::test_custom_exception": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::OnlyTests::test_custom_value": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::OnlyTests::test_default_exception_message": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::OnlyTests::test_defaults": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PaddedTest::test_invalid_n": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PaddedTest::test_next_multiple": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PaddedTest::test_no_n": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PaddedTest::test_valid_n": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PartitionsTest::test_duplicates": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PartitionsTest::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PartitionsTest::test_order": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PartitionsTest::test_types": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_indexing": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_multi_prepend": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_multi_prepend_peek": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_prepend": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_prepend_after_stop": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_prepend_indexing": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_prepend_iterable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_prepend_many": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_prepend_reversed": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_prepend_slicing": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_prepend_truthiness": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_slicing": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_slicing_error": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PeekableTests::test_slicing_reset": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PermutationIndexTests::test_invalid_large": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PermutationIndexTests::test_invalid_match": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PermutationIndexTests::test_long": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PermutationIndexTests::test_multiplicity": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PermutationIndexTests::test_null": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PermutationIndexTests::test_r_equal_to_n": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::PermutationIndexTests::test_r_less_than_n": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ProductIndexTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ProductIndexTests::test_invalid_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ProductIndexTests::test_invalid_large": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ProductIndexTests::test_invalid_match": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ProductIndexTests::test_invalid_small": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ProductIndexTests::test_long": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ProductIndexTests::test_multiplicity": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RepeatEachTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RepeatEachTests::test_default": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RepeatEachTests::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RepeatEachTests::test_infinite_input": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RepeatEachTests::test_negative_repeat": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RepeatEachTests::test_no_repeat": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RepeatLastTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RepeatLastTests::test_default_value": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RepeatLastTests::test_empty_iterable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ReplaceTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ReplaceTests::test_count": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ReplaceTests::test_iterable_substitutes": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ReplaceTests::test_window_size": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ReplaceTests::test_window_size_count": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ReplaceTests::test_window_size_end": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ReplaceTests::test_window_size_large": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ReplaceTests::test_window_size_zero": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RlocateTests::test_custom_pred": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RlocateTests::test_default_pred": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RlocateTests::test_efficient_reversal": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RlocateTests::test_no_matches": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RlocateTests::test_window_size": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RlocateTests::test_window_size_large": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RlocateTests::test_window_size_zero": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RunLengthTest::test_decode": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::RunLengthTest::test_encode": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SampleTests::test_invariance_under_permutations_unweighted": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SampleTests::test_invariance_under_permutations_weighted": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SampleTests::test_length": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SampleTests::test_samling_entire_iterable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SampleTests::test_scale_invariance_of_weights": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SampleTests::test_unit_case": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SeekableTest::test_elements": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SeekableTest::test_exhaustion_reset": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SeekableTest::test_forward": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SeekableTest::test_maxlen": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SeekableTest::test_maxlen_zero": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SeekableTest::test_partial_reset": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SeekableTest::test_past_end": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SequenceViewTests::test_abc_methods": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SequenceViewTests::test_indexing": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SequenceViewTests::test_init": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SequenceViewTests::test_slicing": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SequenceViewTests::test_update": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SetPartitionsTests::test_duplicates": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SetPartitionsTests::test_each_correct": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SetPartitionsTests::test_found_all": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SetPartitionsTests::test_no_group": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SetPartitionsTests::test_repeated": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SetPartitionsTests::test_stirling_numbers": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SetPartitionsTests::test_to_many_groups": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SideEffectTests::test_before_after": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SideEffectTests::test_before_fails": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SideEffectTests::test_chunked": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SideEffectTests::test_individual": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SlicedTests::test_even": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SlicedTests::test_not_sliceable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SlicedTests::test_numpy_like_array": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SlicedTests::test_odd": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SlicedTests::test_odd_and_strict": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SortTogetherTest::test_invalid_key_list": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SortTogetherTest::test_key_function": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SortTogetherTest::test_key_list": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SortTogetherTest::test_reverse": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SortTogetherTest::test_uneven_iterables": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitAfterTest::test_ends_with_sep": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitAfterTest::test_max_split": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitAfterTest::test_no_sep": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitAfterTest::test_starts_with_sep": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitAtTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitAtTests::test_combination": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitAtTests::test_keep_separator": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitAtTests::test_maxsplit": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitBeforeTest::test_empty_collection": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitBeforeTest::test_ends_with_sep": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitBeforeTest::test_max_split": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitBeforeTest::test_no_sep": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitBeforeTest::test_starts_with_sep": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_bool_in_sizes": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_both_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_generator_iterable_integrity": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_generator_sizes_integrity": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_invalid_in_sizes": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_invalid_in_sizes_after_none": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_iterable_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_iterable_empty_using_none": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_iterable_just_right": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_iterable_too_large": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_iterable_too_small": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_iterable_too_small_extra": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_sizes_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_using_none_mid_sizes": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_using_none_with_leftover": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitIntoTests::test_using_none_without_leftover": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitWhenTests::test_after_emulation_ends_with_sep": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitWhenTests::test_after_emulation_no_sep": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitWhenTests::test_after_emulation_starts_with_sep": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitWhenTests::test_before_emulation_ends_with_sep": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitWhenTests::test_before_emulation_no_sep": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitWhenTests::test_before_emulation_starts_with_sep": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitWhenTests::test_empty_iterable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitWhenTests::test_max_split": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitWhenTests::test_one_element": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitWhenTests::test_one_element_is_first_item": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SplitWhenTests::test_one_element_is_second_item": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SpyTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SpyTests::test_immutable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SpyTests::test_too_many": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SpyTests::test_unpacking": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SpyTests::test_zero": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::StaggerTest::test_default": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::StaggerTest::test_longest": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::StaggerTest::test_offsets": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::StripFunctionTests::test_hashable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::StripFunctionTests::test_math": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::StripFunctionTests::test_not_hashable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SubstringsIndexesTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SubstringsIndexesTests::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SubstringsIndexesTests::test_order": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SubstringsIndexesTests::test_reverse": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SubstringsIndexesTests::test_strings": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SubstringsTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SubstringsTests::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SubstringsTests::test_order": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::SubstringsTests::test_strings": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TestAlwaysIterable::test_base_type": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TestAlwaysIterable::test_generator": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TestAlwaysIterable::test_iterables": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TestAlwaysIterable::test_none": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TestAlwaysIterable::test_single": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TestAlwaysIterable::test_strings": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TestCollapse::test_collapse": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TestCollapse::test_collapse_flatten": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TestCollapse::test_collapse_to_bytes": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TestCollapse::test_collapse_to_level": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TestCollapse::test_collapse_to_list": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TestCollapse::test_collapse_to_string": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TimeLimitedTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TimeLimitedTests::test_complete": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TimeLimitedTests::test_invalid_limit": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::TimeLimitedTests::test_zero_limit": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::UniqueToEachTests::test_all_unique": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::UniqueToEachTests::test_duplicates": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::UniqueToEachTests::test_mixed": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::UnzipTests::test_empty_iterable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::UnzipTests::test_improperly_zipped": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::UnzipTests::test_increasingly_zipped": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::UnzipTests::test_length_one_iterable": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::UnzipTests::test_normal_case": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ValueChainTests::test_complex": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ValueChainTests::test_empty": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ValueChainTests::test_empty_lists": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ValueChainTests::test_more": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ValueChainTests::test_simple": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::WindowedCompleteTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::WindowedCompleteTests::test_every_partition": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::WindowedCompleteTests::test_wrong_length": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::WindowedCompleteTests::test_zero_length": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::WindowedTests::test_basic": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::WindowedTests::test_fillvalue": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::WindowedTests::test_large_size": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::WindowedTests::test_negative": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::WindowedTests::test_step": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::WindowedTests::test_zero": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::WithIterTests::test_with_iter": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ZipEqualTest::test_deprecation": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ZipEqualTest::test_equal": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ZipEqualTest::test_unequal_lists": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ZipOffsetTest::test_longest": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ZipOffsetTest::test_mismatch": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_more.py::ZipOffsetTest::test_shortest": [
+        "8aebbe6c2e96624ec26699241341d7ab0db8351c",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::AllEqualTests::test_empty": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::AllEqualTests::test_false": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::AllEqualTests::test_groupby_calls": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::AllEqualTests::test_key": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::AllEqualTests::test_one": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::AllEqualTests::test_tricky": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::AllEqualTests::test_true": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::BatchedTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::BatchedTests::test_strict": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::BeforeAndAfterTests::test_empty": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::BeforeAndAfterTests::test_nested_remainder": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::BeforeAndAfterTests::test_never_false": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::BeforeAndAfterTests::test_never_true": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::BeforeAndAfterTests::test_some_true": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::ConsumeTests::test_negative_consume": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::ConsumeTests::test_null_consume": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::ConsumeTests::test_sanity": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::ConsumeTests::test_total_consume": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::Convolvetests::test_derivative": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::Convolvetests::test_infinite_signal": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::Convolvetests::test_moving_average": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::DotproductTests::test_happy_path": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::FactorTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::FactorTests::test_cross_check": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::FirstTrueTests::test_default": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::FirstTrueTests::test_nothing_true": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::FirstTrueTests::test_pred": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::FirstTrueTests::test_something_true": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::FlattenTests::test_basic_usage": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::FlattenTests::test_single_level": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::GrouperTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::GrouperTests::test_fill": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::GrouperTests::test_ignore": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::GrouperTests::test_invalid_incomplete": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::GrouperTests::test_strict": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::GrouperTests::test_strict_fails": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::IterExceptTests::test_exact_exception": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::IterExceptTests::test_first": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::IterExceptTests::test_generic_exception": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::IterExceptTests::test_multiple": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::IterExceptTests::test_uncaught_exception_is_raised": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::IterIndexTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::IterIndexTests::test_negative_start_and_stop": [
+        "d64a7d6971bfd31c5719d02f0001e58de85683d1",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::IterIndexTests::test_start": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::IterIndexTests::test_stop": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::LoopsTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::MatMulTests::test_m_by_n": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::MatMulTests::test_n_by_n": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::MultinomialTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NcyclesTests::test_happy_path": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NcyclesTests::test_null_case": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NcyclesTests::test_pathalogical_case": [
+        "c3fa79983245cba4c056bfb4def9eab91bd7300e",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NcyclesTests::test_pathological_case": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthCombinationTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthCombinationTests::test_invalid_index": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthCombinationTests::test_invalid_r": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthCombinationTests::test_long": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthPermutationTests::test_invalid_index": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthPermutationTests::test_invalid_r": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthPermutationTests::test_long": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthPermutationTests::test_negative_index": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthPermutationTests::test_null": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthPermutationTests::test_r_equal_to_n": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthPermutationTests::test_r_less_than_n": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthTests::test_default": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::NthTests::test_negative_item_raises": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PadnoneTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PairwiseTests::test_base_case": [
+        "c3fa79983245cba4c056bfb4def9eab91bd7300e",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PairwiseTests::test_short_case": [
+        "c3fa79983245cba4c056bfb4def9eab91bd7300e",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PartitionTests::test_arbitrary": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PartitionTests::test_bool": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PartitionTests::test_pred_is_none": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PolynomialDerivativeTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PolynomialEvalTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PolynomialFromRootsTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PolynomialFromRootsTests::test_large": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PowersetTests::test_combinatorics": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PrependTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PrependTests::test_multiple": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PrimeFunctionTests::test_is_prime_pseudoprimes": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PrimeFunctionTests::test_primes": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::PrimeFunctionTests::test_special_primes": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::QuantifyTests::test_custom_predicate": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::QuantifyTests::test_happy_path": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RandomCombinationTests::test_no_replacement": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RandomCombinationTests::test_pseudorandomness": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RandomCombinationWithReplacementTests::test_pseudorandomness": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RandomCombinationWithReplacementTests::test_replacement": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RandomPermutationTests::test_full_permutation": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RandomPermutationTests::test_partial_permutation": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RandomProductTests::test_list_with_repeat": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RandomProductTests::test_simple_lists": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RepeatfuncTests::test_added_arguments": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RepeatfuncTests::test_finite_repeat": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RepeatfuncTests::test_null_times": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RepeatfuncTests::test_simple_repeat": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::ReshapeTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::ReshapeTests::test_empty": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::ReshapeTests::test_multidimensional": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::ReshapeTests::test_zero": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RoundrobinTests::test_even_groups": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RoundrobinTests::test_uneven_groups": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RunningMeanTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RunningMeanTests::test_maxlen": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RunningMedianTests::test_error_cases": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RunningMedianTests::test_vs_statistics_median": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::RunningMedianTests::test_vs_statistics_median_windowed": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::SieveTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::SieveTests::test_prime_counts": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::SieveTests::test_small_numbers": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::SlidingWindowTests::test_basic": [
+        "c3fa79983245cba4c056bfb4def9eab91bd7300e",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::SlidingWindowTests::test_deque_version": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::SlidingWindowTests::test_islice_version": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::SlidingWindowTests::test_zero": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::SubslicesTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::SumOfSquaresTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TabulateTests::test_count": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TabulateTests::test_simple_tabulate": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TailTests::test_iterator_equal": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TailTests::test_iterator_greater": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TailTests::test_iterator_less": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TailTests::test_sized_equal": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TailTests::test_sized_greater": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TailTests::test_sized_less": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TakeTests::test_negative_take": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TakeTests::test_null_take": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TakeTests::test_simple_take": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TakeTests::test_take_too_much": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TestRandomDerangement::test_basics": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TotientTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TransposeTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TransposeTests::test_empty": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TransposeTests::test_incompatible": [
+        "c3fa79983245cba4c056bfb4def9eab91bd7300e",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TransposeTests::test_incompatible_error": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::TriplewiseTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::UniqueEverseenTests::test_custom_key": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::UniqueEverseenTests::test_everseen": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::UniqueEverseenTests::test_unhashable": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::UniqueEverseenTests::test_unhashable_dicts": [
+        "d64a7d6971bfd31c5719d02f0001e58de85683d1",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::UniqueEverseenTests::test_unhashable_key": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::UniqueEverseenTests::test_unhashable_lists": [
+        "d64a7d6971bfd31c5719d02f0001e58de85683d1",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::UniqueEverseenTests::test_unhashable_sets": [
+        "d64a7d6971bfd31c5719d02f0001e58de85683d1",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::UniqueJustseenTests::test_custom_key": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::UniqueJustseenTests::test_justseen": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::UniqueTests::test_basic": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::UniqueTests::test_key": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ],
+      "tests/test_recipes.py::UniqueTests::test_reverse": [
+        "93c1cf8484f00a63f940be94b9e78c8347992a8b",
+        "PASSED",
+        false
+      ]
+    },
+    "packaging": {
+      "tests/test_pylock.py::test_dist_filename": [
+        "00b7e7585715c808687ca2be0cd5fffefc38408f",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_compare_reqs_to_other_objects": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_complex_url_and_marker": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_different_reqs_different_hashes": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_empty_extras": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_equal_reqs_equal_hashes": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_extras": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_extras_and_url_and_marker": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_file_url": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_invalid_file_urls": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "FAILED",
+        true
+      ],
+      "tests/test_requirements.py::TestRequirements::test_invalid_marker": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_invalid_name": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_invalid_url": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_multiple_comparison_markers": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_multiple_markers": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_name_with_multiple_versions": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_name_with_multiple_versions_and_whitespace": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_name_with_other_characters": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_name_with_version": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_parseexception_error_msg": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_repr": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_simple_names": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_string_specifier_marker": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_string_url": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_string_url_with_marker": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_sys_platform_linux_equal": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_sys_platform_linux_in": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_types": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_types_with_nothing": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_types_with_url": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_url": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_url_and_marker": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_version_with_parens_and_whitespace": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_with_legacy_version": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ],
+      "tests/test_requirements.py::TestRequirements::test_with_legacy_version_and_marker": [
+        "2e5593c1288b9f1b57bb1f79acc0ed5fd1b7009c",
+        "PASSED",
+        false
+      ]
+    }
+  },
+  "caveats": [
+    "revision 条目原样保留单相位批量回执正文（该提交上的真实 pytest 运行判定行 + 汇总行）",
+    "task 条目按 check 摘取各 check 解决点（所属链上最晚 PASSED 提交）的真实运行判定行；不同 check 的判定行可能来自不同提交的真实运行，逐行可追溯到 resolution 映射",
+    "链上全部成员均 FAILED 的 check 无通过态解决点，task 条目退化为链末提交的真实判定并在 resolution 映射标注 fallback",
+    "既有双相位回执原样复制复用；单相位批量回执升级为双相位；两者都不覆盖、不删改",
+    "official_score 恒为 null，全部数字为本地代理指标，不与任何公开榜单比较"
+  ]
+}

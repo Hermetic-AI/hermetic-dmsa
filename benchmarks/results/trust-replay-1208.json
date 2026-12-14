@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "synthetic_proxy_not_official",
+  "official_score": null,
+  "gate_version": "offline-rsi-gate-v3",
+  "baseline_weight": 0.02,
+  "token_tolerance": 0.05,
+  "weights": {
+    "0.05": {
+      "candidate_weight": 0.05,
+      "baseline_weight": 0.02,
+      "cases": 2,
+      "rank_swap_rate": 0.5,
+      "cases_with_order_change": 1,
+      "hit_set_changed_cases": 0,
+      "mean_recall": {
+        "default": 1.0,
+        "enabled": 1.0
+      },
+      "mean_ndcg": {
+        "default": 0.75,
+        "enabled": 0.8154648767857288
+      },
+      "tokens": {
+        "default": 584,
+        "enabled": 584,
+        "delta_ratio": 0.0
+      },
+      "budget_compliant": true,
+      "confirmed_chunk_score_delta": 0.000394,
+      "gate_version": "offline-rsi-gate-v3",
+      "gate_passed": true,
+      "report_hash": "73b7807a764f2f6ac61c1a157b79c9ea32194666229d27c9d40949bbfbf657e8",
+      "support": "synthetic_mechanism_only",
+      "default_decision": "keep_0.02",
+      "decision_reason": "合成自建语料只证明机制可判别, 无真实语料换位净增与人工标注支撑; trust_weight 默认值保持 0.02, 调用方按需手动开启更大权重"
+    },
+    "0.1": {
+      "candidate_weight": 0.1,
+      "baseline_weight": 0.02,
+      "cases": 2,
+      "rank_swap_rate": 0.5,
+      "cases_with_order_change": 1,
+      "hit_set_changed_cases": 0,
+      "mean_recall": {
+        "default": 1.0,
+        "enabled": 1.0
+      },
+      "mean_ndcg": {
+        "default": 0.75,
+        "enabled": 1.0
+      },
+      "tokens": {
+        "default": 584,
+        "enabled": 584,
+        "delta_ratio": 0.0
+      },
+      "budget_compliant": true,
+      "confirmed_chunk_score_delta": 0.00105,
+      "gate_version": "offline-rsi-gate-v3",
+      "gate_passed": true,
+      "report_hash": "d896a0e585fca894af886b03b6c9838ac05f28175804475fb64817f4aa478b19",
+      "support": "synthetic_mechanism_only",
+      "default_decision": "keep_0.02",
+      "decision_reason": "合成自建语料只证明机制可判别, 无真实语料换位净增与人工标注支撑; trust_weight 默认值保持 0.02, 调用方按需手动开启更大权重"
+    },
+    "0.2": {
+      "candidate_weight": 0.2,
+      "baseline_weight": 0.02,
+      "cases": 2,
+      "rank_swap_rate": 0.5,
+      "cases_with_order_change": 1,
+      "hit_set_changed_cases": 0,
+      "mean_recall": {
+        "default": 1.0,
+        "enabled": 1.0
+      },
+      "mean_ndcg": {
+        "default": 0.75,
+        "enabled": 1.0
+      },
+      "tokens": {
+        "default": 584,
+        "enabled": 584,
+        "delta_ratio": 0.0
+      },
+      "budget_compliant": true,
+      "confirmed_chunk_score_delta": 0.002363,
+      "gate_version": "offline-rsi-gate-v3",
+      "gate_passed": true,
+      "report_hash": "0a753b70edd430d03e3516f36cd096ec10a9985fc805dccd73e7852330cce7de",
+      "support": "synthetic_mechanism_only",
+      "default_decision": "keep_0.02",
+      "decision_reason": "合成自建语料只证明机制可判别, 无真实语料换位净增与人工标注支撑; trust_weight 默认值保持 0.02, 调用方按需手动开启更大权重"
+    },
+    "0.5": {
+      "candidate_weight": 0.5,
+      "baseline_weight": 0.02,
+      "cases": 2,
+      "rank_swap_rate": 0.5,
+      "cases_with_order_change": 1,
+      "hit_set_changed_cases": 0,
+      "mean_recall": {
+        "default": 1.0,
+        "enabled": 1.0
+      },
+      "mean_ndcg": {
+        "default": 0.75,
+        "enabled": 1.0
+      },
+      "tokens": {
+        "default": 584,
+        "enabled": 584,
+        "delta_ratio": 0.0
+      },
+      "budget_compliant": true,
+      "confirmed_chunk_score_delta": 0.006301,
+      "gate_version": "offline-rsi-gate-v3",
+      "gate_passed": true,
+      "report_hash": "02aefb86ebc4b745746b7c333feddc2fcf505f288e24fbb0101d57700140c79d",
+      "support": "synthetic_mechanism_only",
+      "default_decision": "keep_0.02",
+      "decision_reason": "合成自建语料只证明机制可判别, 无真实语料换位净增与人工标注支撑; trust_weight 默认值保持 0.02, 调用方按需手动开启更大权重"
+    }
+  },
+  "weights_with_rank_swap": [
+    0.05,
+    0.1,
+    0.2,
+    0.5
+  ],
+  "verdict": "trust_weight 从 0.02 逐档配对回放: 调分乘子可观测, 换位率只在合成语料上测量; 无真实语料换位净增支撑, 默认值保持 0.02, 文档标注「需手动开启」"
+}

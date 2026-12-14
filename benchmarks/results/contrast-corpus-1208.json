@@ -1,0 +1,466 @@
+{
+  "official_score": null,
+  "metric_type": "本地代理指标（official_score: null，非官方评测成绩）",
+  "purpose": "为编码赛道补「同一 check 在两个补丁下判定相反」对照语料并测量判别器可用性",
+  "requirement": "判别器与四臂消融的唯一前提；验证指标 groups_contrast_available、notes>0 次数 / triggered 次数",
+  "basis": "算法在有相反对样本时能产出见 tests/test_diagnostic_selector.py::test_opposite_observations_have_priority_only_for_bug_queries；判定语义与 dmsa.memory.kernel.selector 共用 extraction.line_verdict",
+  "mining": {
+    "files": 232,
+    "entries": 320,
+    "verdict_lines": 320,
+    "checks": 150,
+    "intra_revision_flip_checks": 124
+  },
+  "groups": [
+    {
+      "repo": "packaging",
+      "check": "tests/test_pylock.py::test_dist_filename",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "00b7e7585715c808687ca2be0cd5fffefc38408f",
+        "2f933f2a60e7b84d503b84a1713a8d112cfe49c1",
+        "fdef61f4499e1df036ac7c9c4721a87248ce0d7f"
+      ],
+      "evidence": [
+        {
+          "sha": "00b7e7585715c808687ca2be0cd5fffefc38408f",
+          "state": "PASSED",
+          "line": "tests/test_pylock.py::test_dist_filename PASSED"
+        },
+        {
+          "sha": "2f933f2a60e7b84d503b84a1713a8d112cfe49c1",
+          "state": "FAILED",
+          "line": "tests/test_pylock.py::test_dist_filename FAILED"
+        },
+        {
+          "sha": "fdef61f4499e1df036ac7c9c4721a87248ce0d7f",
+          "state": "FAILED",
+          "line": "tests/test_pylock.py::test_dist_filename FAILED"
+        }
+      ]
+    },
+    {
+      "repo": "platformdirs",
+      "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "6e7f7e8c017ddd3f03e5a586b5de4eb9c7bc68fa",
+        "a94826ea9de5b7371a5268f3ec0eb72976e61301"
+      ],
+      "evidence": [
+        {
+          "sha": "6e7f7e8c017ddd3f03e5a586b5de4eb9c7bc68fa",
+          "state": "FAILED",
+          "line": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir FAILED"
+        },
+        {
+          "sha": "a94826ea9de5b7371a5268f3ec0eb72976e61301",
+          "state": "PASSED",
+          "line": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir PASSED"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "repo": "packaging",
+      "task": "00b7e7585715c808687ca2be0cd5fffefc38408f",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 3,
+        "n_graph": 0,
+        "n_cards": 3,
+        "scope_evidence_rows": 22,
+        "scope_distinct_cards": 3,
+        "seed_roles": {
+          "episode": 3
+        },
+        "n_card_rows": 3,
+        "card_outcomes": {
+          "reported_success": 3
+        },
+        "n_visible": 3,
+        "n_entries": 9,
+        "entry_fields": {
+          "before_test": 3,
+          "patch": 3,
+          "validation": 3
+        },
+        "n_source_chunks": 9,
+        "n_source_rows": 9,
+        "n_evicted": 0,
+        "n_lines_scanned": 6,
+        "n_lines_matched": 6,
+        "line_shape": {
+          "checks=1,state=FAILED": 2,
+          "checks=1,state=PASSED": 4
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 3,
+        "cards_without_patch": [],
+        "n_distinct_patches": 3,
+        "n_observation_keys": 2,
+        "n_accepted_pairs": 3,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 3,
+        "n_groups_single_card": 0,
+        "n_groups_multi_card": 2,
+        "groups": [
+          {
+            "check": "tests/test_pylock.py::test_dist_filename",
+            "phase": "before_test",
+            "n_members": 3,
+            "n_distinct_cards": 3,
+            "n_distinct_patches": 3,
+            "states": [
+              "FAILED",
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3652bba45c2f",
+                "state": "FAILED",
+                "patch_chunk": "1b41a5519246"
+              },
+              {
+                "card": "573931d91892",
+                "state": "FAILED",
+                "patch_chunk": "5e4c4679341c"
+              },
+              {
+                "card": "9a59c84b00d4",
+                "state": "PASSED",
+                "patch_chunk": "eb4c766173f6"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_pylock.py::test_dist_filename",
+            "phase": "validation",
+            "n_members": 3,
+            "n_distinct_cards": 3,
+            "n_distinct_patches": 3,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3652bba45c2f",
+                "state": "PASSED",
+                "patch_chunk": "1b41a5519246"
+              },
+              {
+                "card": "573931d91892",
+                "state": "PASSED",
+                "patch_chunk": "5e4c4679341c"
+              },
+              {
+                "card": "9a59c84b00d4",
+                "state": "PASSED",
+                "patch_chunk": "eb4c766173f6"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "none"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_pylock.py::test_dist_filename",
+        "notes_count": 3,
+        "notes": [
+          "[same check=tests/test_pylock.py::test_dist_filename phase=before_test FAILED patch=1b41a5519246741d9dc0fab817fab2c7cc6e9c78e32faaf858ae579204fcef79; PASSED evidence=66e98233e0835350ed858aa848ced6f8805560afa3b4f11f0d5a96bb46c500e5 patch=eb4c766173f679f00b2a37f18f1003a448f36d2c2e390d1d144b1dd996d48ff0]\n",
+          "[same check=tests/test_pylock.py::test_dist_filename phase=before_test FAILED patch=5e4c4679341c082d999785372848b6a7ac865247820756b015a6e3d33d701a51; PASSED evidence=66e98233e0835350ed858aa848ced6f8805560afa3b4f11f0d5a96bb46c500e5 patch=eb4c766173f679f00b2a37f18f1003a448f36d2c2e390d1d144b1dd996d48ff0]\n",
+          "[same check=tests/test_pylock.py::test_dist_filename phase=before_test PASSED patch=eb4c766173f679f00b2a37f18f1003a448f36d2c2e390d1d144b1dd996d48ff0; FAILED evidence=36ed5bd64ffbec2f92eeb87e59b693b407c5a0d3e6e9ff0200c352cfa625cd86 patch=1b41a5519246741d9dc0fab817fab2c7cc6e9c78e32faaf858ae579204fcef79]\n"
+        ],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 3.0,
+          "dmsa_selector_diagnostic_zero_output_total": 0.0
+        }
+      },
+      "records": [
+        {
+          "repo": "packaging",
+          "check": "tests/test_pylock.py::test_dist_filename",
+          "sha": "00b7e7585715c808687ca2be0cd5fffefc38408f",
+          "patch_path": "src/packaging/pylock.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "fix(pylock): check that url and path match if name is not set (#1117)"
+        },
+        {
+          "repo": "packaging",
+          "check": "tests/test_pylock.py::test_dist_filename",
+          "sha": "2f933f2a60e7b84d503b84a1713a8d112cfe49c1",
+          "patch_path": "src/packaging/pylock.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"fix(pylock): check that url and path match if name is not set (#1117)\" (#1122)"
+        },
+        {
+          "repo": "packaging",
+          "check": "tests/test_pylock.py::test_dist_filename",
+          "sha": "fdef61f4499e1df036ac7c9c4721a87248ce0d7f",
+          "patch_path": "src/packaging/pylock.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "pylock: give preference to path over url (#1128)"
+        }
+      ]
+    },
+    {
+      "repo": "platformdirs",
+      "task": "6e7f7e8c017ddd3f03e5a586b5de4eb9c7bc68fa",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 2,
+        "n_graph": 0,
+        "n_cards": 2,
+        "scope_evidence_rows": 14,
+        "scope_distinct_cards": 2,
+        "seed_roles": {
+          "episode": 2
+        },
+        "n_card_rows": 2,
+        "card_outcomes": {
+          "reported_success": 2
+        },
+        "n_visible": 2,
+        "n_entries": 6,
+        "entry_fields": {
+          "before_test": 2,
+          "patch": 2,
+          "validation": 2
+        },
+        "n_source_chunks": 6,
+        "n_source_rows": 6,
+        "n_evicted": 0,
+        "n_lines_scanned": 4,
+        "n_lines_matched": 4,
+        "line_shape": {
+          "checks=1,state=FAILED": 1,
+          "checks=1,state=PASSED": 3
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 2,
+        "cards_without_patch": [],
+        "n_distinct_patches": 2,
+        "n_observation_keys": 2,
+        "n_accepted_pairs": 2,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 2,
+        "n_groups_single_card": 0,
+        "n_groups_multi_card": 2,
+        "groups": [
+          {
+            "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+            "phase": "before_test",
+            "n_members": 2,
+            "n_distinct_cards": 2,
+            "n_distinct_patches": 2,
+            "states": [
+              "FAILED",
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "312a0eae8eb5",
+                "state": "FAILED",
+                "patch_chunk": "a553f4e1440d"
+              },
+              {
+                "card": "a503016d3b3e",
+                "state": "PASSED",
+                "patch_chunk": "667a0a24b4b6"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+            "phase": "validation",
+            "n_members": 2,
+            "n_distinct_cards": 2,
+            "n_distinct_patches": 2,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "312a0eae8eb5",
+                "state": "PASSED",
+                "patch_chunk": "a553f4e1440d"
+              },
+              {
+                "card": "a503016d3b3e",
+                "state": "PASSED",
+                "patch_chunk": "667a0a24b4b6"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "none"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+        "notes_count": 2,
+        "notes": [
+          "[same check=tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir phase=before_test FAILED patch=a553f4e1440d1948be8717badd73f8b56bc7882665d1457e3d76f5f2159babde; PASSED evidence=c58aaeaa5b9193dc08ca108d701db55770f791f119dbf214d4735df9227ba3ac patch=667a0a24b4b601521222b0629a01b7654d03660e1519977101f298ca4e85d568]\n",
+          "[same check=tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir phase=before_test PASSED patch=667a0a24b4b601521222b0629a01b7654d03660e1519977101f298ca4e85d568; FAILED evidence=fa790444a09b0a77d22249682689036323e959389ca7337a86448e75ab22e7a9 patch=a553f4e1440d1948be8717badd73f8b56bc7882665d1457e3d76f5f2159babde]\n"
+        ],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 2.0,
+          "dmsa_selector_diagnostic_zero_output_total": 0.0
+        }
+      },
+      "records": [
+        {
+          "repo": "platformdirs",
+          "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+          "sha": "6e7f7e8c017ddd3f03e5a586b5de4eb9c7bc68fa",
+          "patch_path": "src/platformdirs/unix.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "🐛 fix(unix): unescape unquoted user-dirs.dirs paths like the shell (#716)"
+        },
+        {
+          "repo": "platformdirs",
+          "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+          "sha": "a94826ea9de5b7371a5268f3ec0eb72976e61301",
+          "patch_path": "src/platformdirs/unix.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "🐛 fix(unix): parse user-dirs blank runs in linear time (#663)"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "repo": "packaging",
+      "check": "tests/test_pylock.py::test_dist_filename",
+      "sha": "00b7e7585715c808687ca2be0cd5fffefc38408f",
+      "patch_path": "src/packaging/pylock.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "fix(pylock): check that url and path match if name is not set (#1117)"
+    },
+    {
+      "repo": "packaging",
+      "check": "tests/test_pylock.py::test_dist_filename",
+      "sha": "2f933f2a60e7b84d503b84a1713a8d112cfe49c1",
+      "patch_path": "src/packaging/pylock.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"fix(pylock): check that url and path match if name is not set (#1117)\" (#1122)"
+    },
+    {
+      "repo": "packaging",
+      "check": "tests/test_pylock.py::test_dist_filename",
+      "sha": "fdef61f4499e1df036ac7c9c4721a87248ce0d7f",
+      "patch_path": "src/packaging/pylock.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "pylock: give preference to path over url (#1128)"
+    },
+    {
+      "repo": "platformdirs",
+      "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+      "sha": "6e7f7e8c017ddd3f03e5a586b5de4eb9c7bc68fa",
+      "patch_path": "src/platformdirs/unix.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "🐛 fix(unix): unescape unquoted user-dirs.dirs paths like the shell (#716)"
+    },
+    {
+      "repo": "platformdirs",
+      "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+      "sha": "a94826ea9de5b7371a5268f3ec0eb72976e61301",
+      "patch_path": "src/platformdirs/unix.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "🐛 fix(unix): parse user-dirs blank runs in linear time (#663)"
+    }
+  ],
+  "results": {
+    "groups_contrast_available": 2,
+    "measurement": {
+      "totals": {
+        "cases": 2,
+        "groups": 4,
+        "groups_two_patches": 4,
+        "groups_two_states": 2,
+        "groups_contrast_available": 2,
+        "members": 10
+      },
+      "recount": {
+        "accepted": 5,
+        "rejected_by_verdict_uniqueness": 0,
+        "rejected_by_no_opposite_pair": 5
+      },
+      "recorded": {
+        "accepted": 5,
+        "rejected_by_verdict_uniqueness": 0,
+        "rejected_by_no_opposite_pair": 5
+      },
+      "recount_matches_recorded": true,
+      "per_repo": {
+        "packaging": {
+          "groups": 2,
+          "contrast_available": 1,
+          "two_patches": 2
+        },
+        "platformdirs": {
+          "groups": 2,
+          "contrast_available": 1,
+          "two_patches": 2
+        }
+      },
+      "contrast_examples": [
+        {
+          "repo": "packaging",
+          "task": "00b7e75",
+          "noise": null,
+          "arm": "contrast",
+          "check": "tests/test_pylock.py::test_dist_filename",
+          "phase": "before_test",
+          "states": [
+            "FAILED",
+            "PASSED"
+          ],
+          "n_distinct_patches": 3
+        },
+        {
+          "repo": "platformdirs",
+          "task": "6e7f7e8",
+          "noise": null,
+          "arm": "contrast",
+          "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+          "phase": "before_test",
+          "states": [
+            "FAILED",
+            "PASSED"
+          ],
+          "n_distinct_patches": 2
+        }
+      ]
+    },
+    "triggered": 2,
+    "notes_total": 5,
+    "zero_output": 0,
+    "notes_gt_zero_cases": 2
+  },
+  "caveats": [
+    "判定行与提交身份取自公开仓真实历史测试回执与真实 git 提交（含真实 revert 与二次修复）；消息顺序与补丁围栏按真实相位拼装",
+    "补丁正文优先取真实提交 diff（去掉 ---/+++ 头以免被识别成独立补丁）；git 不可用时退化为提交号占位补丁并在 rows 里标记 patch_provenance=revision-marker",
+    "official_score 恒为 null，全部数字为本地代理指标，不与任何公开榜单比较",
+    "无模型参与：判别器、逐门复现与聚合都是确定性代码路径",
+    "对照组个位数，只证明验证指标可判别，不估计真实分布"
+  ]
+}

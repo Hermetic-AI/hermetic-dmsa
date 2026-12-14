@@ -1,0 +1,151 @@
+{
+  "probe": "implicit-conditions-1212",
+  "model": "qwen3:8b",
+  "generated_at": "2026-12-12T10:11:53.649470+00:00",
+  "metric": "fused_conditions_exact_match",
+  "note": "合成夹具 N=8, 可行性探针, 非语料级准确率; 本地代理指标",
+  "exact_match": 4,
+  "total": 8,
+  "rows": [
+    {
+      "id": "implicit_platform",
+      "gold": [
+        [
+          "platform",
+          "windows"
+        ]
+      ],
+      "fused": [
+        [
+          "platform",
+          "windows"
+        ]
+      ],
+      "match": true,
+      "error": null,
+      "text": "验证：pytest tests/test_cache.py -q: 1 passed\n这个修复只在 Windows 上验证过，其他平台没跑。"
+    },
+    {
+      "id": "implicit_region",
+      "gold": [
+        [
+          "region",
+          "eu"
+        ]
+      ],
+      "fused": [
+        [
+          "region",
+          "eu"
+        ]
+      ],
+      "match": true,
+      "error": null,
+      "text": "验证：pytest tests/test_price.py -q: 2 passed\n这个问题只在 eu 区的账单上观察到。"
+    },
+    {
+      "id": "explicit_tenant",
+      "gold": [
+        [
+          "tenant",
+          "cross"
+        ]
+      ],
+      "fused": [],
+      "match": false,
+      "error": "model output has no condition mapping",
+      "text": "验证：pytest tests/test_tenant.py -q: 1 passed\n跨租户价格正确"
+    },
+    {
+      "id": "explicit_plus_implicit",
+      "gold": [
+        [
+          "platform",
+          "macos"
+        ],
+        [
+          "tenant",
+          "single"
+        ]
+      ],
+      "fused": [
+        [
+          "platform",
+          "macos"
+        ],
+        [
+          "tenant",
+          "single"
+        ]
+      ],
+      "match": true,
+      "error": null,
+      "text": "验证：pytest -q: 1 passed\n单租户价格正确\n补充：验证环境是 macOS。"
+    },
+    {
+      "id": "no_conditions",
+      "gold": [],
+      "fused": [],
+      "match": false,
+      "error": "model output has no condition mapping",
+      "text": "验证：pytest tests/test_load.py -q: 1 passed\n修复了缓存加载的边界问题。"
+    },
+    {
+      "id": "hypothetical_ignored",
+      "gold": [],
+      "fused": [
+        [
+          "platform",
+          "windows"
+        ]
+      ],
+      "match": false,
+      "error": null,
+      "text": "验证：pytest -q: 1 passed\n猜测如果在 Windows 上可能会失败，未验证。"
+    },
+    {
+      "id": "implicit_locale",
+      "gold": [
+        [
+          "locale",
+          "zh"
+        ]
+      ],
+      "fused": [
+        [
+          "locale",
+          "zh"
+        ]
+      ],
+      "match": true,
+      "error": null,
+      "text": "验证：pytest tests/test_i18n.py -q: 3 passed\n仅在 zh 文案下复现该断言。"
+    },
+    {
+      "id": "implicit_two_keys",
+      "gold": [
+        [
+          "platform",
+          "windows"
+        ],
+        [
+          "tenant",
+          "single"
+        ]
+      ],
+      "fused": [
+        [
+          "platform",
+          "windows"
+        ],
+        [
+          "tenant_mode",
+          "single_tenant"
+        ]
+      ],
+      "match": false,
+      "error": null,
+      "text": "验证：pytest -q: 1 passed\n只在 Windows 的单租户部署上出现"
+    }
+  ]
+}

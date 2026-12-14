@@ -1,0 +1,3249 @@
+{
+  "official_score": null,
+  "metric_type": "本地代理指标（official_score: null，非官方评测成绩）",
+  "purpose": "为编码赛道补「同一 check 在两个补丁下判定相反」对照语料并测量判别器可用性",
+  "requirement": "判别器与四臂消融的唯一前提；验证指标 groups_contrast_available、notes>0 次数 / triggered 次数",
+  "basis": "算法在有相反对样本时能产出见 tests/test_diagnostic_selector.py::test_opposite_observations_have_priority_only_for_bug_queries；判定语义与 dmsa.memory.kernel.selector 共用 extraction.line_verdict",
+  "mining": {
+    "files": 270,
+    "entries": 358,
+    "verdict_lines": 6072,
+    "checks": 1230,
+    "intra_revision_flip_checks": 124
+  },
+  "groups": [
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "000c563473400aa086f6486a9c38ace0e77ea219",
+        "09161fc9181bf94aa3bbc5509c663d736a9553dc",
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "74007f67d203f902e88bdecba169786bf44a8aa2"
+      ],
+      "evidence": [
+        {
+          "sha": "000c563473400aa086f6486a9c38ace0e77ea219",
+          "state": "PASSED",
+          "line": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults PASSED"
+        },
+        {
+          "sha": "09161fc9181bf94aa3bbc5509c663d736a9553dc",
+          "state": "FAILED",
+          "line": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults FAILED"
+        },
+        {
+          "sha": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+          "state": "PASSED",
+          "line": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults PASSED"
+        },
+        {
+          "sha": "74007f67d203f902e88bdecba169786bf44a8aa2",
+          "state": "PASSED",
+          "line": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults PASSED"
+        }
+      ]
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "000c563473400aa086f6486a9c38ace0e77ea219",
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "937b1e232803cc4ec9b9375ef525fc57c24ec498"
+      ],
+      "evidence": [
+        {
+          "sha": "000c563473400aa086f6486a9c38ace0e77ea219",
+          "state": "PASSED",
+          "line": "tests/test_make.py::TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only PASSED"
+        },
+        {
+          "sha": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+          "state": "PASSED",
+          "line": "tests/test_make.py::TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only PASSED"
+        },
+        {
+          "sha": "937b1e232803cc4ec9b9375ef525fc57c24ec498",
+          "state": "FAILED",
+          "line": "tests/test_make.py::TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only FAILED"
+        }
+      ]
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "000c563473400aa086f6486a9c38ace0e77ea219",
+        "26d8dd79570c8ca8cd92427a8b5074721f27995d",
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "74007f67d203f902e88bdecba169786bf44a8aa2"
+      ],
+      "evidence": [
+        {
+          "sha": "000c563473400aa086f6486a9c38ace0e77ea219",
+          "state": "PASSED",
+          "line": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property PASSED"
+        },
+        {
+          "sha": "26d8dd79570c8ca8cd92427a8b5074721f27995d",
+          "state": "FAILED",
+          "line": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property FAILED"
+        },
+        {
+          "sha": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+          "state": "PASSED",
+          "line": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property PASSED"
+        },
+        {
+          "sha": "74007f67d203f902e88bdecba169786bf44a8aa2",
+          "state": "FAILED",
+          "line": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property FAILED"
+        }
+      ]
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestFields::test_instance",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "000c563473400aa086f6486a9c38ace0e77ea219",
+        "48b8611c27779811d161200e17de8da24aae7feb",
+        "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+        "74007f67d203f902e88bdecba169786bf44a8aa2"
+      ],
+      "evidence": [
+        {
+          "sha": "000c563473400aa086f6486a9c38ace0e77ea219",
+          "state": "PASSED",
+          "line": "tests/test_make.py::TestFields::test_instance PASSED"
+        },
+        {
+          "sha": "48b8611c27779811d161200e17de8da24aae7feb",
+          "state": "FAILED",
+          "line": "tests/test_make.py::TestFields::test_instance FAILED"
+        },
+        {
+          "sha": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+          "state": "PASSED",
+          "line": "tests/test_make.py::TestFields::test_instance PASSED"
+        },
+        {
+          "sha": "74007f67d203f902e88bdecba169786bf44a8aa2",
+          "state": "PASSED",
+          "line": "tests/test_make.py::TestFields::test_instance PASSED"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_get_help_record_never_none",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "05f6fd0df4ecbd104eb7a229f9f185c2484dee69",
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "b90faad1788bc030bb3320938f07c9189f42d7d0",
+        "c53d3732b98c764932e146c007146ad402acb229"
+      ],
+      "evidence": [
+        {
+          "sha": "05f6fd0df4ecbd104eb7a229f9f185c2484dee69",
+          "state": "FAILED",
+          "line": "tests/test_arguments.py::test_argument_get_help_record_never_none FAILED"
+        },
+        {
+          "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_get_help_record_never_none PASSED"
+        },
+        {
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_get_help_record_never_none PASSED"
+        },
+        {
+          "sha": "c53d3732b98c764932e146c007146ad402acb229",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_get_help_record_never_none PASSED"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_full_complete",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "19fd4d6e18bc9fce451f92f422696b11169faa57",
+        "1fb4659c80efe664b126d07bf3c06f09845ad995",
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+        "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+        "b7e5fd4cc7de70280eccd39f2bb956df617e5519",
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+        "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+        "e252437313eb364212fdb2d200902e2e8d28f3f9",
+        "fbdd434028fe07ecf35084c945b43b938dfd639f"
+      ],
+      "evidence": [
+        {
+          "sha": "19fd4d6e18bc9fce451f92f422696b11169faa57",
+          "state": "FAILED",
+          "line": "tests/test_shell_completion.py::test_full_complete FAILED"
+        },
+        {
+          "sha": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_full_complete PASSED"
+        },
+        {
+          "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_full_complete PASSED"
+        },
+        {
+          "sha": "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_full_complete PASSED"
+        },
+        {
+          "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_full_complete PASSED"
+        },
+        {
+          "sha": "b7e5fd4cc7de70280eccd39f2bb956df617e5519",
+          "state": "FAILED",
+          "line": "tests/test_shell_completion.py::test_full_complete FAILED"
+        },
+        {
+          "sha": "b8a4486d52083981babc1642449420db6b09662e",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_full_complete PASSED"
+        },
+        {
+          "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_full_complete PASSED"
+        },
+        {
+          "sha": "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_full_complete PASSED"
+        },
+        {
+          "sha": "e252437313eb364212fdb2d200902e2e8d28f3f9",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_full_complete PASSED"
+        },
+        {
+          "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_full_complete PASSED"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_show_default_with_empty_string",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "1fb4659c80efe664b126d07bf3c06f09845ad995",
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "b90faad1788bc030bb3320938f07c9189f42d7d0",
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+        "d036881798e34289a49b18a5c550c7cf687e5a7a",
+        "d340b0c1202284a1b9d0ca892549208527d586ce",
+        "e252437313eb364212fdb2d200902e2e8d28f3f9",
+        "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc"
+      ],
+      "evidence": [
+        {
+          "sha": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_show_default_with_empty_string PASSED"
+        },
+        {
+          "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_show_default_with_empty_string PASSED"
+        },
+        {
+          "sha": "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_show_default_with_empty_string PASSED"
+        },
+        {
+          "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_show_default_with_empty_string PASSED"
+        },
+        {
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_show_default_with_empty_string PASSED"
+        },
+        {
+          "sha": "c53d3732b98c764932e146c007146ad402acb229",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_show_default_with_empty_string PASSED"
+        },
+        {
+          "sha": "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_show_default_with_empty_string PASSED"
+        },
+        {
+          "sha": "d036881798e34289a49b18a5c550c7cf687e5a7a",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_show_default_with_empty_string PASSED"
+        },
+        {
+          "sha": "d340b0c1202284a1b9d0ca892549208527d586ce",
+          "state": "FAILED",
+          "line": "tests/test_options.py::test_show_default_with_empty_string FAILED"
+        },
+        {
+          "sha": "e252437313eb364212fdb2d200902e2e8d28f3f9",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_show_default_with_empty_string PASSED"
+        },
+        {
+          "sha": "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_show_default_with_empty_string PASSED"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "1fb4659c80efe664b126d07bf3c06f09845ad995",
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "88328fc8743d43566081d9f17acad5f5552f5a87",
+        "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+        "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+        "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+        "e252437313eb364212fdb2d200902e2e8d28f3f9",
+        "fbdd434028fe07ecf35084c945b43b938dfd639f"
+      ],
+      "evidence": [
+        {
+          "sha": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_catch_exceptions_cli_runner PASSED"
+        },
+        {
+          "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_catch_exceptions_cli_runner PASSED"
+        },
+        {
+          "sha": "88328fc8743d43566081d9f17acad5f5552f5a87",
+          "state": "FAILED",
+          "line": "tests/test_testing.py::test_catch_exceptions_cli_runner FAILED"
+        },
+        {
+          "sha": "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_catch_exceptions_cli_runner PASSED"
+        },
+        {
+          "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_catch_exceptions_cli_runner PASSED"
+        },
+        {
+          "sha": "b8a4486d52083981babc1642449420db6b09662e",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_catch_exceptions_cli_runner PASSED"
+        },
+        {
+          "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_catch_exceptions_cli_runner PASSED"
+        },
+        {
+          "sha": "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_catch_exceptions_cli_runner PASSED"
+        },
+        {
+          "sha": "e252437313eb364212fdb2d200902e2e8d28f3f9",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_catch_exceptions_cli_runner PASSED"
+        },
+        {
+          "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_catch_exceptions_cli_runner PASSED"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "1fb4659c80efe664b126d07bf3c06f09845ad995",
+        "701b313160be12752e49b3f7cea32402c0969a69",
+        "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+        "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+        "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+        "e252437313eb364212fdb2d200902e2e8d28f3f9",
+        "f3a4363d1e8383df496adb31f2a6ed037f85380c",
+        "fbdd434028fe07ecf35084c945b43b938dfd639f"
+      ],
+      "evidence": [
+        {
+          "sha": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr PASSED"
+        },
+        {
+          "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr PASSED"
+        },
+        {
+          "sha": "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr PASSED"
+        },
+        {
+          "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr PASSED"
+        },
+        {
+          "sha": "b8a4486d52083981babc1642449420db6b09662e",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr PASSED"
+        },
+        {
+          "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr PASSED"
+        },
+        {
+          "sha": "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr PASSED"
+        },
+        {
+          "sha": "e252437313eb364212fdb2d200902e2e8d28f3f9",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr PASSED"
+        },
+        {
+          "sha": "f3a4363d1e8383df496adb31f2a6ed037f85380c",
+          "state": "FAILED",
+          "line": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr FAILED"
+        },
+        {
+          "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr PASSED"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_help_spec",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "271effb3d96da5575eb527216ce3552bd7628fab",
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "b90faad1788bc030bb3320938f07c9189f42d7d0",
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "d036881798e34289a49b18a5c550c7cf687e5a7a",
+        "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc"
+      ],
+      "evidence": [
+        {
+          "sha": "271effb3d96da5575eb527216ce3552bd7628fab",
+          "state": "FAILED",
+          "line": "tests/test_options.py::test_help_spec FAILED"
+        },
+        {
+          "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_help_spec PASSED"
+        },
+        {
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_help_spec PASSED"
+        },
+        {
+          "sha": "c53d3732b98c764932e146c007146ad402acb229",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_help_spec PASSED"
+        },
+        {
+          "sha": "d036881798e34289a49b18a5c550c7cf687e5a7a",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_help_spec PASSED"
+        },
+        {
+          "sha": "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+          "state": "PASSED",
+          "line": "tests/test_options.py::test_help_spec PASSED"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "684b3f5b5150761ec1c930bef300eb6169f483d8",
+        "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "b90faad1788bc030bb3320938f07c9189f42d7d0",
+        "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "d036881798e34289a49b18a5c550c7cf687e5a7a",
+        "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+        "fbdd434028fe07ecf35084c945b43b938dfd639f"
+      ],
+      "evidence": [
+        {
+          "sha": "684b3f5b5150761ec1c930bef300eb6169f483d8",
+          "state": "FAILED",
+          "line": "tests/test_arguments.py::test_argument_help FAILED"
+        },
+        {
+          "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_help PASSED"
+        },
+        {
+          "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_help PASSED"
+        },
+        {
+          "sha": "b8a4486d52083981babc1642449420db6b09662e",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_help PASSED"
+        },
+        {
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_help PASSED"
+        },
+        {
+          "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_help PASSED"
+        },
+        {
+          "sha": "c53d3732b98c764932e146c007146ad402acb229",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_help PASSED"
+        },
+        {
+          "sha": "d036881798e34289a49b18a5c550c7cf687e5a7a",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_help PASSED"
+        },
+        {
+          "sha": "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_help PASSED"
+        },
+        {
+          "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_help PASSED"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+        "a3321c9ca14ddb951f04ac981f275b0de2f46208",
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+        "fbdd434028fe07ecf35084c945b43b938dfd639f"
+      ],
+      "evidence": [
+        {
+          "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_source_uses_lf_line_endings PASSED"
+        },
+        {
+          "sha": "a3321c9ca14ddb951f04ac981f275b0de2f46208",
+          "state": "FAILED",
+          "line": "tests/test_shell_completion.py::test_source_uses_lf_line_endings FAILED"
+        },
+        {
+          "sha": "b8a4486d52083981babc1642449420db6b09662e",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_source_uses_lf_line_endings PASSED"
+        },
+        {
+          "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_source_uses_lf_line_endings PASSED"
+        },
+        {
+          "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+          "state": "PASSED",
+          "line": "tests/test_shell_completion.py::test_source_uses_lf_line_endings PASSED"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_capture_invalid_mode",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+        "ad39d749be85af02bf191636062eef51323ad5ab",
+        "b8a4486d52083981babc1642449420db6b09662e",
+        "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+        "fbdd434028fe07ecf35084c945b43b938dfd639f"
+      ],
+      "evidence": [
+        {
+          "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_capture_invalid_mode PASSED"
+        },
+        {
+          "sha": "ad39d749be85af02bf191636062eef51323ad5ab",
+          "state": "FAILED",
+          "line": "tests/test_testing.py::test_capture_invalid_mode FAILED"
+        },
+        {
+          "sha": "b8a4486d52083981babc1642449420db6b09662e",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_capture_invalid_mode PASSED"
+        },
+        {
+          "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_capture_invalid_mode PASSED"
+        },
+        {
+          "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+          "state": "PASSED",
+          "line": "tests/test_testing.py::test_capture_invalid_mode PASSED"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+        "b90faad1788bc030bb3320938f07c9189f42d7d0",
+        "c53d3732b98c764932e146c007146ad402acb229",
+        "f25f697a439acc2b0d84aa8f5413330f4e2e75cf"
+      ],
+      "evidence": [
+        {
+          "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments PASSED"
+        },
+        {
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments PASSED"
+        },
+        {
+          "sha": "c53d3732b98c764932e146c007146ad402acb229",
+          "state": "PASSED",
+          "line": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments PASSED"
+        },
+        {
+          "sha": "f25f697a439acc2b0d84aa8f5413330f4e2e75cf",
+          "state": "FAILED",
+          "line": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments FAILED"
+        }
+      ]
+    },
+    {
+      "repo": "packaging",
+      "check": "tests/test_pylock.py::test_dist_filename",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "00b7e7585715c808687ca2be0cd5fffefc38408f",
+        "2f933f2a60e7b84d503b84a1713a8d112cfe49c1",
+        "fdef61f4499e1df036ac7c9c4721a87248ce0d7f"
+      ],
+      "evidence": [
+        {
+          "sha": "00b7e7585715c808687ca2be0cd5fffefc38408f",
+          "state": "PASSED",
+          "line": "tests/test_pylock.py::test_dist_filename PASSED"
+        },
+        {
+          "sha": "2f933f2a60e7b84d503b84a1713a8d112cfe49c1",
+          "state": "FAILED",
+          "line": "tests/test_pylock.py::test_dist_filename FAILED"
+        },
+        {
+          "sha": "fdef61f4499e1df036ac7c9c4721a87248ce0d7f",
+          "state": "FAILED",
+          "line": "tests/test_pylock.py::test_dist_filename FAILED"
+        }
+      ]
+    },
+    {
+      "repo": "platformdirs",
+      "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+      "entry_index": 0,
+      "states": [
+        "FAILED",
+        "PASSED"
+      ],
+      "shas": [
+        "6e7f7e8c017ddd3f03e5a586b5de4eb9c7bc68fa",
+        "a94826ea9de5b7371a5268f3ec0eb72976e61301"
+      ],
+      "evidence": [
+        {
+          "sha": "6e7f7e8c017ddd3f03e5a586b5de4eb9c7bc68fa",
+          "state": "FAILED",
+          "line": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir FAILED"
+        },
+        {
+          "sha": "a94826ea9de5b7371a5268f3ec0eb72976e61301",
+          "state": "PASSED",
+          "line": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir PASSED"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "repo": "attrs",
+      "task": "000c563473400aa086f6486a9c38ace0e77ea219",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 8,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults",
+          "sha": "000c563473400aa086f6486a9c38ace0e77ea219",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix slotted reference cycles on 3.14 (#1446)"
+        },
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults",
+          "sha": "09161fc9181bf94aa3bbc5509c663d736a9553dc",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix crash when __pre_init__, kw_only, and defaults come together (#1319)"
+        },
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults",
+          "sha": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Make `kw_only=True` behavior consistent with dataclasses (#1457)"
+        },
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults",
+          "sha": "74007f67d203f902e88bdecba169786bf44a8aa2",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "ClassBuilder: eval only once (#1407)"
+        }
+      ]
+    },
+    {
+      "repo": "attrs",
+      "task": "000c563473400aa086f6486a9c38ace0e77ea219",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 8,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_make.py::TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only",
+          "sha": "000c563473400aa086f6486a9c38ace0e77ea219",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix slotted reference cycles on 3.14 (#1446)"
+        },
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only",
+          "sha": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Make `kw_only=True` behavior consistent with dataclasses (#1457)"
+        },
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only",
+          "sha": "937b1e232803cc4ec9b9375ef525fc57c24ec498",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fixes issue #1427 (#1428)"
+        }
+      ]
+    },
+    {
+      "repo": "attrs",
+      "task": "000c563473400aa086f6486a9c38ace0e77ea219",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 8,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property",
+          "sha": "000c563473400aa086f6486a9c38ace0e77ea219",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix slotted reference cycles on 3.14 (#1446)"
+        },
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property",
+          "sha": "26d8dd79570c8ca8cd92427a8b5074721f27995d",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Slotted cached property reference (#1221)"
+        },
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property",
+          "sha": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Make `kw_only=True` behavior consistent with dataclasses (#1457)"
+        },
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property",
+          "sha": "74007f67d203f902e88bdecba169786bf44a8aa2",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "ClassBuilder: eval only once (#1407)"
+        }
+      ]
+    },
+    {
+      "repo": "attrs",
+      "task": "000c563473400aa086f6486a9c38ace0e77ea219",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 7,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_make.py::TestFields::test_instance",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestFields::test_instance",
+          "sha": "000c563473400aa086f6486a9c38ace0e77ea219",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix slotted reference cycles on 3.14 (#1446)"
+        },
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestFields::test_instance",
+          "sha": "48b8611c27779811d161200e17de8da24aae7feb",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Add instance support to attrs.fields() (#1529)"
+        },
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestFields::test_instance",
+          "sha": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Make `kw_only=True` behavior consistent with dataclasses (#1457)"
+        },
+        {
+          "repo": "attrs",
+          "check": "tests/test_make.py::TestFields::test_instance",
+          "sha": "74007f67d203f902e88bdecba169786bf44a8aa2",
+          "patch_path": "tests/test_make.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "ClassBuilder: eval only once (#1407)"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "task": "05f6fd0df4ecbd104eb7a229f9f185c2484dee69",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 8,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_arguments.py::test_argument_get_help_record_never_none",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_get_help_record_never_none",
+          "sha": "05f6fd0df4ecbd104eb7a229f9f185c2484dee69",
+          "patch_path": "tests/test_arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Always return a help record for an `Argument`"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_get_help_record_never_none",
+          "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+          "patch_path": "tests/test_arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Add `Parameter.spec` and deprecate `human_readable_name`"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_get_help_record_never_none",
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "patch_path": "tests/test_arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate a parameter name that Click 9.0 will refuse or lower case"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_get_help_record_never_none",
+          "sha": "c53d3732b98c764932e146c007146ad402acb229",
+          "patch_path": "arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix `show_envvar` output for a sequence or an empty `envvar`"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "task": "19fd4d6e18bc9fce451f92f422696b11169faa57",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 2,
+        "n_graph": 0,
+        "n_cards": 2,
+        "scope_evidence_rows": 20,
+        "scope_distinct_cards": 2,
+        "seed_roles": {
+          "episode": 2
+        },
+        "n_card_rows": 2,
+        "card_outcomes": {
+          "reported_success": 2
+        },
+        "n_visible": 2,
+        "n_entries": 6,
+        "entry_fields": {
+          "before_test": 2,
+          "patch": 2,
+          "validation": 2
+        },
+        "n_source_chunks": 6,
+        "n_source_rows": 6,
+        "n_evicted": 0,
+        "n_lines_scanned": 4,
+        "n_lines_matched": 4,
+        "line_shape": {
+          "checks=1,state=FAILED": 2,
+          "checks=1,state=PASSED": 2
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 2,
+        "cards_without_patch": [],
+        "n_distinct_patches": 2,
+        "n_observation_keys": 2,
+        "n_accepted_pairs": 0,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 4,
+        "n_groups_single_card": 0,
+        "n_groups_multi_card": 2,
+        "groups": [
+          {
+            "check": "tests/test_shell_completion.py::test_full_complete",
+            "phase": "before_test",
+            "n_members": 2,
+            "n_distinct_cards": 2,
+            "n_distinct_patches": 2,
+            "states": [
+              "FAILED"
+            ],
+            "members": [
+              {
+                "card": "5c53d1048f09",
+                "state": "FAILED",
+                "patch_chunk": "25b4f0673dad"
+              },
+              {
+                "card": "c7dab918b63e",
+                "state": "FAILED",
+                "patch_chunk": "77eff6dd93bd"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_shell_completion.py::test_full_complete",
+            "phase": "validation",
+            "n_members": 2,
+            "n_distinct_cards": 2,
+            "n_distinct_patches": 2,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "5c53d1048f09",
+                "state": "PASSED",
+                "patch_chunk": "25b4f0673dad"
+              },
+              {
+                "card": "c7dab918b63e",
+                "state": "PASSED",
+                "patch_chunk": "77eff6dd93bd"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "no_accepted_pair"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_shell_completion.py::test_full_complete",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_full_complete",
+          "sha": "19fd4d6e18bc9fce451f92f422696b11169faa57",
+          "patch_path": "src/click/shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix: Ensure fish completion handles multiline help strings correctly (#3126)"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_full_complete",
+          "sha": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+          "patch_path": "shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Update testing.py"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_full_complete",
+          "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+          "patch_path": "src/click/shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix completions for quoted/escaped parameters in Fish (#3013)"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_full_complete",
+          "sha": "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+          "patch_path": "src/click/shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Merge Stable into master\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_full_complete",
+          "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+          "patch_path": "tests/test_shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_full_complete",
+          "sha": "b7e5fd4cc7de70280eccd39f2bb956df617e5519",
+          "patch_path": "src/click/shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix broken fish completion and multiline help string"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_full_complete",
+          "sha": "b8a4486d52083981babc1642449420db6b09662e",
+          "patch_path": "shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Split out types tests."
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_full_complete",
+          "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+          "patch_path": "tests/test_shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_full_complete",
+          "sha": "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+          "patch_path": "shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "test: add two new tests for Parameter.__init__ in src/click/core.py"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_full_complete",
+          "sha": "e252437313eb364212fdb2d200902e2e8d28f3f9",
+          "patch_path": "src/click/shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Revert \"Merge Stable into master\"\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_full_complete",
+          "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+          "patch_path": "tests/test_shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "task": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 7,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_options.py::test_show_default_with_empty_string",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_show_default_with_empty_string",
+          "sha": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+          "patch_path": "options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Update testing.py"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_show_default_with_empty_string",
+          "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+          "patch_path": "options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix completions for quoted/escaped parameters in Fish (#3013)"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_show_default_with_empty_string",
+          "sha": "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Merge Stable into master\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_show_default_with_empty_string",
+          "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Add `Parameter.spec` and deprecate `human_readable_name`"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_show_default_with_empty_string",
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate a parameter name that Click 9.0 will refuse or lower case"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_show_default_with_empty_string",
+          "sha": "c53d3732b98c764932e146c007146ad402acb229",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix `show_envvar` output for a sequence or an empty `envvar`"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_show_default_with_empty_string",
+          "sha": "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "test: add two new tests for Parameter.__init__ in src/click/core.py"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_show_default_with_empty_string",
+          "sha": "d036881798e34289a49b18a5c550c7cf687e5a7a",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Deprecate a parameter name that is not a Python identifier\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_show_default_with_empty_string",
+          "sha": "d340b0c1202284a1b9d0ca892549208527d586ce",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix speculative speculative empty string check"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_show_default_with_empty_string",
+          "sha": "e252437313eb364212fdb2d200902e2e8d28f3f9",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Revert \"Merge Stable into master\"\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_show_default_with_empty_string",
+          "sha": "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate a parameter name that is not a Python identifier"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "task": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 7,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_testing.py::test_catch_exceptions_cli_runner",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+          "sha": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+          "patch_path": "src/click/testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Update testing.py"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+          "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+          "patch_path": "testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix completions for quoted/escaped parameters in Fish (#3013)"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+          "sha": "88328fc8743d43566081d9f17acad5f5552f5a87",
+          "patch_path": "src/click/testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Add CliRunner default `catch_exceptions` parameter (#2818)"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+          "sha": "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+          "patch_path": "src/click/testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Merge Stable into master\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+          "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+          "patch_path": "docs/testing.md",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+          "sha": "b8a4486d52083981babc1642449420db6b09662e",
+          "patch_path": "testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Split out types tests."
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+          "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+          "patch_path": "docs/testing.md",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+          "sha": "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+          "patch_path": "testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "test: add two new tests for Parameter.__init__ in src/click/core.py"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+          "sha": "e252437313eb364212fdb2d200902e2e8d28f3f9",
+          "patch_path": "src/click/testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Revert \"Merge Stable into master\"\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+          "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+          "patch_path": "docs/testing.md",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "task": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 9,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+          "sha": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+          "patch_path": "src/click/testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Update testing.py"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+          "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+          "patch_path": "testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix completions for quoted/escaped parameters in Fish (#3013)"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+          "sha": "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+          "patch_path": "src/click/testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Merge Stable into master\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+          "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+          "patch_path": "docs/testing.md",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+          "sha": "b8a4486d52083981babc1642449420db6b09662e",
+          "patch_path": "testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Split out types tests."
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+          "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+          "patch_path": "docs/testing.md",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+          "sha": "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+          "patch_path": "testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "test: add two new tests for Parameter.__init__ in src/click/core.py"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+          "sha": "e252437313eb364212fdb2d200902e2e8d28f3f9",
+          "patch_path": "src/click/testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Revert \"Merge Stable into master\"\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+          "sha": "f3a4363d1e8383df496adb31f2a6ed037f85380c",
+          "patch_path": "src/click/testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "flush sys.stderr when CliRunner.invoke finalizes"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+          "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+          "patch_path": "docs/testing.md",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "task": "271effb3d96da5575eb527216ce3552bd7628fab",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 11,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_options.py::test_help_spec",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_help_spec",
+          "sha": "271effb3d96da5575eb527216ce3552bd7628fab",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Add `Option.get_help_spec` to return the option's help left part"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_help_spec",
+          "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Add `Parameter.spec` and deprecate `human_readable_name`"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_help_spec",
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate a parameter name that Click 9.0 will refuse or lower case"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_help_spec",
+          "sha": "c53d3732b98c764932e146c007146ad402acb229",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix `show_envvar` output for a sequence or an empty `envvar`"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_help_spec",
+          "sha": "d036881798e34289a49b18a5c550c7cf687e5a7a",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Deprecate a parameter name that is not a Python identifier\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_options.py::test_help_spec",
+          "sha": "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+          "patch_path": "tests/test_options.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate a parameter name that is not a Python identifier"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "task": "684b3f5b5150761ec1c930bef300eb6169f483d8",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 7,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_arguments.py::test_argument_help",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help",
+          "sha": "684b3f5b5150761ec1c930bef300eb6169f483d8",
+          "patch_path": "docs/arguments.md",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Add help parameter to arguments"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help",
+          "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+          "patch_path": "tests/test_arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help",
+          "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+          "patch_path": "tests/test_arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Add `Parameter.spec` and deprecate `human_readable_name`"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help",
+          "sha": "b8a4486d52083981babc1642449420db6b09662e",
+          "patch_path": "arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Split out types tests."
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help",
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "patch_path": "tests/test_arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate a parameter name that Click 9.0 will refuse or lower case"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help",
+          "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+          "patch_path": "tests/test_arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help",
+          "sha": "c53d3732b98c764932e146c007146ad402acb229",
+          "patch_path": "arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix `show_envvar` output for a sequence or an empty `envvar`"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help",
+          "sha": "d036881798e34289a49b18a5c550c7cf687e5a7a",
+          "patch_path": "tests/test_arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Deprecate a parameter name that is not a Python identifier\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help",
+          "sha": "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+          "patch_path": "tests/test_arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate a parameter name that is not a Python identifier"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help",
+          "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+          "patch_path": "tests/test_arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "task": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 7,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+          "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+          "patch_path": "tests/test_shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+          "sha": "a3321c9ca14ddb951f04ac981f275b0de2f46208",
+          "patch_path": "src/click/shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Implement Unix line endings for shell completion output to ensure compatibility with Windows (#3277)"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+          "sha": "b8a4486d52083981babc1642449420db6b09662e",
+          "patch_path": "shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Split out types tests."
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+          "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+          "patch_path": "tests/test_shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+          "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+          "patch_path": "tests/test_shell_completion.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "task": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 7,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_testing.py::test_capture_invalid_mode",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_capture_invalid_mode",
+          "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+          "patch_path": "docs/testing.md",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_capture_invalid_mode",
+          "sha": "ad39d749be85af02bf191636062eef51323ad5ab",
+          "patch_path": "docs/testing.md",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Add `capture` parameter to `CliRunner` and revert default-mode `fileno` exposure"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_capture_invalid_mode",
+          "sha": "b8a4486d52083981babc1642449420db6b09662e",
+          "patch_path": "testing.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Split out types tests."
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_capture_invalid_mode",
+          "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+          "patch_path": "docs/testing.md",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_testing.py::test_capture_invalid_mode",
+          "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+          "patch_path": "docs/testing.md",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+        }
+      ]
+    },
+    {
+      "repo": "click",
+      "task": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 1,
+        "n_graph": 0,
+        "n_cards": 1,
+        "scope_evidence_rows": 8,
+        "scope_distinct_cards": 1,
+        "seed_roles": {
+          "episode": 1
+        },
+        "n_card_rows": 1,
+        "card_outcomes": {
+          "reported_success": 1
+        },
+        "n_visible": 1,
+        "first_failed_gate": "visible_lt_2"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+        "notes_count": 0,
+        "notes": [],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 0.0,
+          "dmsa_selector_diagnostic_zero_output_total": 1.0
+        }
+      },
+      "records": [
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+          "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+          "patch_path": "tests/test_arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Add `Parameter.spec` and deprecate `human_readable_name`"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "patch_path": "tests/test_arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Deprecate a parameter name that Click 9.0 will refuse or lower case"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+          "sha": "c53d3732b98c764932e146c007146ad402acb229",
+          "patch_path": "arguments.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Fix `show_envvar` output for a sequence or an empty `envvar`"
+        },
+        {
+          "repo": "click",
+          "check": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+          "sha": "f25f697a439acc2b0d84aa8f5413330f4e2e75cf",
+          "patch_path": "docs/arguments.md",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "List every argument in the `Positional arguments` help section"
+        }
+      ]
+    },
+    {
+      "repo": "packaging",
+      "task": "00b7e7585715c808687ca2be0cd5fffefc38408f",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 3,
+        "n_graph": 0,
+        "n_cards": 3,
+        "scope_evidence_rows": 22,
+        "scope_distinct_cards": 3,
+        "seed_roles": {
+          "episode": 3
+        },
+        "n_card_rows": 3,
+        "card_outcomes": {
+          "reported_success": 3
+        },
+        "n_visible": 3,
+        "n_entries": 9,
+        "entry_fields": {
+          "before_test": 3,
+          "patch": 3,
+          "validation": 3
+        },
+        "n_source_chunks": 9,
+        "n_source_rows": 9,
+        "n_evicted": 0,
+        "n_lines_scanned": 6,
+        "n_lines_matched": 6,
+        "line_shape": {
+          "checks=1,state=FAILED": 2,
+          "checks=1,state=PASSED": 4
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 3,
+        "cards_without_patch": [],
+        "n_distinct_patches": 3,
+        "n_observation_keys": 2,
+        "n_accepted_pairs": 3,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 3,
+        "n_groups_single_card": 0,
+        "n_groups_multi_card": 2,
+        "groups": [
+          {
+            "check": "tests/test_pylock.py::test_dist_filename",
+            "phase": "before_test",
+            "n_members": 3,
+            "n_distinct_cards": 3,
+            "n_distinct_patches": 3,
+            "states": [
+              "FAILED",
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3652bba45c2f",
+                "state": "FAILED",
+                "patch_chunk": "1b41a5519246"
+              },
+              {
+                "card": "573931d91892",
+                "state": "FAILED",
+                "patch_chunk": "5e4c4679341c"
+              },
+              {
+                "card": "9a59c84b00d4",
+                "state": "PASSED",
+                "patch_chunk": "eb4c766173f6"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_pylock.py::test_dist_filename",
+            "phase": "validation",
+            "n_members": 3,
+            "n_distinct_cards": 3,
+            "n_distinct_patches": 3,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "3652bba45c2f",
+                "state": "PASSED",
+                "patch_chunk": "1b41a5519246"
+              },
+              {
+                "card": "573931d91892",
+                "state": "PASSED",
+                "patch_chunk": "5e4c4679341c"
+              },
+              {
+                "card": "9a59c84b00d4",
+                "state": "PASSED",
+                "patch_chunk": "eb4c766173f6"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "none"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_pylock.py::test_dist_filename",
+        "notes_count": 3,
+        "notes": [
+          "[same check=tests/test_pylock.py::test_dist_filename phase=before_test FAILED patch=1b41a5519246741d9dc0fab817fab2c7cc6e9c78e32faaf858ae579204fcef79; PASSED evidence=66e98233e0835350ed858aa848ced6f8805560afa3b4f11f0d5a96bb46c500e5 patch=eb4c766173f679f00b2a37f18f1003a448f36d2c2e390d1d144b1dd996d48ff0]\n",
+          "[same check=tests/test_pylock.py::test_dist_filename phase=before_test FAILED patch=5e4c4679341c082d999785372848b6a7ac865247820756b015a6e3d33d701a51; PASSED evidence=66e98233e0835350ed858aa848ced6f8805560afa3b4f11f0d5a96bb46c500e5 patch=eb4c766173f679f00b2a37f18f1003a448f36d2c2e390d1d144b1dd996d48ff0]\n",
+          "[same check=tests/test_pylock.py::test_dist_filename phase=before_test PASSED patch=eb4c766173f679f00b2a37f18f1003a448f36d2c2e390d1d144b1dd996d48ff0; FAILED evidence=36ed5bd64ffbec2f92eeb87e59b693b407c5a0d3e6e9ff0200c352cfa625cd86 patch=1b41a5519246741d9dc0fab817fab2c7cc6e9c78e32faaf858ae579204fcef79]\n"
+        ],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 3.0,
+          "dmsa_selector_diagnostic_zero_output_total": 0.0
+        }
+      },
+      "records": [
+        {
+          "repo": "packaging",
+          "check": "tests/test_pylock.py::test_dist_filename",
+          "sha": "00b7e7585715c808687ca2be0cd5fffefc38408f",
+          "patch_path": "src/packaging/pylock.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "fix(pylock): check that url and path match if name is not set (#1117)"
+        },
+        {
+          "repo": "packaging",
+          "check": "tests/test_pylock.py::test_dist_filename",
+          "sha": "2f933f2a60e7b84d503b84a1713a8d112cfe49c1",
+          "patch_path": "src/packaging/pylock.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "Revert \"fix(pylock): check that url and path match if name is not set (#1117)\" (#1122)"
+        },
+        {
+          "repo": "packaging",
+          "check": "tests/test_pylock.py::test_dist_filename",
+          "sha": "fdef61f4499e1df036ac7c9c4721a87248ce0d7f",
+          "patch_path": "src/packaging/pylock.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "pylock: give preference to path over url (#1128)"
+        }
+      ]
+    },
+    {
+      "repo": "platformdirs",
+      "task": "6e7f7e8c017ddd3f03e5a586b5de4eb9c7bc68fa",
+      "noise": null,
+      "arm": "contrast",
+      "selector": {
+        "guard_ranks": true,
+        "guard_weight": true,
+        "guard_bug": true,
+        "n_seeds": 2,
+        "n_graph": 0,
+        "n_cards": 2,
+        "scope_evidence_rows": 14,
+        "scope_distinct_cards": 2,
+        "seed_roles": {
+          "episode": 2
+        },
+        "n_card_rows": 2,
+        "card_outcomes": {
+          "reported_success": 2
+        },
+        "n_visible": 2,
+        "n_entries": 6,
+        "entry_fields": {
+          "before_test": 2,
+          "patch": 2,
+          "validation": 2
+        },
+        "n_source_chunks": 6,
+        "n_source_rows": 6,
+        "n_evicted": 0,
+        "n_lines_scanned": 4,
+        "n_lines_matched": 4,
+        "line_shape": {
+          "checks=1,state=FAILED": 1,
+          "checks=1,state=PASSED": 3
+        },
+        "unmatched_samples": [],
+        "n_cards_with_patch": 2,
+        "cards_without_patch": [],
+        "n_distinct_patches": 2,
+        "n_observation_keys": 2,
+        "n_accepted_pairs": 2,
+        "n_rejected_by_verdict_uniqueness": 0,
+        "n_rejected_by_no_opposite_pair": 2,
+        "n_groups_single_card": 0,
+        "n_groups_multi_card": 2,
+        "groups": [
+          {
+            "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+            "phase": "before_test",
+            "n_members": 2,
+            "n_distinct_cards": 2,
+            "n_distinct_patches": 2,
+            "states": [
+              "FAILED",
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "312a0eae8eb5",
+                "state": "FAILED",
+                "patch_chunk": "a553f4e1440d"
+              },
+              {
+                "card": "a503016d3b3e",
+                "state": "PASSED",
+                "patch_chunk": "667a0a24b4b6"
+              }
+            ]
+          },
+          {
+            "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+            "phase": "validation",
+            "n_members": 2,
+            "n_distinct_cards": 2,
+            "n_distinct_patches": 2,
+            "states": [
+              "PASSED"
+            ],
+            "members": [
+              {
+                "card": "312a0eae8eb5",
+                "state": "PASSED",
+                "patch_chunk": "a553f4e1440d"
+              },
+              {
+                "card": "a503016d3b3e",
+                "state": "PASSED",
+                "patch_chunk": "667a0a24b4b6"
+              }
+            ]
+          }
+        ],
+        "first_failed_gate": "none"
+      },
+      "discriminator": {
+        "query": "fix the failure in tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+        "notes_count": 2,
+        "notes": [
+          "[same check=tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir phase=before_test FAILED patch=a553f4e1440d1948be8717badd73f8b56bc7882665d1457e3d76f5f2159babde; PASSED evidence=c58aaeaa5b9193dc08ca108d701db55770f791f119dbf214d4735df9227ba3ac patch=667a0a24b4b601521222b0629a01b7654d03660e1519977101f298ca4e85d568]\n",
+          "[same check=tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir phase=before_test PASSED patch=667a0a24b4b601521222b0629a01b7654d03660e1519977101f298ca4e85d568; FAILED evidence=fa790444a09b0a77d22249682689036323e959389ca7337a86448e75ab22e7a9 patch=a553f4e1440d1948be8717badd73f8b56bc7882665d1457e3d76f5f2159babde]\n"
+        ],
+        "counter_deltas": {
+          "dmsa_selector_diagnostic_triggered_total": 1.0,
+          "dmsa_selector_diagnostic_notes_total": 2.0,
+          "dmsa_selector_diagnostic_zero_output_total": 0.0
+        }
+      },
+      "records": [
+        {
+          "repo": "platformdirs",
+          "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+          "sha": "6e7f7e8c017ddd3f03e5a586b5de4eb9c7bc68fa",
+          "patch_path": "src/platformdirs/unix.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "🐛 fix(unix): unescape unquoted user-dirs.dirs paths like the shell (#716)"
+        },
+        {
+          "repo": "platformdirs",
+          "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+          "sha": "a94826ea9de5b7371a5268f3ec0eb72976e61301",
+          "patch_path": "src/platformdirs/unix.py",
+          "patch_provenance": "commit-diff",
+          "commit_subject": "🐛 fix(unix): parse user-dirs blank runs in linear time (#663)"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults",
+      "sha": "000c563473400aa086f6486a9c38ace0e77ea219",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix slotted reference cycles on 3.14 (#1446)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults",
+      "sha": "09161fc9181bf94aa3bbc5509c663d736a9553dc",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix crash when __pre_init__, kw_only, and defaults come together (#1319)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults",
+      "sha": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Make `kw_only=True` behavior consistent with dataclasses (#1457)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestAttributes::test_pre_init_kw_only_work_with_defaults",
+      "sha": "74007f67d203f902e88bdecba169786bf44a8aa2",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "ClassBuilder: eval only once (#1407)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only",
+      "sha": "000c563473400aa086f6486a9c38ace0e77ea219",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix slotted reference cycles on 3.14 (#1446)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only",
+      "sha": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Make `kw_only=True` behavior consistent with dataclasses (#1457)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestAttributes::test_pre_init_with_mixture_of_defaults_and_kw_only",
+      "sha": "937b1e232803cc4ec9b9375ef525fc57c24ec498",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fixes issue #1427 (#1428)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property",
+      "sha": "000c563473400aa086f6486a9c38ace0e77ea219",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix slotted reference cycles on 3.14 (#1446)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property",
+      "sha": "26d8dd79570c8ca8cd92427a8b5074721f27995d",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Slotted cached property reference (#1221)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property",
+      "sha": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Make `kw_only=True` behavior consistent with dataclasses (#1457)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property",
+      "sha": "74007f67d203f902e88bdecba169786bf44a8aa2",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "ClassBuilder: eval only once (#1407)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestFields::test_instance",
+      "sha": "000c563473400aa086f6486a9c38ace0e77ea219",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix slotted reference cycles on 3.14 (#1446)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestFields::test_instance",
+      "sha": "48b8611c27779811d161200e17de8da24aae7feb",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Add instance support to attrs.fields() (#1529)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestFields::test_instance",
+      "sha": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Make `kw_only=True` behavior consistent with dataclasses (#1457)"
+    },
+    {
+      "repo": "attrs",
+      "check": "tests/test_make.py::TestFields::test_instance",
+      "sha": "74007f67d203f902e88bdecba169786bf44a8aa2",
+      "patch_path": "tests/test_make.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "ClassBuilder: eval only once (#1407)"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_get_help_record_never_none",
+      "sha": "05f6fd0df4ecbd104eb7a229f9f185c2484dee69",
+      "patch_path": "tests/test_arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Always return a help record for an `Argument`"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_get_help_record_never_none",
+      "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+      "patch_path": "tests/test_arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Add `Parameter.spec` and deprecate `human_readable_name`"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_get_help_record_never_none",
+      "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+      "patch_path": "tests/test_arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate a parameter name that Click 9.0 will refuse or lower case"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_get_help_record_never_none",
+      "sha": "c53d3732b98c764932e146c007146ad402acb229",
+      "patch_path": "arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix `show_envvar` output for a sequence or an empty `envvar`"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_full_complete",
+      "sha": "19fd4d6e18bc9fce451f92f422696b11169faa57",
+      "patch_path": "src/click/shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix: Ensure fish completion handles multiline help strings correctly (#3126)"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_full_complete",
+      "sha": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+      "patch_path": "shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Update testing.py"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_full_complete",
+      "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+      "patch_path": "src/click/shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix completions for quoted/escaped parameters in Fish (#3013)"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_full_complete",
+      "sha": "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+      "patch_path": "src/click/shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Merge Stable into master\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_full_complete",
+      "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+      "patch_path": "tests/test_shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_full_complete",
+      "sha": "b7e5fd4cc7de70280eccd39f2bb956df617e5519",
+      "patch_path": "src/click/shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix broken fish completion and multiline help string"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_full_complete",
+      "sha": "b8a4486d52083981babc1642449420db6b09662e",
+      "patch_path": "shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Split out types tests."
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_full_complete",
+      "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+      "patch_path": "tests/test_shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_full_complete",
+      "sha": "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+      "patch_path": "shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "test: add two new tests for Parameter.__init__ in src/click/core.py"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_full_complete",
+      "sha": "e252437313eb364212fdb2d200902e2e8d28f3f9",
+      "patch_path": "src/click/shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Revert \"Merge Stable into master\"\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_full_complete",
+      "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+      "patch_path": "tests/test_shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_show_default_with_empty_string",
+      "sha": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+      "patch_path": "options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Update testing.py"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_show_default_with_empty_string",
+      "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+      "patch_path": "options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix completions for quoted/escaped parameters in Fish (#3013)"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_show_default_with_empty_string",
+      "sha": "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Merge Stable into master\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_show_default_with_empty_string",
+      "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Add `Parameter.spec` and deprecate `human_readable_name`"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_show_default_with_empty_string",
+      "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate a parameter name that Click 9.0 will refuse or lower case"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_show_default_with_empty_string",
+      "sha": "c53d3732b98c764932e146c007146ad402acb229",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix `show_envvar` output for a sequence or an empty `envvar`"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_show_default_with_empty_string",
+      "sha": "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "test: add two new tests for Parameter.__init__ in src/click/core.py"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_show_default_with_empty_string",
+      "sha": "d036881798e34289a49b18a5c550c7cf687e5a7a",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Deprecate a parameter name that is not a Python identifier\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_show_default_with_empty_string",
+      "sha": "d340b0c1202284a1b9d0ca892549208527d586ce",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix speculative speculative empty string check"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_show_default_with_empty_string",
+      "sha": "e252437313eb364212fdb2d200902e2e8d28f3f9",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Revert \"Merge Stable into master\"\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_show_default_with_empty_string",
+      "sha": "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate a parameter name that is not a Python identifier"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+      "sha": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+      "patch_path": "src/click/testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Update testing.py"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+      "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+      "patch_path": "testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix completions for quoted/escaped parameters in Fish (#3013)"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+      "sha": "88328fc8743d43566081d9f17acad5f5552f5a87",
+      "patch_path": "src/click/testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Add CliRunner default `catch_exceptions` parameter (#2818)"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+      "sha": "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+      "patch_path": "src/click/testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Merge Stable into master\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+      "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+      "patch_path": "docs/testing.md",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+      "sha": "b8a4486d52083981babc1642449420db6b09662e",
+      "patch_path": "testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Split out types tests."
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+      "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+      "patch_path": "docs/testing.md",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+      "sha": "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+      "patch_path": "testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "test: add two new tests for Parameter.__init__ in src/click/core.py"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+      "sha": "e252437313eb364212fdb2d200902e2e8d28f3f9",
+      "patch_path": "src/click/testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Revert \"Merge Stable into master\"\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+      "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+      "patch_path": "docs/testing.md",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+      "sha": "1fb4659c80efe664b126d07bf3c06f09845ad995",
+      "patch_path": "src/click/testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Update testing.py"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+      "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+      "patch_path": "testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix completions for quoted/escaped parameters in Fish (#3013)"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+      "sha": "8bc912710774c7b4c84f5d4effd0c764f3e2bbb9",
+      "patch_path": "src/click/testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Merge Stable into master\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+      "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+      "patch_path": "docs/testing.md",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+      "sha": "b8a4486d52083981babc1642449420db6b09662e",
+      "patch_path": "testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Split out types tests."
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+      "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+      "patch_path": "docs/testing.md",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+      "sha": "cc3942a4b1a092db68e8ca1e1343ae70b4115c4d",
+      "patch_path": "testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "test: add two new tests for Parameter.__init__ in src/click/core.py"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+      "sha": "e252437313eb364212fdb2d200902e2e8d28f3f9",
+      "patch_path": "src/click/testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Revert \"Merge Stable into master\"\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+      "sha": "f3a4363d1e8383df496adb31f2a6ed037f85380c",
+      "patch_path": "src/click/testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "flush sys.stderr when CliRunner.invoke finalizes"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+      "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+      "patch_path": "docs/testing.md",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_help_spec",
+      "sha": "271effb3d96da5575eb527216ce3552bd7628fab",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Add `Option.get_help_spec` to return the option's help left part"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_help_spec",
+      "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Add `Parameter.spec` and deprecate `human_readable_name`"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_help_spec",
+      "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate a parameter name that Click 9.0 will refuse or lower case"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_help_spec",
+      "sha": "c53d3732b98c764932e146c007146ad402acb229",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix `show_envvar` output for a sequence or an empty `envvar`"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_help_spec",
+      "sha": "d036881798e34289a49b18a5c550c7cf687e5a7a",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Deprecate a parameter name that is not a Python identifier\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_options.py::test_help_spec",
+      "sha": "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+      "patch_path": "tests/test_options.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate a parameter name that is not a Python identifier"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help",
+      "sha": "684b3f5b5150761ec1c930bef300eb6169f483d8",
+      "patch_path": "docs/arguments.md",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Add help parameter to arguments"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help",
+      "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+      "patch_path": "tests/test_arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help",
+      "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+      "patch_path": "tests/test_arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Add `Parameter.spec` and deprecate `human_readable_name`"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help",
+      "sha": "b8a4486d52083981babc1642449420db6b09662e",
+      "patch_path": "arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Split out types tests."
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help",
+      "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+      "patch_path": "tests/test_arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate a parameter name that Click 9.0 will refuse or lower case"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help",
+      "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+      "patch_path": "tests/test_arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help",
+      "sha": "c53d3732b98c764932e146c007146ad402acb229",
+      "patch_path": "arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix `show_envvar` output for a sequence or an empty `envvar`"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help",
+      "sha": "d036881798e34289a49b18a5c550c7cf687e5a7a",
+      "patch_path": "tests/test_arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Deprecate a parameter name that is not a Python identifier\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help",
+      "sha": "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+      "patch_path": "tests/test_arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate a parameter name that is not a Python identifier"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help",
+      "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+      "patch_path": "tests/test_arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+      "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+      "patch_path": "tests/test_shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+      "sha": "a3321c9ca14ddb951f04ac981f275b0de2f46208",
+      "patch_path": "src/click/shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Implement Unix line endings for shell completion output to ensure compatibility with Windows (#3277)"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+      "sha": "b8a4486d52083981babc1642449420db6b09662e",
+      "patch_path": "shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Split out types tests."
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+      "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+      "patch_path": "tests/test_shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_shell_completion.py::test_source_uses_lf_line_endings",
+      "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+      "patch_path": "tests/test_shell_completion.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_capture_invalid_mode",
+      "sha": "8ee83ddbf5a7a4c2eac5308c9599c5ee67ee005e",
+      "patch_path": "docs/testing.md",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"Deprecate `isolated_filesystem` and document its limits\""
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_capture_invalid_mode",
+      "sha": "ad39d749be85af02bf191636062eef51323ad5ab",
+      "patch_path": "docs/testing.md",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Add `capture` parameter to `CliRunner` and revert default-mode `fileno` exposure"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_capture_invalid_mode",
+      "sha": "b8a4486d52083981babc1642449420db6b09662e",
+      "patch_path": "testing.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Split out types tests."
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_capture_invalid_mode",
+      "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+      "patch_path": "docs/testing.md",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_testing.py::test_capture_invalid_mode",
+      "sha": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+      "patch_path": "docs/testing.md",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate `isolated_filesystem` and document its limits"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+      "sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+      "patch_path": "tests/test_arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Add `Parameter.spec` and deprecate `human_readable_name`"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+      "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+      "patch_path": "tests/test_arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Deprecate a parameter name that Click 9.0 will refuse or lower case"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+      "sha": "c53d3732b98c764932e146c007146ad402acb229",
+      "patch_path": "arguments.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Fix `show_envvar` output for a sequence or an empty `envvar`"
+    },
+    {
+      "repo": "click",
+      "check": "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+      "sha": "f25f697a439acc2b0d84aa8f5413330f4e2e75cf",
+      "patch_path": "docs/arguments.md",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "List every argument in the `Positional arguments` help section"
+    },
+    {
+      "repo": "packaging",
+      "check": "tests/test_pylock.py::test_dist_filename",
+      "sha": "00b7e7585715c808687ca2be0cd5fffefc38408f",
+      "patch_path": "src/packaging/pylock.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "fix(pylock): check that url and path match if name is not set (#1117)"
+    },
+    {
+      "repo": "packaging",
+      "check": "tests/test_pylock.py::test_dist_filename",
+      "sha": "2f933f2a60e7b84d503b84a1713a8d112cfe49c1",
+      "patch_path": "src/packaging/pylock.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "Revert \"fix(pylock): check that url and path match if name is not set (#1117)\" (#1122)"
+    },
+    {
+      "repo": "packaging",
+      "check": "tests/test_pylock.py::test_dist_filename",
+      "sha": "fdef61f4499e1df036ac7c9c4721a87248ce0d7f",
+      "patch_path": "src/packaging/pylock.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "pylock: give preference to path over url (#1128)"
+    },
+    {
+      "repo": "platformdirs",
+      "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+      "sha": "6e7f7e8c017ddd3f03e5a586b5de4eb9c7bc68fa",
+      "patch_path": "src/platformdirs/unix.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "🐛 fix(unix): unescape unquoted user-dirs.dirs paths like the shell (#716)"
+    },
+    {
+      "repo": "platformdirs",
+      "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+      "sha": "a94826ea9de5b7371a5268f3ec0eb72976e61301",
+      "patch_path": "src/platformdirs/unix.py",
+      "patch_provenance": "commit-diff",
+      "commit_subject": "🐛 fix(unix): parse user-dirs blank runs in linear time (#663)"
+    }
+  ],
+  "results": {
+    "groups_contrast_available": 2,
+    "measurement": {
+      "totals": {
+        "cases": 16,
+        "groups": 6,
+        "groups_two_patches": 6,
+        "groups_two_states": 2,
+        "groups_contrast_available": 2,
+        "members": 14
+      },
+      "recount": {
+        "accepted": 5,
+        "rejected_by_verdict_uniqueness": 0,
+        "rejected_by_no_opposite_pair": 9
+      },
+      "recorded": {
+        "accepted": 5,
+        "rejected_by_verdict_uniqueness": 0,
+        "rejected_by_no_opposite_pair": 9
+      },
+      "recount_matches_recorded": true,
+      "per_repo": {
+        "attrs": {
+          "groups": 0,
+          "contrast_available": 0,
+          "two_patches": 0
+        },
+        "click": {
+          "groups": 2,
+          "contrast_available": 0,
+          "two_patches": 2
+        },
+        "packaging": {
+          "groups": 2,
+          "contrast_available": 1,
+          "two_patches": 2
+        },
+        "platformdirs": {
+          "groups": 2,
+          "contrast_available": 1,
+          "two_patches": 2
+        }
+      },
+      "contrast_examples": [
+        {
+          "repo": "packaging",
+          "task": "00b7e75",
+          "noise": null,
+          "arm": "contrast",
+          "check": "tests/test_pylock.py::test_dist_filename",
+          "phase": "before_test",
+          "states": [
+            "FAILED",
+            "PASSED"
+          ],
+          "n_distinct_patches": 3
+        },
+        {
+          "repo": "platformdirs",
+          "task": "6e7f7e8",
+          "noise": null,
+          "arm": "contrast",
+          "check": "tests/test_unix.py::test_user_dirs_read_like_xdg_user_dir",
+          "phase": "before_test",
+          "states": [
+            "FAILED",
+            "PASSED"
+          ],
+          "n_distinct_patches": 2
+        }
+      ]
+    },
+    "triggered": 16,
+    "notes_total": 5,
+    "zero_output": 14,
+    "notes_gt_zero_cases": 2
+  },
+  "caveats": [
+    "判定行与提交身份取自公开仓真实历史测试回执与真实 git 提交（含真实 revert 与二次修复）；消息顺序与补丁围栏按真实相位拼装",
+    "补丁正文优先取真实提交 diff（去掉 ---/+++ 头以免被识别成独立补丁）；git 不可用时退化为提交号占位补丁并在 rows 里标记 patch_provenance=revision-marker",
+    "official_score 恒为 null，全部数字为本地代理指标，不与任何公开榜单比较",
+    "无模型参与：判别器、逐门复现与聚合都是确定性代码路径",
+    "对照组个位数，只证明验证指标可判别，不估计真实分布"
+  ]
+}

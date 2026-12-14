@@ -1,0 +1,929 @@
+{
+  "official_score": null,
+  "metric_scope": "本地代理指标：无官方成绩，official_score 为 null",
+  "ocr": "Windows OCR injected for experiment",
+  "production_ocr_changed": false,
+  "language": "zh-Hans-CN",
+  "add_ms": [
+    15.325899992603809,
+    10.936899983789772,
+    10.872300015762448,
+    13.524699956178665,
+    10.987100016791373,
+    10.835899971425533,
+    12.447900022380054,
+    10.66750002792105
+  ],
+  "boxes": {
+    "CODE41_clean": [
+      [
+        "T",
+        26,
+        42,
+        21,
+        26
+      ],
+      [
+        "℃",
+        50,
+        42,
+        32,
+        26
+      ],
+      [
+        "KET",
+        85,
+        42,
+        68,
+        26
+      ],
+      [
+        "STATUS",
+        26,
+        117,
+        139,
+        26
+      ],
+      [
+        "CODE41",
+        246,
+        42,
+        137,
+        26
+      ],
+      [
+        "READY",
+        228,
+        117,
+        121,
+        26
+      ]
+    ],
+    "CODE41_degraded": [
+      [
+        "T",
+        25,
+        38,
+        12,
+        17
+      ],
+      [
+        "℃",
+        37,
+        38,
+        19,
+        17
+      ],
+      [
+        "KET",
+        57,
+        38,
+        39,
+        17
+      ],
+      [
+        "STATUS",
+        25,
+        113,
+        77,
+        17
+      ],
+      [
+        "CODE41",
+        245,
+        38,
+        77,
+        17
+      ],
+      [
+        "READY",
+        225,
+        113,
+        68,
+        17
+      ]
+    ],
+    "CODE87_clean": [
+      [
+        "T",
+        26,
+        42,
+        21,
+        26
+      ],
+      [
+        "℃",
+        50,
+        42,
+        32,
+        26
+      ],
+      [
+        "KET",
+        85,
+        42,
+        68,
+        26
+      ],
+      [
+        "STATUS",
+        26,
+        117,
+        139,
+        26
+      ],
+      [
+        "CODE87",
+        246,
+        42,
+        142,
+        26
+      ],
+      [
+        "READY",
+        228,
+        117,
+        121,
+        26
+      ]
+    ],
+    "CODE87_degraded": [
+      [
+        "T",
+        25,
+        38,
+        12,
+        17
+      ],
+      [
+        "℃",
+        37,
+        38,
+        19,
+        17
+      ],
+      [
+        "KET",
+        57,
+        38,
+        39,
+        17
+      ],
+      [
+        "STATUS",
+        25,
+        113,
+        77,
+        17
+      ],
+      [
+        "CODE87",
+        245,
+        38,
+        79,
+        17
+      ],
+      [
+        "READY",
+        225,
+        113,
+        68,
+        17
+      ]
+    ],
+    "CODE53_clean": [
+      [
+        "T",
+        26,
+        42,
+        21,
+        26
+      ],
+      [
+        "℃",
+        50,
+        42,
+        32,
+        26
+      ],
+      [
+        "KET",
+        85,
+        42,
+        68,
+        26
+      ],
+      [
+        "STATUS",
+        26,
+        117,
+        139,
+        26
+      ],
+      [
+        "CODE53",
+        246,
+        42,
+        142,
+        26
+      ],
+      [
+        "READY",
+        228,
+        117,
+        121,
+        26
+      ]
+    ],
+    "CODE53_degraded": [
+      [
+        "T",
+        25,
+        38,
+        12,
+        17
+      ],
+      [
+        "℃",
+        37,
+        38,
+        19,
+        17
+      ],
+      [
+        "KET",
+        57,
+        38,
+        39,
+        17
+      ],
+      [
+        "STATUS",
+        25,
+        113,
+        77,
+        17
+      ],
+      [
+        "CODE53",
+        245,
+        38,
+        79,
+        17
+      ],
+      [
+        "READY",
+        225,
+        113,
+        68,
+        17
+      ]
+    ],
+    "CODE96_clean": [
+      [
+        "T",
+        26,
+        42,
+        21,
+        26
+      ],
+      [
+        "℃",
+        50,
+        42,
+        32,
+        26
+      ],
+      [
+        "KET",
+        85,
+        42,
+        68,
+        26
+      ],
+      [
+        "STATUS",
+        26,
+        117,
+        139,
+        26
+      ],
+      [
+        "CODE96",
+        247,
+        42,
+        141,
+        26
+      ],
+      [
+        "READY",
+        228,
+        117,
+        121,
+        26
+      ]
+    ],
+    "CODE96_degraded": [
+      [
+        "T",
+        25,
+        38,
+        12,
+        17
+      ],
+      [
+        "℃",
+        37,
+        38,
+        19,
+        17
+      ],
+      [
+        "KET",
+        57,
+        38,
+        39,
+        17
+      ],
+      [
+        "STATUS",
+        25,
+        113,
+        77,
+        17
+      ],
+      [
+        "CODE96",
+        245,
+        38,
+        79,
+        17
+      ],
+      [
+        "READY",
+        225,
+        113,
+        68,
+        17
+      ]
+    ]
+  },
+  "ocr_annotations": {
+    "CODE41_clean": {
+      "fields_expected": [
+        "CODE41",
+        "TICKET",
+        "STATUS",
+        "READY"
+      ],
+      "fields_missing": [
+        "TICKET"
+      ],
+      "fields_found": 3,
+      "ocr_degraded": true
+    },
+    "CODE41_degraded": {
+      "fields_expected": [
+        "CODE41",
+        "TICKET",
+        "STATUS",
+        "READY"
+      ],
+      "fields_missing": [
+        "TICKET"
+      ],
+      "fields_found": 3,
+      "ocr_degraded": true
+    },
+    "CODE87_clean": {
+      "fields_expected": [
+        "CODE87",
+        "TICKET",
+        "STATUS",
+        "READY"
+      ],
+      "fields_missing": [
+        "TICKET"
+      ],
+      "fields_found": 3,
+      "ocr_degraded": true
+    },
+    "CODE87_degraded": {
+      "fields_expected": [
+        "CODE87",
+        "TICKET",
+        "STATUS",
+        "READY"
+      ],
+      "fields_missing": [
+        "TICKET"
+      ],
+      "fields_found": 3,
+      "ocr_degraded": true
+    },
+    "CODE53_clean": {
+      "fields_expected": [
+        "CODE53",
+        "TICKET",
+        "STATUS",
+        "READY"
+      ],
+      "fields_missing": [
+        "TICKET"
+      ],
+      "fields_found": 3,
+      "ocr_degraded": true
+    },
+    "CODE53_degraded": {
+      "fields_expected": [
+        "CODE53",
+        "TICKET",
+        "STATUS",
+        "READY"
+      ],
+      "fields_missing": [
+        "TICKET"
+      ],
+      "fields_found": 3,
+      "ocr_degraded": true
+    },
+    "CODE96_clean": {
+      "fields_expected": [
+        "CODE96",
+        "TICKET",
+        "STATUS",
+        "READY"
+      ],
+      "fields_missing": [
+        "TICKET"
+      ],
+      "fields_found": 3,
+      "ocr_degraded": true
+    },
+    "CODE96_degraded": {
+      "fields_expected": [
+        "CODE96",
+        "TICKET",
+        "STATUS",
+        "READY"
+      ],
+      "fields_missing": [
+        "TICKET"
+      ],
+      "fields_found": 3,
+      "ocr_degraded": true
+    }
+  },
+  "field_accuracy_by_tier": {
+    "clean": {
+      "images": 4,
+      "degraded_images": 4,
+      "fields_expected": 16,
+      "fields_found": 12,
+      "field_accuracy": 0.75
+    },
+    "degraded": {
+      "images": 4,
+      "degraded_images": 4,
+      "fields_expected": 16,
+      "fields_found": 12,
+      "field_accuracy": 0.75
+    }
+  },
+  "images": {
+    "CODE41_clean": {
+      "sha256": "24efd353fd0e5b12a7e1518e47cdd2405b166f458a04a036c6d87b98517134db",
+      "bytes": 7202,
+      "value": "CODE41",
+      "render": "clean"
+    },
+    "CODE41_degraded": {
+      "sha256": "0f63353704d1307d675222df6a728fd5babd053e0c2de3180db2e0dfa10e7db5",
+      "bytes": 10240,
+      "value": "CODE41",
+      "render": "degraded"
+    },
+    "CODE87_clean": {
+      "sha256": "b08d6f7db67ce35f025362689b66c0a273badafa328c701bb93e0b9b62b4801f",
+      "bytes": 7721,
+      "value": "CODE87",
+      "render": "clean"
+    },
+    "CODE87_degraded": {
+      "sha256": "5213dbea75c7804cdd3dedd9c9192d8dbed1db574933c3bf42868155a154d2e0",
+      "bytes": 10446,
+      "value": "CODE87",
+      "render": "degraded"
+    },
+    "CODE53_clean": {
+      "sha256": "8cb834c6ce81353c5d72f470cf2eaf151452c3f1b7d420298367486d6728b4c7",
+      "bytes": 7831,
+      "value": "CODE53",
+      "render": "clean"
+    },
+    "CODE53_degraded": {
+      "sha256": "d29e61220168be11a592f1de681808592bae78c72750049cc8ed3010856cbe86",
+      "bytes": 10545,
+      "value": "CODE53",
+      "render": "degraded"
+    },
+    "CODE96_clean": {
+      "sha256": "e9755821d319c21f9ea838b43d8f503a24a066d2f58a0bdf6c043e0a8d64ad75",
+      "bytes": 7981,
+      "value": "CODE96",
+      "render": "clean"
+    },
+    "CODE96_degraded": {
+      "sha256": "cacb67fc4f878193118aa8ee5a095e78510e4fc83b344d7b8b114c7917e8939d",
+      "bytes": 10532,
+      "value": "CODE96",
+      "render": "degraded"
+    }
+  },
+  "rows": [
+    {
+      "value": "CODE41",
+      "render": "clean",
+      "mode": "ocr_crop",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": true,
+      "image_bytes": 2832,
+      "response_bytes": 4132,
+      "source_id": "c9a3da9d22db4435ff6116c8a8fd64957cf1e777f053ef6a3d8529011ee8b806"
+    },
+    {
+      "value": "CODE41",
+      "render": "clean",
+      "mode": "ocr_full",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": true,
+      "exact_detected_crop": false,
+      "image_bytes": 7202,
+      "response_bytes": 9992,
+      "source_id": "c9a3da9d22db4435ff6116c8a8fd64957cf1e777f053ef6a3d8529011ee8b806"
+    },
+    {
+      "value": "CODE41",
+      "render": "clean",
+      "mode": "image_exact",
+      "hit_count": 5,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": true,
+      "exact_detected_crop": false,
+      "image_bytes": 7202,
+      "response_bytes": 10574,
+      "source_id": "c9a3da9d22db4435ff6116c8a8fd64957cf1e777f053ef6a3d8529011ee8b806"
+    },
+    {
+      "value": "CODE41",
+      "render": "degraded",
+      "mode": "ocr_crop",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": false,
+      "image_bytes": 2832,
+      "response_bytes": 4132,
+      "source_id": "c9a3da9d22db4435ff6116c8a8fd64957cf1e777f053ef6a3d8529011ee8b806"
+    },
+    {
+      "value": "CODE41",
+      "render": "degraded",
+      "mode": "ocr_full",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": false,
+      "image_bytes": 7202,
+      "response_bytes": 9992,
+      "source_id": "c9a3da9d22db4435ff6116c8a8fd64957cf1e777f053ef6a3d8529011ee8b806"
+    },
+    {
+      "value": "CODE41",
+      "render": "degraded",
+      "mode": "image_exact",
+      "hit_count": 5,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": false,
+      "image_bytes": 10532,
+      "response_bytes": 14969,
+      "source_id": "2751d8e1d333d098eab72d4e787f4e921e5ed17f314926341c3ca9182b7ad858"
+    },
+    {
+      "value": "CODE87",
+      "render": "clean",
+      "mode": "ocr_crop",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": false,
+      "image_bytes": 3247,
+      "response_bytes": 4688,
+      "source_id": "2a3e047004852142d1a96667a47db6f14551a55cbd35ce30437833c5473956c1"
+    },
+    {
+      "value": "CODE87",
+      "render": "clean",
+      "mode": "ocr_full",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": false,
+      "image_bytes": 10446,
+      "response_bytes": 14316,
+      "source_id": "2a3e047004852142d1a96667a47db6f14551a55cbd35ce30437833c5473956c1"
+    },
+    {
+      "value": "CODE87",
+      "render": "clean",
+      "mode": "image_exact",
+      "hit_count": 5,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": false,
+      "image_bytes": 7981,
+      "response_bytes": 11590,
+      "source_id": "f737041589ac98855b763f6ee30ff2f9d5b7deade40fb59ca027e7f20516dfbd"
+    },
+    {
+      "value": "CODE87",
+      "render": "degraded",
+      "mode": "ocr_crop",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": true,
+      "image_bytes": 3247,
+      "response_bytes": 4688,
+      "source_id": "2a3e047004852142d1a96667a47db6f14551a55cbd35ce30437833c5473956c1"
+    },
+    {
+      "value": "CODE87",
+      "render": "degraded",
+      "mode": "ocr_full",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": true,
+      "exact_detected_crop": false,
+      "image_bytes": 10446,
+      "response_bytes": 14316,
+      "source_id": "2a3e047004852142d1a96667a47db6f14551a55cbd35ce30437833c5473956c1"
+    },
+    {
+      "value": "CODE87",
+      "render": "degraded",
+      "mode": "image_exact",
+      "hit_count": 5,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": false,
+      "image_bytes": 10532,
+      "response_bytes": 14969,
+      "source_id": "2751d8e1d333d098eab72d4e787f4e921e5ed17f314926341c3ca9182b7ad858"
+    },
+    {
+      "value": "CODE53",
+      "render": "clean",
+      "mode": "ocr_crop",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": true,
+      "image_bytes": 3492,
+      "response_bytes": 5012,
+      "source_id": "720b05f916fcebff74f9be8ffe337a864308219bfdd55f73c8bf7dfd163c0a84"
+    },
+    {
+      "value": "CODE53",
+      "render": "clean",
+      "mode": "ocr_full",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": true,
+      "exact_detected_crop": false,
+      "image_bytes": 7831,
+      "response_bytes": 10832,
+      "source_id": "720b05f916fcebff74f9be8ffe337a864308219bfdd55f73c8bf7dfd163c0a84"
+    },
+    {
+      "value": "CODE53",
+      "render": "clean",
+      "mode": "image_exact",
+      "hit_count": 5,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": true,
+      "exact_detected_crop": false,
+      "image_bytes": 7831,
+      "response_bytes": 11396,
+      "source_id": "720b05f916fcebff74f9be8ffe337a864308219bfdd55f73c8bf7dfd163c0a84"
+    },
+    {
+      "value": "CODE53",
+      "render": "degraded",
+      "mode": "ocr_crop",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": false,
+      "image_bytes": 3492,
+      "response_bytes": 5012,
+      "source_id": "720b05f916fcebff74f9be8ffe337a864308219bfdd55f73c8bf7dfd163c0a84"
+    },
+    {
+      "value": "CODE53",
+      "render": "degraded",
+      "mode": "ocr_full",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": false,
+      "image_bytes": 7831,
+      "response_bytes": 10832,
+      "source_id": "720b05f916fcebff74f9be8ffe337a864308219bfdd55f73c8bf7dfd163c0a84"
+    },
+    {
+      "value": "CODE53",
+      "render": "degraded",
+      "mode": "image_exact",
+      "hit_count": 5,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": false,
+      "image_bytes": 10532,
+      "response_bytes": 14969,
+      "source_id": "2751d8e1d333d098eab72d4e787f4e921e5ed17f314926341c3ca9182b7ad858"
+    },
+    {
+      "value": "CODE96",
+      "render": "clean",
+      "mode": "ocr_crop",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": false,
+      "image_bytes": 3356,
+      "response_bytes": 4832,
+      "source_id": "2751d8e1d333d098eab72d4e787f4e921e5ed17f314926341c3ca9182b7ad858"
+    },
+    {
+      "value": "CODE96",
+      "render": "clean",
+      "mode": "ocr_full",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": false,
+      "image_bytes": 10532,
+      "response_bytes": 14432,
+      "source_id": "2751d8e1d333d098eab72d4e787f4e921e5ed17f314926341c3ca9182b7ad858"
+    },
+    {
+      "value": "CODE96",
+      "render": "clean",
+      "mode": "image_exact",
+      "hit_count": 5,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": true,
+      "exact_detected_crop": false,
+      "image_bytes": 7981,
+      "response_bytes": 11590,
+      "source_id": "f737041589ac98855b763f6ee30ff2f9d5b7deade40fb59ca027e7f20516dfbd"
+    },
+    {
+      "value": "CODE96",
+      "render": "degraded",
+      "mode": "ocr_crop",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": false,
+      "exact_detected_crop": true,
+      "image_bytes": 3356,
+      "response_bytes": 4832,
+      "source_id": "2751d8e1d333d098eab72d4e787f4e921e5ed17f314926341c3ca9182b7ad858"
+    },
+    {
+      "value": "CODE96",
+      "render": "degraded",
+      "mode": "ocr_full",
+      "hit_count": 2,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": true,
+      "exact_detected_crop": false,
+      "image_bytes": 10532,
+      "response_bytes": 14432,
+      "source_id": "2751d8e1d333d098eab72d4e787f4e921e5ed17f314926341c3ca9182b7ad858"
+    },
+    {
+      "value": "CODE96",
+      "render": "degraded",
+      "mode": "image_exact",
+      "hit_count": 5,
+      "ocr_degraded": true,
+      "fields_missing": [
+        "TICKET"
+      ],
+      "ocr_value_found": true,
+      "exact_original": true,
+      "exact_detected_crop": false,
+      "image_bytes": 10532,
+      "response_bytes": 14969,
+      "source_id": "2751d8e1d333d098eab72d4e787f4e921e5ed17f314926341c3ca9182b7ad858"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "official_score": null,
+  "purpose": "配对试验的统计与样本量（方案 §5.4 细则）",
+  "n_pairs": 16,
+  "per_repo": [
+    {
+      "repo": "boltons",
+      "n_pairs": 4,
+      "baseline_passes": 0,
+      "candidate_passes": 0,
+      "mean_delta": 0.0
+    },
+    {
+      "repo": "humanize",
+      "n_pairs": 4,
+      "baseline_passes": 4,
+      "candidate_passes": 0,
+      "mean_delta": -1.0
+    },
+    {
+      "repo": "marshmallow",
+      "n_pairs": 4,
+      "baseline_passes": 0,
+      "candidate_passes": 0,
+      "mean_delta": 0.0
+    },
+    {
+      "repo": "tenacity",
+      "n_pairs": 4,
+      "baseline_passes": 0,
+      "candidate_passes": 0,
+      "mean_delta": 0.0
+    }
+  ],
+  "leave_one_repo_out": [
+    {
+      "excluded_repo": "boltons",
+      "mean_delta_without": -0.3333,
+      "direction_flips": false
+    },
+    {
+      "excluded_repo": "humanize",
+      "mean_delta_without": 0.0,
+      "direction_flips": false
+    },
+    {
+      "excluded_repo": "marshmallow",
+      "mean_delta_without": -0.3333,
+      "direction_flips": false
+    },
+    {
+      "excluded_repo": "tenacity",
+      "mean_delta_without": -0.3333,
+      "direction_flips": false
+    }
+  ],
+  "sample_size_example": {
+    "independent_tasks": 628,
+    "design_effect": 1.0,
+    "required_tasks": 628,
+    "required_repos": 63,
+    "tasks_per_repo": 10
+  },
+  "bootstrap": {
+    "mean": -0.25,
+    "ci95_low": -0.75,
+    "ci95_high": 0.0,
+    "n_pairs": 16,
+    "n_repos": 4,
+    "iterations": 2000,
+    "seed": 42
+  },
+  "caveats": "区间基于两级成组重抽样, 少数仓时只作诊断; 样本量是正态近似 + 设计效应校正, 不是功效模拟; 全部为本地代理指标。"
+}

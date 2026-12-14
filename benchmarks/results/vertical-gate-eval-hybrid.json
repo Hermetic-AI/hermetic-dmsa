@@ -1,0 +1,89 @@
+{
+  "run_metadata": {
+    "dump": "benchmarks\\results\\vertical-hits-hybrid.jsonl",
+    "arm_filter": "hybrid",
+    "rows": 500,
+    "min_coverage": 0.5,
+    "min_hits": 4,
+    "score_threshold": 0.043446,
+    "score_threshold_source": "median_top1(无标签)",
+    "coverage_sweep": [
+      0.3,
+      0.7,
+      0.9
+    ],
+    "notes": [
+      "标签口径：标准答案会话未进入 top-k 即视为应当弃答。",
+      "min_hits 取 DMSA 检索策略的 min_evidence，未在公开答案上调参。",
+      "score_threshold 默认取全量 top-1 分数中位数，属于无标签自监督阈值。",
+      "这是门的行为评估，不是端到端成绩；official_score 为 null。"
+    ]
+  },
+  "official_score": null,
+  "variants": {
+    "coverage<0.5": {
+      "cases": 500,
+      "abstain_rate": 0.118,
+      "abstain_precision": 0.2034,
+      "abstain_recall": 0.4444,
+      "fabrication_rate_on_miss": 0.5556,
+      "should_abstain_cases": 27
+    },
+    "coverage<0.3": {
+      "cases": 500,
+      "abstain_rate": 0.026,
+      "abstain_precision": 0.3077,
+      "abstain_recall": 0.1481,
+      "fabrication_rate_on_miss": 0.8519,
+      "should_abstain_cases": 27
+    },
+    "coverage<0.7": {
+      "cases": 500,
+      "abstain_rate": 0.416,
+      "abstain_precision": 0.0962,
+      "abstain_recall": 0.7407,
+      "fabrication_rate_on_miss": 0.2593,
+      "should_abstain_cases": 27
+    },
+    "coverage<0.9": {
+      "cases": 500,
+      "abstain_rate": 0.732,
+      "abstain_precision": 0.0656,
+      "abstain_recall": 0.8889,
+      "fabrication_rate_on_miss": 0.1111,
+      "should_abstain_cases": 27
+    },
+    "hits<4": {
+      "cases": 500,
+      "abstain_rate": 0.0,
+      "abstain_precision": null,
+      "abstain_recall": 0.0,
+      "fabrication_rate_on_miss": 1.0,
+      "should_abstain_cases": 27
+    },
+    "coverage_or_hits": {
+      "cases": 500,
+      "abstain_rate": 0.118,
+      "abstain_precision": 0.2034,
+      "abstain_recall": 0.4444,
+      "fabrication_rate_on_miss": 0.5556,
+      "should_abstain_cases": 27
+    },
+    "coverage_and_hits": {
+      "cases": 500,
+      "abstain_rate": 0.0,
+      "abstain_precision": null,
+      "abstain_recall": 0.0,
+      "fabrication_rate_on_miss": 1.0,
+      "should_abstain_cases": 27
+    },
+    "top1_score<0.043446": {
+      "cases": 500,
+      "abstain_rate": 0.5,
+      "abstain_precision": 0.076,
+      "abstain_recall": 0.7037,
+      "fabrication_rate_on_miss": 0.2963,
+      "should_abstain_cases": 27
+    }
+  }
+}

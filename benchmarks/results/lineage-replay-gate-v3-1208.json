@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "synthetic_proxy_not_official",
+  "official_score": null,
+  "cases": 2,
+  "gate_version": "offline-rsi-gate-v3",
+  "gate_passed": true,
+  "retrieval_quality": {
+    "default": {
+      "mean_recall": 1.0,
+      "mean_ndcg": 1.0
+    },
+    "lineage": {
+      "mean_recall": 1.0,
+      "mean_ndcg": 1.0
+    },
+    "report_hash": "fb46a9e1ea869135f508719fb3b26cea9745d9dd07764bb168c7a572ec284d80"
+  },
+  "supersession_visibility": {
+    "default": 0.0,
+    "lineage": 1.0
+  },
+  "provenance_accuracy": {
+    "default": 1.0,
+    "lineage": 1.0
+  },
+  "verdict": "lineage 以取代信息送达率严格改善且无任何回退, 门禁 v3 接受自动晋升"
+}

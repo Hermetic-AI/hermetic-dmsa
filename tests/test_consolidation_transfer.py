@@ -11,6 +11,7 @@ from dmsa.memory import (
     SourceMessage,
 )
 from dmsa.memory.coding.generalize import SourceSlice, generalize, group_rules
+from dmsa.memory.coding.ids import scope_key
 
 POLICY = SearchPolicy(neighbor_window=0)
 
@@ -32,6 +33,14 @@ def _memory(tmp_path) -> CodingMemory:
 def _write(memory: CodingMemory, request: str, text: str, repo: str = "") -> int:
     """写入一条证据, 返回 scope revision."""
     return memory.add(request, "u", f"s-{request}", [SourceMessage("assistant", text)], repo=repo)
+
+
+def _chunk_of(memory: CodingMemory, text: str, repo: str) -> str:
+    """按正文定位切片稳定 ID."""
+    for row in memory.store.rows(scope_key("u", repo)):
+        if str(row["text"]) == text:
+            return str(row["id"])
+    raise AssertionError(f"chunk not found: {text!r}")
 
 
 def test_generalization_abstracts_paths_and_symbols() -> None:
@@ -212,5 +221,57 @@ def test_transfer_rejects_same_repository(tmp_path) -> None:
     try:
         with pytest.raises(CodingMemoryValidationError):
             memory.transfer("u", "alpha", "alpha")
+    finally:
+        memory.close()
+
+
+def test_consolidate_excludes_disputed_sources(tmp_path) -> None:
+    """连续被反驳的来源不参与合并, 规则不会借争议条目升格."""
+    memory = _memory(tmp_path)
+    try:
+        _write(memory, "r1", RULE_A, repo="alpha")
+        _write(memory, "r2", RULE_B, repo="alpha")
+        disputed = _chunk_of(memory, RULE_A, "alpha")
+        for _ in range(2):
+            memory.governance.record_verdict("u", [disputed], repo="alpha", contradicted=True)
+        report = memory.consolidate("u", "alpha", min_group=2)
+        assert report.groups == ()
+        assert report.written == ()
+    finally:
+        memory.close()
+
+
+def test_consolidate_keeps_single_contradiction_sources(tmp_path) -> None:
+    """单次反驳只降排序乘子, 来源仍可参与合并."""
+    memory = _memory(tmp_path)
+    try:
+        _write(memory, "r1", RULE_A, repo="alpha")
+        _write(memory, "r2", RULE_B, repo="alpha")
+        shaken = _chunk_of(memory, RULE_A, "alpha")
+        memory.governance.record_verdict("u", [shaken], repo="alpha", contradicted=True)
+        report = memory.consolidate("u", "alpha", min_group=2)
+        assert len(report.groups) == 1
+        sources = set(report.groups[0].source_ids)
+        assert shaken in sources
+        assert len(sources) == 2
+    finally:
+        memory.close()
+
+
+def test_transfer_excludes_disputed_sources(tmp_path) -> None:
+    """迁移不带走争议来源, 可用来源仍可迁移."""
+    memory = _memory(tmp_path)
+    try:
+        _write(memory, "r1", RULE_A, repo="alpha")
+        _write(memory, "r2", RULE_B, repo="alpha")
+        disputed = _chunk_of(memory, RULE_A, "alpha")
+        for _ in range(2):
+            memory.governance.record_verdict("u", [disputed], repo="alpha", contradicted=True)
+        report = memory.transfer("u", "alpha", "beta")
+        assert len(report.transferred) == 1
+        records = memory.transfer_records("u", "beta")
+        assert len(records) == 1
+        assert disputed not in records[0].source_ids
+        assert records[0].source_ids
     finally:
         memory.close()

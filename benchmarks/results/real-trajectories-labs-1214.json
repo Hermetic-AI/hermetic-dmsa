@@ -1,0 +1,268 @@
+{
+  "official_score": null,
+  "purpose": "真实测试轨迹数据集（跨实验目录, 按仓配额; 方案 §2.2）",
+  "plan": "mechanism-pilot-plan-1213.json",
+  "per_repo_quota": {
+    "boltons": {
+      "tasks": 3,
+      "checks": 13,
+      "pre_fail_post_pass": 9
+    },
+    "blinker": {
+      "tasks": 3,
+      "checks": 5,
+      "pre_fail_post_pass": 5
+    },
+    "jmespath": {
+      "tasks": 3,
+      "checks": 4,
+      "pre_fail_post_pass": 4
+    }
+  },
+  "selection_rule": "计划顺序里每个仓的前 N 道题; 不按结果挑题",
+  "labs": [
+    "F:\\Jensen\\code\\agent-memory\\.experiments\\goal-independent",
+    "F:\\Jensen\\code\\agent-memory\\.experiments\\code-round4",
+    "F:\\Jensen\\code\\agent-memory\\.experiments\\code-round6"
+  ],
+  "counts": {
+    "n_checks_run": 22,
+    "n_environment_original": 1,
+    "n_future_commit": 9,
+    "n_pre_fail_post_pass": 18,
+    "n_published_cards": 0,
+    "n_published_evidence_fields": 0,
+    "n_tasks_attempted": 9,
+    "n_tasks_skipped": 0,
+    "n_visible": 0
+  },
+  "by_repo": {
+    "boltons": {
+      "tasks": 3,
+      "checks": 13,
+      "pre_fail_post_pass": 9
+    },
+    "blinker": {
+      "tasks": 3,
+      "checks": 5,
+      "pre_fail_post_pass": 5
+    },
+    "jmespath": {
+      "tasks": 3,
+      "checks": 4,
+      "pre_fail_post_pass": 4
+    }
+  },
+  "tasks": [
+    {
+      "repo": "boltons",
+      "task": "e00c10a80952",
+      "cutoff_visibility": "future_commit",
+      "checks": [
+        {
+          "node": "tests/test_listutils.py::test_barrel_list_getitem_past_end",
+          "y_original": "failed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_listutils.py::test_barrel_list_insert_at_end",
+          "y_original": "failed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_listutils.py::test_barrel_list_pop_after_tail_drained",
+          "y_original": "failed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_listutils.py::test_barrel_list_matches_list",
+          "y_original": "passed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_setutils.py::test_bulk_difference_update",
+          "y_original": "passed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_setutils.py::test_bulk_intersection_update",
+          "y_original": "passed",
+          "y_patched": "passed"
+        }
+      ],
+      "patch_chars": 4511,
+      "published_cards": 0,
+      "published_evidence_fields": 0,
+      "pre_fail_post_pass": 3
+    },
+    {
+      "repo": "boltons",
+      "task": "17374731bcc4",
+      "cutoff_visibility": "future_commit",
+      "checks": [
+        {
+          "node": "tests/test_iterutils.py::test_research",
+          "y_original": "failed",
+          "y_patched": "passed"
+        }
+      ],
+      "patch_chars": 2082,
+      "published_cards": 0,
+      "published_evidence_fields": 0,
+      "pre_fail_post_pass": 1
+    },
+    {
+      "repo": "boltons",
+      "task": "922e7b2bfae2",
+      "cutoff_visibility": "future_commit",
+      "checks": [
+        {
+          "node": "tests/test_fileutils.py::test_fileperms_from_int_leading_zero_groups",
+          "y_original": "failed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_fileutils.py::test_fileperms_revoke",
+          "y_original": "failed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_fileutils.py::test_atomicsaver_flush_failure_cleans_up",
+          "y_original": "failed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_fileutils.py::test_iter_find_files_trailing_sep",
+          "y_original": "failed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_namedutils.py::test_non_identifier_alnum_name",
+          "y_original": "failed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_pathutils.py::test_shrinkuser_root_home",
+          "y_original": "environment_error",
+          "y_patched": "environment_error"
+        }
+      ],
+      "patch_chars": 6537,
+      "published_cards": 0,
+      "published_evidence_fields": 0,
+      "pre_fail_post_pass": 5
+    },
+    {
+      "repo": "blinker",
+      "task": "ca66102f54e2",
+      "cutoff_visibility": "future_commit",
+      "checks": [
+        {
+          "node": "tests/test_saferef.py::TestSaferef::test_ShortCircuit",
+          "y_original": "failed",
+          "y_patched": "passed"
+        }
+      ],
+      "patch_chars": 3819,
+      "published_cards": 0,
+      "published_evidence_fields": 0,
+      "pre_fail_post_pass": 1
+    },
+    {
+      "repo": "blinker",
+      "task": "c4579f81ac54",
+      "cutoff_visibility": "future_commit",
+      "checks": [
+        {
+          "node": "tests/test_context.py::test_temp_connection",
+          "y_original": "failed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_context.py::test_temp_connection_for_sender",
+          "y_original": "failed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_context.py::test_temp_connection_failure",
+          "y_original": "failed",
+          "y_patched": "passed"
+        }
+      ],
+      "patch_chars": 2277,
+      "published_cards": 0,
+      "published_evidence_fields": 0,
+      "pre_fail_post_pass": 3
+    },
+    {
+      "repo": "blinker",
+      "task": "d06b2416ea43",
+      "cutoff_visibility": "future_commit",
+      "checks": [
+        {
+          "node": "tests/test_signals.py::test_mute_signal",
+          "y_original": "failed",
+          "y_patched": "passed"
+        }
+      ],
+      "patch_chars": 2074,
+      "published_cards": 0,
+      "published_evidence_fields": 0,
+      "pre_fail_post_pass": 1
+    },
+    {
+      "repo": "jmespath",
+      "task": "1f0ad9f038d8",
+      "cutoff_visibility": "future_commit",
+      "checks": [
+        {
+          "node": "tests/test_lexer.py::TestRegexLexer::test_adds_quotes_when_invalid_json",
+          "y_original": "failed",
+          "y_patched": "passed"
+        },
+        {
+          "node": "tests/test_parser.py::TestErrorMessages::test_bad_lexer_values",
+          "y_original": "failed",
+          "y_patched": "passed"
+        }
+      ],
+      "patch_chars": 8058,
+      "published_cards": 0,
+      "published_evidence_fields": 0,
+      "pre_fail_post_pass": 2
+    },
+    {
+      "repo": "jmespath",
+      "task": "6ccaed4d9365",
+      "cutoff_visibility": "future_commit",
+      "checks": [
+        {
+          "node": "tests/test_search.py::TestSearchOptions::test_can_provide_custom_functions",
+          "y_original": "failed",
+          "y_patched": "passed"
+        }
+      ],
+      "patch_chars": 6492,
+      "published_cards": 0,
+      "published_evidence_fields": 0,
+      "pre_fail_post_pass": 1
+    },
+    {
+      "repo": "jmespath",
+      "task": "4a521f877596",
+      "cutoff_visibility": "future_commit",
+      "checks": [
+        {
+          "node": "tests/test_custom_functions.py::TestCustomFunctions::test_null_to_nonetype",
+          "y_original": "failed",
+          "y_patched": "passed"
+        }
+      ],
+      "patch_chars": 453,
+      "published_cards": 0,
+      "published_evidence_fields": 0,
+      "pre_fail_post_pass": 1
+    }
+  ],
+  "caveats": "Y 用任务时代的测试文件跑旧源码与修复后源码（判分侧专用, 不进记忆）; 本入口不发布经验卡; 环境异常不当成反例; 硬时间预算后没轮到的题记 time_budget; 本地代理指标。"
+}

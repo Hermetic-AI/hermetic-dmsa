@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "purpose": "评测有效性自检统一入口",
+  "official_score": null,
+  "checks": [
+    {
+      "name": "budget_contract",
+      "status": "pass",
+      "stop_class": true,
+      "detail": "8 个臂全部通过契约预检",
+      "evidence": "--arms"
+    },
+    {
+      "name": "registry_blind",
+      "status": "pass",
+      "stop_class": true,
+      "detail": "[development] 计划题用途合规; 0 道未在登记表",
+      "evidence": "benchmarks\\results\\task-registry.json"
+    },
+    {
+      "name": "run_manifest",
+      "status": "not_applicable",
+      "stop_class": true,
+      "detail": "未提供 --manifest; 先用 RunManifest 落盘运行清单",
+      "evidence": "-"
+    },
+    {
+      "name": "result_integrity",
+      "status": "not_applicable",
+      "stop_class": true,
+      "detail": "未提供 --result; 传实验结果文件（含 rows/groups）",
+      "evidence": "-"
+    },
+    {
+      "name": "evidence_join",
+      "status": "not_applicable",
+      "stop_class": true,
+      "detail": "合表校验需要 --qa/--evidence/--retrieval 三份文件",
+      "evidence": "-"
+    },
+    {
+      "name": "cutoff_visibility",
+      "status": "pass",
+      "stop_class": true,
+      "detail": "visible=37 missing=0",
+      "evidence": "--visibility"
+    },
+    {
+      "name": "contrast_preflight",
+      "status": "pass",
+      "stop_class": true,
+      "detail": "verdict=effective_contrast",
+      "evidence": "--contrast"
+    },
+    {
+      "name": "switch_eligibility",
+      "status": "pass",
+      "stop_class": false,
+      "detail": "{\"relation_window\": 12, \"verification_weight\": 6, \"observation_weight\": 0, \"slot_packing\": 2, \"history_chain\": 9, \"applicability\": 12, \"lineage_window\": 0}",
+      "evidence": "--eligibility"
+    },
+    {
+      "name": "embedding_fingerprint",
+      "status": "not_applicable",
+      "stop_class": true,
+      "detail": "同时提供 --result 与 --fingerprint 才能核对",
+      "evidence": "-"
+    }
+  ],
+  "stop_failures": [],
+  "unverified_stop_checks": [
+    "run_manifest:not_applicable",
+    "result_integrity:not_applicable",
+    "evidence_join:not_applicable",
+    "embedding_fingerprint:not_applicable"
+  ],
+  "n_applicable": 5,
+  "ok_to_spend_budget": true,
+  "verdict": "全部输入缺失时本报告无体检意义; ok_to_spend_budget=true 且 n_applicable>0才说明各项输入通过了停机类检查。official_score 恒为 null。"
+}

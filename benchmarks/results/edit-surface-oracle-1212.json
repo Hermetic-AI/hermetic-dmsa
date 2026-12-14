@@ -1,0 +1,239 @@
+{
+  "mode": "oracle",
+  "rows": [
+    {
+      "project": "boltons",
+      "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+      "noise": "relevant",
+      "split": "dev",
+      "gold_hunks": 4,
+      "source_hunks": 2,
+      "excluded_test_hunks": 2,
+      "hunk_verdicts": [
+        {
+          "hunk": "boltons/strutils.py:61+1",
+          "kind": "modify",
+          "file_in_surface": true,
+          "expressible": false,
+          "reason": "lines_unshown"
+        },
+        {
+          "hunk": "boltons/strutils.py:1326+0",
+          "kind": "insert",
+          "file_in_surface": true,
+          "expressible": false,
+          "reason": "anchor_unshown"
+        },
+        {
+          "hunk": "tests/test_strutils.py:4+0",
+          "kind": "test_or_other"
+        },
+        {
+          "hunk": "tests/test_strutils.py:325+1",
+          "kind": "test_or_other"
+        }
+      ],
+      "expressible_upper_bound": false
+    },
+    {
+      "project": "boltons",
+      "task": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+      "noise": "noisy",
+      "split": "dev",
+      "gold_hunks": 4,
+      "source_hunks": 2,
+      "excluded_test_hunks": 2,
+      "hunk_verdicts": [
+        {
+          "hunk": "boltons/strutils.py:61+1",
+          "kind": "modify",
+          "file_in_surface": true,
+          "expressible": false,
+          "reason": "lines_unshown"
+        },
+        {
+          "hunk": "boltons/strutils.py:1326+0",
+          "kind": "insert",
+          "file_in_surface": true,
+          "expressible": false,
+          "reason": "anchor_unshown"
+        },
+        {
+          "hunk": "tests/test_strutils.py:4+0",
+          "kind": "test_or_other"
+        },
+        {
+          "hunk": "tests/test_strutils.py:325+1",
+          "kind": "test_or_other"
+        }
+      ],
+      "expressible_upper_bound": false
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "noise": "relevant",
+      "split": "dev",
+      "gold_hunks": 2,
+      "source_hunks": 1,
+      "excluded_test_hunks": 1,
+      "hunk_verdicts": [
+        {
+          "hunk": "src/humanize/number.py:285+2",
+          "kind": "modify",
+          "file_in_surface": true,
+          "expressible": true,
+          "reason": "lines_shown"
+        },
+        {
+          "hunk": "tests/test_number.py:150+0",
+          "kind": "test_or_other"
+        }
+      ],
+      "expressible_upper_bound": true
+    },
+    {
+      "project": "humanize",
+      "task": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "noise": "noisy",
+      "split": "dev",
+      "gold_hunks": 2,
+      "source_hunks": 1,
+      "excluded_test_hunks": 1,
+      "hunk_verdicts": [
+        {
+          "hunk": "src/humanize/number.py:285+2",
+          "kind": "modify",
+          "file_in_surface": true,
+          "expressible": true,
+          "reason": "lines_shown"
+        },
+        {
+          "hunk": "tests/test_number.py:150+0",
+          "kind": "test_or_other"
+        }
+      ],
+      "expressible_upper_bound": true
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "noise": "relevant",
+      "split": "holdout",
+      "gold_hunks": 2,
+      "source_hunks": 1,
+      "excluded_test_hunks": 1,
+      "hunk_verdicts": [
+        {
+          "hunk": "src/marshmallow/fields.py:713+1",
+          "kind": "modify",
+          "file_in_surface": true,
+          "expressible": true,
+          "reason": "lines_shown"
+        },
+        {
+          "hunk": "tests/test_fields.py:351+0",
+          "kind": "test_or_other"
+        }
+      ],
+      "expressible_upper_bound": true
+    },
+    {
+      "project": "marshmallow",
+      "task": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+      "noise": "noisy",
+      "split": "holdout",
+      "gold_hunks": 2,
+      "source_hunks": 1,
+      "excluded_test_hunks": 1,
+      "hunk_verdicts": [
+        {
+          "hunk": "src/marshmallow/fields.py:713+1",
+          "kind": "modify",
+          "file_in_surface": true,
+          "expressible": true,
+          "reason": "lines_shown"
+        },
+        {
+          "hunk": "tests/test_fields.py:351+0",
+          "kind": "test_or_other"
+        }
+      ],
+      "expressible_upper_bound": true
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "noise": "relevant",
+      "split": "holdout",
+      "gold_hunks": 4,
+      "source_hunks": 3,
+      "excluded_test_hunks": 1,
+      "hunk_verdicts": [
+        {
+          "hunk": "tenacity/__init__.py:61+0",
+          "kind": "insert",
+          "file_in_surface": false,
+          "expressible": false,
+          "reason": "anchor_unshown"
+        },
+        {
+          "hunk": "tenacity/__init__.py:688+0",
+          "kind": "insert",
+          "file_in_surface": false,
+          "expressible": false,
+          "reason": "anchor_unshown"
+        },
+        {
+          "hunk": "tenacity/wait.py:115+0",
+          "kind": "insert",
+          "file_in_surface": true,
+          "expressible": false,
+          "reason": "anchor_unshown"
+        },
+        {
+          "hunk": "tests/test_tenacity.py:371+0",
+          "kind": "test_or_other"
+        }
+      ],
+      "expressible_upper_bound": false
+    },
+    {
+      "project": "tenacity",
+      "task": "815c34fec2c8d64fe2bc8a6bdd79bfb41f1938c6",
+      "noise": "noisy",
+      "split": "holdout",
+      "gold_hunks": 4,
+      "source_hunks": 3,
+      "excluded_test_hunks": 1,
+      "hunk_verdicts": [
+        {
+          "hunk": "tenacity/__init__.py:61+0",
+          "kind": "insert",
+          "file_in_surface": false,
+          "expressible": false,
+          "reason": "anchor_unshown"
+        },
+        {
+          "hunk": "tenacity/__init__.py:688+0",
+          "kind": "insert",
+          "file_in_surface": false,
+          "expressible": false,
+          "reason": "anchor_unshown"
+        },
+        {
+          "hunk": "tenacity/wait.py:115+0",
+          "kind": "insert",
+          "file_in_surface": true,
+          "expressible": false,
+          "reason": "anchor_unshown"
+        },
+        {
+          "hunk": "tests/test_tenacity.py:371+0",
+          "kind": "test_or_other"
+        }
+      ],
+      "expressible_upper_bound": false
+    }
+  ]
+}

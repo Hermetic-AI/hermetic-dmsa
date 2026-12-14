@@ -43,7 +43,7 @@ def test_arm_table_is_well_formed_and_serializable() -> None:
     assert budget_arms.ARMS["base"] == (BUDGET, 256, "keep", "none")
     for name, (evidence, limit, mode, perturbation) in budget_arms.ARMS.items():
         assert evidence in (BUDGET, 512, 768), name
-        assert limit in (256, 384, 512, 768), name
+        assert limit in (256, 384, 512, 768, 1024), name
         assert mode in ("keep", "augment", "prune"), name
         assert perturbation in budget_arms.PERTURBATIONS, name
     described = budget_arms.describe()

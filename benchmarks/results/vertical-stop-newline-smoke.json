@@ -1,0 +1,330 @@
+{
+  "run_metadata": {
+    "evidence": "benchmarks\\results\\vertical-qwen3-tei-hybrid-evidence.jsonl",
+    "evidence_sha256": "f293a2a63f941dcc3112701b303209373ba2ee4d150a28f5809124c72d1478cb",
+    "extraction": "first_line",
+    "line_count": 3,
+    "specs": [
+      {
+        "label": "stop-newline-smoke-4b",
+        "model": "dmsa-eval-qwen3:4b",
+        "base_url": "http://127.0.0.1:11434",
+        "protocol": "ollama",
+        "prompt_mode": "answer_anyway",
+        "force_answer": "true",
+        "embed_system_in_prompt": "true",
+        "send_system_role": "false",
+        "stop_at_newline": "true",
+        "num_ctx": "4096",
+        "api_key_env": "DMSA_BENCH_API_KEY"
+      },
+      {
+        "label": "stop-newline-smoke-32b",
+        "model": "qwen3:32b",
+        "base_url": "http://127.0.0.1:11434",
+        "protocol": "ollama",
+        "prompt_mode": "answer_anyway",
+        "force_answer": "true",
+        "embed_system_in_prompt": "true",
+        "send_system_role": "false",
+        "stop_at_newline": "true",
+        "num_ctx": "4096",
+        "api_key_env": "DMSA_BENCH_API_KEY"
+      }
+    ],
+    "notes": [
+      "同一份冻结证据 + 同一判分，只换回答模型。",
+      "embed=false 时 system 走 chat role；无 system 模板会丢弃它。embed=true 且 send_system_role=false 时仅使用 user 文本指令。",
+      "检索口径在重放里不可用；official_score 为 null。"
+    ]
+  },
+  "official_score": null,
+  "table": [
+    {
+      "label": "stop-newline-smoke-4b",
+      "arm": "hybrid_evidence",
+      "task_count": 3,
+      "answered_rate": 1.0,
+      "abstain_rate": 0.0,
+      "answer_accuracy": 0.6667,
+      "end_to_end_accuracy": 0.6667,
+      "mean_f1": 0.6667,
+      "mean_seconds": 1.4
+    },
+    {
+      "label": "stop-newline-smoke-32b",
+      "arm": "hybrid_evidence",
+      "task_count": 3,
+      "answered_rate": 1.0,
+      "abstain_rate": 0.0,
+      "answer_accuracy": 0.6667,
+      "end_to_end_accuracy": 0.6667,
+      "mean_f1": 0.6667,
+      "mean_seconds": 15.91
+    }
+  ],
+  "runs": [
+    {
+      "spec": {
+        "label": "stop-newline-smoke-4b",
+        "model": "dmsa-eval-qwen3:4b",
+        "base_url": "http://127.0.0.1:11434",
+        "protocol": "ollama",
+        "prompt_mode": "answer_anyway",
+        "force_answer": "true",
+        "embed_system_in_prompt": "true",
+        "send_system_role": "false",
+        "stop_at_newline": "true",
+        "num_ctx": "4096",
+        "api_key_env": "DMSA_BENCH_API_KEY"
+      },
+      "extraction": "first_line",
+      "max_tokens": 128,
+      "num_ctx": 4096,
+      "force_answer": true,
+      "prompt_mode": "answer_anyway",
+      "embed_system_in_prompt": true,
+      "send_system_role": false,
+      "system_delivery": "embedded_user_only",
+      "stop_at_newline": true,
+      "stop_strings": [
+        "\n"
+      ],
+      "system_prompt_sha256": "051d291a98b6e0d4ee60d8742ff09132407acf2628ab6a4395c37b0f9e2d988a",
+      "record_count": 3,
+      "error_count": 0,
+      "wall_seconds": 4.2,
+      "metrics": {
+        "overall": {
+          "hybrid_evidence": {
+            "task_count": 3,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "answer_accuracy": 0.6667,
+            "end_to_end_accuracy": 0.6667,
+            "mean_f1": 0.6667,
+            "mean_seconds": 1.4,
+            "mean_prompt_tokens": 1215.7
+          }
+        },
+        "by_question_type": {
+          "single-session-user": {
+            "hybrid_evidence": {
+              "task_count": 3,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "answer_accuracy": 0.6667,
+              "end_to_end_accuracy": 0.6667,
+              "mean_f1": 0.6667,
+              "mean_seconds": 1.4,
+              "mean_prompt_tokens": 1215.7
+            }
+          }
+        }
+      },
+      "errors": [],
+      "rows": [
+        {
+          "question_id": "e47becba",
+          "question_type": "single-session-user",
+          "question": "What degree did I graduate with?",
+          "gold_answer": [
+            "Business Administration"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Business Administration",
+              "answer_raw": "Business Administration",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 2.96,
+              "prompt_tokens": 1202,
+              "eval_tokens": 3,
+              "evidence_chars": 3720,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "118b2229",
+          "question_type": "single-session-user",
+          "question": "How long is my daily commute to work?",
+          "gold_answer": [
+            "45 minutes each way"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "45 minutes each way",
+              "answer_raw": "45 minutes each way",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 0.42,
+              "prompt_tokens": 934,
+              "eval_tokens": 7,
+              "evidence_chars": 2572,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "51a45a95",
+          "question_type": "single-session-user",
+          "question": "Where did I redeem a $5 coupon on coffee creamer?",
+          "gold_answer": [
+            "Target"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "The user redeemed a $5 coupon on coffee creamer last Sunday. The answer is \"last Sunday\".",
+              "answer_raw": "The user redeemed a $5 coupon on coffee creamer last Sunday. The answer is \"last Sunday\".",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 0.83,
+              "prompt_tokens": 1511,
+              "eval_tokens": 22,
+              "evidence_chars": 5170,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": {
+        "label": "stop-newline-smoke-32b",
+        "model": "qwen3:32b",
+        "base_url": "http://127.0.0.1:11434",
+        "protocol": "ollama",
+        "prompt_mode": "answer_anyway",
+        "force_answer": "true",
+        "embed_system_in_prompt": "true",
+        "send_system_role": "false",
+        "stop_at_newline": "true",
+        "num_ctx": "4096",
+        "api_key_env": "DMSA_BENCH_API_KEY"
+      },
+      "extraction": "first_line",
+      "max_tokens": 128,
+      "num_ctx": 4096,
+      "force_answer": true,
+      "prompt_mode": "answer_anyway",
+      "embed_system_in_prompt": true,
+      "send_system_role": false,
+      "system_delivery": "embedded_user_only",
+      "stop_at_newline": true,
+      "stop_strings": [
+        "\n"
+      ],
+      "system_prompt_sha256": "051d291a98b6e0d4ee60d8742ff09132407acf2628ab6a4395c37b0f9e2d988a",
+      "record_count": 3,
+      "error_count": 0,
+      "wall_seconds": 47.7,
+      "metrics": {
+        "overall": {
+          "hybrid_evidence": {
+            "task_count": 3,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "answer_accuracy": 0.6667,
+            "end_to_end_accuracy": 0.6667,
+            "mean_f1": 0.6667,
+            "mean_seconds": 15.91,
+            "mean_prompt_tokens": 1231.7
+          }
+        },
+        "by_question_type": {
+          "single-session-user": {
+            "hybrid_evidence": {
+              "task_count": 3,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "answer_accuracy": 0.6667,
+              "end_to_end_accuracy": 0.6667,
+              "mean_f1": 0.6667,
+              "mean_seconds": 15.91,
+              "mean_prompt_tokens": 1231.7
+            }
+          }
+        }
+      },
+      "errors": [],
+      "rows": [
+        {
+          "question_id": "e47becba",
+          "question_type": "single-session-user",
+          "question": "What degree did I graduate with?",
+          "gold_answer": [
+            "Business Administration"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Business Administration",
+              "answer_raw": "Business Administration",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 30.7,
+              "prompt_tokens": 1218,
+              "eval_tokens": 3,
+              "evidence_chars": 3720,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "118b2229",
+          "question_type": "single-session-user",
+          "question": "How long is my daily commute to work?",
+          "gold_answer": [
+            "45 minutes each way"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "45 minutes each way.",
+              "answer_raw": "45 minutes each way.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 7.97,
+              "prompt_tokens": 950,
+              "eval_tokens": 7,
+              "evidence_chars": 2572,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "51a45a95",
+          "question_type": "single-session-user",
+          "question": "Where did I redeem a $5 coupon on coffee creamer?",
+          "gold_answer": [
+            "Target"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "last Sunday",
+              "answer_raw": "last Sunday",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.05,
+              "prompt_tokens": 1527,
+              "eval_tokens": 3,
+              "evidence_chars": 5170,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

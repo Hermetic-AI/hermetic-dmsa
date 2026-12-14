@@ -1,0 +1,1164 @@
+{
+  "official_score": null,
+  "purpose": "12 题机制预试验（选题一与选题三; goal 提示词 P1-A）",
+  "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+  "model_name": "qwen3:32b",
+  "arms": [
+    "nomem"
+  ],
+  "arms_not_run": [],
+  "groups": {
+    "nomem": {
+      "executions": 12,
+      "first_json": 4,
+      "final_json": 5,
+      "applicable": 4,
+      "passed": 1,
+      "fresh_first_round": 12,
+      "cache_hit_rows": 0,
+      "unscorable": 0
+    }
+  },
+  "n_tasks": 12,
+  "repos": [
+    "blinker",
+    "boltons",
+    "jmespath",
+    "markupsafe"
+  ],
+  "budget": {
+    "max_first_round": 12,
+    "first_round_generations": 12,
+    "rows_with_retries": 9,
+    "cache_hit_rows": 0,
+    "budget_exhausted": false
+  },
+  "by_arm": {
+    "nomem": {
+      "group": "nomem",
+      "n_pairs": 12,
+      "passes": 1,
+      "edited": 4,
+      "unscorable": 0,
+      "rescued": 0,
+      "harmed": 0,
+      "net_rescued": 0,
+      "rescue_rate": 0.0,
+      "harm_rate": 0.0,
+      "fresh_first_round": 12,
+      "cache_hit_rows": 0
+    }
+  },
+  "stop_conditions": {
+    "prompts_identical": {
+      "triggered": false,
+      "detail": {
+        "tasks_identical_to_nomem": {},
+        "rows": {}
+      }
+    },
+    "patches_inapplicable": {
+      "triggered": false,
+      "detail": {
+        "edited": {},
+        "rows": {}
+      }
+    },
+    "human_evidence_unusable": {
+      "triggered": null,
+      "status": "not_applicable",
+      "detail": "本轮记忆材料全部来自真实提交历史与真实 pytest, 没有人工标注证据"
+    },
+    "baseline_solves_nothing": {
+      "triggered": false,
+      "detail": {
+        "nomem_passes": 1,
+        "nomem_rows": 12
+      }
+    }
+  },
+  "triggered_stops": [],
+  "falsifications": {
+    "dedupe_only_matches_rules": {
+      "claim": "只做字段规范化和去重能否得到相同收益",
+      "rules_vs_raw_visible_differs": 0,
+      "raw": {
+        "passes": null,
+        "net_rescued": null
+      },
+      "rules": {
+        "passes": null,
+        "net_rescued": null
+      },
+      "reading": "供给侧两臂可见正文逐字相同, 所以收益上的差别无从产生"
+    },
+    "always_recheck_better": {
+      "claim": "总是重跑所有检查是否在相同预算下更好",
+      "n_verify_arms": 0,
+      "net_rescued": {},
+      "edited": {},
+      "reading": "核验策略之间的对照不可估计: 本轮少于两个核验臂",
+      "note": "五种策略的检查预算相同（每题最多 2 条）, 结论行占同一份证据预算"
+    },
+    "harm_reduction_only_by_refusing": {
+      "claim": "降低误用是否只靠一律拒用",
+      "harm_rate": {},
+      "baseline_solves_nothing": false,
+      "note": "核验臂不抑制任何记忆, 只标注结论; 带坏率分母为 0 时记不可估计 —— 不靠拒用拿到的低带坏率才作数"
+    }
+  },
+  "failure_modes": {
+    "nomem": {
+      "rows": 12,
+      "first": {
+        "malformed_json": 8,
+        "applied": 3,
+        "overlapping_edits": 1
+      },
+      "final": {
+        "malformed_json": 7,
+        "applied": 4,
+        "python_syntax": 1
+      },
+      "applied": 4,
+      "passed": 1,
+      "unscorable": 0,
+      "first_rate": {
+        "applied": 0.25,
+        "malformed_json": 0.6667,
+        "overlapping_edits": 0.0833
+      },
+      "final_rate": {
+        "applied": 0.3333,
+        "malformed_json": 0.5833,
+        "python_syntax": 0.0833
+      }
+    }
+  },
+  "failure_modes_other_prefixes": {},
+  "old_test_guard": {
+    "nomem": {
+      "rows": 12,
+      "guard": {
+        "protected": 1,
+        "regressed": 0,
+        "environment_error": 0,
+        "no_protection_tests": 0,
+        "not_run": 11,
+        "not_applicable": 0
+      },
+      "guard_rate": {
+        "protected": 0.0833,
+        "regressed": 0.0,
+        "environment_error": 0.0,
+        "no_protection_tests": 0.0,
+        "not_run": 0.9167,
+        "not_applicable": 0.0
+      }
+    }
+  },
+  "ledger_per_stage": {
+    "nomem": {}
+  },
+  "supply_contrast": {
+    "n_cases": 12,
+    "by_arm": {
+      "nomem": {
+        "n_changed_vs_nomem": 0,
+        "n_tasks": 12
+      },
+      "raw": {
+        "n_changed_vs_nomem": 12,
+        "n_tasks": 12
+      },
+      "rules": {
+        "n_changed_vs_nomem": 12,
+        "n_tasks": 12
+      },
+      "verify_active": {
+        "n_changed_vs_nomem": 12,
+        "n_tasks": 12
+      },
+      "verify_random": {
+        "n_changed_vs_nomem": 12,
+        "n_tasks": 12
+      },
+      "verify_cheapest": {
+        "n_changed_vs_nomem": 12,
+        "n_tasks": 12
+      },
+      "verify_always": {
+        "n_changed_vs_nomem": 12,
+        "n_tasks": 12
+      },
+      "verify_never": {
+        "n_changed_vs_nomem": 12,
+        "n_tasks": 12
+      }
+    },
+    "rules_vs_raw": 0,
+    "verdict": "effective_contrast",
+    "stop_expensive_generation": false
+  },
+  "cutoff_visibility": {
+    "visible": 37,
+    "future_commit": 0,
+    "missing": 0,
+    "unknown": 0
+  },
+  "memory": {
+    "official_score": null,
+    "db": "F:\\Jensen\\code\\agent-memory\\.experiments\\goal-pilot-1213\\memory-1213d.sqlite",
+    "n_tasks": 12,
+    "n_tasks_with_card": 6,
+    "totals": {
+      "episode_cards": 12,
+      "episode_versions": 12,
+      "evidence_fields": 93,
+      "evidence_fields_validation": 23,
+      "evidence_fields_failure": 23,
+      "observation_status": 0,
+      "code_anchors": 570,
+      "code_relations": 194,
+      "lineage_superseded": 0
+    },
+    "construction_ok": true,
+    "switch_eligibility": {
+      "switches": {
+        "relation_window": {
+          "contrast": {
+            "n_cases": 12,
+            "n_eligible": 12
+          }
+        },
+        "verification_weight": {
+          "contrast": {
+            "n_cases": 12,
+            "n_eligible": 6
+          }
+        },
+        "observation_weight": {
+          "contrast": {
+            "n_cases": 12,
+            "n_eligible": 0
+          }
+        },
+        "slot_packing": {
+          "contrast": {
+            "n_cases": 12,
+            "n_eligible": 2
+          }
+        },
+        "history_chain": {
+          "contrast": {
+            "n_cases": 12,
+            "n_eligible": 9
+          }
+        },
+        "applicability": {
+          "contrast": {
+            "n_cases": 12,
+            "n_eligible": 12
+          }
+        },
+        "lineage_window": {
+          "contrast": {
+            "n_cases": 12,
+            "n_eligible": 0
+          }
+        }
+      },
+      "note": "n_eligible 是真实可触发数; 为 0 的开关在该语料上没有对照可言"
+    },
+    "per_task": [
+      {
+        "repo": "blinker",
+        "task": "ca66102f54e2",
+        "turns": 2,
+        "turns_with_receipt": 0,
+        "has_episode_card": false,
+        "episode_cards": 0,
+        "episode_versions": 0,
+        "evidence_fields": 0,
+        "evidence_fields_validation": 0,
+        "evidence_fields_failure": 0,
+        "observation_status": 0,
+        "code_anchors": 26,
+        "code_relations": 20,
+        "lineage_superseded": 0
+      },
+      {
+        "repo": "blinker",
+        "task": "c4579f81ac54",
+        "turns": 1,
+        "turns_with_receipt": 0,
+        "has_episode_card": false,
+        "episode_cards": 0,
+        "episode_versions": 0,
+        "evidence_fields": 0,
+        "evidence_fields_validation": 0,
+        "evidence_fields_failure": 0,
+        "observation_status": 0,
+        "code_anchors": 2,
+        "code_relations": 1,
+        "lineage_superseded": 0
+      },
+      {
+        "repo": "blinker",
+        "task": "d06b2416ea43",
+        "turns": 4,
+        "turns_with_receipt": 1,
+        "has_episode_card": false,
+        "episode_cards": 0,
+        "episode_versions": 0,
+        "evidence_fields": 0,
+        "evidence_fields_validation": 0,
+        "evidence_fields_failure": 0,
+        "observation_status": 0,
+        "code_anchors": 75,
+        "code_relations": 29,
+        "lineage_superseded": 0
+      },
+      {
+        "repo": "boltons",
+        "task": "e00c10a80952",
+        "turns": 4,
+        "turns_with_receipt": 2,
+        "has_episode_card": true,
+        "episode_cards": 2,
+        "episode_versions": 2,
+        "evidence_fields": 13,
+        "evidence_fields_validation": 3,
+        "evidence_fields_failure": 3,
+        "observation_status": 0,
+        "code_anchors": 48,
+        "code_relations": 12,
+        "lineage_superseded": 0
+      },
+      {
+        "repo": "boltons",
+        "task": "17374731bcc4",
+        "turns": 4,
+        "turns_with_receipt": 0,
+        "has_episode_card": false,
+        "episode_cards": 0,
+        "episode_versions": 0,
+        "evidence_fields": 0,
+        "evidence_fields_validation": 0,
+        "evidence_fields_failure": 0,
+        "observation_status": 0,
+        "code_anchors": 31,
+        "code_relations": 16,
+        "lineage_superseded": 0
+      },
+      {
+        "repo": "boltons",
+        "task": "922e7b2bfae2",
+        "turns": 4,
+        "turns_with_receipt": 4,
+        "has_episode_card": true,
+        "episode_cards": 4,
+        "episode_versions": 4,
+        "evidence_fields": 34,
+        "evidence_fields_validation": 8,
+        "evidence_fields_failure": 9,
+        "observation_status": 0,
+        "code_anchors": 109,
+        "code_relations": 25,
+        "lineage_superseded": 0
+      },
+      {
+        "repo": "boltons",
+        "task": "8a49b74eb985",
+        "turns": 4,
+        "turns_with_receipt": 3,
+        "has_episode_card": true,
+        "episode_cards": 3,
+        "episode_versions": 3,
+        "evidence_fields": 33,
+        "evidence_fields_validation": 9,
+        "evidence_fields_failure": 9,
+        "observation_status": 0,
+        "code_anchors": 113,
+        "code_relations": 26,
+        "lineage_superseded": 0
+      },
+      {
+        "repo": "jmespath",
+        "task": "1f0ad9f038d8",
+        "turns": 4,
+        "turns_with_receipt": 1,
+        "has_episode_card": false,
+        "episode_cards": 0,
+        "episode_versions": 0,
+        "evidence_fields": 0,
+        "evidence_fields_validation": 0,
+        "evidence_fields_failure": 0,
+        "observation_status": 0,
+        "code_anchors": 52,
+        "code_relations": 23,
+        "lineage_superseded": 0
+      },
+      {
+        "repo": "jmespath",
+        "task": "6ccaed4d9365",
+        "turns": 4,
+        "turns_with_receipt": 1,
+        "has_episode_card": true,
+        "episode_cards": 1,
+        "episode_versions": 1,
+        "evidence_fields": 5,
+        "evidence_fields_validation": 1,
+        "evidence_fields_failure": 1,
+        "observation_status": 0,
+        "code_anchors": 62,
+        "code_relations": 24,
+        "lineage_superseded": 0
+      },
+      {
+        "repo": "jmespath",
+        "task": "4a521f877596",
+        "turns": 4,
+        "turns_with_receipt": 1,
+        "has_episode_card": true,
+        "episode_cards": 1,
+        "episode_versions": 1,
+        "evidence_fields": 5,
+        "evidence_fields_validation": 1,
+        "evidence_fields_failure": 1,
+        "observation_status": 0,
+        "code_anchors": 34,
+        "code_relations": 14,
+        "lineage_superseded": 0
+      },
+      {
+        "repo": "markupsafe",
+        "task": "0b6bee071fbd",
+        "turns": 1,
+        "turns_with_receipt": 1,
+        "has_episode_card": true,
+        "episode_cards": 1,
+        "episode_versions": 1,
+        "evidence_fields": 3,
+        "evidence_fields_validation": 1,
+        "evidence_fields_failure": 0,
+        "observation_status": 0,
+        "code_anchors": 14,
+        "code_relations": 3,
+        "lineage_superseded": 0
+      },
+      {
+        "repo": "markupsafe",
+        "task": "391aa07d3c68",
+        "turns": 1,
+        "turns_with_receipt": 0,
+        "has_episode_card": false,
+        "episode_cards": 0,
+        "episode_versions": 0,
+        "evidence_fields": 0,
+        "evidence_fields_validation": 0,
+        "evidence_fields_failure": 0,
+        "observation_status": 0,
+        "code_anchors": 4,
+        "code_relations": 1,
+        "lineage_superseded": 0
+      }
+    ]
+  },
+  "caveats": "12 题只判断实验是否可行, 不做显著性主张; raw / rules / verify_never 在 256 token 证据窗口下可见正文逐字相同, 生成缓存会复用同一回答; 核验臂比其他臂多一次有出处的补读（同一补读额度）; 本地代理指标。",
+  "rows": [
+    {
+      "repo": "blinker",
+      "task": "ca66102f54e250f0bc1c8b37901662ea444ea48a",
+      "kind": "bug",
+      "revision": "2f20ee18d6f2d20e65682e35357112a33ff56148",
+      "arm": "nomem",
+      "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "reread": {
+        "target": null,
+        "resolved": false,
+        "path": null,
+        "symbol": null,
+        "lines": 0
+      },
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": false,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "input_tokens": 3923,
+      "output_tokens": 512,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "guard_status": "not_run",
+      "pass": false,
+      "prompt_hashes": [
+        "b532e5cdfcbadcab085e34a40b1f6121f0b02a2dc8570e56237d6844c2b5fe1a",
+        "2bf642ea9f2765932db604bc74b465d18f6b04cb2d9ffe6446dd99a1b89719bf"
+      ],
+      "fresh_generations": 2,
+      "cache_hit": false,
+      "test_log": "",
+      "evidence_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "supply": {
+        "group": "nomem",
+        "ledger": {
+          "stages": {},
+          "per_stage": {}
+        },
+        "pre_window_digest": null,
+        "tokens": 0,
+        "chars": 0,
+        "digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "n_hits": 0,
+        "n_delivered": 0,
+        "n_check_executed": 0,
+        "checks": [],
+        "verification": null,
+        "reread": {
+          "unit": null,
+          "target": null
+        }
+      }
+    },
+    {
+      "repo": "blinker",
+      "task": "c4579f81ac5490a5722678c01c0fc9e0589a4d5b",
+      "kind": "feature",
+      "revision": "f1d320a540c3cd1838bb1b888cca73665f13b8f4",
+      "arm": "nomem",
+      "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "reread": {
+        "target": null,
+        "resolved": false,
+        "path": null,
+        "symbol": null,
+        "lines": 0
+      },
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": false,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "input_tokens": 4087,
+      "output_tokens": 512,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "guard_status": "not_run",
+      "pass": false,
+      "prompt_hashes": [
+        "d0f22ea46dedd9c24bf22477ff35228ab5f06ab84a95286f43354ba0ca984bc1",
+        "807352ad1f0c8cf6e1574270f76915967ad3c2501ed59e04c6f1a638ea8bb43b"
+      ],
+      "fresh_generations": 2,
+      "cache_hit": false,
+      "test_log": "",
+      "evidence_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "supply": {
+        "group": "nomem",
+        "ledger": {
+          "stages": {},
+          "per_stage": {}
+        },
+        "pre_window_digest": null,
+        "tokens": 0,
+        "chars": 0,
+        "digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "n_hits": 0,
+        "n_delivered": 0,
+        "n_check_executed": 0,
+        "checks": [],
+        "verification": null,
+        "reread": {
+          "unit": null,
+          "target": null
+        }
+      }
+    },
+    {
+      "repo": "blinker",
+      "task": "d06b2416ea43c535b907b7d0a2b72fff3b2f3a0f",
+      "kind": "feature",
+      "revision": "9c2f289f024e7aac20bf3dbdebfc4ec279df3458",
+      "arm": "nomem",
+      "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "reread": {
+        "target": null,
+        "resolved": false,
+        "path": null,
+        "symbol": null,
+        "lines": 0
+      },
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 1994,
+      "output_tokens": 213,
+      "judged": true,
+      "test_exit": 0,
+      "unscorable": false,
+      "old_exit": 0,
+      "guard_status": "protected",
+      "pass": true,
+      "prompt_hashes": [
+        "cd427ba5a9f24a21e895fd879f3d1edd5e97347db4e033625f18184e2d3e672d"
+      ],
+      "fresh_generations": 1,
+      "cache_hit": false,
+      "test_log": ".                                                                        [100%]\r\n1 passed in 3.10s\r\n",
+      "evidence_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "supply": {
+        "group": "nomem",
+        "ledger": {
+          "stages": {},
+          "per_stage": {}
+        },
+        "pre_window_digest": null,
+        "tokens": 0,
+        "chars": 0,
+        "digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "n_hits": 0,
+        "n_delivered": 0,
+        "n_check_executed": 0,
+        "checks": [],
+        "verification": null,
+        "reread": {
+          "unit": null,
+          "target": null
+        }
+      }
+    },
+    {
+      "repo": "boltons",
+      "task": "e00c10a809525027b8167fbb7ac233cfc25a01f5",
+      "kind": "bug",
+      "revision": "efff866a3b66fdafc817894390742e1d8bc025e5",
+      "arm": "nomem",
+      "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "reread": {
+        "target": null,
+        "resolved": false,
+        "path": null,
+        "symbol": null,
+        "lines": 0
+      },
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": false,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "input_tokens": 4871,
+      "output_tokens": 512,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "guard_status": "not_run",
+      "pass": false,
+      "prompt_hashes": [
+        "e4aea6f6b833540e5c3acbc63a94340e7837f5f6b19c2791dd45128e36cd4c33",
+        "1a7d771c0bbfedad33bc74dcf26f824cbbb15b74fdf240b032e0c88ab955803f"
+      ],
+      "fresh_generations": 2,
+      "cache_hit": false,
+      "test_log": "",
+      "evidence_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "supply": {
+        "group": "nomem",
+        "ledger": {
+          "stages": {},
+          "per_stage": {}
+        },
+        "pre_window_digest": null,
+        "tokens": 0,
+        "chars": 0,
+        "digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "n_hits": 0,
+        "n_delivered": 0,
+        "n_check_executed": 0,
+        "checks": [],
+        "verification": null,
+        "reread": {
+          "unit": null,
+          "target": null
+        }
+      }
+    },
+    {
+      "repo": "boltons",
+      "task": "17374731bcc404908726a65734f941d789f23a78",
+      "kind": "feature",
+      "revision": "ce7c7d2b15ea189c1284a48d742a7862bfae8606",
+      "arm": "nomem",
+      "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "reread": {
+        "target": null,
+        "resolved": false,
+        "path": null,
+        "symbol": null,
+        "lines": 0
+      },
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": false,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "input_tokens": 4527,
+      "output_tokens": 512,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "guard_status": "not_run",
+      "pass": false,
+      "prompt_hashes": [
+        "6d134909ede40c33be16455399ad173776119935b7d9db943437621850c10e7f",
+        "9aaebbac97fe3d9288493d62a5cdcdc23d971edcaa4b21d00d3f5b8346419bfd"
+      ],
+      "fresh_generations": 2,
+      "cache_hit": false,
+      "test_log": "",
+      "evidence_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "supply": {
+        "group": "nomem",
+        "ledger": {
+          "stages": {},
+          "per_stage": {}
+        },
+        "pre_window_digest": null,
+        "tokens": 0,
+        "chars": 0,
+        "digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "n_hits": 0,
+        "n_delivered": 0,
+        "n_check_executed": 0,
+        "checks": [],
+        "verification": null,
+        "reread": {
+          "unit": null,
+          "target": null
+        }
+      }
+    },
+    {
+      "repo": "boltons",
+      "task": "922e7b2bfae226efa569b4441abbe7a0fb3d47de",
+      "kind": "bug",
+      "revision": "2ecf547be07e4458fa6b22129d208402392317c9",
+      "arm": "nomem",
+      "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "reread": {
+        "target": null,
+        "resolved": false,
+        "path": null,
+        "symbol": null,
+        "lines": 0
+      },
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": false,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "input_tokens": 4706,
+      "output_tokens": 512,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "guard_status": "not_run",
+      "pass": false,
+      "prompt_hashes": [
+        "3e45fd442bef0758d334951c301b47de28059d293d5e4728d790a1c8ad5e20f5",
+        "e7b17a6417d3c37277d9ed17f8d9f9a767cea898eea75dc2a55f0b85aaa3b56d"
+      ],
+      "fresh_generations": 2,
+      "cache_hit": false,
+      "test_log": "",
+      "evidence_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "supply": {
+        "group": "nomem",
+        "ledger": {
+          "stages": {},
+          "per_stage": {}
+        },
+        "pre_window_digest": null,
+        "tokens": 0,
+        "chars": 0,
+        "digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "n_hits": 0,
+        "n_delivered": 0,
+        "n_check_executed": 0,
+        "checks": [],
+        "verification": null,
+        "reread": {
+          "unit": null,
+          "target": null
+        }
+      }
+    },
+    {
+      "repo": "boltons",
+      "task": "8a49b74eb9854f781f64d3a5d55f82482fe49685",
+      "kind": "feature",
+      "revision": "1c2db4664d24cea0f3f466772c730a5f78919b36",
+      "arm": "nomem",
+      "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "reread": {
+        "target": null,
+        "resolved": false,
+        "path": null,
+        "symbol": null,
+        "lines": 0
+      },
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": true,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 4666,
+      "output_tokens": 324,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "guard_status": "not_run",
+      "pass": false,
+      "prompt_hashes": [
+        "c2633e0dabcbf6e6977349439521c69703045d8520b9013a9425e93a3ea5a3e6",
+        "6596ec67a9bd83d81ed67129af4618d821892a16793df842b35c6a9cd2a6d1d9"
+      ],
+      "fresh_generations": 2,
+      "cache_hit": false,
+      "test_log": "   At index 3 diff: ('a', 3) != ('a', 1)\r\n      Right contains one more item: ('a', 3)\r\n      Use -v to get more diff\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmp5cmahtn9\\tests\\test_dictutils.py:231: AssertionError: assert [('a', 1), ('... 3), ('b', 2)] == [('a', 1), ('... 2), ('a', 3)]\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmp5cmahtn9::test_update_extend_self[OrderedMultiDict]\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmp5cmahtn9::test_update_extend_self[QueryParamDict]\r\n2 failed in 2.39s\r\n",
+      "evidence_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "supply": {
+        "group": "nomem",
+        "ledger": {
+          "stages": {},
+          "per_stage": {}
+        },
+        "pre_window_digest": null,
+        "tokens": 0,
+        "chars": 0,
+        "digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "n_hits": 0,
+        "n_delivered": 0,
+        "n_check_executed": 0,
+        "checks": [],
+        "verification": null,
+        "reread": {
+          "unit": null,
+          "target": null
+        }
+      }
+    },
+    {
+      "repo": "jmespath",
+      "task": "1f0ad9f038d82ec0d13f08b0c29929bde30378a7",
+      "kind": "bug",
+      "revision": "4c87771b8d3bc88efd945943b5438ea28603e054",
+      "arm": "nomem",
+      "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "reread": {
+        "target": null,
+        "resolved": false,
+        "path": null,
+        "symbol": null,
+        "lines": 0
+      },
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 1712,
+      "output_tokens": 201,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "guard_status": "not_run",
+      "pass": false,
+      "prompt_hashes": [
+        "d244c4d335fa297eb58c077b700c8127407eaaa666365cfc10522c85f572f22e"
+      ],
+      "fresh_generations": 1,
+      "cache_hit": false,
+      "test_log": " C:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmphjya4n43\\jmespath\\lexer.py:138: PendingDeprecationWarning: deprecated string literal syntax\r\n    warnings.warn(\"deprecated string literal syntax\",\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmphjya4n43::TestRegexLexer::test_adds_quotes_when_invalid_json\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmphjya4n43::TestErrorMessages::test_bad_lexer_values\r\n2 failed, 5 warnings in 1.99s\r\n",
+      "evidence_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "supply": {
+        "group": "nomem",
+        "ledger": {
+          "stages": {},
+          "per_stage": {}
+        },
+        "pre_window_digest": null,
+        "tokens": 0,
+        "chars": 0,
+        "digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "n_hits": 0,
+        "n_delivered": 0,
+        "n_check_executed": 0,
+        "checks": [],
+        "verification": null,
+        "reread": {
+          "unit": null,
+          "target": null
+        }
+      }
+    },
+    {
+      "repo": "jmespath",
+      "task": "6ccaed4d9365df94b17ea8ea80ef498b3858ed8a",
+      "kind": "feature",
+      "revision": "7b1a08ff3c9d38e61d94f52b2a089e1cdf5e38fe",
+      "arm": "nomem",
+      "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "reread": {
+        "target": null,
+        "resolved": false,
+        "path": null,
+        "symbol": null,
+        "lines": 0
+      },
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": false,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "input_tokens": 3971,
+      "output_tokens": 512,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "guard_status": "not_run",
+      "pass": false,
+      "prompt_hashes": [
+        "b91cc748af6329881c0b1f0f40458d8c85976ccefb623ceab5de35d4e98695ce",
+        "ee1661c731756252a8a32f16004b11adb657b1a9d82fe2e37f1966b0c8246828"
+      ],
+      "fresh_generations": 2,
+      "cache_hit": false,
+      "test_log": "",
+      "evidence_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "supply": {
+        "group": "nomem",
+        "ledger": {
+          "stages": {},
+          "per_stage": {}
+        },
+        "pre_window_digest": null,
+        "tokens": 0,
+        "chars": 0,
+        "digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "n_hits": 0,
+        "n_delivered": 0,
+        "n_check_executed": 0,
+        "checks": [],
+        "verification": null,
+        "reread": {
+          "unit": null,
+          "target": null
+        }
+      }
+    },
+    {
+      "repo": "jmespath",
+      "task": "4a521f877596fbd22abad0f9a021c879aa97f900",
+      "kind": "bug",
+      "revision": "577605065292796485610e22f767e63af7e33602",
+      "arm": "nomem",
+      "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "reread": {
+        "target": null,
+        "resolved": false,
+        "path": null,
+        "symbol": null,
+        "lines": 0
+      },
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "invalid_edit",
+      "initial_error": "overlapping edits in jmespath/functions.py",
+      "edit_status": "invalid_edit",
+      "final_error": "Python syntax: invalid syntax at line 306 in jmespath/functions.py",
+      "input_tokens": 3949,
+      "output_tokens": 256,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "guard_status": "not_run",
+      "pass": false,
+      "prompt_hashes": [
+        "157895367f3a200218b754979b0977b8377fb7a5635f218e341539915c3d8ae9",
+        "31e2617525c7db00d1b9b1f6626a96e7c4b31ece56f3baed6f2b27acd6e9ba86"
+      ],
+      "fresh_generations": 2,
+      "cache_hit": false,
+      "test_log": "",
+      "evidence_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "supply": {
+        "group": "nomem",
+        "ledger": {
+          "stages": {},
+          "per_stage": {}
+        },
+        "pre_window_digest": null,
+        "tokens": 0,
+        "chars": 0,
+        "digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "n_hits": 0,
+        "n_delivered": 0,
+        "n_check_executed": 0,
+        "checks": [],
+        "verification": null,
+        "reread": {
+          "unit": null,
+          "target": null
+        }
+      }
+    },
+    {
+      "repo": "markupsafe",
+      "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "kind": "bug",
+      "revision": "73e6a4886564a554c4a19983d29c97f9fc95457d",
+      "arm": "nomem",
+      "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "reread": {
+        "target": null,
+        "resolved": false,
+        "path": null,
+        "symbol": null,
+        "lines": 0
+      },
+      "status": "ok",
+      "first_complete": true,
+      "final_complete": true,
+      "initial_status": "edited",
+      "initial_error": "",
+      "edit_status": "edited",
+      "final_error": "",
+      "input_tokens": 2162,
+      "output_tokens": 68,
+      "judged": true,
+      "test_exit": 1,
+      "unscorable": false,
+      "old_exit": null,
+      "guard_status": "not_run",
+      "pass": false,
+      "prompt_hashes": [
+        "5414be4ac3293cf7503350f4262d49850306084d71abf65e0fbe8efe511d5ec3"
+      ],
+      "fresh_generations": 1,
+      "cache_hit": false,
+      "test_log": "                                           [100%]\r\n================================== FAILURES ===================================\r\nE   AssertionError: assert 'Foo & Bar  ' == 'Foo & Bar'\r\n      \r\n      - Foo & Bar\r\n      + Foo & Bar  \r\n      ?          ++\r\nC:\\Users\\MINGTI~1\\AppData\\Local\\Temp\\tmpx00121v7\\tests\\test_markupsafe.py:72: AssertionError: assert 'Foo & Bar  ' == 'Foo & Bar'\r\n=========================== short test summary info ===========================\r\nFAILED ..\\..\\..\\..\\..\\MingTianbo\\AppData\\Local\\Temp\\tmpx00121v7::test_escaping[markupsafe._native]\r\n1 failed, 1 skipped in 1.83s\r\n",
+      "evidence_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "supply": {
+        "group": "nomem",
+        "ledger": {
+          "stages": {},
+          "per_stage": {}
+        },
+        "pre_window_digest": null,
+        "tokens": 0,
+        "chars": 0,
+        "digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "n_hits": 0,
+        "n_delivered": 0,
+        "n_check_executed": 0,
+        "checks": [],
+        "verification": null,
+        "reread": {
+          "unit": null,
+          "target": null
+        }
+      }
+    },
+    {
+      "repo": "markupsafe",
+      "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+      "kind": "feature",
+      "revision": "60e7eb97e65947a83fa290010f3dde71be8fed84",
+      "arm": "nomem",
+      "model": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "reread": {
+        "target": null,
+        "resolved": false,
+        "path": null,
+        "symbol": null,
+        "lines": 0
+      },
+      "status": "ok",
+      "first_complete": false,
+      "final_complete": false,
+      "initial_status": "invalid_edit",
+      "initial_error": "incomplete JSON or malformed edit",
+      "edit_status": "invalid_edit",
+      "final_error": "incomplete JSON or malformed edit",
+      "input_tokens": 4491,
+      "output_tokens": 512,
+      "judged": false,
+      "test_exit": null,
+      "unscorable": false,
+      "old_exit": null,
+      "guard_status": "not_run",
+      "pass": false,
+      "prompt_hashes": [
+        "3055c84923b966b432c1a20c7929d71f8c8e857d4c9a4f1c73f7b20526265b47",
+        "c2bfe58f44b1a5469030799de3f95d0c141eca9d34a9a51a668cac8e8ce012c3"
+      ],
+      "fresh_generations": 2,
+      "cache_hit": false,
+      "test_log": "",
+      "evidence_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "supply": {
+        "group": "nomem",
+        "ledger": {
+          "stages": {},
+          "per_stage": {}
+        },
+        "pre_window_digest": null,
+        "tokens": 0,
+        "chars": 0,
+        "digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "n_hits": 0,
+        "n_delivered": 0,
+        "n_check_executed": 0,
+        "checks": [],
+        "verification": null,
+        "reread": {
+          "unit": null,
+          "target": null
+        }
+      }
+    }
+  ]
+}

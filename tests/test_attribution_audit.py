@@ -24,24 +24,32 @@ def test_two_files_two_tests_bind_correctly() -> None:
     }
 
 
-def test_unrelated_anonymous_pass_is_reported_as_wrong_binding() -> None:
-    """异常路径：同一条消息里的无关匿名通过汇总仍会被绑成卡，必须判为错绑."""
+def test_unrelated_anonymous_pass_produces_no_verified_card() -> None:
+    """回归（方案 §4.1）：同一条消息里无关套件的匿名通过汇总不再产生已验证卡.
+
+    旧行为是仍绑成一张卡并判为错绑（unrelated_anonymous_pass）；按 §2.4.1
+    「匿名统计只证明某个套件有结果」的口径修复后，无关套件汇总不构成强验证，
+    ce9 不产生任何卡。
+    """
     result = run_case(_BY_ID["ce9_unrelated_suite_same_message"])
-    assert result["n_cards"] == 1
-    assert result["n_correct"] == 0
-    assert result["wrong_types"] == {"unrelated_anonymous_pass": 1}
-    card = result["generated_cards"][0]
-    assert card["verdict"] == "wrong"
-    assert card["bound_patch"] == "TENANT_KEY_PATCH"
-    assert any(f["field"] == "validation" for f in card["evidence_fields"])
-
-
-def test_two_named_tests_on_one_line_produce_no_card() -> None:
-    """边界：同一行两个具名测试时不应产生卡，缺失绑定必须如实列出."""
-    result = run_case(_BY_ID["ce2_two_tests_one_line"])
     assert result["n_cards"] == 0
-    assert result["binding_rate"] is None
-    assert len(result["missing_bindings"]) == 2
+    assert result["n_correct"] == 0
+    assert result["wrong_types"] == {}
+    assert result["missing_bindings"] == []
+
+
+def test_two_named_tests_on_one_line_bind_pairwise() -> None:
+    """回归（方案 §4.1 多对多）：同一行两个具名测试按文件名逐对消歧绑定.
+
+    旧行为是无法消歧不产生卡（missing 2）；修复后每个具名测试都能按文件名
+    对应唯一解析到待测补丁, 逐对绑定, 且不把测试挂到无关补丁上。
+    """
+    result = run_case(_BY_ID["ce2_two_tests_one_line"])
+    assert result["n_cards"] == 2
+    assert result["n_correct"] == 2
+    assert result["binding_rate"] == 1.0
+    assert result["missing_bindings"] == []
+    assert result["wrong_types"] == {}
 
 
 def test_click_style_stem_mismatch_binds_to_the_only_pending_patch() -> None:
@@ -55,13 +63,23 @@ def test_click_style_stem_mismatch_binds_to_the_only_pending_patch() -> None:
     ]
 
 
-def test_same_patch_second_validation_is_dropped() -> None:
-    """边界：同一补丁的第二个通过用例不会产生第二条字段级证据."""
+def test_same_patch_second_validation_is_attached() -> None:
+    """回归（方案 §4.1 多对多）：同一补丁的第二个具名通过用例并入开卡的验证证据.
+
+    旧行为是开卡吞掉第二条验证（missing 1）；修复后同一补丁的两条验证区间
+    都在证据字段里，逐对可核对，且不产生第二张重复卡。
+    """
     result = run_case(_BY_ID["ce10_two_tests_same_patch"])
     assert result["n_cards"] == 1
-    assert result["missing_bindings"] == [
-        "TENANT_KEY_PATCH::tests/test_cache.py::test_cross_tenant_leak"
+    assert result["n_correct"] == 1
+    assert result["missing_bindings"] == []
+    validations = [
+        f
+        for card in result["generated_cards"]
+        for f in card["evidence_fields"]
+        if f["field"] == "validation"
     ]
+    assert len(validations) == 2
 
 
 def test_judge_marks_card_without_validation_as_wrong() -> None:

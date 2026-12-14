@@ -1,0 +1,193 @@
+{
+  "run_metadata": {
+    "evidence": "benchmarks\\results\\vertical-longmemeval-qa-v2-evidence.jsonl",
+    "evidence_sha256": "85ccd74a5c8884b0604deb0678498e0be6ac94d9f9dd10fe9f6264f4b6fbb0f5",
+    "model": "qwen3:4b",
+    "protocol": "openai",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "arms": [
+      "sparse_evidence",
+      "sparse_evidence_dated",
+      "sparse_evidence_gated"
+    ],
+    "line_count": 6,
+    "record_count": 2,
+    "error_count": 0,
+    "wall_seconds": 127.9,
+    "notes": [
+      "证据已冻结：同一份证据只换回答模型，差异只来自回答层。",
+      "检索相关指标（evidence_recall / abstain 口径）在重放里不可用。",
+      "official_score 为 null：本结果不是任何官方或竞赛成绩。"
+    ]
+  },
+  "official_score": null,
+  "metrics": {
+    "overall": {
+      "sparse_evidence": {
+        "task_count": 2,
+        "answered_rate": 1.0,
+        "abstain_rate": 0.0,
+        "answer_accuracy": 0.0,
+        "end_to_end_accuracy": 0.0,
+        "mean_f1": 0.0,
+        "mean_seconds": 23.2,
+        "mean_prompt_tokens": 1548.5
+      },
+      "sparse_evidence_dated": {
+        "task_count": 2,
+        "answered_rate": 1.0,
+        "abstain_rate": 0.0,
+        "answer_accuracy": 0.0,
+        "end_to_end_accuracy": 0.0,
+        "mean_f1": 0.0,
+        "mean_seconds": 21.86,
+        "mean_prompt_tokens": 1584.0
+      },
+      "sparse_evidence_gated": {
+        "task_count": 2,
+        "answered_rate": 1.0,
+        "abstain_rate": 0.0,
+        "answer_accuracy": 0.0,
+        "end_to_end_accuracy": 0.0,
+        "mean_f1": 0.0,
+        "mean_seconds": 18.87,
+        "mean_prompt_tokens": 1584.0
+      }
+    },
+    "by_question_type": {
+      "single-session-user": {
+        "sparse_evidence": {
+          "task_count": 2,
+          "answered_rate": 1.0,
+          "abstain_rate": 0.0,
+          "answer_accuracy": 0.0,
+          "end_to_end_accuracy": 0.0,
+          "mean_f1": 0.0,
+          "mean_seconds": 23.2,
+          "mean_prompt_tokens": 1548.5
+        },
+        "sparse_evidence_dated": {
+          "task_count": 2,
+          "answered_rate": 1.0,
+          "abstain_rate": 0.0,
+          "answer_accuracy": 0.0,
+          "end_to_end_accuracy": 0.0,
+          "mean_f1": 0.0,
+          "mean_seconds": 21.86,
+          "mean_prompt_tokens": 1584.0
+        },
+        "sparse_evidence_gated": {
+          "task_count": 2,
+          "answered_rate": 1.0,
+          "abstain_rate": 0.0,
+          "answer_accuracy": 0.0,
+          "end_to_end_accuracy": 0.0,
+          "mean_f1": 0.0,
+          "mean_seconds": 18.87,
+          "mean_prompt_tokens": 1584.0
+        }
+      }
+    }
+  },
+  "errors": [],
+  "rows": [
+    {
+      "question_id": "e47becba",
+      "question_type": "single-session-user",
+      "question": "What degree did I graduate with?",
+      "gold_answer": [
+        "Business Administration"
+      ],
+      "arms": {
+        "sparse_evidence": {
+          "answer": "Let me analyze the conversation excerpts to see if they contain information about what degree the user graduated with.",
+          "answer_raw": "Let me analyze the conversation excerpts to see if they contain information about what degree the user graduated with.\n\nFirst, I'll go through each evidence:\n\nEvidence 1: This excerpt shows the user mentioning they want to add their grandmother's pearl necklace to a list (worth $5,000) and asking about tracking watch repair history. There's no mention of educational degrees here.\n\nEvidence 2: This excerpt shows code for a candlestick chart with trading features. It's completely unrelated to the question about degrees.\n\nEvidence 3: This excerpt shows the assistant adding the grandmother's pearl necklace to a jewelry inventory list and creating a section",
+          "abstained": false,
+          "coverage": null,
+          "seconds": 14.55,
+          "prompt_tokens": 1614,
+          "eval_tokens": 128,
+          "evidence_chars": 5406,
+          "evidence_recall": null,
+          "substring": false,
+          "f1": 0.0
+        },
+        "sparse_evidence_dated": {
+          "answer": "I need to carefully analyze the conversation excerpts to find the answer to the question \"What degree did I graduate with?\"",
+          "answer_raw": "I need to carefully analyze the conversation excerpts to find the answer to the question \"What degree did I graduate with?\"\n\nLet me go through each evidence:\n\nEvidence 1: This excerpt shows a jewelry inventory list where the user is adding their mother's locket to the list. It mentions \"Grandmother's Pearl Necklace\" with details about its value, acquisition date, and notes. There's no mention of educational degrees or graduation information.\n\nEvidence 2: This excerpt shows code for a candlestick chart with trading features. It's completely unrelated to educational degrees.\n\nEvidence 3: This excerpt shows the user adding their grandmother's pearl necklace to",
+          "abstained": false,
+          "coverage": null,
+          "seconds": 30.17,
+          "prompt_tokens": 1612,
+          "eval_tokens": 128,
+          "evidence_chars": 4901,
+          "evidence_recall": null,
+          "substring": false,
+          "f1": 0.0
+        },
+        "sparse_evidence_gated": {
+          "answer": "I need to carefully analyze the conversation excerpts to find the answer to the question \"What degree did I graduate with?\"",
+          "answer_raw": "I need to carefully analyze the conversation excerpts to find the answer to the question \"What degree did I graduate with?\"\n\nLet me go through each evidence:\n\nEvidence 1: This excerpt shows a jewelry inventory list where the user is adding their mother's locket to the list. It mentions \"Grandmother's Pearl Necklace\" with details about its value, acquisition date, and notes. There's no mention of educational degrees or graduation information.\n\nEvidence 2: This excerpt shows code for a candlestick chart with trading features. It's completely unrelated to educational degrees.\n\nEvidence 3: This excerpt shows the user adding their grandmother's pearl necklace to",
+          "abstained": false,
+          "coverage": null,
+          "seconds": 23.28,
+          "prompt_tokens": 1612,
+          "eval_tokens": 128,
+          "evidence_chars": 4901,
+          "evidence_recall": null,
+          "substring": false,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "question_id": "118b2229",
+      "question_type": "single-session-user",
+      "question": "How long is my daily commute to work?",
+      "gold_answer": [
+        "45 minutes each way"
+      ],
+      "arms": {
+        "sparse_evidence": {
+          "answer": "Let me analyze the conversation excerpts to find information about the user's daily commute duration.",
+          "answer_raw": "Let me analyze the conversation excerpts to find information about the user's daily commute duration.\n\nLooking at the excerpts:\n\n[evidence 1] mentions: \"I've been listening to audiobooks during my daily commute, which takes 45 minutes each way.\"\n\nThis excerpt directly states that the user's daily commute takes 45 minutes each way.\n\nThe other excerpts (evidence 2, 3, 4, 5) don't seem to contain information about the user's commute duration. They appear to be about audiobook recommendations, applying documentary learning, and a story about a potter named Park Sooyoung.",
+          "abstained": false,
+          "coverage": null,
+          "seconds": 31.84,
+          "prompt_tokens": 1483,
+          "eval_tokens": 128,
+          "evidence_chars": 5124,
+          "evidence_recall": null,
+          "substring": false,
+          "f1": 0.0
+        },
+        "sparse_evidence_dated": {
+          "answer": "Let me analyze the conversation excerpts to find the answer to the question \"How long is my daily commute to work?\"",
+          "answer_raw": "Let me analyze the conversation excerpts to find the answer to the question \"How long is my daily commute to work?\"\n\nI need to look for information about the user's daily commute duration in the provided excerpts.\n\nLooking at evidence 1:\n[2023-05-22 21:18] I've been listening to audiobooks during my daily commute, which takes 45 minutes each way.\n\nThis excerpt directly states that the user's daily commute takes \"45 minutes each way\". So the total commute time would be 90 minutes (45 minutes each way), but the question asks specifically",
+          "abstained": false,
+          "coverage": null,
+          "seconds": 13.55,
+          "prompt_tokens": 1556,
+          "eval_tokens": 128,
+          "evidence_chars": 5144,
+          "evidence_recall": null,
+          "substring": false,
+          "f1": 0.0
+        },
+        "sparse_evidence_gated": {
+          "answer": "Let me analyze the conversation excerpts to find the answer to the question \"How long is my daily commute to work?\"",
+          "answer_raw": "Let me analyze the conversation excerpts to find the answer to the question \"How long is my daily commute to work?\"\n\nI need to look for information about the user's daily commute duration in the provided excerpts.\n\nLooking at evidence 1:\n[2023-05-22 21:18] I've been listening to audiobooks during my daily commute, which takes 45 minutes each way.\n\nThis excerpt directly states that the user's daily commute takes \"45 minutes each way\". So the total commute time would be 90 minutes (45 minutes each way), but the question asks specifically",
+          "abstained": false,
+          "coverage": null,
+          "seconds": 14.45,
+          "prompt_tokens": 1556,
+          "eval_tokens": 128,
+          "evidence_chars": 5144,
+          "evidence_recall": null,
+          "substring": false,
+          "f1": 0.0
+        }
+      }
+    }
+  ]
+}

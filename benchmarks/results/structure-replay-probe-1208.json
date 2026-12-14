@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "real_corpus_ablation_proxy_not_official",
+  "official_score": null,
+  "corpus": {
+    "plan_files": [
+      "cattrs-plan.json",
+      "independent-plan.json",
+      "independent-plan-ext-1208-b1.json",
+      "independent-plan-ext-1208-b2.json",
+      "independent-plan-ext-1208-b3.json",
+      "independent-plan-ext-1208-b4.json",
+      "independent-plan-ext-1208-b5.json",
+      "independent-plan-ext-1208-b6.json"
+    ],
+    "items_loaded": 134,
+    "cases": 134,
+    "repos": [
+      "blinker",
+      "boltons",
+      "cachetools",
+      "cattrs",
+      "humanize",
+      "itsdangerous",
+      "jmespath",
+      "markupsafe",
+      "tenacity"
+    ]
+  },
+  "structure_edges_deleted": 0,
+  "structure_rel_types": [
+    "calls_symbol",
+    "returns_from",
+    "imports_module"
+  ],
+  "matrix": {
+    "default": {
+      "ast_edges_present": {
+        "recall": 0.504,
+        "ndcg": 0.5988
+      },
+      "ast_edges_deleted": {
+        "recall": 0.504,
+        "ndcg": 0.5988
+      },
+      "delta": {
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      "cases_recall_improved_when_deleted": 0,
+      "cases_recall_regressed_when_deleted": 0
+    },
+    "relation_window": {
+      "ast_edges_present": {
+        "recall": 0.5087,
+        "ndcg": 0.6006
+      },
+      "ast_edges_deleted": {
+        "recall": 0.5087,
+        "ndcg": 0.6006
+      },
+      "delta": {
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      "cases_recall_improved_when_deleted": 0,
+      "cases_recall_regressed_when_deleted": 0
+    }
+  },
+  "verdict": "AST 结构关系(calls/flows/imports)消融探针: 同库先测边在场、删边复测。official_score 恒为 null, 检索侧代理指标; 默认策略不消费关系扩展时预期零差异, 差异应集中在 relation_window 开启的臂。"
+}

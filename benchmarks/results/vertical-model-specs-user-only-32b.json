@@ -1,0 +1,13 @@
+[
+  {
+    "label": "qwen-hybrid-32b-user-only-forced",
+    "model": "qwen3:32b",
+    "base_url": "http://127.0.0.1:11434",
+    "protocol": "ollama",
+    "prompt_mode": "answer_anyway",
+    "force_answer": "true",
+    "embed_system_in_prompt": "true",
+    "send_system_role": "false",
+    "num_ctx": "4096"
+  }
+]

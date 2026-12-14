@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "real_corpus_proxy_not_official",
+  "official_score": null,
+  "gate_version": "offline-rsi-gate-v3",
+  "token_tolerance": 0.05,
+  "corpus": {
+    "plan_files": [
+      "cattrs-plan.json",
+      "independent-plan.json",
+      "independent-plan-ext-1208-b1.json",
+      "independent-plan-ext-1208-b2.json",
+      "independent-plan-ext-1208-b3.json",
+      "independent-plan-ext-1208-b4.json",
+      "independent-plan-ext-1208-b5.json",
+      "independent-plan-ext-1208-b6.json"
+    ],
+    "items_loaded": 134,
+    "cases": 134,
+    "skipped_zero_gold": 0,
+    "repos": [
+      "blinker",
+      "boltons",
+      "cachetools",
+      "cattrs",
+      "humanize",
+      "itsdangerous",
+      "jmespath",
+      "markupsafe",
+      "tenacity"
+    ]
+  },
+  "switches": {
+    "relation_window": {
+      "value": 3,
+      "cases": 134,
+      "mean_recall": {
+        "default": 0.504042288557214,
+        "enabled": 0.5087064676616916
+      },
+      "mean_ndcg": {
+        "default": 0.5987977910865879,
+        "enabled": 0.6006443370192047
+      },
+      "recall_by_noise_group": {
+        "noisy": {
+          "default": 0.4049,
+          "enabled": 0.4142
+        },
+        "relevant": {
+          "default": 0.6032,
+          "enabled": 0.6032
+        }
+      },
+      "tokens": {
+        "default": 138580,
+        "enabled": 140942,
+        "delta_ratio": 0.017
+      },
+      "budget_compliant": true,
+      "hit_sets_changed": true,
+      "gate_version": "offline-rsi-gate-v3",
+      "gate_passed": false,
+      "report_hash": "5aebde3a5d8985aa5dbe784aca30f0f527db5ad3c6a819bb2e41874f0c5ae5d9",
+      "support": "real_commit_history_corpus",
+      "default_decision": "candidate_pending_solver_confirmation"
+    },
+    "verification_weight": {
+      "value": 1.0,
+      "cases": 134,
+      "mean_recall": {
+        "default": 0.504042288557214,
+        "enabled": 0.504042288557214
+      },
+      "mean_ndcg": {
+        "default": 0.5987977910865879,
+        "enabled": 0.5987977910865879
+      },
+      "recall_by_noise_group": {
+        "noisy": {
+          "default": 0.4049,
+          "enabled": 0.4049
+        },
+        "relevant": {
+          "default": 0.6032,
+          "enabled": 0.6032
+        }
+      },
+      "tokens": {
+        "default": 138580,
+        "enabled": 138580,
+        "delta_ratio": 0.0
+      },
+      "budget_compliant": true,
+      "hit_sets_changed": false,
+      "gate_version": "offline-rsi-gate-v3",
+      "gate_passed": false,
+      "report_hash": "965a348c4524af4ee6d8a67242dd42f73aedebd10fe6dc586c8ff974baf45968",
+      "support": "real_commit_history_corpus",
+      "default_decision": "keep_manual"
+    },
+    "observation_weight": {
+      "value": 1.0,
+      "cases": 134,
+      "mean_recall": {
+        "default": 0.504042288557214,
+        "enabled": 0.504042288557214
+      },
+      "mean_ndcg": {
+        "default": 0.5987977910865879,
+        "enabled": 0.5987977910865879
+      },
+      "recall_by_noise_group": {
+        "noisy": {
+          "default": 0.4049,
+          "enabled": 0.4049
+        },
+        "relevant": {
+          "default": 0.6032,
+          "enabled": 0.6032
+        }
+      },
+      "tokens": {
+        "default": 138580,
+        "enabled": 138580,
+        "delta_ratio": 0.0
+      },
+      "budget_compliant": true,
+      "hit_sets_changed": false,
+      "gate_version": "offline-rsi-gate-v3",
+      "gate_passed": false,
+      "report_hash": "c5f0cc97a754e9ac0ce5fe626d2e014a9ded303d55a9ffad21153a96b73a23d9",
+      "support": "real_commit_history_corpus",
+      "default_decision": "keep_manual"
+    },
+    "slot_packing": {
+      "value": 1,
+      "cases": 134,
+      "mean_recall": {
+        "default": 0.504042288557214,
+        "enabled": 0.504042288557214
+      },
+      "mean_ndcg": {
+        "default": 0.5987977910865879,
+        "enabled": 0.5987977910865879
+      },
+      "recall_by_noise_group": {
+        "noisy": {
+          "default": 0.4049,
+          "enabled": 0.4049
+        },
+        "relevant": {
+          "default": 0.6032,
+          "enabled": 0.6032
+        }
+      },
+      "tokens": {
+        "default": 138580,
+        "enabled": 138580,
+        "delta_ratio": 0.0
+      },
+      "budget_compliant": true,
+      "hit_sets_changed": false,
+      "gate_version": "offline-rsi-gate-v3",
+      "gate_passed": false,
+      "report_hash": "8df15d2ba7786ea9e2ca429e1240497d9a8289535d19a08a12964ac8c9ed4795",
+      "support": "real_commit_history_corpus",
+      "default_decision": "keep_manual"
+    },
+    "history_chain": {
+      "value": 2,
+      "cases": 134,
+      "mean_recall": {
+        "default": 0.504042288557214,
+        "enabled": 0.504042288557214
+      },
+      "mean_ndcg": {
+        "default": 0.5987977910865879,
+        "enabled": 0.5987977910865879
+      },
+      "recall_by_noise_group": {
+        "noisy": {
+          "default": 0.4049,
+          "enabled": 0.4049
+        },
+        "relevant": {
+          "default": 0.6032,
+          "enabled": 0.6032
+        }
+      },
+      "tokens": {
+        "default": 138580,
+        "enabled": 141567,
+        "delta_ratio": 0.0216
+      },
+      "budget_compliant": true,
+      "hit_sets_changed": false,
+      "gate_version": "offline-rsi-gate-v3",
+      "gate_passed": false,
+      "report_hash": "d58e52702fcd27bb0ba2b000621c58647de3672522c94b1885b5ed608f4c4ab3",
+      "support": "real_commit_history_corpus",
+      "default_decision": "keep_manual"
+    },
+    "applicability": {
+      "value": 1,
+      "cases": 134,
+      "mean_recall": {
+        "default": 0.504042288557214,
+        "enabled": 0.504042288557214
+      },
+      "mean_ndcg": {
+        "default": 0.5987977910865879,
+        "enabled": 0.5987977910865879
+      },
+      "recall_by_noise_group": {
+        "noisy": {
+          "default": 0.4049,
+          "enabled": 0.4049
+        },
+        "relevant": {
+          "default": 0.6032,
+          "enabled": 0.6032
+        }
+      },
+      "tokens": {
+        "default": 138580,
+        "enabled": 138580,
+        "delta_ratio": 0.0
+      },
+      "budget_compliant": true,
+      "hit_sets_changed": false,
+      "gate_version": "offline-rsi-gate-v3",
+      "gate_passed": false,
+      "report_hash": "5d9bcd1837c65509bab510bd0a8e4cdd1e141b193c9e3ee5c98edeba80f98c81",
+      "support": "real_commit_history_corpus",
+      "default_decision": "keep_manual"
+    },
+    "lineage_window": {
+      "value": 1,
+      "cases": 134,
+      "mean_recall": {
+        "default": 0.504042288557214,
+        "enabled": 0.504042288557214
+      },
+      "mean_ndcg": {
+        "default": 0.5987977910865879,
+        "enabled": 0.5987977910865879
+      },
+      "recall_by_noise_group": {
+        "noisy": {
+          "default": 0.4049,
+          "enabled": 0.4049
+        },
+        "relevant": {
+          "default": 0.6032,
+          "enabled": 0.6032
+        }
+      },
+      "tokens": {
+        "default": 138580,
+        "enabled": 138580,
+        "delta_ratio": 0.0
+      },
+      "budget_compliant": true,
+      "hit_sets_changed": false,
+      "gate_version": "offline-rsi-gate-v3",
+      "gate_passed": false,
+      "report_hash": "fe7a199a83bcb23c8d058d65d0b62e4cd191273a13e20e193b87015f1e39c905",
+      "support": "real_commit_history_corpus",
+      "default_decision": "keep_manual"
+    }
+  },
+  "real_net_gain_switches": [
+    "relation_window"
+  ],
+  "verdict": "七个开关逐个在真实提交历史语料上配对检索回放; 语料来自冻结独立确认集计划的真实历史轮次, 查询为真实提交标题, 金标为相关轮次全部切片。official_score 恒为 null, 检索侧净增为代理证据, 不等于解题器任务净增;解题器侧确认前不改全局默认值。"
+}

@@ -1,0 +1,369 @@
+{
+  "official_score": null,
+  "purpose": "人工 oracle 标注接进独立队列门禁的准入判定",
+  "tolerance": 0.05,
+  "n_items": 16,
+  "n_labelled": 13,
+  "n_admissible_equal_length": 5,
+  "n_blocked": 11,
+  "per_slice": {
+    "bug/relevant": {
+      "labelled": 4,
+      "equal_length": 0
+    },
+    "bug/noisy": {
+      "labelled": 4,
+      "equal_length": 2
+    },
+    "feature/relevant": {
+      "labelled": 4,
+      "equal_length": 1
+    },
+    "feature/noisy": {
+      "labelled": 4,
+      "equal_length": 2
+    }
+  },
+  "rows": [
+    {
+      "repo": "markupsafe",
+      "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "kind": "bug",
+      "noise": "relevant",
+      "slice": "bug/relevant",
+      "reference_status": "oracle_only",
+      "oracle_ids": [
+        "e49d257126d09937b1bf5e2b2173238df729fb13"
+      ],
+      "control_ids": [],
+      "admissible_for_equal_length_control": false,
+      "admissible_for_count_length_control": false,
+      "reason": "no_control_group_labelled",
+      "char_length_diff_ratio": null,
+      "count_length_diff_ratio": null,
+      "n_char_matched_alternatives": 0
+    },
+    {
+      "repo": "markupsafe",
+      "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "kind": "bug",
+      "noise": "noisy",
+      "slice": "bug/noisy",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "e49d257126d09937b1bf5e2b2173238df729fb13"
+      ],
+      "control_ids": [
+        "b7cd6523579ea5a08d89799f2a64ec2c2bc45eca",
+        "73e6a4886564a554c4a19983d29c97f9fc95457d"
+      ],
+      "admissible_for_equal_length_control": true,
+      "admissible_for_count_length_control": false,
+      "reason": "admitted",
+      "char_length_diff_ratio": 0.010869565217391304,
+      "count_length_diff_ratio": 0.5,
+      "n_char_matched_alternatives": 1
+    },
+    {
+      "repo": "markupsafe",
+      "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+      "kind": "feature",
+      "noise": "relevant",
+      "slice": "feature/relevant",
+      "reference_status": "oracle_only",
+      "oracle_ids": [
+        "910ffffbcc991f5bc38345bb7134844700504db5"
+      ],
+      "control_ids": [],
+      "admissible_for_equal_length_control": false,
+      "admissible_for_count_length_control": false,
+      "reason": "no_control_group_labelled",
+      "char_length_diff_ratio": null,
+      "count_length_diff_ratio": null,
+      "n_char_matched_alternatives": 0
+    },
+    {
+      "repo": "markupsafe",
+      "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+      "kind": "feature",
+      "noise": "noisy",
+      "slice": "feature/noisy",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "e49d257126d09937b1bf5e2b2173238df729fb13"
+      ],
+      "control_ids": [
+        "0e366be90424816156802b41997b37b5dadd0851"
+      ],
+      "admissible_for_equal_length_control": false,
+      "admissible_for_count_length_control": true,
+      "reason": "blocked_char_length_out_of_tolerance",
+      "char_length_diff_ratio": 0.3804347826086957,
+      "count_length_diff_ratio": 0.0,
+      "n_char_matched_alternatives": 0
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+      "kind": "bug",
+      "noise": "relevant",
+      "slice": "bug/relevant",
+      "reference_status": "oracle_only",
+      "oracle_ids": [
+        "37f09970fa32a330a6660ded3abdb264086531b5"
+      ],
+      "control_ids": [],
+      "admissible_for_equal_length_control": false,
+      "admissible_for_count_length_control": false,
+      "reason": "no_control_group_labelled",
+      "char_length_diff_ratio": null,
+      "count_length_diff_ratio": null,
+      "n_char_matched_alternatives": 0
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+      "kind": "bug",
+      "noise": "noisy",
+      "slice": "bug/noisy",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "37f09970fa32a330a6660ded3abdb264086531b5"
+      ],
+      "control_ids": [
+        "506ca21d8cc1d16313270c37b6990c9e7762f68e"
+      ],
+      "admissible_for_equal_length_control": false,
+      "admissible_for_count_length_control": true,
+      "reason": "blocked_char_length_out_of_tolerance",
+      "char_length_diff_ratio": 0.4240750966316952,
+      "count_length_diff_ratio": 0.0,
+      "n_char_matched_alternatives": 0
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "6c58e969a513646c8e37260417929770a4ab1b67",
+      "kind": "feature",
+      "noise": "relevant",
+      "slice": "feature/relevant",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+      ],
+      "control_ids": [
+        "8b06e134dbd6e8e6995c6adf025f5692dece9bf0"
+      ],
+      "admissible_for_equal_length_control": false,
+      "admissible_for_count_length_control": true,
+      "reason": "blocked_char_length_out_of_tolerance",
+      "char_length_diff_ratio": 0.11225040474905558,
+      "count_length_diff_ratio": 0.0,
+      "n_char_matched_alternatives": 0
+    },
+    {
+      "repo": "itsdangerous",
+      "task": "6c58e969a513646c8e37260417929770a4ab1b67",
+      "kind": "feature",
+      "noise": "noisy",
+      "slice": "feature/noisy",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "f966a62e4c0031b885566b529cc33fe9f6ae9f18"
+      ],
+      "control_ids": [
+        "8b06e134dbd6e8e6995c6adf025f5692dece9bf0"
+      ],
+      "admissible_for_equal_length_control": false,
+      "admissible_for_count_length_control": true,
+      "reason": "blocked_char_length_out_of_tolerance",
+      "char_length_diff_ratio": 0.11225040474905558,
+      "count_length_diff_ratio": 0.0,
+      "n_char_matched_alternatives": 0
+    },
+    {
+      "repo": "cattrs",
+      "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+      "kind": "bug",
+      "noise": "relevant",
+      "slice": "bug/relevant",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "c1e93e909a0ba296435b92987df73f89c3b3a30b"
+      ],
+      "control_ids": [
+        "456c7498eab10e1f480c23df004ef6aa98e0f78e"
+      ],
+      "admissible_for_equal_length_control": false,
+      "admissible_for_count_length_control": true,
+      "reason": "blocked_char_length_out_of_tolerance",
+      "char_length_diff_ratio": 0.2719298245614035,
+      "count_length_diff_ratio": 0.0,
+      "n_char_matched_alternatives": 0
+    },
+    {
+      "repo": "cattrs",
+      "task": "304e3700198311c78a5c6993c0ac6f3307a2e28a",
+      "kind": "bug",
+      "noise": "noisy",
+      "slice": "bug/noisy",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "c1e93e909a0ba296435b92987df73f89c3b3a30b"
+      ],
+      "control_ids": [
+        "456c7498eab10e1f480c23df004ef6aa98e0f78e"
+      ],
+      "admissible_for_equal_length_control": false,
+      "admissible_for_count_length_control": true,
+      "reason": "blocked_char_length_out_of_tolerance",
+      "char_length_diff_ratio": 0.2719298245614035,
+      "count_length_diff_ratio": 0.0,
+      "n_char_matched_alternatives": 0
+    },
+    {
+      "repo": "cattrs",
+      "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+      "kind": "bug",
+      "noise": "relevant",
+      "slice": "bug/relevant",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "9e162683d836449d5d6df6fa99c6230a9fff7bc1"
+      ],
+      "control_ids": [
+        "527291fc0c8885e4eac415223bab03e90c9f403e"
+      ],
+      "admissible_for_equal_length_control": false,
+      "admissible_for_count_length_control": true,
+      "reason": "blocked_char_length_out_of_tolerance",
+      "char_length_diff_ratio": 0.0748486516235553,
+      "count_length_diff_ratio": 0.0,
+      "n_char_matched_alternatives": 0
+    },
+    {
+      "repo": "cattrs",
+      "task": "2ec13dd485b54f76bc00a204919c84d061b58a0a",
+      "kind": "bug",
+      "noise": "noisy",
+      "slice": "bug/noisy",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "9e162683d836449d5d6df6fa99c6230a9fff7bc1"
+      ],
+      "control_ids": [
+        "75bfffac24957a7f034ab455513b37359e3e41c2",
+        "f0c0a5383e78a92dc858326dc0c298d1647356b7"
+      ],
+      "admissible_for_equal_length_control": true,
+      "admissible_for_count_length_control": false,
+      "reason": "admitted",
+      "char_length_diff_ratio": 0.042710706150341685,
+      "count_length_diff_ratio": 0.5,
+      "n_char_matched_alternatives": 2
+    },
+    {
+      "repo": "cattrs",
+      "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+      "kind": "feature",
+      "noise": "relevant",
+      "slice": "feature/relevant",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "58c7ba6cabd485fbda87934633ebfadaf9afeb85"
+      ],
+      "control_ids": [
+        "c95a0a596fc2d81024e6551761ebbd79d4a4fa95"
+      ],
+      "admissible_for_equal_length_control": false,
+      "admissible_for_count_length_control": true,
+      "reason": "blocked_char_length_out_of_tolerance",
+      "char_length_diff_ratio": 0.15159944367176634,
+      "count_length_diff_ratio": 0.0,
+      "n_char_matched_alternatives": 0
+    },
+    {
+      "repo": "cattrs",
+      "task": "6bc4708fb9b2ac52d9a18997e923da6a58916102",
+      "kind": "feature",
+      "noise": "noisy",
+      "slice": "feature/noisy",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "58c7ba6cabd485fbda87934633ebfadaf9afeb85"
+      ],
+      "control_ids": [
+        "ea4c31139981e75aedcc7f041873acfce0132e2c",
+        "31c19cee405100b084e139e2d955c568dcd1010a"
+      ],
+      "admissible_for_equal_length_control": true,
+      "admissible_for_count_length_control": false,
+      "reason": "admitted",
+      "char_length_diff_ratio": 0.017088174982911826,
+      "count_length_diff_ratio": 0.5,
+      "n_char_matched_alternatives": 1
+    },
+    {
+      "repo": "cattrs",
+      "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+      "kind": "feature",
+      "noise": "relevant",
+      "slice": "feature/relevant",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "2b10bcb03df9b815efc99ba106c9ae22e943f7c6"
+      ],
+      "control_ids": [
+        "ae806749f02502be1a8c073fd81050c04aa56c96"
+      ],
+      "admissible_for_equal_length_control": true,
+      "admissible_for_count_length_control": true,
+      "reason": "admitted",
+      "char_length_diff_ratio": 0.04493670886075949,
+      "count_length_diff_ratio": 0.0,
+      "n_char_matched_alternatives": 1
+    },
+    {
+      "repo": "cattrs",
+      "task": "e9069a9d1a14c9f2d5c5b786ce92d1cce2adf23d",
+      "kind": "feature",
+      "noise": "noisy",
+      "slice": "feature/noisy",
+      "reference_status": "human_labelled",
+      "oracle_ids": [
+        "2b10bcb03df9b815efc99ba106c9ae22e943f7c6"
+      ],
+      "control_ids": [
+        "ae806749f02502be1a8c073fd81050c04aa56c96"
+      ],
+      "admissible_for_equal_length_control": true,
+      "admissible_for_count_length_control": true,
+      "reason": "admitted",
+      "char_length_diff_ratio": 0.04493670886075949,
+      "count_length_diff_ratio": 0.0,
+      "n_char_matched_alternatives": 1
+    }
+  ],
+  "claims": {
+    "equal_length_control_supported_for": [
+      "markupsafe/0b6bee0",
+      "cattrs/2ec13dd",
+      "cattrs/6bc4708",
+      "cattrs/e9069a9",
+      "cattrs/e9069a9"
+    ],
+    "equal_length_control_unavailable_for": [
+      "markupsafe/0b6bee0:no_control_group_labelled",
+      "markupsafe/391aa07:no_control_group_labelled",
+      "markupsafe/391aa07:blocked_char_length_out_of_tolerance",
+      "itsdangerous/177196d:no_control_group_labelled",
+      "itsdangerous/177196d:blocked_char_length_out_of_tolerance",
+      "itsdangerous/6c58e96:blocked_char_length_out_of_tolerance",
+      "itsdangerous/6c58e96:blocked_char_length_out_of_tolerance",
+      "cattrs/304e370:blocked_char_length_out_of_tolerance",
+      "cattrs/304e370:blocked_char_length_out_of_tolerance",
+      "cattrs/2ec13dd:blocked_char_length_out_of_tolerance",
+      "cattrs/6bc4708:blocked_char_length_out_of_tolerance"
+    ],
+    "statement": "第四臂（同源等长对照）只在 admissible_equal_length 的 item 上成立；被 blocked 的 item 若进对照，只能主张条数等长或语义相关，不得当作等长对照，否则长度与内容混淆。"
+  }
+}

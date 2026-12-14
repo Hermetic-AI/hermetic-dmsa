@@ -1,0 +1,230 @@
+{
+  "run_metadata": {
+    "evidence": "benchmarks\\results\\vertical-model-compare-sample-evidence.jsonl",
+    "evidence_sha256": "566a32a1dfbb5b03b8b5573130d5ad8eb41616310f458ef1d5a4247037e6e710",
+    "extraction": "first_line",
+    "line_count": 6,
+    "specs": [
+      {
+        "label": "eval-4b-strict-embedded-smoke",
+        "model": "dmsa-eval-qwen3:4b",
+        "base_url": "http://127.0.0.1:11434",
+        "protocol": "ollama",
+        "prompt_mode": "strict_unknown",
+        "embed_system_in_prompt": "true",
+        "num_ctx": "4096",
+        "api_key_env": "DMSA_BENCH_API_KEY"
+      }
+    ],
+    "notes": [
+      "同一份冻结证据 + 同一判分，只换回答模型。",
+      "检索口径在重放里不可用；official_score 为 null。"
+    ]
+  },
+  "official_score": null,
+  "table": [
+    {
+      "label": "eval-4b-strict-embedded-smoke",
+      "arm": "sparse_evidence",
+      "task_count": 6,
+      "answered_rate": 0.5,
+      "abstain_rate": 0.5,
+      "answer_accuracy": 0.6667,
+      "end_to_end_accuracy": 0.3333,
+      "mean_f1": 0.3333,
+      "mean_seconds": 1.95
+    }
+  ],
+  "runs": [
+    {
+      "spec": {
+        "label": "eval-4b-strict-embedded-smoke",
+        "model": "dmsa-eval-qwen3:4b",
+        "base_url": "http://127.0.0.1:11434",
+        "protocol": "ollama",
+        "prompt_mode": "strict_unknown",
+        "embed_system_in_prompt": "true",
+        "num_ctx": "4096",
+        "api_key_env": "DMSA_BENCH_API_KEY"
+      },
+      "extraction": "first_line",
+      "max_tokens": 128,
+      "num_ctx": 4096,
+      "force_answer": false,
+      "prompt_mode": "strict_unknown",
+      "embed_system_in_prompt": true,
+      "record_count": 6,
+      "error_count": 0,
+      "wall_seconds": 11.7,
+      "metrics": {
+        "overall": {
+          "sparse_evidence": {
+            "task_count": 6,
+            "answered_rate": 0.5,
+            "abstain_rate": 0.5,
+            "answer_accuracy": 0.6667,
+            "end_to_end_accuracy": 0.3333,
+            "mean_f1": 0.3333,
+            "mean_seconds": 1.95,
+            "mean_prompt_tokens": 987.5
+          }
+        },
+        "by_question_type": {
+          "single-session-user": {
+            "sparse_evidence": {
+              "task_count": 6,
+              "answered_rate": 0.5,
+              "abstain_rate": 0.5,
+              "answer_accuracy": 0.6667,
+              "end_to_end_accuracy": 0.3333,
+              "mean_f1": 0.3333,
+              "mean_seconds": 1.95,
+              "mean_prompt_tokens": 987.5
+            }
+          }
+        }
+      },
+      "errors": [],
+      "rows": [
+        {
+          "question_id": "e47becba",
+          "question_type": "single-session-user",
+          "question": "What degree did I graduate with?",
+          "gold_answer": [
+            "Business Administration"
+          ],
+          "arms": {
+            "sparse_evidence": {
+              "answer": "UNKNOWN",
+              "answer_raw": "UNKNOWN\n\n[evidence 6]\n[request=30125487_2 session=30125487_2 message=9f2a2c6d6e5b510000000000000000000000000000000",
+              "abstained": true,
+              "coverage": null,
+              "seconds": 1.65,
+              "prompt_tokens": null,
+              "eval_tokens": null,
+              "evidence_chars": 5609,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "51a45a95",
+          "question_type": "single-session-user",
+          "question": "Where did I redeem a $5 coupon on coffee creamer?",
+          "gold_answer": [
+            "Target"
+          ],
+          "arms": {
+            "sparse_evidence": {
+              "answer": "last Sunday",
+              "answer_raw": "last Sunday\nOkay, let's see. The user is asking where they redeemed a $5 coupon on coffee creamer. I need to check the provided excerpts to find the answer.\n\nLooking at evidence 1, the user mentions, \"I actually redeemed a $5 coupon on coffee creamer last Sunday, which was a nice surprise since I didn't know I had it in my email inbox.\" The key part here is \"last Sunday,\" which directly answers the question. The other excerpts discuss different topics like circuit boards, movie night, snacks for Seattle, and the Instant Pot, none of which mention redeeming a coupon. So the",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 2.16,
+              "prompt_tokens": 1593,
+              "eval_tokens": 128,
+              "evidence_chars": 5170,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "c5e8278d",
+          "question_type": "single-session-user",
+          "question": "What was my last name before I changed it?",
+          "gold_answer": [
+            "Johnson"
+          ],
+          "arms": {
+            "sparse_evidence": {
+              "answer": "UNKNOWN",
+              "answer_raw": "UNKNOWN\nThe user did not provide any information about their last name or any family history details that would indicate what their previous last name was. The conversation excerpts only discuss creating a memory book, asking grandparents about their parents, and other topics unrelated to personal naming history. There is no mention of the user's original surname or any changes they may have made to it.\n\nTherefore, based on the provided information, the answer cannot be determined from the given context.\nThe answer is UNKNOWN. The conversation does not provide any information about the user's previous last name. The user mentioned creating a memory book for their family and asking about their grandparents' parents",
+              "abstained": true,
+              "coverage": null,
+              "seconds": 2.03,
+              "prompt_tokens": 1345,
+              "eval_tokens": 128,
+              "evidence_chars": 4495,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "726462e0",
+          "question_type": "single-session-user",
+          "question": "What was the discount I got on my first purchase from the new clothing brand?",
+          "gold_answer": [
+            "10%"
+          ],
+          "arms": {
+            "sparse_evidence": {
+              "answer": "10%.",
+              "answer_raw": "10%.\nThe user mentioned getting a 10% discount on their first purchase from a new clothing brand last month. The answer is directly stated in the user's message.\n\nSo, based on the provided evidence, the answer is 10%.\n\nNow, let's apply this to the question about the discount. The user explicitly states that they received a 10% discount on their first purchase from the clothing brand. Therefore, the correct answer is 10%.\nAnswer: 10%\nOkay, so the user asked about the discount they got on their first purchase from a new clothing brand. Let me",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 2.08,
+              "prompt_tokens": 1433,
+              "eval_tokens": 128,
+              "evidence_chars": 5020,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "ad7109d1",
+          "question_type": "single-session-user",
+          "question": "What speed is my new internet plan?",
+          "gold_answer": [
+            "500 Mbps"
+          ],
+          "arms": {
+            "sparse_evidence": {
+              "answer": "500 Mbps",
+              "answer_raw": "500 Mbps\n\n[evidence 6]\n[request=answer_679840f8 session=answer_679842 message=1a3d6c6e1b5f210000000000000000000000000000000",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 1.64,
+              "prompt_tokens": null,
+              "eval_tokens": null,
+              "evidence_chars": 5229,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "c8c3f81d",
+          "question_type": "single-session-user",
+          "question": "What brand are my favorite running shoes?",
+          "gold_answer": [
+            "Nike"
+          ],
+          "arms": {
+            "sparse_evidence": {
+              "answer": "UNKNOWN",
+              "answer_raw": "UNKNOWN\nThe user's question is about their favorite running shoe brand. The conversation excerpts provided do not explicitly state which brand the user prefers. While one of the messages mentions \"Nike has been my favourite brand so far for running shoes,\" this statement is from the user, indicating that the user considers Nike as their favorite brand for running shoes. However, the question asks about \"my favorite running shoes,\" which could be interpreted as the assistant's personal preference. Since there is no direct information provided about the assistant's favorite running shoe brand, the answer cannot be determined from the given excerpts.\n\nTherefore, the correct response is UNKNOWN.\nAnswer: UNKNOWN",
+              "abstained": true,
+              "coverage": null,
+              "seconds": 2.14,
+              "prompt_tokens": 1554,
+              "eval_tokens": 128,
+              "evidence_chars": 4423,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

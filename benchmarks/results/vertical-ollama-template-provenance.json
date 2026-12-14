@@ -1,0 +1,66 @@
+{
+  "official_score": null,
+  "models": {
+    "dmsa-eval-qwen3:4b": {
+      "model": "dmsa-eval-qwen3:4b",
+      "digest": "cf3a8117db16db8f213233d43575a12140b64fda7a9993e338b823dd7feca742",
+      "modified_at": "2026-12-05T23:45:06.8989775+08:00",
+      "parent_model": "F:\\Program Files\\AI\\LLM\\blobs\\sha256-7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+      "template_chars": 13,
+      "system_role_rendered": false,
+      "system_delivery": "dropped_use_embedded_prompt",
+      "parameter_count": 4022468096,
+      "note": "TEMPLATE 不引用 .System/.Messages，system role 指令会被丢弃。"
+    },
+    "qwen3:4b": {
+      "model": "qwen3:4b",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "modified_at": "2026-12-06T01:14:59.4364246+08:00",
+      "parent_model": "",
+      "template_sha256": "2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9",
+      "template_chars": 1506,
+      "system_role_rendered": true,
+      "system_delivery": "chat_role",
+      "parameter_count": 4022468096,
+      "note": "模板含 .System/.Messages；仍应以实际请求为准。"
+    },
+    "qwen3:8b": {
+      "model": "qwen3:8b",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "modified_at": "2026-12-06T10:11:19.174151+08:00",
+      "parent_model": "",
+      "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+      "template_chars": 1723,
+      "system_role_rendered": true,
+      "system_delivery": "chat_role",
+      "parameter_count": 8190735360,
+      "note": "模板含 .System/.Messages；仍应以实际请求为准。"
+    },
+    "qwen3:14b": {
+      "model": "qwen3:14b",
+      "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "modified_at": "2026-12-06T14:53:46.5804898+08:00",
+      "parent_model": "",
+      "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+      "template_chars": 1723,
+      "system_role_rendered": true,
+      "system_delivery": "chat_role",
+      "parameter_count": 14768307200,
+      "note": "模板含 .System/.Messages；仍应以实际请求为准。"
+    },
+    "qwen3:32b": {
+      "model": "qwen3:32b",
+      "digest": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "modified_at": "2026-12-07T00:50:50.5459534+08:00",
+      "parent_model": "",
+      "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+      "template_chars": 1723,
+      "system_role_rendered": true,
+      "system_delivery": "chat_role",
+      "parameter_count": 32762123264,
+      "note": "模板含 .System/.Messages；仍应以实际请求为准。"
+    }
+  },
+  "note": "仅检测模板是否引用 .System/.Messages；不替代实际请求验证。"
+}

@@ -1,0 +1,195 @@
+{
+  "run_metadata": {
+    "evidence": "benchmarks\\results\\vertical-longmemeval-qa-v2-evidence.jsonl",
+    "evidence_sha256": "11935b4a4ef880d2c184a39ae66f0b334d950b3127e1799cf8854fe3187ffbb0",
+    "model": "qwen3:4b",
+    "protocol": "openai",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "extraction": "tail",
+    "max_tokens": 512,
+    "arms": [
+      "sparse_evidence",
+      "sparse_evidence_dated",
+      "sparse_evidence_gated"
+    ],
+    "line_count": 6,
+    "record_count": 2,
+    "error_count": 0,
+    "wall_seconds": 155.2,
+    "notes": [
+      "证据已冻结：同一份证据只换回答模型，差异只来自回答层。",
+      "检索相关指标（evidence_recall / abstain 口径）在重放里不可用。",
+      "official_score 为 null：本结果不是任何官方或竞赛成绩。"
+    ]
+  },
+  "official_score": null,
+  "metrics": {
+    "overall": {
+      "sparse_evidence": {
+        "task_count": 2,
+        "answered_rate": 0.5,
+        "abstain_rate": 0.5,
+        "answer_accuracy": 0.0,
+        "end_to_end_accuracy": 0.0,
+        "mean_f1": 0.3333,
+        "mean_seconds": 19.56,
+        "mean_prompt_tokens": 1548.5
+      },
+      "sparse_evidence_dated": {
+        "task_count": 2,
+        "answered_rate": 0.5,
+        "abstain_rate": 0.5,
+        "answer_accuracy": 0.0,
+        "end_to_end_accuracy": 0.0,
+        "mean_f1": 0.3333,
+        "mean_seconds": 33.52,
+        "mean_prompt_tokens": 1584.0
+      },
+      "sparse_evidence_gated": {
+        "task_count": 2,
+        "answered_rate": 0.5,
+        "abstain_rate": 0.5,
+        "answer_accuracy": 0.0,
+        "end_to_end_accuracy": 0.0,
+        "mean_f1": 0.3333,
+        "mean_seconds": 24.51,
+        "mean_prompt_tokens": 1584.0
+      }
+    },
+    "by_question_type": {
+      "single-session-user": {
+        "sparse_evidence": {
+          "task_count": 2,
+          "answered_rate": 0.5,
+          "abstain_rate": 0.5,
+          "answer_accuracy": 0.0,
+          "end_to_end_accuracy": 0.0,
+          "mean_f1": 0.3333,
+          "mean_seconds": 19.56,
+          "mean_prompt_tokens": 1548.5
+        },
+        "sparse_evidence_dated": {
+          "task_count": 2,
+          "answered_rate": 0.5,
+          "abstain_rate": 0.5,
+          "answer_accuracy": 0.0,
+          "end_to_end_accuracy": 0.0,
+          "mean_f1": 0.3333,
+          "mean_seconds": 33.52,
+          "mean_prompt_tokens": 1584.0
+        },
+        "sparse_evidence_gated": {
+          "task_count": 2,
+          "answered_rate": 0.5,
+          "abstain_rate": 0.5,
+          "answer_accuracy": 0.0,
+          "end_to_end_accuracy": 0.0,
+          "mean_f1": 0.3333,
+          "mean_seconds": 24.51,
+          "mean_prompt_tokens": 1584.0
+        }
+      }
+    }
+  },
+  "errors": [],
+  "rows": [
+    {
+      "question_id": "e47becba",
+      "question_type": "single-session-user",
+      "question": "What degree did I graduate with?",
+      "gold_answer": [
+        "Business Administration"
+      ],
+      "arms": {
+        "sparse_evidence": {
+          "answer": "UNKNOWN",
+          "answer_raw": "Let me analyze the conversation excerpts to see if they contain information about what degree the user graduated with.\n\nFirst, I'll go through each evidence:\n\nEvidence 1: This excerpt shows the user mentioning they want to add their grandmother's pearl necklace to a list (worth $5,000) and asking about tracking watch repair history. There's no mention of educational degrees here.\n\nEvidence 2: This excerpt shows code for a candlestick chart with trading features. It's completely unrelated to the question about degrees.\n\nEvidence 3: This excerpt shows the assistant adding the grandmother's pearl necklace to a jewelry inventory list and creating a section for watch repair history. Again, no mention of educational degrees.\n\nEvidence 4: This excerpt shows the assistant asking about converting a guest room into an office, and the user's sister staying in the guest room. No mention of educational degrees.\n\nEvidence 5: This excerpt discusses women's rights in politics and society, with historical developments. No mention of educational degrees.\n\nAfter reviewing all the evidence, I don't see any information about what degree the user graduated with. The question \"What degree did I graduate with?\" is being asked by the user, but none of the conversation excerpts contain an answer to this question.\n\nThe instruction says: \"If the excerpts do not contain the answer, reply exactly: UNKNOWN.\"\n\nSo I should reply with \"UNKNOWN\" since none of the provided conversation excerpts contain information about what degree the user graduated with.\n</think>\n\nUNKNOWN",
+          "abstained": true,
+          "coverage": null,
+          "seconds": 15.2,
+          "prompt_tokens": 1614,
+          "eval_tokens": 300,
+          "evidence_chars": 5406,
+          "evidence_recall": null,
+          "substring": false,
+          "f1": 0.0
+        },
+        "sparse_evidence_dated": {
+          "answer": "UNKNOWN",
+          "answer_raw": "I need to carefully analyze the conversation excerpts to find the answer to the question \"What degree did I graduate with?\"\n\nLet me go through each evidence:\n\nEvidence 1: This excerpt shows a jewelry inventory list where the user is adding their mother's locket to the list. It mentions \"Grandmother's Pearl Necklace\" with details about its value, acquisition date, and notes. There's no mention of educational degrees or graduation information.\n\nEvidence 2: This excerpt shows code for a candlestick chart with trading features. It's completely unrelated to educational degrees.\n\nEvidence 3: This excerpt shows the user adding their grandmother's pearl necklace to the inventory list. It also mentions creating a section for watch repair history. No mention of educational degrees.\n\nEvidence 4: This excerpt shows a user asking about troubleshooting a fitness tracker. No mention of educational degrees.\n\nEvidence 5: This excerpt shows a conversation about baseball (Jose Altuve and the Astros World Series). At the end, there's a question: \"What degree did I graduate with?\" But the answer is not provided in this excerpt. The assistant says \"Answer:\" but doesn't provide the actual answer.\n\nLooking at all the evidence, I don't see any information about what degree the user graduated with. The question \"What degree did I graduate with?\" is mentioned in evidence 5, but there's no answer provided in the excerpts. The answer is just shown as \"Answer:\" without any content.\n\nSince the question \"What degree did I graduate with?\" is asked but no answer is provided in the excerpts, I should respond with \"UNKNOWN\" as per the instructions.\n\nThe instruction says: \"If the excerpts do not contain the answer, reply exactly: UNKNOWN.\"\n\nIn this case, the question is asked but no answer is provided in the excerpts, so the answer is not contained in the provided conversation excerpts.\n\nLet me double-check if there's any hidden information I might have missed:\n\nEvidence 5 shows: \"Question: What degree did I graduate with? Answer:\" - but it doesn't actually provide the answer. So the answer is not in the excerpts.\n\nTherefore, I should reply with \"UNKNOWN\".\n</think>\n\nUNKNOWN",
+          "abstained": true,
+          "coverage": null,
+          "seconds": 31.45,
+          "prompt_tokens": 1612,
+          "eval_tokens": 439,
+          "evidence_chars": 4901,
+          "evidence_recall": null,
+          "substring": false,
+          "f1": 0.0
+        },
+        "sparse_evidence_gated": {
+          "answer": "UNKNOWN",
+          "answer_raw": "I need to carefully analyze the conversation excerpts to find the answer to the question \"What degree did I graduate with?\"\n\nLet me go through each evidence:\n\nEvidence 1: This excerpt shows a jewelry inventory list where the user is adding their mother's locket to the list. It mentions \"Grandmother's Pearl Necklace\" with details about its value, acquisition date, and notes. There's no mention of educational degrees or graduation information.\n\nEvidence 2: This excerpt shows code for a candlestick chart with trading features. It's completely unrelated to educational degrees.\n\nEvidence 3: This excerpt shows the user adding their grandmother's pearl necklace to the inventory list. It also mentions creating a section for watch repair history. No mention of educational degrees.\n\nEvidence 4: This excerpt shows a user asking about troubleshooting a fitness tracker. No mention of educational degrees.\n\nEvidence 5: This excerpt shows a conversation about baseball (Jose Altuve and the Astros World Series). At the end, there's a question: \"What degree did I graduate with?\" But the answer is not provided in this excerpt. The assistant says \"Answer:\" but doesn't provide the actual answer.\n\nLooking at all the evidence, I don't see any information about what degree the user graduated with. The question \"What degree did I graduate with?\" is mentioned in evidence 5, but there's no answer provided in the excerpts. The answer is just shown as \"Answer:\" without any content.\n\nSince the question \"What degree did I graduate with?\" is asked but no answer is provided in the excerpts, I should respond with \"UNKNOWN\" as per the instructions.\n\nThe instruction says: \"If the excerpts do not contain the answer, reply exactly: UNKNOWN.\"\n\nIn this case, the question is asked but no answer is provided in the excerpts, so the answer is not contained in the provided conversation excerpts.\n\nLet me double-check if there's any hidden information I might have missed:\n\nEvidence 5 shows: \"Question: What degree did I graduate with? Answer:\" - but it doesn't actually provide the answer. So the answer is not in the excerpts.\n\nTherefore, I should reply with \"UNKNOWN\".\n</think>\n\nUNKNOWN",
+          "abstained": true,
+          "coverage": null,
+          "seconds": 18.92,
+          "prompt_tokens": 1612,
+          "eval_tokens": 439,
+          "evidence_chars": 4901,
+          "evidence_recall": null,
+          "substring": false,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "question_id": "118b2229",
+      "question_type": "single-session-user",
+      "question": "How long is my daily commute to work?",
+      "gold_answer": [
+        "45 minutes each way"
+      ],
+      "arms": {
+        "sparse_evidence": {
+          "answer": "45 minutes",
+          "answer_raw": "Let me analyze the conversation excerpts to find information about the user's daily commute duration.\n\nLooking at the excerpts:\n\n[evidence 1] mentions: \"I've been listening to audiobooks during my daily commute, which takes 45 minutes each way.\"\n\nThis excerpt directly states that the user's daily commute takes 45 minutes each way.\n\nThe other excerpts (evidence 2, 3, 4, 5) don't seem to contain information about the user's commute duration. They appear to be about audiobook recommendations, applying documentary learning, and a story about a potter named Park Sooyoung.\n\nSo the answer to \"How long is my daily commute to work?\" is 45 minutes each way.\n\nThe question asks for the shortest possible answer without explanation. The answer is \"45 minutes each way\" or simply \"45 minutes\" since the question asks about \"daily commute to work\" and the evidence specifies \"each way\" (meaning to work and back).\n\nI'll go with \"45 minutes\" as the shortest possible answer that captures the information from the evidence.\n</think>\n\n45 minutes",
+          "abstained": false,
+          "coverage": null,
+          "seconds": 23.92,
+          "prompt_tokens": 1483,
+          "eval_tokens": 232,
+          "evidence_chars": 5124,
+          "evidence_recall": null,
+          "substring": false,
+          "f1": 0.6667
+        },
+        "sparse_evidence_dated": {
+          "answer": "45 minutes",
+          "answer_raw": "Let me analyze the conversation excerpts to find the answer to the question \"How long is my daily commute to work?\"\n\nI need to look for information about the user's daily commute duration in the provided excerpts.\n\nLooking at evidence 1:\n[2023-05-22 21:18] I've been listening to audiobooks during my daily commute, which takes 45 minutes each way.\n\nThis excerpt directly states that the user's daily commute takes \"45 minutes each way\". So the total commute time would be 90 minutes (45 minutes each way), but the question asks specifically \"how long is my daily commute to work\" - which would be one way.\n\nThe answer is 45 minutes.\n\nLet me check if there's any conflicting information in the other excerpts:\n\nEvidence 2: This is about audiobook recommendations and doesn't mention commute duration.\nEvidence 3: This is about applying documentary knowledge to everyday life and doesn't mention commute duration.\nEvidence 4: This is a story about a potter named Park Sooyoung and doesn't mention commute duration.\nEvidence 5: This is another version of the same story about Park Sooyoung and doesn't mention commute duration.\n\nSo the only information about commute duration is in evidence 1, which states that the user's daily commute takes 45 minutes each way.\n\nThe question asks \"How long is my daily commute to work?\" - which would be one way (45 minutes), not round trip (90 minutes).\n\nTherefore, the answer is 45 minutes.\n\nI'll reply with \"45 minutes\" as the shortest possible answer.\n</think>\n\n45 minutes",
+          "abstained": false,
+          "coverage": null,
+          "seconds": 35.6,
+          "prompt_tokens": 1556,
+          "eval_tokens": 346,
+          "evidence_chars": 5144,
+          "evidence_recall": null,
+          "substring": false,
+          "f1": 0.6667
+        },
+        "sparse_evidence_gated": {
+          "answer": "45 minutes",
+          "answer_raw": "Let me analyze the conversation excerpts to find the answer to the question \"How long is my daily commute to work?\"\n\nI need to look for information about the user's daily commute duration in the provided excerpts.\n\nLooking at evidence 1:\n[2023-05-22 21:18] I've been listening to audiobooks during my daily commute, which takes 45 minutes each way.\n\nThis excerpt directly states that the user's daily commute takes \"45 minutes each way\". So the total commute time would be 90 minutes (45 minutes each way), but the question asks specifically \"how long is my daily commute to work\" - which would be one way.\n\nThe answer is 45 minutes.\n\nLet me check if there's any conflicting information in the other excerpts:\n\nEvidence 2: This is about audiobook recommendations and doesn't mention commute duration.\nEvidence 3: This is about applying documentary knowledge to everyday life and doesn't mention commute duration.\nEvidence 4: This is a story about a potter named Park Sooyoung and doesn't mention commute duration.\nEvidence 5: This is another version of the same story about Park Sooyoung and doesn't mention commute duration.\n\nSo the only information about commute duration is in evidence 1, which states that the user's daily commute takes 45 minutes each way.\n\nThe question asks \"How long is my daily commute to work?\" - which would be one way (45 minutes), not round trip (90 minutes).\n\nTherefore, the answer is 45 minutes.\n\nI'll reply with \"45 minutes\" as the shortest possible answer.\n</think>\n\n45 minutes",
+          "abstained": false,
+          "coverage": null,
+          "seconds": 30.1,
+          "prompt_tokens": 1556,
+          "eval_tokens": 346,
+          "evidence_chars": 5144,
+          "evidence_recall": null,
+          "substring": false,
+          "f1": 0.6667
+        }
+      }
+    }
+  ]
+}

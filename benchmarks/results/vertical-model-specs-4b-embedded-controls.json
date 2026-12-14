@@ -1,0 +1,21 @@
+[
+  {
+    "label": "eval-4b-default-embedded",
+    "model": "dmsa-eval-qwen3:4b",
+    "base_url": "http://127.0.0.1:11434",
+    "protocol": "ollama",
+    "prompt_mode": "memory",
+    "embed_system_in_prompt": "true",
+    "num_ctx": "4096"
+  },
+  {
+    "label": "eval-4b-forced-embedded",
+    "model": "dmsa-eval-qwen3:4b",
+    "base_url": "http://127.0.0.1:11434",
+    "protocol": "ollama",
+    "prompt_mode": "answer_anyway",
+    "force_answer": "true",
+    "embed_system_in_prompt": "true",
+    "num_ctx": "4096"
+  }
+]

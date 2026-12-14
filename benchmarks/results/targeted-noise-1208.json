@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "bench": "targeted-noise",
+  "evaluation_type": "synthetic_proxy_not_official",
+  "official_score": null,
+  "support": "synthetic_mechanism_only",
+  "top_k": 5,
+  "kinds": {
+    "homonym": {
+      "pairs": 2,
+      "misleading_rate": 0.0,
+      "misleading_pairs": 0,
+      "gold_recall_at_k": 1.0,
+      "mean_gold_rank": 1.0,
+      "mean_noise_rank": 2.0,
+      "worst_noise": {
+        "kind": "homonym",
+        "tag": "a",
+        "noise_rank": 2,
+        "gold_rank": 1,
+        "noise_id": "0058bfc5c521276e1cb03897de62a34b651ba955566a7bc0d166de5dd381b843",
+        "query": "缓存键 make_key 生成 修复"
+      }
+    },
+    "outdated": {
+      "pairs": 2,
+      "misleading_rate": 1.0,
+      "misleading_pairs": 2,
+      "gold_recall_at_k": 1.0,
+      "mean_gold_rank": 2.0,
+      "mean_noise_rank": 1.0,
+      "worst_noise": {
+        "kind": "outdated",
+        "tag": "a",
+        "noise_rank": 1,
+        "gold_rank": 2,
+        "noise_id": "07f19bd73276952e2fe4c74bf1d9812e97393cedfa04b494a0c591d873dc8686",
+        "query": "handle 版本比较 修复"
+      }
+    },
+    "opposite_condition": {
+      "pairs": 2,
+      "misleading_rate": 0.0,
+      "misleading_pairs": 0,
+      "gold_recall_at_k": 1.0,
+      "mean_gold_rank": 1.0,
+      "mean_noise_rank": 2.0,
+      "worst_noise": {
+        "kind": "opposite_condition",
+        "tag": "a",
+        "noise_rank": 2,
+        "gold_rank": 1,
+        "noise_id": "8e50d395ffa9376431424b5184887d4a62fa1b4fa63c56735fecc4159e7e50e3",
+        "query": "重试 retries 为零 失败 修复"
+      }
+    }
+  },
+  "overall": {
+    "pairs": 6,
+    "misleading_rate": 0.3333,
+    "misleading_pairs": 2
+  },
+  "worst_noise_slice": {
+    "kind": "outdated",
+    "tag": "a",
+    "noise_rank": 1,
+    "gold_rank": 2,
+    "noise_id": "07f19bd73276952e2fe4c74bf1d9812e97393cedfa04b494a0c591d873dc8686",
+    "query": "handle 版本比较 修复"
+  },
+  "verdict": "三类针对性干扰(同名异义/过时版本/相反条件)在合成语料上的检索侧误导率与最差噪声切片; 只证明干扰可判别, 不估计真实分布, 不声称任务成功率影响"
+}

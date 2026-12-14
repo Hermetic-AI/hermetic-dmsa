@@ -1,0 +1,181 @@
+{
+  "official_score": null,
+  "metric_scope": "本地代理指标：无官方成绩，official_score 为 null",
+  "default_retrieval_config": {
+    "arm": "hybrid",
+    "baseline": "sparse（同库 dense_weight=0 配对消融）",
+    "scope": "LongMemEval-S 500 题配对证据；只覆盖本语料，不外推",
+    "retrieval_r5": {
+      "sparse": 0.706,
+      "hybrid": 0.942,
+      "delta_pp": 23.6
+    },
+    "end_to_end_accuracy": {
+      "sparse_evidence": 0.216,
+      "hybrid_evidence": 0.286,
+      "delta_pp": 7.0
+    },
+    "paired_mcnemar_p": 0.000187,
+    "paired_counts": {
+      "paired_cases": 500,
+      "both_success": 83,
+      "base_only_success": 25,
+      "arm_only_success": 60,
+      "both_fail": 332
+    }
+  },
+  "per_type_retrieval_r5": {
+    "knowledge-update": {
+      "sparse": 0.8333,
+      "hybrid": 0.9872,
+      "delta_pp": 15.4
+    },
+    "multi-session": {
+      "sparse": 0.7143,
+      "hybrid": 0.9624,
+      "delta_pp": 24.8
+    },
+    "single-session-assistant": {
+      "sparse": 0.6964,
+      "hybrid": 0.9643,
+      "delta_pp": 26.8
+    },
+    "single-session-preference": {
+      "sparse": 0.3,
+      "hybrid": 0.6667,
+      "delta_pp": 36.7
+    },
+    "single-session-user": {
+      "sparse": 0.6286,
+      "hybrid": 0.9857,
+      "delta_pp": 35.7
+    },
+    "temporal-reasoning": {
+      "sparse": 0.7594,
+      "hybrid": 0.9248,
+      "delta_pp": 16.5
+    }
+  },
+  "per_type_end_to_end_accuracy": {
+    "knowledge-update": {
+      "sparse_evidence": 0.3718,
+      "hybrid_evidence": 0.3718,
+      "delta_pp": 0.0
+    },
+    "multi-session": {
+      "sparse_evidence": 0.1203,
+      "hybrid_evidence": 0.1429,
+      "delta_pp": 2.3
+    },
+    "single-session-assistant": {
+      "sparse_evidence": 0.3214,
+      "hybrid_evidence": 0.4286,
+      "delta_pp": 10.7
+    },
+    "single-session-preference": {
+      "sparse_evidence": 0.0,
+      "hybrid_evidence": 0.0,
+      "delta_pp": 0.0
+    },
+    "single-session-user": {
+      "sparse_evidence": 0.3714,
+      "hybrid_evidence": 0.6857,
+      "delta_pp": 31.4
+    },
+    "temporal-reasoning": {
+      "sparse_evidence": 0.1429,
+      "hybrid_evidence": 0.1729,
+      "delta_pp": 3.0
+    }
+  },
+  "per_type_paired_mcnemar": {
+    "knowledge-update": {
+      "paired_cases": 78,
+      "base_only_success": 14,
+      "arm_only_success": 14,
+      "mcnemar_p_exact_two_sided": 1.0
+    },
+    "multi-session": {
+      "paired_cases": 133,
+      "base_only_success": 6,
+      "arm_only_success": 9,
+      "mcnemar_p_exact_two_sided": 0.607239
+    },
+    "single-session-assistant": {
+      "paired_cases": 56,
+      "base_only_success": 2,
+      "arm_only_success": 8,
+      "mcnemar_p_exact_two_sided": 0.109375
+    },
+    "single-session-preference": {
+      "paired_cases": 30,
+      "base_only_success": 0,
+      "arm_only_success": 0,
+      "mcnemar_p_exact_two_sided": null
+    },
+    "single-session-user": {
+      "paired_cases": 70,
+      "base_only_success": 1,
+      "arm_only_success": 23,
+      "mcnemar_p_exact_two_sided": 3e-06
+    },
+    "temporal-reasoning": {
+      "paired_cases": 133,
+      "base_only_success": 2,
+      "arm_only_success": 6,
+      "mcnemar_p_exact_two_sided": 0.289062
+    }
+  },
+  "shortboard": {
+    "question_type": "single-session-preference",
+    "status": "present",
+    "retrieval_r5": {
+      "sparse": 0.3,
+      "hybrid": 0.6667,
+      "delta_pp": 36.7
+    },
+    "end_to_end_accuracy": {
+      "sparse_evidence": 0.0,
+      "hybrid_evidence": 0.0,
+      "delta_pp": 0.0
+    },
+    "paired_mcnemar_p": null,
+    "r5_gap_to_best_type_pp": 32.0,
+    "e2e_gap_to_best_type_pp": 68.6,
+    "preference": {
+      "sparse_evidence": {
+        "task_count": 30,
+        "prefer_hit_rate": 0.1333,
+        "prefer_hit_rate_scorable_only": 0.1333,
+        "avoid_violation_rate": 0.0,
+        "avoid_violation_rate_scorable_only": 0.0
+      },
+      "hybrid_evidence": {
+        "task_count": 30,
+        "prefer_hit_rate": 0.3,
+        "prefer_hit_rate_scorable_only": 0.5625,
+        "avoid_violation_rate": 0.0,
+        "avoid_violation_rate_scorable_only": 0.0
+      }
+    },
+    "note": "single-session-preference 为偏好题：substring e2e 恒为 0，该题型以 preference 指标计分，不以 e2e 判断。"
+  },
+  "inputs": {
+    "retrieval_embedder": {
+      "kind": "tei",
+      "fingerprint": "tei:Qwen3-Embedding-0.6B:1024",
+      "base_url": "http://127.0.0.1:38917",
+      "model": "Qwen3-Embedding-0.6B",
+      "dimension": 1024
+    },
+    "retrieval_tasks": 500,
+    "hybrid_qa_run": {
+      "record_count": 500,
+      "error_count": 0,
+      "wall_seconds": 980.3,
+      "prompt_mode": "memory",
+      "evidence_sha256": "f293a2a63f941dcc3112701b303209373ba2ee4d150a28f5809124c72d1478cb"
+    },
+    "qa_v2_rows": 500
+  }
+}

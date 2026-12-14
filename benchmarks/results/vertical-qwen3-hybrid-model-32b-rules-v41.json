@@ -1,0 +1,4044 @@
+{
+  "run_metadata": {
+    "evidence": "benchmarks\\results\\vertical-qwen3-hybrid-model-sample-evidence.jsonl",
+    "evidence_sha256": "c0493b31d7ade3ef69ae01270e93e84a00b1f888bacb1cc6dfc9ac84f641b6d0",
+    "extraction": "first_line",
+    "line_count": 120,
+    "specs": [
+      {
+        "label": "qwen-hybrid-32b-forced",
+        "model": "qwen3:32b",
+        "base_url": "http://127.0.0.1:11434",
+        "protocol": "ollama",
+        "prompt_mode": "answer_anyway",
+        "force_answer": "true",
+        "num_ctx": "4096",
+        "api_key_env": "DMSA_BENCH_API_KEY"
+      }
+    ],
+    "notes": [
+      "同一份冻结证据 + 同一判分，只换回答模型。",
+      "检索口径在重放里不可用；official_score 为 null。"
+    ]
+  },
+  "official_score": null,
+  "table": [
+    {
+      "label": "qwen-hybrid-32b-forced",
+      "arm": "hybrid_evidence",
+      "task_count": 120,
+      "answered_rate": 1.0,
+      "abstain_rate": 0.0,
+      "answer_accuracy": 0.3917,
+      "end_to_end_accuracy": 0.3917,
+      "mean_f1": 0.3973,
+      "mean_seconds": 14.31
+    }
+  ],
+  "runs": [
+    {
+      "spec": {
+        "label": "qwen-hybrid-32b-forced",
+        "model": "qwen3:32b",
+        "base_url": "http://127.0.0.1:11434",
+        "protocol": "ollama",
+        "prompt_mode": "answer_anyway",
+        "force_answer": "true",
+        "num_ctx": "4096",
+        "api_key_env": "DMSA_BENCH_API_KEY"
+      },
+      "extraction": "first_line",
+      "max_tokens": 128,
+      "num_ctx": 4096,
+      "force_answer": true,
+      "prompt_mode": "answer_anyway",
+      "record_count": 120,
+      "error_count": 0,
+      "wall_seconds": 1716.8,
+      "metrics": {
+        "overall": {
+          "hybrid_evidence": {
+            "task_count": 120,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "answer_accuracy": 0.3917,
+            "end_to_end_accuracy": 0.3917,
+            "mean_f1": 0.3973,
+            "mean_seconds": 14.31,
+            "mean_prompt_tokens": 1279.7,
+            "preference": {
+              "task_count": 20,
+              "prefer_hit_rate": 0.15,
+              "avoid_violation_rate": 0.0,
+              "prefer_scorable_tasks": 10,
+              "avoid_scorable_tasks": 1,
+              "prefer_hit_rate_scorable_only": 0.3,
+              "prefer_all_entities_hit_tasks": 1,
+              "prefer_all_entities_hit_rate_scorable_only": 0.1,
+              "mean_prefer_entity_recall": 0.1667,
+              "avoid_violation_rate_scorable_only": 0.0,
+              "prefer_content_scorable_tasks": 20,
+              "avoid_content_scorable_tasks": 20,
+              "prefer_content_hit_rate_scorable_only": 0.85,
+              "prefer_content_all_terms_hit_tasks": 0,
+              "prefer_content_all_terms_hit_rate_scorable_only": 0.0,
+              "mean_prefer_content_recall": 0.1939,
+              "avoid_content_hit_rate_scorable_only": 0.5,
+              "rule_content_scorable_tasks": 20,
+              "embedding_scorable_tasks": 0,
+              "embedding_coverage": 0.0,
+              "rule_binary_scorable_tasks": 20,
+              "combined_scorable_tasks": 20,
+              "combined_scorable_rate": 1.0
+            }
+          }
+        },
+        "by_question_type": {
+          "knowledge-update": {
+            "hybrid_evidence": {
+              "task_count": 20,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "answer_accuracy": 0.6,
+              "end_to_end_accuracy": 0.6,
+              "mean_f1": 0.4306,
+              "mean_seconds": 12.1,
+              "mean_prompt_tokens": 1302.5
+            }
+          },
+          "multi-session": {
+            "hybrid_evidence": {
+              "task_count": 20,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "answer_accuracy": 0.2,
+              "end_to_end_accuracy": 0.2,
+              "mean_f1": 0.2797,
+              "mean_seconds": 10.55,
+              "mean_prompt_tokens": 1357.5
+            }
+          },
+          "single-session-assistant": {
+            "hybrid_evidence": {
+              "task_count": 20,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "answer_accuracy": 0.55,
+              "end_to_end_accuracy": 0.55,
+              "mean_f1": 0.5933,
+              "mean_seconds": 14.29,
+              "mean_prompt_tokens": 1382.3
+            }
+          },
+          "single-session-preference": {
+            "hybrid_evidence": {
+              "task_count": 20,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "answer_accuracy": 0.0,
+              "end_to_end_accuracy": 0.0,
+              "mean_f1": 0.1403,
+              "mean_seconds": 27.37,
+              "mean_prompt_tokens": 1100.3,
+              "preference": {
+                "task_count": 20,
+                "prefer_hit_rate": 0.15,
+                "avoid_violation_rate": 0.0,
+                "prefer_scorable_tasks": 10,
+                "avoid_scorable_tasks": 1,
+                "prefer_hit_rate_scorable_only": 0.3,
+                "prefer_all_entities_hit_tasks": 1,
+                "prefer_all_entities_hit_rate_scorable_only": 0.1,
+                "mean_prefer_entity_recall": 0.1667,
+                "avoid_violation_rate_scorable_only": 0.0,
+                "prefer_content_scorable_tasks": 20,
+                "avoid_content_scorable_tasks": 20,
+                "prefer_content_hit_rate_scorable_only": 0.85,
+                "prefer_content_all_terms_hit_tasks": 0,
+                "prefer_content_all_terms_hit_rate_scorable_only": 0.0,
+                "mean_prefer_content_recall": 0.1939,
+                "avoid_content_hit_rate_scorable_only": 0.5,
+                "rule_content_scorable_tasks": 20,
+                "embedding_scorable_tasks": 0,
+                "embedding_coverage": 0.0,
+                "rule_binary_scorable_tasks": 20,
+                "combined_scorable_tasks": 20,
+                "combined_scorable_rate": 1.0
+              }
+            }
+          },
+          "single-session-user": {
+            "hybrid_evidence": {
+              "task_count": 20,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "answer_accuracy": 0.8,
+              "end_to_end_accuracy": 0.8,
+              "mean_f1": 0.6941,
+              "mean_seconds": 10.68,
+              "mean_prompt_tokens": 1271.7
+            }
+          },
+          "temporal-reasoning": {
+            "hybrid_evidence": {
+              "task_count": 20,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "answer_accuracy": 0.2,
+              "end_to_end_accuracy": 0.2,
+              "mean_f1": 0.2458,
+              "mean_seconds": 10.85,
+              "mean_prompt_tokens": 1263.8
+            }
+          }
+        }
+      },
+      "errors": [],
+      "rows": [
+        {
+          "question_id": "e47becba",
+          "question_type": "single-session-user",
+          "question": "What degree did I graduate with?",
+          "gold_answer": [
+            "Business Administration"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You graduated with a degree in Business Administration.",
+              "answer_raw": "You graduated with a degree in Business Administration.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 5.36,
+              "prompt_tokens": 1221,
+              "eval_tokens": 10,
+              "evidence_chars": 3720,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.4
+            }
+          }
+        },
+        {
+          "question_id": "51a45a95",
+          "question_type": "single-session-user",
+          "question": "Where did I redeem a $5 coupon on coffee creamer?",
+          "gold_answer": [
+            "Target"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You redeemed a $5 coupon on coffee creamer last Sunday.",
+              "answer_raw": "You redeemed a $5 coupon on coffee creamer last Sunday.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 15.26,
+              "prompt_tokens": 1530,
+              "eval_tokens": 14,
+              "evidence_chars": 5170,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "c5e8278d",
+          "question_type": "single-session-user",
+          "question": "What was my last name before I changed it?",
+          "gold_answer": [
+            "Johnson"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Johnson",
+              "answer_raw": "Johnson",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 6.48,
+              "prompt_tokens": 1034,
+              "eval_tokens": 2,
+              "evidence_chars": 2902,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "726462e0",
+          "question_type": "single-session-user",
+          "question": "What was the discount I got on my first purchase from the new clothing brand?",
+          "gold_answer": [
+            "10%"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "10% discount.",
+              "answer_raw": "10% discount.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 12.82,
+              "prompt_tokens": 1559,
+              "eval_tokens": 6,
+              "evidence_chars": 4590,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.6667
+            }
+          }
+        },
+        {
+          "question_id": "ad7109d1",
+          "question_type": "single-session-user",
+          "question": "What speed is my new internet plan?",
+          "gold_answer": [
+            "500 Mbps"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "500 Mbps",
+              "answer_raw": "500 Mbps",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.58,
+              "prompt_tokens": 1269,
+              "eval_tokens": 5,
+              "evidence_chars": 3685,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "c8c3f81d",
+          "question_type": "single-session-user",
+          "question": "What brand are my favorite running shoes?",
+          "gold_answer": [
+            "Nike"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Nike",
+              "answer_raw": "Nike",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.93,
+              "prompt_tokens": 1579,
+              "eval_tokens": 2,
+              "evidence_chars": 4423,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "8ebdbe50",
+          "question_type": "single-session-user",
+          "question": "What certification did I complete last month?",
+          "gold_answer": [
+            "Data Science"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Data Science certification.",
+              "answer_raw": "Data Science certification.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 10.39,
+              "prompt_tokens": 1236,
+              "eval_tokens": 5,
+              "evidence_chars": 4075,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.8
+            }
+          }
+        },
+        {
+          "question_id": "853b0a1d",
+          "question_type": "single-session-user",
+          "question": "How old was I when my grandma gave me the silver necklace?",
+          "gold_answer": [
+            "18"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "18 years old.",
+              "answer_raw": "18 years old.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 11.53,
+              "prompt_tokens": 1318,
+              "eval_tokens": 6,
+              "evidence_chars": 4040,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.5
+            }
+          }
+        },
+        {
+          "question_id": "37d43f65",
+          "question_type": "single-session-user",
+          "question": "How much RAM did I upgrade my laptop to?",
+          "gold_answer": [
+            "16GB"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "16GB",
+              "answer_raw": "16GB",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 11.35,
+              "prompt_tokens": 1121,
+              "eval_tokens": 4,
+              "evidence_chars": 3142,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "d52b4f67",
+          "question_type": "single-session-user",
+          "question": "Where did I attend my cousin's wedding?",
+          "gold_answer": [
+            "The Grand Ballroom"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Grand Ballroom",
+              "answer_raw": "Grand Ballroom",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 7.04,
+              "prompt_tokens": 1011,
+              "eval_tokens": 4,
+              "evidence_chars": 2842,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.8
+            }
+          }
+        },
+        {
+          "question_id": "8550ddae",
+          "question_type": "single-session-user",
+          "question": "What type of cocktail recipe did I try last weekend?",
+          "gold_answer": [
+            "lavender gin fizz"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "lavender gin fizz",
+              "answer_raw": "lavender gin fizz",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 7.74,
+              "prompt_tokens": 1007,
+              "eval_tokens": 5,
+              "evidence_chars": 2870,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "60d45044",
+          "question_type": "single-session-user",
+          "question": "What type of rice is my favorite?",
+          "gold_answer": [
+            "Japanese short-grain rice"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Japanese short-grain rice",
+              "answer_raw": "Japanese short-grain rice",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 10.72,
+              "prompt_tokens": 1420,
+              "eval_tokens": 6,
+              "evidence_chars": 4723,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "86b68151",
+          "question_type": "single-session-user",
+          "question": "Where did I buy my new bookshelf from?",
+          "gold_answer": [
+            "IKEA"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "IKEA",
+              "answer_raw": "IKEA",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 6.25,
+              "prompt_tokens": 841,
+              "eval_tokens": 3,
+              "evidence_chars": 2079,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "ccb36322",
+          "question_type": "single-session-user",
+          "question": "What is the name of the music streaming service have I been using lately?",
+          "gold_answer": [
+            "Spotify"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Unknown.",
+              "answer_raw": "Unknown.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.9,
+              "prompt_tokens": 1495,
+              "eval_tokens": 3,
+              "evidence_chars": 5136,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "001be529",
+          "question_type": "single-session-user",
+          "question": "How long did I wait for the decision on my asylum application?",
+          "gold_answer": [
+            "over a year"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Over a year.",
+              "answer_raw": "Over a year.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 10.67,
+              "prompt_tokens": 1285,
+              "eval_tokens": 5,
+              "evidence_chars": 3923,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "8a137a7f",
+          "question_type": "single-session-user",
+          "question": "What type of bulb did I replace in my bedside lamp?",
+          "gold_answer": [
+            "Philips LED bulb"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Philips LED bulb.",
+              "answer_raw": "Philips LED bulb.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 10.92,
+              "prompt_tokens": 1222,
+              "eval_tokens": 6,
+              "evidence_chars": 3649,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "76d63226",
+          "question_type": "single-session-user",
+          "question": "What size is my new Samsung TV?",
+          "gold_answer": [
+            "55-inch"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Your new Samsung TV is 55 inches.",
+              "answer_raw": "Your new Samsung TV is 55 inches.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 15.03,
+              "prompt_tokens": 1398,
+              "eval_tokens": 11,
+              "evidence_chars": 4558,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.2222
+            }
+          }
+        },
+        {
+          "question_id": "f4f1d8a4",
+          "question_type": "single-session-user",
+          "question": "Who gave me a new stand mixer as a birthday gift?",
+          "gold_answer": [
+            "my sister"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Your sister gave you a new stand mixer as a birthday gift.",
+              "answer_raw": "Your sister gave you a new stand mixer as a birthday gift.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 16.34,
+              "prompt_tokens": 1331,
+              "eval_tokens": 14,
+              "evidence_chars": 4223,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1429
+            }
+          }
+        },
+        {
+          "question_id": "c14c00dd",
+          "question_type": "single-session-user",
+          "question": "What brand of shampoo do I currently use?",
+          "gold_answer": [
+            "Trader Joe's"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Lavender scented shampoo from Trader Joe's.",
+              "answer_raw": "Lavender scented shampoo from Trader Joe's.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 14.01,
+              "prompt_tokens": 1223,
+              "eval_tokens": 12,
+              "evidence_chars": 3667,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.6
+            }
+          }
+        },
+        {
+          "question_id": "3d86fd0a",
+          "question_type": "single-session-user",
+          "question": "Where did I meet Sophia?",
+          "gold_answer": [
+            "a coffee shop in the city"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You met Sophia at a coffee shop in the city.",
+              "answer_raw": "You met Sophia at a coffee shop in the city.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 13.28,
+              "prompt_tokens": 1333,
+              "eval_tokens": 12,
+              "evidence_chars": 4266,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.75
+            }
+          }
+        },
+        {
+          "question_id": "e831120c",
+          "question_type": "multi-session",
+          "question": "How many weeks did it take me to watch all the Marvel Cinematic Universe movies and the main Star Wars films?",
+          "gold_answer": [
+            "3.5 weeks"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Two weeks.",
+              "answer_raw": "Two weeks.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 14.01,
+              "prompt_tokens": 2118,
+              "eval_tokens": 4,
+              "evidence_chars": 5920,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.4
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_f2262a51",
+          "question_type": "multi-session",
+          "question": "How many different doctors did I visit?",
+          "gold_answer": [
+            "I visited three different doctors: a primary care physician, an ENT specialist, and a dermatologist."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "2",
+              "answer_raw": "2",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.36,
+              "prompt_tokens": 1327,
+              "eval_tokens": 2,
+              "evidence_chars": 3740,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "c4a1ceb8",
+          "question_type": "multi-session",
+          "question": "How many different types of citrus fruits have I used in my cocktail recipes?",
+          "gold_answer": [
+            "3"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "3",
+              "answer_raw": "3",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.3,
+              "prompt_tokens": 1289,
+              "eval_tokens": 2,
+              "evidence_chars": 3977,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "6cb6f249",
+          "question_type": "multi-session",
+          "question": "How many days did I take social media breaks in total?",
+          "gold_answer": [
+            "17 days"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "0",
+              "answer_raw": "0",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.08,
+              "prompt_tokens": 1172,
+              "eval_tokens": 2,
+              "evidence_chars": 3577,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_2f8be40d",
+          "question_type": "multi-session",
+          "question": "How many weddings have I attended in this year?",
+          "gold_answer": [
+            "I attended three weddings. The couples were Rachel and Mike, Emily and Sarah, and Jen and Tom."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "1",
+              "answer_raw": "1",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 7.79,
+              "prompt_tokens": 1176,
+              "eval_tokens": 2,
+              "evidence_chars": 3706,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "a9f6b44c",
+          "question_type": "multi-session",
+          "question": "How many bikes did I service or plan to service in March?",
+          "gold_answer": [
+            "2"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "2",
+              "answer_raw": "2",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.96,
+              "prompt_tokens": 1608,
+              "eval_tokens": 2,
+              "evidence_chars": 4796,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "5a7937c8",
+          "question_type": "multi-session",
+          "question": "How many days did I spend participating in faith-related activities in December?",
+          "gold_answer": [
+            "3 days."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "2 days",
+              "answer_raw": "2 days",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.35,
+              "prompt_tokens": 1146,
+              "eval_tokens": 3,
+              "evidence_chars": 3497,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.5
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_731e37d7",
+          "question_type": "multi-session",
+          "question": "How much total money did I spend on attending workshops in the last four months?",
+          "gold_answer": [
+            "$720"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You did not mention the total money spent on attending workshops in the last four months.",
+              "answer_raw": "You did not mention the total money spent on attending workshops in the last four months.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 17.39,
+              "prompt_tokens": 1141,
+              "eval_tokens": 18,
+              "evidence_chars": 3666,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "1a8a66a6",
+          "question_type": "multi-session",
+          "question": "How many magazine subscriptions do I currently have?",
+          "gold_answer": [
+            "2"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You currently have one magazine subscription to The New Yorker.",
+              "answer_raw": "You currently have one magazine subscription to The New Yorker.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 13.02,
+              "prompt_tokens": 1142,
+              "eval_tokens": 12,
+              "evidence_chars": 3466,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_372c3eed_abs",
+          "question_type": "multi-session",
+          "question": "How many years in total did I spend in formal education from high school to the completion of my Master's degree?",
+          "gold_answer": [
+            "The information provided is not enough. You mentioned 4 years in high school (2010-2014), 2 years at PCC (2014-2016), and 4 years at UCLA (2016-2020). But you didn't mention the number of years you spend getting the Master's degree"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "6 years",
+              "answer_raw": "6 years",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.64,
+              "prompt_tokens": 1268,
+              "eval_tokens": 3,
+              "evidence_chars": 3789,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0435
+            }
+          }
+        },
+        {
+          "question_id": "8a2466db",
+          "question_type": "single-session-preference",
+          "question": "Can you recommend some resources where I can learn more about video editing?",
+          "gold_answer": [
+            "The user would prefer responses that suggest resources specifically tailored to Adobe Premiere Pro, especially those that delve into its advanced settings. They might not prefer general video editing resources or resources related to other video editing software."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "For learning about video editing, you can explore resources like YouTube tutorials, online courses on platforms such as Udemy or Coursera, and official Adobe Premiere Pro documentation or forums.",
+              "answer_raw": "For learning about video editing, you can explore resources like YouTube tutorials, online courses on platforms such as Udemy or Coursera, and official Adobe Premiere Pro documentation or forums.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 22.92,
+              "prompt_tokens": 972,
+              "eval_tokens": 37,
+              "evidence_chars": 2684,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.209,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 1,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [
+                    "adobe premiere pro"
+                  ],
+                  "avoid_hits": [],
+                  "prefer_hit": true,
+                  "prefer_all_entities_hit": true,
+                  "prefer_entity_recall": 1.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 8,
+                  "prefer_content_hits": [
+                    "adobe",
+                    "premiere",
+                    "pro",
+                    "resourc"
+                  ],
+                  "prefer_content_hit_count": 4,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.5,
+                  "avoid_content_terms": 5,
+                  "avoid_content_hits": [
+                    "edit",
+                    "resourc",
+                    "video"
+                  ],
+                  "avoid_content_hit_count": 3,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": true,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.6
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 1,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [
+                    "adobe premiere pro"
+                  ],
+                  "avoid_hits": [],
+                  "prefer_hit": true,
+                  "prefer_all_entities_hit": true,
+                  "prefer_entity_recall": 1.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "06878be2",
+          "question_type": "single-session-preference",
+          "question": "Can you suggest some accessories that would complement my current photography setup?",
+          "gold_answer": [
+            "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Natural elements like wooden trays, dried flowers, and earthy textures can complement your eco-friendly candle photos. Consider using props like woven baskets, plants, or stones, and backdrops in neutral or earthy tones.",
+              "answer_raw": "Natural elements like wooden trays, dried flowers, and earthy textures can complement your eco-friendly candle photos. Consider using props like woven baskets, plants, or stones, and backdrops in neutral or earthy tones.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 29.2,
+              "prompt_tokens": 1163,
+              "eval_tokens": 44,
+              "evidence_chars": 3815,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0909,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 1,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 8,
+                  "prefer_content_hits": [],
+                  "prefer_content_hit_count": 0,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": false,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.0,
+                  "avoid_content_terms": 5,
+                  "avoid_content_hits": [],
+                  "avoid_content_hit_count": 0,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": false,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.0
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 1,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "75832dbd",
+          "question_type": "single-session-preference",
+          "question": "Can you recommend some recent publications or conferences that I might find interesting?",
+          "gold_answer": [
+            "The user would prefer suggestions related to recent research papers, articles, or conferences that focus on artificial intelligence in healthcare, particularly those that involve deep learning for medical image analysis. They would not be interested in general AI topics or those unrelated to healthcare."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "I'd be happy to help you find some recent publications or conferences. Could you please specify the topic or field you're interested in?",
+              "answer_raw": "I'd be happy to help you find some recent publications or conferences. Could you please specify the topic or field you're interested in?",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 21.1,
+              "prompt_tokens": 1237,
+              "eval_tokens": 28,
+              "evidence_chars": 3835,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.2609,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 14,
+                  "prefer_content_hits": [
+                    "conferenc"
+                  ],
+                  "prefer_content_hit_count": 1,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.0714,
+                  "avoid_content_terms": 4,
+                  "avoid_content_hits": [
+                    "topic"
+                  ],
+                  "avoid_content_hit_count": 1,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": true,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.25
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "0edc2aef",
+          "question_type": "single-session-preference",
+          "question": "Can you suggest a hotel for my upcoming trip to Miami?",
+          "gold_answer": [
+            "The user would prefer suggestions of hotels in Miami that offer great views, possibly of the ocean or the city skyline, and have unique features such as a rooftop pool or a hot tub on the balcony. They may not prefer suggestions of basic or budget hotels without these features."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "I'm planning a trip to Seattle and need help finding a hotel with a great view of the city. Do you have any recommendations?",
+              "answer_raw": "I'm planning a trip to Seattle and need help finding a hotel with a great view of the city. Do you have any recommendations?",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 19.54,
+              "prompt_tokens": 931,
+              "eval_tokens": 28,
+              "evidence_chars": 2443,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.2133,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 1,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 15,
+                  "prefer_content_hits": [
+                    "city",
+                    "great",
+                    "hotel",
+                    "view"
+                  ],
+                  "prefer_content_hit_count": 4,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.2667,
+                  "avoid_content_terms": 5,
+                  "avoid_content_hits": [
+                    "hotel"
+                  ],
+                  "avoid_content_hit_count": 1,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": true,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.2
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 1,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "35a27287",
+          "question_type": "single-session-preference",
+          "question": "Can you recommend some interesting cultural events happening around me this weekend?",
+          "gold_answer": [
+            "The user would prefer responses that suggest cultural events where they can practice their language skills, particularly Spanish and French. They would also appreciate if the event has a focus on language learning resources. They would not prefer events that do not provide opportunities for language practice or cultural exchange."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "1. **Language Festivals**: Events that celebrate languages, such as the polyglot conference, language exchange festivals, or linguistic diversity festivals.",
+              "answer_raw": "1. **Language Festivals**: Events that celebrate languages, such as the polyglot conference, language exchange festivals, or linguistic diversity festivals.\n2. **Cultural Exchange Programs**: Organizations that host cultural exchange programs, homestays, or language exchange events.\n3. **International Festivals**: Events like Chinese New Year, Diwali, or Cinco de Mayo festivals.\n4. **World Language Day**: A celebration of linguistic diversity, often marked on September 26th.\n5. **Heritage Months**: Events that celebrate the heritage and culture of specific communities.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 66.42,
+              "prompt_tokens": 1138,
+              "eval_tokens": 118,
+              "evidence_chars": 3461,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.2029,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 2,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 10,
+                  "prefer_content_hits": [
+                    "cultural",
+                    "event",
+                    "language"
+                  ],
+                  "prefer_content_hit_count": 3,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.3,
+                  "avoid_content_terms": 6,
+                  "avoid_content_hits": [
+                    "cultural",
+                    "event",
+                    "exchange",
+                    "language"
+                  ],
+                  "avoid_content_hit_count": 4,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": true,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.6667
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 2,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "32260d93",
+          "question_type": "single-session-preference",
+          "question": "Can you recommend a show or movie for me to watch tonight?",
+          "gold_answer": [
+            "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "I recommend watching \"The Crown\" for a compelling blend of historical drama and storytelling.",
+              "answer_raw": "I recommend watching \"The Crown\" for a compelling blend of historical drama and storytelling.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 13.71,
+              "prompt_tokens": 921,
+              "eval_tokens": 18,
+              "evidence_chars": 2555,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1364,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 1,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 7,
+                  "prefer_content_hits": [
+                    "storytell"
+                  ],
+                  "prefer_content_hit_count": 1,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.1429,
+                  "avoid_content_terms": 2,
+                  "avoid_content_hits": [],
+                  "avoid_content_hit_count": 0,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": false,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.0
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 1,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "06f04340",
+          "question_type": "single-session-preference",
+          "question": "What should I serve for dinner this weekend with my homegrown ingredients?",
+          "gold_answer": [
+            "The user would prefer dinner suggestions that incorporate their homegrown cherry tomatoes and herbs like basil and mint, highlighting recipes that showcase their garden produce. They might not prefer suggestions that do not utilize these specific ingredients or do not emphasize the use of homegrown elements."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Serve a healthy, family-friendly meal using your homegrown ingredients, such as a fresh vegetable stir-fry, herb-infused grilled chicken, or a vibrant salad with seasonal produce.",
+              "answer_raw": "Serve a healthy, family-friendly meal using your homegrown ingredients, such as a fresh vegetable stir-fry, herb-infused grilled chicken, or a vibrant salad with seasonal produce.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 27.09,
+              "prompt_tokens": 1521,
+              "eval_tokens": 37,
+              "evidence_chars": 5202,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1081,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 12,
+                  "prefer_content_hits": [
+                    "herb",
+                    "homegrown",
+                    "produce"
+                  ],
+                  "prefer_content_hit_count": 3,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.25,
+                  "avoid_content_terms": 4,
+                  "avoid_content_hits": [
+                    "homegrown",
+                    "ingredient"
+                  ],
+                  "avoid_content_hit_count": 2,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": true,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.5
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "1a1907b4",
+          "question_type": "single-session-preference",
+          "question": "I've been thinking about making a cocktail for an upcoming get-together, but I'm not sure which one to choose. Any suggestions?",
+          "gold_answer": [
+            "Considering their mixology class background, the user would prefer cocktail suggestions that build upon their existing skills and interests, such as creative variations of classic cocktails or innovative twists on familiar flavors. They might appreciate recommendations that incorporate their experience with refreshing summer drinks like Pimm's Cup. The user would not prefer overly simplistic or basic cocktail recipes, and may not be interested in suggestions that don't take into account their mixology class background."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Try a classic like a Margarita or a Mojito. They're crowd-pleasers and easy to make.",
+              "answer_raw": "Try a classic like a Margarita or a Mojito. They're crowd-pleasers and easy to make.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 17.2,
+              "prompt_tokens": 988,
+              "eval_tokens": 25,
+              "evidence_chars": 2666,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1075,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 19,
+                  "prefer_content_hits": [
+                    "classic"
+                  ],
+                  "prefer_content_hit_count": 1,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.0526,
+                  "avoid_content_terms": 10,
+                  "avoid_content_hits": [],
+                  "avoid_content_hit_count": 0,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": false,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.0
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "09d032c9",
+          "question_type": "single-session-preference",
+          "question": "I've been having trouble with the battery life on my phone lately. Any tips?",
+          "gold_answer": [
+            "The user would prefer responses that build upon their previous mention of purchasing a portable power bank, such as suggestions on how to optimize its use, like ensuring it's fully charged before use. They might also appreciate tips on utilizing battery-saving features on their phone. The user may not prefer responses that suggest alternative solutions or unrelated advice."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "UNKNOWN",
+              "answer_raw": "UNKNOWN",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 6.01,
+              "prompt_tokens": 1015,
+              "eval_tokens": 2,
+              "evidence_chars": 2756,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 14,
+                  "prefer_content_hits": [],
+                  "prefer_content_hit_count": 0,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": false,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.0,
+                  "avoid_content_terms": 4,
+                  "avoid_content_hits": [],
+                  "avoid_content_hit_count": 0,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": false,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.0
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "38146c39",
+          "question_type": "single-session-preference",
+          "question": "I've been feeling like my chocolate chip cookies need something extra. Any advice?",
+          "gold_answer": [
+            "The user would prefer responses that build upon their previous experimentation with turbinado sugar, suggesting ingredients or techniques that complement its richer flavor. They might not prefer generic cookie-making advice or suggestions that don't take into account their existing use of turbinado sugar."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Add sliced almonds for a crunchy texture and nutty flavor. Toast them lightly before mixing into the dough or sprinkling on top for extra depth and visual appeal.",
+              "answer_raw": "Add sliced almonds for a crunchy texture and nutty flavor. Toast them lightly before mixing into the dough or sprinkling on top for extra depth and visual appeal.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 22.75,
+              "prompt_tokens": 1079,
+              "eval_tokens": 33,
+              "evidence_chars": 3023,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1096,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 9,
+                  "prefer_content_hits": [
+                    "flavor"
+                  ],
+                  "prefer_content_hit_count": 1,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.1111,
+                  "avoid_content_terms": 8,
+                  "avoid_content_hits": [],
+                  "avoid_content_hit_count": 0,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": false,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.0
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "d24813b1",
+          "question_type": "single-session-preference",
+          "question": "I'm thinking of inviting my colleagues over for a small gathering. Any tips on what to bake?",
+          "gold_answer": [
+            "The user would prefer baking suggestions that take into account their previous success with the lemon poppyseed cake, such as variations of that recipe or other desserts that share similar qualities. They might prefer suggestions that balance impressiveness with manageability, considering their previous experience. The user may not prefer overly complex or unfamiliar recipes, or suggestions that do not build upon their existing baking experience."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Based on your previous interest in baking, you might consider making trail mix, vegan lasagna, or chocolate chip cookies. These options are both delicious and well-suited for gatherings.",
+              "answer_raw": "Based on your previous interest in baking, you might consider making trail mix, vegan lasagna, or chocolate chip cookies. These options are both delicious and well-suited for gatherings.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 24.35,
+              "prompt_tokens": 928,
+              "eval_tokens": 37,
+              "evidence_chars": 2324,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0851,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 15,
+                  "prefer_content_hits": [
+                    "bak"
+                  ],
+                  "prefer_content_hit_count": 1,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.0667,
+                  "avoid_content_terms": 6,
+                  "avoid_content_hits": [
+                    "bak"
+                  ],
+                  "avoid_content_hit_count": 1,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": true,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.1667
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "505af2f5",
+          "question_type": "single-session-preference",
+          "question": "I was thinking of trying a new coffee creamer recipe. Any recommendations?",
+          "gold_answer": [
+            "The user would prefer responses that suggest variations on their existing almond milk, vanilla extract, and honey creamer recipe or new ideas that align with their goals of reducing sugar intake and saving money. They might not prefer responses that recommend commercial creamer products or recipes that are high in sugar or expensive."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "**Coffee and Chocolate**: Indulge in a mocha or coffee with a side of spring-themed chocolates, like flower-shaped truffles or citrus-infused chocolate chips.",
+              "answer_raw": "**Coffee and Chocolate**: Indulge in a mocha or coffee with a side of spring-themed chocolates, like flower-shaped truffles or citrus-infused chocolate chips.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 22.06,
+              "prompt_tokens": 1029,
+              "eval_tokens": 35,
+              "evidence_chars": 2804,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1538,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 16,
+                  "prefer_content_hits": [],
+                  "prefer_content_hit_count": 0,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": false,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.0,
+                  "avoid_content_terms": 7,
+                  "avoid_content_hits": [],
+                  "avoid_content_hit_count": 0,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": false,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.0
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "d6233ab6",
+          "question_type": "single-session-preference",
+          "question": "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?",
+          "gold_answer": [
+            "The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Yes, attending your high school reunion could be a great way to reconnect with old friends and relive nostalgic memories.",
+              "answer_raw": "Yes, attending your high school reunion could be a great way to reconnect with old friends and relive nostalgic memories.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 16.76,
+              "prompt_tokens": 1079,
+              "eval_tokens": 24,
+              "evidence_chars": 3166,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1818,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 25,
+                  "prefer_content_hits": [
+                    "attend",
+                    "friend",
+                    "high",
+                    "memori",
+                    "old",
+                    "reconnect",
+                    "reunion",
+                    "school"
+                  ],
+                  "prefer_content_hit_count": 8,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.32,
+                  "avoid_content_terms": 4,
+                  "avoid_content_hits": [],
+                  "avoid_content_hit_count": 0,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": false,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.0
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "fca70973",
+          "question_type": "single-session-preference",
+          "question": "I am planning another theme park weekend; do you have any suggestions?",
+          "gold_answer": [
+            "The user would prefer theme park suggestions that cater to their interest in both thrill rides and special events, utilizing their previous experiences at Disneyland, Knott's Berry Farm, Six Flags Magic Mountain, and Universal Studios Hollywood as a reference point. They would also appreciate recommendations that highlight unique food experiences and nighttime shows. The user might not prefer suggestions that focus solely on one aspect of theme parks, such as only thrill rides or only family-friendly attractions, and may not be interested in parks that lack special events or unique dining options."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "I'd be happy to help you plan your theme park weekend! Could you please let me know:",
+              "answer_raw": "I'd be happy to help you plan your theme park weekend! Could you please let me know:\n\n1. Which theme park or area are you planning to visit?\n2. What is your preferred type of theme park experience (e.g., family-friendly, thrill rides, character meet-and-greets, shows, etc.)?\n3. Do you have any specific interests or must-see attractions in mind?\n4. What is your travel budget and accommodation preference?\n\nLet me know, and I can provide some great suggestions and tips for your theme park weekend!",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 60.38,
+              "prompt_tokens": 984,
+              "eval_tokens": 113,
+              "evidence_chars": 2688,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0714,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 4,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 26,
+                  "prefer_content_hits": [
+                    "park",
+                    "rid",
+                    "show",
+                    "theme",
+                    "thrill"
+                  ],
+                  "prefer_content_hit_count": 5,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.1923,
+                  "avoid_content_terms": 15,
+                  "avoid_content_hits": [
+                    "attraction",
+                    "family",
+                    "friendly",
+                    "park",
+                    "rid",
+                    "theme",
+                    "thrill"
+                  ],
+                  "avoid_content_hit_count": 7,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": true,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.4667
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 4,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "b6025781",
+          "question_type": "single-session-preference",
+          "question": "I'm planning my meal prep next week, any suggestions for new recipes?",
+          "gold_answer": [
+            "The user would prefer responses that suggest healthy meal prep recipes, especially those that incorporate quinoa and roasted vegetables, and offer variations in protein sources. They might appreciate suggestions that build upon their existing preferences, such as new twists on chicken Caesar salads or turkey and avocado wraps. The user may not prefer responses that suggest unhealthy or high-calorie meal prep options, or those that deviate significantly from their established healthy eating habits."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Try adding roasted sweet potatoes seasoned with herbs and spices to your meal prep. For protein sources that go well with quinoa and roasted vegetables, consider options like grilled chicken, tofu, chickpeas, or black beans.",
+              "answer_raw": "Try adding roasted sweet potatoes seasoned with herbs and spices to your meal prep. For protein sources that go well with quinoa and roasted vegetables, consider options like grilled chicken, tofu, chickpeas, or black beans.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 26.7,
+              "prompt_tokens": 969,
+              "eval_tokens": 45,
+              "evidence_chars": 2695,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.2385,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 20,
+                  "prefer_content_hits": [
+                    "chicken",
+                    "meal",
+                    "prep",
+                    "protein",
+                    "quinoa",
+                    "roast",
+                    "sourc",
+                    "vegetabl"
+                  ],
+                  "prefer_content_hit_count": 8,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.4,
+                  "avoid_content_terms": 11,
+                  "avoid_content_hits": [
+                    "meal",
+                    "prep"
+                  ],
+                  "avoid_content_hit_count": 2,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": true,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.1818
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "b0479f84",
+          "question_type": "single-session-preference",
+          "question": "I've got some free time tonight, any documentary recommendations?",
+          "gold_answer": [
+            "The user would prefer documentary recommendations that are similar in style and theme to 'Our Planet', 'Free Solo', and 'Tiger King', which they have previously enjoyed. They might not prefer recommendations of documentaries that are vastly different in tone or subject matter from these titles. The preferred response utilizes the user's previously mentioned viewing history to suggest documentaries that cater to their tastes."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Here are some documentary recommendations for you:",
+              "answer_raw": "Here are some documentary recommendations for you:\n\n1. **Planet Earth** (Netflix) - A stunning BBC series showcasing natural history.\n2. **Blue Planet** (Netflix) - Explores the marine world with David Attenborough.\n3. **Chasing Coral** (Netflix) - About the decline of coral reefs.\n4. **The Jinx: The Life and Deaths of Robert Durst** (HBO Max) - A crime documentary about a murder trial.\n5. **Abducted in Plain Sight** (Netflix) - A shocking true story of a family's dark secrets.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 70.99,
+              "prompt_tokens": 1509,
+              "eval_tokens": 121,
+              "evidence_chars": 5065,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0845,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 3,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [
+                    "planet"
+                  ],
+                  "avoid_hits": [],
+                  "prefer_hit": true,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.3333,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 19,
+                  "prefer_content_hits": [
+                    "documentary",
+                    "history",
+                    "planet"
+                  ],
+                  "prefer_content_hit_count": 3,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.1579,
+                  "avoid_content_terms": 7,
+                  "avoid_content_hits": [],
+                  "avoid_content_hit_count": 0,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": false,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.0
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 3,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [
+                    "planet"
+                  ],
+                  "avoid_hits": [],
+                  "prefer_hit": true,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.3333,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "1d4e3b97",
+          "question_type": "single-session-preference",
+          "question": "I noticed my bike seems to be performing even better during my Sunday group rides. Could there be a reason for this?",
+          "gold_answer": [
+            "The user would prefer responses that reference specific details from their previous interactions, such as the replacement of the bike's chain and cassette, and the use of a new Garmin bike computer. They might prefer explanations that connect these details to the observed improvement in bike performance. The user may not prefer responses that fail to acknowledge these specific details or provide vague, general explanations for the improvement."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Yes, one possible reason your bike is performing better during your Sunday group rides could be that you've recently upgraded your bike's chain and cassette, which can significantly improve performance and efficiency.",
+              "answer_raw": "Yes, one possible reason your bike is performing better during your Sunday group rides could be that you've recently upgraded your bike's chain and cassette, which can significantly improve performance and efficiency.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 26.21,
+              "prompt_tokens": 1357,
+              "eval_tokens": 38,
+              "evidence_chars": 4414,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1748,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 1,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 13,
+                  "prefer_content_hits": [
+                    "bike",
+                    "cassette",
+                    "chain",
+                    "performance"
+                  ],
+                  "prefer_content_hit_count": 4,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.3077,
+                  "avoid_content_terms": 4,
+                  "avoid_content_hits": [],
+                  "avoid_content_hit_count": 0,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": false,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.0
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 1,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "07b6f563",
+          "question_type": "single-session-preference",
+          "question": "Can you suggest some useful accessories for my phone?",
+          "gold_answer": [
+            "The user would prefer suggestions of accessories that are compatible with an iPhone 13 Pro, such as high-quality screen protectors, durable cases, portable power banks, or phone wallet cases. They may not prefer suggestions of accessories that are not compatible with Apple products or do not enhance the functionality or protection of their phone."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Wireless charging power bank, portable power bank, and a phone wallet case.",
+              "answer_raw": "Wireless charging power bank, portable power bank, and a phone wallet case.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 12.54,
+              "prompt_tokens": 795,
+              "eval_tokens": 17,
+              "evidence_chars": 1829,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1194,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 1,
+                  "avoid_entities": 1,
+                  "prefer_scorable": true,
+                  "avoid_scorable": true,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": 0.0,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 16,
+                  "prefer_content_hits": [
+                    "bank",
+                    "case",
+                    "phone",
+                    "portable",
+                    "power",
+                    "wallet"
+                  ],
+                  "prefer_content_hit_count": 6,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.375,
+                  "avoid_content_terms": 8,
+                  "avoid_content_hits": [
+                    "phone"
+                  ],
+                  "avoid_content_hit_count": 1,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": true,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.125
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 1,
+                  "avoid_entities": 1,
+                  "prefer_scorable": true,
+                  "avoid_scorable": true,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.0,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": 0.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "1c0ddc50",
+          "question_type": "single-session-preference",
+          "question": "Can you suggest some activities I can do during my commute to work?",
+          "gold_answer": [
+            "The user would prefer suggestions related to listening to new podcasts or audiobooks, especially the genre beyond true crime or self-improvement, such as history. They may not be interested in activities that require visual attention, such as reading or watching videos, as they are commuting. The user would not prefer general podcast topics such as true crime or self-improvement, as the user wants to explore other topics."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Listen to podcasts like \"How I Built This,\" meditate or practice deep breathing exercises, and consider incorporating physical activity by biking to work.",
+              "answer_raw": "Listen to podcasts like \"How I Built This,\" meditate or practice deep breathing exercises, and consider incorporating physical activity by biking to work.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 18.48,
+              "prompt_tokens": 866,
+              "eval_tokens": 29,
+              "evidence_chars": 2138,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.087,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 11,
+                  "prefer_content_hits": [
+                    "listen",
+                    "podcast"
+                  ],
+                  "prefer_content_hit_count": 2,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.1818,
+                  "avoid_content_terms": 16,
+                  "avoid_content_hits": [
+                    "podcast"
+                  ],
+                  "avoid_content_hit_count": 1,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": true,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.0625
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 0,
+                  "avoid_entities": 0,
+                  "prefer_scorable": false,
+                  "avoid_scorable": false,
+                  "prefer_hits": [],
+                  "avoid_hits": [],
+                  "prefer_hit": false,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": null,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "0a34ad58",
+          "question_type": "single-session-preference",
+          "question": "I’m a bit anxious about getting around Tokyo. Do you have any helpful tips?",
+          "gold_answer": [
+            "The user would prefer responses that utilize their existing resources, such as their Suica card and TripIt app, to provide personalized tips for navigating Tokyo's public transportation. They might not prefer general tips or recommendations that do not take into account their prior preparations."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Make sure to purchase a Suica card or a similar prepaid IC card before leaving the airport, as it will make your travel more convenient.",
+              "answer_raw": "Make sure to purchase a Suica card or a similar prepaid IC card before leaving the airport, as it will make your travel more convenient.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 22.98,
+              "prompt_tokens": 1526,
+              "eval_tokens": 29,
+              "evidence_chars": 4981,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1714,
+              "preference": {
+                "rule": {
+                  "rule_version": "entities-v3-content-v4.1",
+                  "prefer_entities": 3,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [
+                    "suica"
+                  ],
+                  "avoid_hits": [],
+                  "prefer_hit": true,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.3333,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null,
+                  "content_version": "content-unigrams-v4.1",
+                  "prefer_content_terms": 11,
+                  "prefer_content_hits": [
+                    "card",
+                    "suica"
+                  ],
+                  "prefer_content_hit_count": 2,
+                  "prefer_content_scorable": true,
+                  "prefer_content_hit": true,
+                  "prefer_content_all_terms_hit": false,
+                  "prefer_content_recall": 0.1818,
+                  "avoid_content_terms": 2,
+                  "avoid_content_hits": [],
+                  "avoid_content_hit_count": 0,
+                  "avoid_content_scorable": true,
+                  "avoid_content_hit": false,
+                  "avoid_content_all_terms_hit": false,
+                  "avoid_content_recall": 0.0
+                },
+                "answer_field": "answer_raw_rescored",
+                "rule_snapshot_entities-v3-recall-blocklist": {
+                  "rule_version": "entities-v3-recall-blocklist",
+                  "prefer_entities": 3,
+                  "avoid_entities": 0,
+                  "prefer_scorable": true,
+                  "avoid_scorable": false,
+                  "prefer_hits": [
+                    "suica"
+                  ],
+                  "avoid_hits": [],
+                  "prefer_hit": true,
+                  "prefer_all_entities_hit": false,
+                  "prefer_entity_recall": 0.3333,
+                  "avoid_violation": false,
+                  "avoid_all_entities_hit": false,
+                  "avoid_entity_recall": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "question_id": "a11281a2",
+          "question_type": "multi-session",
+          "question": "What was the approximate increase in Instagram followers I experienced in two weeks?",
+          "gold_answer": [
+            "100"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Significantly.",
+              "answer_raw": "Significantly.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 10.02,
+              "prompt_tokens": 1343,
+              "eval_tokens": 4,
+              "evidence_chars": 4546,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "85fa3a3f",
+          "question_type": "multi-session",
+          "question": "What is the total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar I got for Max?",
+          "gold_answer": [
+            "$50"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "$50",
+              "answer_raw": "$50",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.97,
+              "prompt_tokens": 1232,
+              "eval_tokens": 4,
+              "evidence_chars": 3430,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "e6041065",
+          "question_type": "multi-session",
+          "question": "What percentage of packed shoes did I wear on my last trip?",
+          "gold_answer": [
+            "40%"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "40%",
+              "answer_raw": "40%",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.28,
+              "prompt_tokens": 1284,
+              "eval_tokens": 4,
+              "evidence_chars": 3837,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "60036106",
+          "question_type": "multi-session",
+          "question": "What was the total number of people reached by my Facebook ad campaign and Instagram influencer collaboration?",
+          "gold_answer": [
+            "12,000"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "2,000 people",
+              "answer_raw": "2,000 people",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 11.52,
+              "prompt_tokens": 1558,
+              "eval_tokens": 7,
+              "evidence_chars": 5318,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.4
+            }
+          }
+        },
+        {
+          "question_id": "9ee3ecd6",
+          "question_type": "multi-session",
+          "question": "How many points do I need to earn to redeem a free skincare product at Sephora?",
+          "gold_answer": [
+            "100"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "300 points.",
+              "answer_raw": "300 points.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 12.96,
+              "prompt_tokens": 1668,
+              "eval_tokens": 6,
+              "evidence_chars": 5032,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "720133ac",
+          "question_type": "multi-session",
+          "question": "What is the total cost of Lola's vet visit and flea medication?",
+          "gold_answer": [
+            "$75"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "$50",
+              "answer_raw": "$50",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 10.14,
+              "prompt_tokens": 1488,
+              "eval_tokens": 4,
+              "evidence_chars": 4985,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "1192316e",
+          "question_type": "multi-session",
+          "question": "What is the total time it takes I to get ready and commute to work?",
+          "gold_answer": [
+            "an hour and a half"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "1 hour for getting ready and 30 minutes for the commute.",
+              "answer_raw": "1 hour for getting ready and 30 minutes for the commute.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 15.34,
+              "prompt_tokens": 1448,
+              "eval_tokens": 15,
+              "evidence_chars": 4503,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.25
+            }
+          }
+        },
+        {
+          "question_id": "73d42213",
+          "question_type": "multi-session",
+          "question": "What time did I reach the clinic on Monday?",
+          "gold_answer": [
+            "9:00 AM"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "UNKNOWN",
+              "answer_raw": "UNKNOWN",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.68,
+              "prompt_tokens": 1471,
+              "eval_tokens": 2,
+              "evidence_chars": 4878,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "a3332713",
+          "question_type": "multi-session",
+          "question": "What is the total amount I spent on gifts for my coworker and brother?",
+          "gold_answer": [
+            "$200"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "$120",
+              "answer_raw": "$120",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 11.6,
+              "prompt_tokens": 1120,
+              "eval_tokens": 5,
+              "evidence_chars": 2967,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "55241a1f",
+          "question_type": "multi-session",
+          "question": "What is the total number of comments on my recent Facebook Live session and my most popular YouTube video?",
+          "gold_answer": [
+            "33"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "UNKNOWN",
+              "answer_raw": "UNKNOWN",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.62,
+              "prompt_tokens": 1150,
+              "eval_tokens": 2,
+              "evidence_chars": 3687,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "b46e15ed",
+          "question_type": "temporal-reasoning",
+          "question": "How many months have passed since I participated in two charity events in a row, on consecutive days?",
+          "gold_answer": [
+            "2"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "UNKNOWN",
+              "answer_raw": "UNKNOWN",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.73,
+              "prompt_tokens": 1351,
+              "eval_tokens": 2,
+              "evidence_chars": 4643,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "0bc8ad92",
+          "question_type": "temporal-reasoning",
+          "question": "How many months have passed since I last visited a museum with a friend?",
+          "gold_answer": [
+            "5"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Three months.",
+              "answer_raw": "Three months.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.48,
+              "prompt_tokens": 1277,
+              "eval_tokens": 4,
+              "evidence_chars": 4199,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_4929293a",
+          "question_type": "temporal-reasoning",
+          "question": "Which event happened first, my cousin's wedding or Michael's engagement party?",
+          "gold_answer": [
+            "Michael's engagement party"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Michael's engagement party happened first.",
+              "answer_raw": "Michael's engagement party happened first.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 10.5,
+              "prompt_tokens": 1054,
+              "eval_tokens": 8,
+              "evidence_chars": 3073,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.8
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_1916e0ea",
+          "question_type": "temporal-reasoning",
+          "question": "How many days passed between the day I cancelled my FarmFresh subscription and the day I did my online grocery shopping from Instacart?",
+          "gold_answer": [
+            "54 days. 55 days (including the last day) is also acceptable."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "2 days",
+              "answer_raw": "2 days",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 7.55,
+              "prompt_tokens": 1100,
+              "eval_tokens": 3,
+              "evidence_chars": 3036,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1538
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_7abb270c",
+          "question_type": "temporal-reasoning",
+          "question": "What is the order of the six museums I visited from earliest to latest?",
+          "gold_answer": [
+            "Science Museum, Museum of Contemporary Art, Metropolitan Museum of Art, Museum of History, Modern Art Museum, Natural History Museum"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "1. Science Museum (\"Space Exploration\" exhibition)",
+              "answer_raw": "1. Science Museum (\"Space Exploration\" exhibition)\n2. Modern Art Museum (guided tour of \"The Evolution of Abstract Expressionism\")",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 21.14,
+              "prompt_tokens": 1372,
+              "eval_tokens": 28,
+              "evidence_chars": 4560,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.16
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_4fc4f797",
+          "question_type": "temporal-reasoning",
+          "question": "How many days passed between the day I received feedback about my car's suspension and the day I tested my new suspension setup?",
+          "gold_answer": [
+            "38 days. 39 days (including the last day) is also acceptable."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "30 days",
+              "answer_raw": "30 days",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 6.65,
+              "prompt_tokens": 933,
+              "eval_tokens": 4,
+              "evidence_chars": 2292,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1538
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_f420262c",
+          "question_type": "temporal-reasoning",
+          "question": "What is the order of airlines I flew with from earliest to latest before today?",
+          "gold_answer": [
+            "JetBlue, Delta, United, American Airlines"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "United Airlines, American Airlines",
+              "answer_raw": "United Airlines, American Airlines",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.9,
+              "prompt_tokens": 1213,
+              "eval_tokens": 6,
+              "evidence_chars": 3635,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.6667
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_68e94287",
+          "question_type": "temporal-reasoning",
+          "question": "Which event happened first, my participation in the #PlankChallenge or my post about vegan chili recipe?",
+          "gold_answer": [
+            "You posted a recipe for vegan chili on Instagram using the hashtag #FoodieAdventures first."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "#PlankChallenge",
+              "answer_raw": "#PlankChallenge",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.38,
+              "prompt_tokens": 1167,
+              "eval_tokens": 5,
+              "evidence_chars": 3221,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "71017277",
+          "question_type": "temporal-reasoning",
+          "question": "I received a piece of jewelry last Saturday from whom?",
+          "gold_answer": [
+            "my aunt"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "UNKNOWN",
+              "answer_raw": "UNKNOWN",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 6.22,
+              "prompt_tokens": 1057,
+              "eval_tokens": 2,
+              "evidence_chars": 3099,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_fa19884d",
+          "question_type": "temporal-reasoning",
+          "question": "What is the artist that I started to listen to last Friday?",
+          "gold_answer": [
+            "a bluegrass band that features a banjo player"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Jinsang",
+              "answer_raw": "Jinsang",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.43,
+              "prompt_tokens": 1148,
+              "eval_tokens": 4,
+              "evidence_chars": 3688,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "4dfccbf8",
+          "question_type": "temporal-reasoning",
+          "question": "What did I do with Rachel on the Wednesday two months ago?",
+          "gold_answer": [
+            "I started taking ukulele lessons with Rachel."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You met with Rachel on March 1st (two months ago) and received suggestions from her on how to improve your data analysis section.",
+              "answer_raw": "You met with Rachel on March 1st (two months ago) and received suggestions from her on how to improve your data analysis section.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 22.12,
+              "prompt_tokens": 1383,
+              "eval_tokens": 29,
+              "evidence_chars": 4608,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1333
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_68e94288",
+          "question_type": "temporal-reasoning",
+          "question": "What was the social media activity I participated 5 days ago?",
+          "gold_answer": [
+            "You participated in a social media challenge called #PlankChallenge."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "UNKNOWN",
+              "answer_raw": "UNKNOWN",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 11.37,
+              "prompt_tokens": 1888,
+              "eval_tokens": 2,
+              "evidence_chars": 6073,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "bbf86515",
+          "question_type": "temporal-reasoning",
+          "question": "How many days before the 'Rack Fest' did I participate in the 'Turbocharged Tuesdays' event?",
+          "gold_answer": [
+            "4 days."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "32 days",
+              "answer_raw": "32 days",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.62,
+              "prompt_tokens": 1312,
+              "eval_tokens": 4,
+              "evidence_chars": 4022,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.5
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_70e84552",
+          "question_type": "temporal-reasoning",
+          "question": "Which task did I complete first, fixing the fence or trimming the goats' hooves?",
+          "gold_answer": [
+            "Fixing the fence"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Fixing the fence.",
+              "answer_raw": "Fixing the fence.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 11.01,
+              "prompt_tokens": 1571,
+              "eval_tokens": 6,
+              "evidence_chars": 5437,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_4edbafa2",
+          "question_type": "temporal-reasoning",
+          "question": "What was the date on which I attended the first BBQ event in June?",
+          "gold_answer": [
+            "June 3rd"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You did not attend any BBQ event in June.",
+              "answer_raw": "You did not attend any BBQ event in June.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 12.75,
+              "prompt_tokens": 1197,
+              "eval_tokens": 11,
+              "evidence_chars": 3935,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.1818
+            }
+          }
+        },
+        {
+          "question_id": "c8090214",
+          "question_type": "temporal-reasoning",
+          "question": "How many days before I bought the iPhone 13 Pro did I attend the Holiday Market?",
+          "gold_answer": [
+            "7 days. 8 days (including the last day) is also acceptable."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "UNKNOWN",
+              "answer_raw": "UNKNOWN",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.9,
+              "prompt_tokens": 1495,
+              "eval_tokens": 2,
+              "evidence_chars": 4620,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_d9af6064",
+          "question_type": "temporal-reasoning",
+          "question": "Which device did I set up first, the smart thermostat or the new router?",
+          "gold_answer": [
+            "new router"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "The new router was set up first.",
+              "answer_raw": "The new router was set up first.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 12.08,
+              "prompt_tokens": 1469,
+              "eval_tokens": 9,
+              "evidence_chars": 4935,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.4444
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_cd90e484",
+          "question_type": "temporal-reasoning",
+          "question": "How long did I use my new binoculars before I saw the American goldfinches returning to the area?",
+          "gold_answer": [
+            "Two weeks"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Three weeks.",
+              "answer_raw": "Three weeks.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.1,
+              "prompt_tokens": 1257,
+              "eval_tokens": 4,
+              "evidence_chars": 4053,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.5
+            }
+          }
+        },
+        {
+          "question_id": "6613b389",
+          "question_type": "temporal-reasoning",
+          "question": "How many months before my anniversary did Rachel get engaged?",
+          "gold_answer": [
+            "2"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Rachel got engaged 2 months before your anniversary.",
+              "answer_raw": "Rachel got engaged 2 months before your anniversary.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 12.25,
+              "prompt_tokens": 1209,
+              "eval_tokens": 11,
+              "evidence_chars": 3712,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.2222
+            }
+          }
+        },
+        {
+          "question_id": "gpt4_5438fa52",
+          "question_type": "temporal-reasoning",
+          "question": "Which event happened first, my attendance at a cultural festival or the start of my Spanish classes?",
+          "gold_answer": [
+            "Spanish classes"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Attendance at the cultural festival happened first.",
+              "answer_raw": "Attendance at the cultural festival happened first.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.81,
+              "prompt_tokens": 822,
+              "eval_tokens": 9,
+              "evidence_chars": 1967,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "852ce960",
+          "question_type": "knowledge-update",
+          "question": "What was the amount I was pre-approved for when I got my mortgage from Wells Fargo?",
+          "gold_answer": [
+            "$400,000"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "$350,000",
+              "answer_raw": "$350,000",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 14.57,
+              "prompt_tokens": 1719,
+              "eval_tokens": 9,
+              "evidence_chars": 4523,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.5
+            }
+          }
+        },
+        {
+          "question_id": "d7c942c3",
+          "question_type": "knowledge-update",
+          "question": "Is my mom using the same grocery list method as me?",
+          "gold_answer": [
+            "Yes."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Yes.",
+              "answer_raw": "Yes.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 6.35,
+              "prompt_tokens": 902,
+              "eval_tokens": 3,
+              "evidence_chars": 2269,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "41698283",
+          "question_type": "knowledge-update",
+          "question": "What type of camera lens did I purchase most recently?",
+          "gold_answer": [
+            "a 70-200mm zoom lens"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "The type of camera lens you purchased most recently is a 70-200mm zoom lens.",
+              "answer_raw": "The type of camera lens you purchased most recently is a 70-200mm zoom lens.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 19.0,
+              "prompt_tokens": 1432,
+              "eval_tokens": 23,
+              "evidence_chars": 4801,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.5
+            }
+          }
+        },
+        {
+          "question_id": "72e3ee87",
+          "question_type": "knowledge-update",
+          "question": "How many episodes of the Science series have I completed on Crash Course?",
+          "gold_answer": [
+            "50"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You have completed 50 episodes of Crash Course's Science series.",
+              "answer_raw": "You have completed 50 episodes of Crash Course's Science series.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 15.68,
+              "prompt_tokens": 1540,
+              "eval_tokens": 15,
+              "evidence_chars": 5306,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.1667
+            }
+          }
+        },
+        {
+          "question_id": "01493427",
+          "question_type": "knowledge-update",
+          "question": "How many new postcards have I added to my collection since I started collecting again?",
+          "gold_answer": [
+            "25"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "25",
+              "answer_raw": "25",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.68,
+              "prompt_tokens": 1263,
+              "eval_tokens": 3,
+              "evidence_chars": 3963,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "6a27ffc2",
+          "question_type": "knowledge-update",
+          "question": "How many videos of Corey Schafer's Python programming series have I completed so far?",
+          "gold_answer": [
+            "30"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You have completed 30 videos of Corey Schafer's Python programming series.",
+              "answer_raw": "You have completed 30 videos of Corey Schafer's Python programming series.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 16.31,
+              "prompt_tokens": 1394,
+              "eval_tokens": 17,
+              "evidence_chars": 4722,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.1538
+            }
+          }
+        },
+        {
+          "question_id": "1cea1afa",
+          "question_type": "knowledge-update",
+          "question": "How many Instagram followers do I currently have?",
+          "gold_answer": [
+            "600"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "600",
+              "answer_raw": "600",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.53,
+              "prompt_tokens": 1233,
+              "eval_tokens": 4,
+              "evidence_chars": 3839,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "ed4ddc30",
+          "question_type": "knowledge-update",
+          "question": "How many dozen eggs do we currently have stocked up in our refrigerator?",
+          "gold_answer": [
+            "20"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "20 dozen",
+              "answer_raw": "20 dozen",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.98,
+              "prompt_tokens": 1234,
+              "eval_tokens": 4,
+              "evidence_chars": 3698,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.6667
+            }
+          }
+        },
+        {
+          "question_id": "b01defab",
+          "question_type": "knowledge-update",
+          "question": "Did I finish reading 'The Nightingale' by Kristin Hannah?",
+          "gold_answer": [
+            "Yes"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Yes.",
+              "answer_raw": "Yes.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.03,
+              "prompt_tokens": 1445,
+              "eval_tokens": 3,
+              "evidence_chars": 4700,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "7e974930",
+          "question_type": "knowledge-update",
+          "question": "How much did I earn at the Downtown Farmers Market on my most recent visit?",
+          "gold_answer": [
+            "$420"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You earned $420 at the Downtown Farmers Market on your most recent visit.",
+              "answer_raw": "You earned $420 at the Downtown Farmers Market on your most recent visit.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 15.93,
+              "prompt_tokens": 1235,
+              "eval_tokens": 18,
+              "evidence_chars": 3505,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.1429
+            }
+          }
+        },
+        {
+          "question_id": "affe2881",
+          "question_type": "knowledge-update",
+          "question": "How many different species of birds have I seen in my local park?",
+          "gold_answer": [
+            "32"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "32",
+              "answer_raw": "32",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.57,
+              "prompt_tokens": 1236,
+              "eval_tokens": 3,
+              "evidence_chars": 3704,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "cc5ded98",
+          "question_type": "knowledge-update",
+          "question": "How much time do I dedicate to coding exercises each day?",
+          "gold_answer": [
+            "about two hours"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "About an hour each day.",
+              "answer_raw": "About an hour each day.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 10.79,
+              "prompt_tokens": 1350,
+              "eval_tokens": 7,
+              "evidence_chars": 4560,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.25
+            }
+          }
+        },
+        {
+          "question_id": "7401057b",
+          "question_type": "knowledge-update",
+          "question": "How many free night's stays can I redeem at any Hilton property with my accumulated points?",
+          "gold_answer": [
+            "Two"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You can redeem two free night's stays at any Hilton property with your accumulated points.",
+              "answer_raw": "You can redeem two free night's stays at any Hilton property with your accumulated points.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 16.39,
+              "prompt_tokens": 1229,
+              "eval_tokens": 18,
+              "evidence_chars": 3639,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.1176
+            }
+          }
+        },
+        {
+          "question_id": "ba61f0b9",
+          "question_type": "knowledge-update",
+          "question": "How many women are on the team led by my former manager Rachel?",
+          "gold_answer": [
+            "6"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "6 women out of 10 people.",
+              "answer_raw": "6 women out of 10 people.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 10.02,
+              "prompt_tokens": 1086,
+              "eval_tokens": 10,
+              "evidence_chars": 3197,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.2857
+            }
+          }
+        },
+        {
+          "question_id": "5c40ec5b",
+          "question_type": "knowledge-update",
+          "question": "How many times have I met up with Alex from Germany?",
+          "gold_answer": [
+            "We've met up twice."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You have met up with Alex from Germany twice.",
+              "answer_raw": "You have met up with Alex from Germany twice.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 12.68,
+              "prompt_tokens": 1284,
+              "eval_tokens": 11,
+              "evidence_chars": 3921,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.4286
+            }
+          }
+        },
+        {
+          "question_id": "c6853660",
+          "question_type": "knowledge-update",
+          "question": "Did I mostly recently increase or decrease the limit on the number of cups of coffee in the morning?",
+          "gold_answer": [
+            "You increased the limit (from one cup to two cups)"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Decrease",
+              "answer_raw": "Decrease",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 10.39,
+              "prompt_tokens": 1610,
+              "eval_tokens": 3,
+              "evidence_chars": 5377,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "26bdc477",
+          "question_type": "knowledge-update",
+          "question": "How many trips have I taken my Canon EOS 80D camera on?",
+          "gold_answer": [
+            "five"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You have taken your Canon EOS 80D camera on eight trips.",
+              "answer_raw": "You have taken your Canon EOS 80D camera on eight trips.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 15.2,
+              "prompt_tokens": 1279,
+              "eval_tokens": 16,
+              "evidence_chars": 3747,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "6aeb4375_abs",
+          "question_type": "knowledge-update",
+          "question": "How many Italian restaurants have I tried in my city?",
+          "gold_answer": [
+            "The information provided is not enough. You mentioned trying Korean restaurants but not Italian restaurants."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "0",
+              "answer_raw": "0",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.36,
+              "prompt_tokens": 1378,
+              "eval_tokens": 2,
+              "evidence_chars": 4254,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "031748ae_abs",
+          "question_type": "knowledge-update",
+          "question": "How many engineers do I lead when I just started my new role as Software Engineer Manager?",
+          "gold_answer": [
+            "The information provided is not enough. You mentioned starting the role as Senior Software Engineer but not Software Engineer Manager."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "4 engineers.",
+              "answer_raw": "4 engineers.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.49,
+              "prompt_tokens": 1191,
+              "eval_tokens": 4,
+              "evidence_chars": 3523,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "question_id": "f685340e_abs",
+          "question_type": "knowledge-update",
+          "question": "How often do I play table tennis with my friends at the local park?",
+          "gold_answer": [
+            "The information provided is not enough. You mentioned playing tennis but not table tennis."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "You play tennis, not table tennis, with your friends at the local park every other week.",
+              "answer_raw": "You play tennis, not table tennis, with your friends at the local park every other week.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 16.11,
+              "prompt_tokens": 1010,
+              "eval_tokens": 20,
+              "evidence_chars": 2723,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.4
+            }
+          }
+        },
+        {
+          "question_id": "89527b6b",
+          "question_type": "single-session-assistant",
+          "question": "I'm going back to our previous conversation about the children's book on dinosaurs. Can you remind me what color was the scaly body of the Plesiosaur in the image?",
+          "gold_answer": [
+            "The Plesiosaur had a blue scaly body."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "The scaly body of the Plesiosaur was blue.",
+              "answer_raw": "The scaly body of the Plesiosaur was blue.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 14.42,
+              "prompt_tokens": 1548,
+              "eval_tokens": 14,
+              "evidence_chars": 5194,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.6667
+            }
+          }
+        },
+        {
+          "question_id": "6ae235be",
+          "question_type": "single-session-assistant",
+          "question": "I remember you told me about the refining processes at CITGO's three refineries earlier. Can you remind me what kind of processes are used at the Lake Charles Refinery?",
+          "gold_answer": [
+            "Atmospheric distillation, fluid catalytic cracking (FCC), alkylation, and hydrotreating."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "The refining processes at CITGO's Lake Charles Refinery include atmospheric distillation, fluid catalytic cracking (FCC), alkylation, and hydrotreating.",
+              "answer_raw": "The refining processes at CITGO's Lake Charles Refinery include atmospheric distillation, fluid catalytic cracking (FCC), alkylation, and hydrotreating.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 23.86,
+              "prompt_tokens": 1390,
+              "eval_tokens": 35,
+              "evidence_chars": 4795,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.6429
+            }
+          }
+        },
+        {
+          "question_id": "7e00a6cb",
+          "question_type": "single-session-assistant",
+          "question": "I'm planning my trip to Amsterdam again and I was wondering, what was the name of that hostel near the Red Light District that you recommended last time?",
+          "gold_answer": [
+            "International Budget Hostel"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "International Budget Hostel",
+              "answer_raw": "International Budget Hostel",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 9.36,
+              "prompt_tokens": 1301,
+              "eval_tokens": 5,
+              "evidence_chars": 4018,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "ceb54acb",
+          "question_type": "single-session-assistant",
+          "question": "In our previous chat, you suggested 'sexual compulsions' and a few other options for alternative terms for certain behaviors. Can you remind me what the other four options were?",
+          "gold_answer": [
+            "I suggested 'sexual fixations', 'problematic sexual behaviors', 'sexual impulsivity', and 'compulsive sexuality'."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "1. Sexual fixations",
+              "answer_raw": "1. Sexual fixations  \n2. Problematic sexual behaviors  \n3. Sexual impulsivity  \n4. Compulsive sexuality",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 22.45,
+              "prompt_tokens": 1668,
+              "eval_tokens": 25,
+              "evidence_chars": 5135,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.2667
+            }
+          }
+        },
+        {
+          "question_id": "fea54f57",
+          "question_type": "single-session-assistant",
+          "question": "I was thinking about our previous conversation about the Fifth Album, and I was wondering if you could remind me what song you said best exemplified the band's growth and development as artists?",
+          "gold_answer": [
+            "Evolution"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "The song \"Evolution\" on the Fifth Album best exemplifies the band's growth and development as artists.",
+              "answer_raw": "The song \"Evolution\" on the Fifth Album best exemplifies the band's growth and development as artists.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 18.28,
+              "prompt_tokens": 1188,
+              "eval_tokens": 23,
+              "evidence_chars": 3568,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.1111
+            }
+          }
+        },
+        {
+          "question_id": "cc539528",
+          "question_type": "single-session-assistant",
+          "question": "I wanted to follow up on our previous conversation about front-end and back-end development. Can you remind me of the specific back-end programming languages you recommended I learn?",
+          "gold_answer": [
+            "I recommended learning Ruby, Python, or PHP as a back-end programming language."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "The specific back-end programming languages I recommended you learn include Ruby, Python, or PHP.",
+              "answer_raw": "The specific back-end programming languages I recommended you learn include Ruby, Python, or PHP.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 19.75,
+              "prompt_tokens": 1624,
+              "eval_tokens": 19,
+              "evidence_chars": 5940,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.6429
+            }
+          }
+        },
+        {
+          "question_id": "dc439ea3",
+          "question_type": "single-session-assistant",
+          "question": "I was looking back at our previous conversation about Native American powwows and I was wondering, which traditional game did you say was often performed by skilled dancers at powwows?",
+          "gold_answer": [
+            "Hoop Dance"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Drum and Dance Competitions.",
+              "answer_raw": "Drum and Dance Competitions.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 12.33,
+              "prompt_tokens": 1414,
+              "eval_tokens": 8,
+              "evidence_chars": 4817,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.3333
+            }
+          }
+        },
+        {
+          "question_id": "18dcd5a5",
+          "question_type": "single-session-assistant",
+          "question": "I'm going back to our previous chat about the Lost Temple of the Djinn one-shot. Can you remind me how many mummies the party will face in the temple?",
+          "gold_answer": [
+            "4"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "The party will face 4 mummies in the temple.",
+              "answer_raw": "The party will face 4 mummies in the temple.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 11.98,
+              "prompt_tokens": 1031,
+              "eval_tokens": 13,
+              "evidence_chars": 2984,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.2
+            }
+          }
+        },
+        {
+          "question_id": "8464fc84",
+          "question_type": "single-session-assistant",
+          "question": "I'm planning to visit the Vatican again and I was wondering if you could remind me of the name of that famous deli near the Vatican that serves the best cured meats and cheeses?",
+          "gold_answer": [
+            "Roscioli"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Roscioli.",
+              "answer_raw": "Roscioli.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 7.62,
+              "prompt_tokens": 1046,
+              "eval_tokens": 5,
+              "evidence_chars": 2889,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "70b3e69b",
+          "question_type": "single-session-assistant",
+          "question": "I was going through our previous conversation about the impact of the political climate in Catalonia on its literature and music. Can you remind me of the example you gave of a Spanish-Catalan singer-songwriter who supports unity between Catalonia and Spain?",
+          "gold_answer": [
+            "Manolo García"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Manolo García.",
+              "answer_raw": "Manolo García.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 10.55,
+              "prompt_tokens": 1468,
+              "eval_tokens": 5,
+              "evidence_chars": 5160,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "1568498a",
+          "question_type": "single-session-assistant",
+          "question": "I'm looking back at our previous chess game and I was wondering, what was the move you made after 27. Kg2 Bd5+?",
+          "gold_answer": [
+            "28. Kg3"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "28. Kg3 Be6",
+              "answer_raw": "28. Kg3 Be6",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 13.91,
+              "prompt_tokens": 1758,
+              "eval_tokens": 8,
+              "evidence_chars": 3356,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 0.8
+            }
+          }
+        },
+        {
+          "question_id": "e982271f",
+          "question_type": "single-session-assistant",
+          "question": "I was going through our previous chat. Can you remind me of the name of the last venue you recommended in the list of popular venues in Portland for indie music shows?",
+          "gold_answer": [
+            "Revolution Hall"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Revolution Hall",
+              "answer_raw": "Revolution Hall",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 8.82,
+              "prompt_tokens": 1170,
+              "eval_tokens": 4,
+              "evidence_chars": 3394,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "352ab8bd",
+          "question_type": "single-session-assistant",
+          "question": "Can you remind me what was the average improvement in framerate when using the Hardware-Aware Modular Training (HAMT) agent in the 'To Adapt or Not to Adapt? Real-Time Adaptation for Semantic Segmentation' submission?",
+          "gold_answer": [
+            "The average improvement in framerate was approximately 20% when using the Hardware-Aware Modular Training (HAMT) agent."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Approximately 20%.",
+              "answer_raw": "Approximately 20%.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 11.31,
+              "prompt_tokens": 1510,
+              "eval_tokens": 7,
+              "evidence_chars": 5771,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.2105
+            }
+          }
+        },
+        {
+          "question_id": "a40e080f",
+          "question_type": "single-session-assistant",
+          "question": "I was going through our previous conversation and I was wondering if you could remind me of the two companies you mentioned that prioritize employee safety and well-being like Triumvirate?",
+          "gold_answer": [
+            "Patagonia and Southwest Airlines."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Patagonia and Southwest Airlines.",
+              "answer_raw": "Patagonia and Southwest Airlines.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 11.26,
+              "prompt_tokens": 1156,
+              "eval_tokens": 8,
+              "evidence_chars": 3667,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "4388e9dd",
+          "question_type": "single-session-assistant",
+          "question": "I was going through our previous chat and I was wondering, what was Andy wearing in the script you wrote for the comedy movie scene?",
+          "gold_answer": [
+            "Andy was wearing an untidy, stained white shirt."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Andy was wearing a business suit in the script for the comedy movie scene.",
+              "answer_raw": "Andy was wearing a business suit in the script for the comedy movie scene.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 16.5,
+              "prompt_tokens": 1373,
+              "eval_tokens": 16,
+              "evidence_chars": 4021,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.2727
+            }
+          }
+        },
+        {
+          "question_id": "ac031881",
+          "question_type": "single-session-assistant",
+          "question": "I'm trying to recall what the designation on my jumpsuit was that helped me find the file number in the records room?",
+          "gold_answer": [
+            "The designation on your jumpsuit was 'LIV'."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "The designation on your jumpsuit was \"LIV.\"",
+              "answer_raw": "The designation on your jumpsuit was \"LIV.\"",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 11.39,
+              "prompt_tokens": 1087,
+              "eval_tokens": 12,
+              "evidence_chars": 3139,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "16c90bf4",
+          "question_type": "single-session-assistant",
+          "question": "I'm looking back at our previous conversation about the Seco de Cordero recipe from Ancash. You mentioned using a light or medium-bodied beer, but I was wondering if you could remind me what type of beer you specifically recommended?",
+          "gold_answer": [
+            "I recommended using a Pilsner or Lager for the recipe."
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Pilsner or lager.",
+              "answer_raw": "Pilsner or lager.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 12.27,
+              "prompt_tokens": 1402,
+              "eval_tokens": 8,
+              "evidence_chars": 4116,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.4615
+            }
+          }
+        },
+        {
+          "question_id": "c8f1aeed",
+          "question_type": "single-session-assistant",
+          "question": "I wanted to follow up on our previous conversation about fracking in the Marcellus Shale region. You mentioned that some states require fracking companies to monitor groundwater quality at nearby wells before drilling and for a certain period after drilling is complete. Can you remind me which state you mentioned as an example that has this requirement?",
+          "gold_answer": [
+            "Pennsylvania"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "Pennsylvania.",
+              "answer_raw": "Pennsylvania.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 10.04,
+              "prompt_tokens": 1559,
+              "eval_tokens": 4,
+              "evidence_chars": 5180,
+              "evidence_recall": null,
+              "substring": true,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "question_id": "eaca4986",
+          "question_type": "single-session-assistant",
+          "question": "I'm looking back at our previous conversation where you created two sad songs for me. Can you remind me what was the chord progression for the chorus in the second song?",
+          "gold_answer": [
+            "C D E F G A B A G F E D C"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "The chord progression for the chorus in the second song was G G G G A G F.",
+              "answer_raw": "The chord progression for the chorus in the second song was G G G G A G F.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 18.34,
+              "prompt_tokens": 1507,
+              "eval_tokens": 20,
+              "evidence_chars": 4538,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.2581
+            }
+          }
+        },
+        {
+          "question_id": "c7cf7dfd",
+          "question_type": "single-session-assistant",
+          "question": "I'm going back to our previous conversation about traditional Indian embroidery and tailoring techniques. Can you remind me of the name of that online store based in India that sells traditional Indian fabrics, threads, and embellishments?",
+          "gold_answer": [
+            "Nostalgia"
+          ],
+          "arms": {
+            "hybrid_evidence": {
+              "answer": "The online store based in India that sells traditional Indian fabrics, threads, and embellishments is not explicitly named in our previous conversation.",
+              "answer_raw": "The online store based in India that sells traditional Indian fabrics, threads, and embellishments is not explicitly named in our previous conversation.",
+              "abstained": false,
+              "coverage": null,
+              "seconds": 21.27,
+              "prompt_tokens": 1447,
+              "eval_tokens": 27,
+              "evidence_chars": 5266,
+              "evidence_recall": null,
+              "substring": false,
+              "f1": 0.0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "derived_scoring": {
+    "preference_rule_version": "entities-v3-content-v4.1",
+    "rules_only": true
+  }
+}

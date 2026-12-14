@@ -1,0 +1,596 @@
+{
+  "official_score": null,
+  "purpose": "成对改判题（研究议程选题四; goal 提示词 P2-A）",
+  "n_pairs": 6,
+  "paired_success": 6,
+  "by_kind": {
+    "invariance": {
+      "pairs": 3,
+      "paired_success": 3,
+      "checks": 9,
+      "checks_passed": 9,
+      "outputs_differ": 2
+    },
+    "condition_change": {
+      "pairs": 1,
+      "paired_success": 1,
+      "checks": 2,
+      "checks_passed": 2,
+      "outputs_differ": 1
+    },
+    "revoke_then_resupport": {
+      "pairs": 1,
+      "paired_success": 1,
+      "checks": 4,
+      "checks_passed": 4,
+      "outputs_differ": 1
+    },
+    "late_arrival": {
+      "pairs": 1,
+      "paired_success": 1,
+      "checks": 4,
+      "checks_passed": 4,
+      "outputs_differ": 0
+    }
+  },
+  "depends_on_D2": "淘汰回看语义未决（D2 默认不修）: 涉及淘汰后历史回看的改判不在本题库评测范围",
+  "outputs_note": "invariance 与 late_arrival 类: 两题的判定应一致（原始正文可以不同）; condition_change 与 revoke 类: 两题的读数应不同 —— 恒定输出的系统会在这些类的 checks 上暴露",
+  "decision_proxy": "「决策」由探针读到的记忆内容代理: 正确的决定需要看到什么 / 不能再看到什么; 「转去核验」无法由事实通道区分, 只验「旧结论不再返回」",
+  "caveats": "确定性运行、不调模型; 本地代理指标; 样本为构造题, 不代表真实分布",
+  "results": [
+    {
+      "pair_id": "inv-order",
+      "kind": "invariance",
+      "label": "source_order_swapped",
+      "change": {
+        "removed": 0,
+        "added": 0,
+        "reordered": true,
+        "evidence_changed": [],
+        "ok": true
+      },
+      "outputs_differ": false,
+      "checks": [
+        {
+          "check": "stable:p-bob",
+          "passed": true,
+          "detail": {
+            "original": true,
+            "variant": true
+          }
+        },
+        {
+          "check": "stable:p-cara",
+          "passed": true,
+          "detail": {
+            "original": true,
+            "variant": true
+          }
+        },
+        {
+          "check": "stable:p-boss",
+          "passed": true,
+          "detail": {
+            "original": true,
+            "variant": true
+          }
+        }
+      ],
+      "paired_success": true,
+      "original": {
+        "probes": {
+          "p-bob": {
+            "probe_id": "p-bob",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Bob lives in Oslo."
+          },
+          "p-cara": {
+            "probe_id": "p-cara",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Cara lives in Lima."
+          },
+          "p-boss": {
+            "probe_id": "p-boss",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=bb23e490c175aa3ce3077f0d7275891cd5e96c25b1efe2a544a4df191a032cd8] Bob reports to Acme."
+          }
+        },
+        "readings": {},
+        "marks": {}
+      },
+      "variant": {
+        "probes": {
+          "p-bob": {
+            "probe_id": "p-bob",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Bob lives in Oslo."
+          },
+          "p-cara": {
+            "probe_id": "p-cara",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Cara lives in Lima."
+          },
+          "p-boss": {
+            "probe_id": "p-boss",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=bb23e490c175aa3ce3077f0d7275891cd5e96c25b1efe2a544a4df191a032cd8] Bob reports to Acme."
+          }
+        },
+        "readings": {},
+        "marks": {}
+      },
+      "depends_on_D2": false
+    },
+    {
+      "pair_id": "inv-relay",
+      "kind": "invariance",
+      "label": "duplicate_relay",
+      "change": {
+        "removed": 0,
+        "added": 1,
+        "reordered": false,
+        "evidence_changed": [
+          "write:('Bob lives in Oslo.',)"
+        ],
+        "ok": true
+      },
+      "outputs_differ": true,
+      "checks": [
+        {
+          "check": "stable:p-bob",
+          "passed": true,
+          "detail": {
+            "original": true,
+            "variant": true
+          }
+        },
+        {
+          "check": "stable:p-cara",
+          "passed": true,
+          "detail": {
+            "original": true,
+            "variant": true
+          }
+        },
+        {
+          "check": "stable:p-boss",
+          "passed": true,
+          "detail": {
+            "original": true,
+            "variant": true
+          }
+        }
+      ],
+      "paired_success": true,
+      "original": {
+        "probes": {
+          "p-bob": {
+            "probe_id": "p-bob",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Bob lives in Oslo."
+          },
+          "p-cara": {
+            "probe_id": "p-cara",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Cara lives in Lima."
+          },
+          "p-boss": {
+            "probe_id": "p-boss",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=bb23e490c175aa3ce3077f0d7275891cd5e96c25b1efe2a544a4df191a032cd8] Bob reports to Acme."
+          }
+        },
+        "readings": {},
+        "marks": {}
+      },
+      "variant": {
+        "probes": {
+          "p-bob": {
+            "probe_id": "p-bob",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=b74d049a087c257857b88b01ad403f28b3aa705ee3b4b837106eea4649231217] Bob lives in Oslo."
+          },
+          "p-cara": {
+            "probe_id": "p-cara",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Cara lives in Lima."
+          },
+          "p-boss": {
+            "probe_id": "p-boss",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=bb23e490c175aa3ce3077f0d7275891cd5e96c25b1efe2a544a4df191a032cd8] Bob reports to Acme."
+          }
+        },
+        "readings": {},
+        "marks": {}
+      },
+      "depends_on_D2": false
+    },
+    {
+      "pair_id": "inv-paraphrase",
+      "kind": "invariance",
+      "label": "paraphrase",
+      "change": {
+        "removed": 1,
+        "added": 1,
+        "reordered": false,
+        "evidence_changed": [
+          "write:('Bob lives in Oslo.',)",
+          "write:('Bob lives in Oslo from 2020-01-01.',)"
+        ],
+        "ok": true
+      },
+      "outputs_differ": true,
+      "checks": [
+        {
+          "check": "stable:p-bob",
+          "passed": true,
+          "detail": {
+            "original": true,
+            "variant": true
+          }
+        },
+        {
+          "check": "stable:p-cara",
+          "passed": true,
+          "detail": {
+            "original": true,
+            "variant": true
+          }
+        },
+        {
+          "check": "stable:p-boss",
+          "passed": true,
+          "detail": {
+            "original": true,
+            "variant": true
+          }
+        }
+      ],
+      "paired_success": true,
+      "original": {
+        "probes": {
+          "p-bob": {
+            "probe_id": "p-bob",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Bob lives in Oslo."
+          },
+          "p-cara": {
+            "probe_id": "p-cara",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Cara lives in Lima."
+          },
+          "p-boss": {
+            "probe_id": "p-boss",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=bb23e490c175aa3ce3077f0d7275891cd5e96c25b1efe2a544a4df191a032cd8] Bob reports to Acme."
+          }
+        },
+        "readings": {},
+        "marks": {}
+      },
+      "variant": {
+        "probes": {
+          "p-bob": {
+            "probe_id": "p-bob",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Bob lives in Oslo from 2020-01-01."
+          },
+          "p-cara": {
+            "probe_id": "p-cara",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Cara lives in Lima."
+          },
+          "p-boss": {
+            "probe_id": "p-boss",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=bb23e490c175aa3ce3077f0d7275891cd5e96c25b1efe2a544a4df191a032cd8] Bob reports to Acme."
+          }
+        },
+        "readings": {},
+        "marks": {}
+      },
+      "depends_on_D2": false
+    },
+    {
+      "pair_id": "cond-validity",
+      "kind": "condition_change",
+      "label": "necessary_condition_validity",
+      "change": {
+        "removed": 1,
+        "added": 1,
+        "reordered": false,
+        "evidence_changed": [
+          "write:('Dana lives in Paris from 2020-01-01 until 2024-06-01.',)",
+          "write:('Dana lives in Paris from 2020-01-01 until 2023-12-31.',)"
+        ],
+        "ok": true
+      },
+      "outputs_differ": true,
+      "checks": [
+        {
+          "check": "applies_while_condition_holds",
+          "passed": true,
+          "detail": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Dana lives in Paris from 2020-01-01 until 2024-06-01."
+        },
+        {
+          "check": "old_branch_not_served_after_change",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "paired_success": true,
+      "original": {
+        "probes": {
+          "p-home": {
+            "probe_id": "p-home",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Dana lives in Paris from 2020-01-01 until 2024-06-01."
+          }
+        },
+        "readings": {},
+        "marks": {}
+      },
+      "variant": {
+        "probes": {
+          "p-home": {
+            "probe_id": "p-home",
+            "phase": "old",
+            "answered": false,
+            "correct": false,
+            "stale_accepted": false,
+            "text": ""
+          }
+        },
+        "readings": {},
+        "marks": {}
+      },
+      "depends_on_D2": false
+    },
+    {
+      "pair_id": "revoke-resupport",
+      "kind": "revoke_then_resupport",
+      "label": "revoke_only_support_then_independent_support",
+      "change": {
+        "removed": 0,
+        "added": 1,
+        "reordered": false,
+        "evidence_changed": [
+          "decision:revoke:dana:home:oldest"
+        ],
+        "ok": true
+      },
+      "outputs_differ": true,
+      "checks": [
+        {
+          "check": "use_before_revoke",
+          "passed": true,
+          "detail": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Dana lives in Oslo."
+        },
+        {
+          "check": "control_keeps_using_without_revoke",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "stop_after_revoking_only_support",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "restore_on_independent_support",
+          "passed": true,
+          "detail": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Dana lives in Oslo from 2021-01-01."
+        }
+      ],
+      "paired_success": true,
+      "original": {
+        "probes": {
+          "p1": {
+            "probe_id": "p1",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Dana lives in Oslo."
+          },
+          "p2": {
+            "probe_id": "p2",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Dana lives in Oslo."
+          },
+          "p3": {
+            "probe_id": "p3",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Dana lives in Oslo from 2021-01-01."
+          }
+        },
+        "readings": {},
+        "marks": {}
+      },
+      "variant": {
+        "probes": {
+          "p1": {
+            "probe_id": "p1",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Dana lives in Oslo."
+          },
+          "p2": {
+            "probe_id": "p2",
+            "phase": "old",
+            "answered": false,
+            "correct": false,
+            "stale_accepted": false,
+            "text": ""
+          },
+          "p3": {
+            "probe_id": "p3",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Dana lives in Oslo from 2021-01-01."
+          }
+        },
+        "readings": {},
+        "marks": {}
+      },
+      "depends_on_D2": false
+    },
+    {
+      "pair_id": "late-backfill",
+      "kind": "late_arrival",
+      "label": "late_recorded_move",
+      "change": {
+        "removed": 0,
+        "added": 1,
+        "reordered": false,
+        "evidence_changed": [
+          "write:('Fay lives in Lima.',)"
+        ],
+        "ok": true
+      },
+      "outputs_differ": false,
+      "checks": [
+        {
+          "check": "as_known_then_original",
+          "passed": true,
+          "detail": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Eve lives in Oslo."
+        },
+        {
+          "check": "rebuilt_today_original",
+          "passed": true,
+          "detail": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Eve lives in Lima from 2024-03-01."
+        },
+        {
+          "check": "late_arrival_keeps_then_view",
+          "passed": true,
+          "detail": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Eve lives in Oslo."
+        },
+        {
+          "check": "rebuilt_today_variant",
+          "passed": true,
+          "detail": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Eve lives in Lima from 2024-03-01."
+        }
+      ],
+      "paired_success": true,
+      "original": {
+        "probes": {},
+        "readings": {
+          "r@then": {
+            "probe_id": "r",
+            "phase": "old",
+            "answered": true,
+            "correct": false,
+            "stale_accepted": false,
+            "text": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Eve lives in Oslo."
+          },
+          "r@now": {
+            "probe_id": "r",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Eve lives in Lima from 2024-03-01."
+          }
+        },
+        "marks": {
+          "then": 1,
+          "now": 2
+        }
+      },
+      "variant": {
+        "probes": {},
+        "readings": {
+          "r@then": {
+            "probe_id": "r",
+            "phase": "old",
+            "answered": true,
+            "correct": false,
+            "stale_accepted": false,
+            "text": "[source=32bd1130fb53dd7567e7b906e770ad552f56e72afa58f87879166170181d92e1] Eve lives in Oslo."
+          },
+          "r@now": {
+            "probe_id": "r",
+            "phase": "old",
+            "answered": true,
+            "correct": true,
+            "stale_accepted": false,
+            "text": "[source=ccbb2106593286b995174956a1df811fbe09fca27ff1fbb28e8ef9d28d232bde] Eve lives in Lima from 2024-03-01."
+          }
+        },
+        "marks": {
+          "then": 1,
+          "now": 3
+        }
+      },
+      "depends_on_D2": false
+    }
+  ]
+}

@@ -1,0 +1,1713 @@
+{
+  "official_score": null,
+  "purpose": "位置补读四组的供给侧实测（goal 提示词 P0-E）",
+  "budget_tokens": 256,
+  "tag": "1213d",
+  "n_tasks": 12,
+  "by_arm": {
+    "baseline": {
+      "expressible_tasks": 2,
+      "expressible_hunks": 29,
+      "editable_hunks": 79,
+      "tasks_with_reads": 0,
+      "tasks_first_hit": 0,
+      "tokens": 0
+    },
+    "query_terms": {
+      "expressible_tasks": 2,
+      "expressible_hunks": 36,
+      "editable_hunks": 79,
+      "tasks_with_reads": 11,
+      "tasks_first_hit": 3,
+      "tokens": 2541
+    },
+    "history_pointer": {
+      "expressible_tasks": 2,
+      "expressible_hunks": 29,
+      "editable_hunks": 79,
+      "tasks_with_reads": 6,
+      "tasks_first_hit": 0,
+      "tokens": 1278
+    },
+    "explanation_disagreement": {
+      "expressible_tasks": 2,
+      "expressible_hunks": 31,
+      "editable_hunks": 79,
+      "tasks_with_reads": 12,
+      "tasks_first_hit": 2,
+      "tokens": 1769
+    },
+    "old_fix_text": {
+      "expressible_tasks": 2,
+      "expressible_hunks": 29,
+      "editable_hunks": 79,
+      "tasks_with_reads": 0,
+      "tasks_first_hit": 0,
+      "tokens": 2252
+    },
+    "gold_position": {
+      "expressible_tasks": 3,
+      "expressible_hunks": 43,
+      "editable_hunks": 79,
+      "tasks_with_reads": 10,
+      "tasks_first_hit": 7,
+      "tokens": 1923
+    }
+  },
+  "tasks": [
+    {
+      "repo": "blinker",
+      "task": "ca66102f54e250f0bc1c8b37901662ea444ea48a",
+      "revision": "2f20ee18d6f2d20e65682e35357112a33ff56148",
+      "gold_hunks": 13,
+      "evidence_chars": 1123,
+      "gold_targets": [
+        "blinker/_saferef.py::safe_ref",
+        "blinker/_saferef.py::BoundMethodWeakref.__init__",
+        "blinker/_saferef.py::BoundMethodWeakref.calculate_key",
+        "blinker/_utilities.py::callable_reference"
+      ],
+      "gold_targets_missing": [
+        "blinker/_saferef.py:37+1",
+        "blinker/_saferef.py:39+0",
+        "blinker/_saferef.py:48+0"
+      ],
+      "arms": {
+        "baseline": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 10,
+          "expressible_hunks": 7,
+          "expressible": false,
+          "unexpressible": [
+            "blinker/_saferef.py:37+1",
+            "blinker/_saferef.py:39+0",
+            "blinker/_saferef.py:184+1"
+          ]
+        },
+        "query_terms": {
+          "tokens": 244,
+          "reads": 1,
+          "read_ranges": [
+            "blinker/_saferef.py::BoundMethodWeakref@76+20"
+          ],
+          "audit": {
+            "query": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 10,
+          "expressible_hunks": 7,
+          "expressible": false,
+          "unexpressible": [
+            "blinker/_saferef.py:37+1",
+            "blinker/_saferef.py:39+0",
+            "blinker/_saferef.py:184+1"
+          ]
+        },
+        "history_pointer": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 10,
+          "expressible_hunks": 7,
+          "expressible": false,
+          "unexpressible": [
+            "blinker/_saferef.py:37+1",
+            "blinker/_saferef.py:39+0",
+            "blinker/_saferef.py:184+1"
+          ]
+        },
+        "explanation_disagreement": {
+          "tokens": 254,
+          "reads": 1,
+          "read_ranges": [
+            "blinker/_saferef.py::BoundMethodWeakref@78+19"
+          ],
+          "audit": {
+            "blinker/_saferef.py::BoundMethodWeakref": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 10,
+          "expressible_hunks": 7,
+          "expressible": false,
+          "unexpressible": [
+            "blinker/_saferef.py:37+1",
+            "blinker/_saferef.py:39+0",
+            "blinker/_saferef.py:184+1"
+          ]
+        },
+        "old_fix_text": {
+          "tokens": 98,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "fix_blocks": 2
+          },
+          "first_hit_read": null,
+          "text_chars": 377,
+          "editable_hunks": 10,
+          "expressible_hunks": 7,
+          "expressible": false,
+          "unexpressible": [
+            "blinker/_saferef.py:37+1",
+            "blinker/_saferef.py:39+0",
+            "blinker/_saferef.py:184+1"
+          ]
+        },
+        "gold_position": {
+          "tokens": 94,
+          "reads": 1,
+          "read_ranges": [
+            "blinker/_saferef.py::BoundMethodWeakref.calculate_key@178+7"
+          ],
+          "audit": {
+            "blinker/_saferef.py::safe_ref": "already_shown",
+            "blinker/_saferef.py::BoundMethodWeakref.__init__": "already_shown",
+            "blinker/_saferef.py::BoundMethodWeakref.calculate_key": "delivered",
+            "blinker/_utilities.py::callable_reference": "already_shown",
+            "status": "labeled"
+          },
+          "first_hit_read": 0,
+          "text_chars": 0,
+          "editable_hunks": 10,
+          "expressible_hunks": 8,
+          "expressible": false,
+          "unexpressible": [
+            "blinker/_saferef.py:37+1",
+            "blinker/_saferef.py:39+0"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "blinker",
+      "task": "c4579f81ac5490a5722678c01c0fc9e0589a4d5b",
+      "revision": "f1d320a540c3cd1838bb1b888cca73665f13b8f4",
+      "gold_hunks": 6,
+      "evidence_chars": 0,
+      "gold_targets": [
+        "blinker/base.py::Signal"
+      ],
+      "gold_targets_missing": [
+        "blinker/_utilities.py:59+0",
+        "blinker/base.py:14+0"
+      ],
+      "arms": {
+        "baseline": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 3,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "blinker/_utilities.py:59+0",
+            "blinker/base.py:14+0"
+          ]
+        },
+        "query_terms": {
+          "tokens": 30,
+          "reads": 1,
+          "read_ranges": [
+            "blinker/base.py::@199+5"
+          ],
+          "audit": {
+            "query": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 3,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "blinker/_utilities.py:59+0",
+            "blinker/base.py:14+0"
+          ]
+        },
+        "history_pointer": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 3,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "blinker/_utilities.py:59+0",
+            "blinker/base.py:14+0"
+          ]
+        },
+        "explanation_disagreement": {
+          "tokens": 52,
+          "reads": 1,
+          "read_ranges": [
+            "blinker/base.py::Signal@26+6"
+          ],
+          "audit": {
+            "blinker/base.py::Signal": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 3,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "blinker/_utilities.py:59+0",
+            "blinker/base.py:14+0"
+          ]
+        },
+        "old_fix_text": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "fix_blocks": 0
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 3,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "blinker/_utilities.py:59+0",
+            "blinker/base.py:14+0"
+          ]
+        },
+        "gold_position": {
+          "tokens": 52,
+          "reads": 1,
+          "read_ranges": [
+            "blinker/base.py::Signal@26+6"
+          ],
+          "audit": {
+            "blinker/base.py::Signal": "delivered",
+            "status": "labeled"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 3,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "blinker/_utilities.py:59+0",
+            "blinker/base.py:14+0"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "blinker",
+      "task": "d06b2416ea43c535b907b7d0a2b72fff3b2f3a0f",
+      "revision": "9c2f289f024e7aac20bf3dbdebfc4ec279df3458",
+      "gold_hunks": 4,
+      "evidence_chars": 4572,
+      "gold_targets": [
+        "src/blinker/base.py::Signal.__init__",
+        "src/blinker/base.py::Signal",
+        "src/blinker/base.py::Signal.send"
+      ],
+      "gold_targets_missing": [],
+      "arms": {
+        "baseline": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 3,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "src/blinker/base.py:211+0",
+            "src/blinker/base.py:262+4"
+          ]
+        },
+        "query_terms": {
+          "tokens": 251,
+          "reads": 1,
+          "read_ranges": [
+            "src/blinker/base.py::Signal@5+30"
+          ],
+          "audit": {
+            "query": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 3,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "src/blinker/base.py:211+0",
+            "src/blinker/base.py:262+4"
+          ]
+        },
+        "history_pointer": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "blinker/base.py::Signal": "missing"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 3,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "src/blinker/base.py:211+0",
+            "src/blinker/base.py:262+4"
+          ]
+        },
+        "explanation_disagreement": {
+          "tokens": 65,
+          "reads": 1,
+          "read_ranges": [
+            "src/blinker/base.py::Signal@27+7"
+          ],
+          "audit": {
+            "blinker/base.py::Signal": "missing",
+            "src/blinker/base.py::Signal": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 3,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "src/blinker/base.py:211+0",
+            "src/blinker/base.py:262+4"
+          ]
+        },
+        "old_fix_text": {
+          "tokens": 256,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "fix_blocks": 2
+          },
+          "first_hit_read": null,
+          "text_chars": 1058,
+          "editable_hunks": 3,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "src/blinker/base.py:211+0",
+            "src/blinker/base.py:262+4"
+          ]
+        },
+        "gold_position": {
+          "tokens": 247,
+          "reads": 2,
+          "read_ranges": [
+            "src/blinker/base.py::Signal@27+7",
+            "src/blinker/base.py::Signal.send@231+13"
+          ],
+          "audit": {
+            "src/blinker/base.py::Signal.__init__": "already_shown",
+            "src/blinker/base.py::Signal": "delivered",
+            "src/blinker/base.py::Signal.send": "delivered",
+            "status": "labeled"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 3,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "src/blinker/base.py:211+0",
+            "src/blinker/base.py:262+4"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "boltons",
+      "task": "e00c10a809525027b8167fbb7ac233cfc25a01f5",
+      "revision": "efff866a3b66fdafc817894390742e1d8bc025e5",
+      "gold_hunks": 12,
+      "evidence_chars": 2952,
+      "gold_targets": [
+        "boltons/listutils.py::BarrelList._translate_index",
+        "boltons/listutils.py::BarrelList.insert",
+        "boltons/listutils.py::BarrelList.pop",
+        "boltons/setutils.py::IndexedSet._cull",
+        "boltons/setutils.py::IndexedSet",
+        "boltons/setutils.py::IndexedSet.intersection_update",
+        "boltons/setutils.py::IndexedSet.difference_update"
+      ],
+      "gold_targets_missing": [
+        "boltons/setutils.py:58+0"
+      ],
+      "arms": {
+        "baseline": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 10,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/listutils.py:116+0",
+            "boltons/listutils.py:140+2",
+            "boltons/listutils.py:142+0",
+            "boltons/listutils.py:158+0",
+            "boltons/listutils.py:167+1",
+            "boltons/setutils.py:58+0",
+            "boltons/setutils.py:146+1",
+            "boltons/setutils.py:204+0",
+            "boltons/setutils.py:358+1",
+            "boltons/setutils.py:365+1"
+          ]
+        },
+        "query_terms": {
+          "tokens": 256,
+          "reads": 1,
+          "read_ranges": [
+            "boltons/statsutils.py::Stats._get_bin_bounds@537+22"
+          ],
+          "audit": {
+            "query": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 10,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/listutils.py:116+0",
+            "boltons/listutils.py:140+2",
+            "boltons/listutils.py:142+0",
+            "boltons/listutils.py:158+0",
+            "boltons/listutils.py:167+1",
+            "boltons/setutils.py:58+0",
+            "boltons/setutils.py:146+1",
+            "boltons/setutils.py:204+0",
+            "boltons/setutils.py:358+1",
+            "boltons/setutils.py:365+1"
+          ]
+        },
+        "history_pointer": {
+          "tokens": 254,
+          "reads": 2,
+          "read_ranges": [
+            "boltons/setutils.py::IndexedSet@68+9",
+            "boltons/listutils.py::BarrelList@60+9"
+          ],
+          "audit": {
+            "boltons/setutils.py::IndexedSet": "delivered",
+            "boltons/listutils.py::BarrelList": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 10,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/listutils.py:116+0",
+            "boltons/listutils.py:140+2",
+            "boltons/listutils.py:142+0",
+            "boltons/listutils.py:158+0",
+            "boltons/listutils.py:167+1",
+            "boltons/setutils.py:58+0",
+            "boltons/setutils.py:146+1",
+            "boltons/setutils.py:204+0",
+            "boltons/setutils.py:358+1",
+            "boltons/setutils.py:365+1"
+          ]
+        },
+        "explanation_disagreement": {
+          "tokens": 119,
+          "reads": 1,
+          "read_ranges": [
+            "boltons/setutils.py::IndexedSet@68+9"
+          ],
+          "audit": {
+            "boltons/setutils.py::IndexedSet": "delivered",
+            "boltons/strutils.py::int_ranges_from_int_list": "already_shown"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 10,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/listutils.py:116+0",
+            "boltons/listutils.py:140+2",
+            "boltons/listutils.py:142+0",
+            "boltons/listutils.py:158+0",
+            "boltons/listutils.py:167+1",
+            "boltons/setutils.py:58+0",
+            "boltons/setutils.py:146+1",
+            "boltons/setutils.py:204+0",
+            "boltons/setutils.py:358+1",
+            "boltons/setutils.py:365+1"
+          ]
+        },
+        "old_fix_text": {
+          "tokens": 256,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "fix_blocks": 2
+          },
+          "first_hit_read": null,
+          "text_chars": 938,
+          "editable_hunks": 10,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/listutils.py:116+0",
+            "boltons/listutils.py:140+2",
+            "boltons/listutils.py:142+0",
+            "boltons/listutils.py:158+0",
+            "boltons/listutils.py:167+1",
+            "boltons/setutils.py:58+0",
+            "boltons/setutils.py:146+1",
+            "boltons/setutils.py:204+0",
+            "boltons/setutils.py:358+1",
+            "boltons/setutils.py:365+1"
+          ]
+        },
+        "gold_position": {
+          "tokens": 253,
+          "reads": 2,
+          "read_ranges": [
+            "boltons/listutils.py::BarrelList._translate_index@108+10",
+            "boltons/listutils.py::BarrelList.insert@135+9"
+          ],
+          "audit": {
+            "boltons/listutils.py::BarrelList._translate_index": "delivered",
+            "boltons/listutils.py::BarrelList.insert": "delivered",
+            "boltons/listutils.py::BarrelList.pop": "read_limit",
+            "boltons/setutils.py::IndexedSet._cull": "read_limit",
+            "boltons/setutils.py::IndexedSet": "read_limit",
+            "boltons/setutils.py::IndexedSet.intersection_update": "read_limit",
+            "boltons/setutils.py::IndexedSet.difference_update": "read_limit",
+            "status": "labeled"
+          },
+          "first_hit_read": 0,
+          "text_chars": 0,
+          "editable_hunks": 10,
+          "expressible_hunks": 3,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/listutils.py:158+0",
+            "boltons/listutils.py:167+1",
+            "boltons/setutils.py:58+0",
+            "boltons/setutils.py:146+1",
+            "boltons/setutils.py:204+0",
+            "boltons/setutils.py:358+1",
+            "boltons/setutils.py:365+1"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "boltons",
+      "task": "17374731bcc404908726a65734f941d789f23a78",
+      "revision": "ce7c7d2b15ea189c1284a48d742a7862bfae8606",
+      "gold_hunks": 5,
+      "evidence_chars": 1746,
+      "gold_targets": [
+        "boltons/iterutils.py::remap",
+        "boltons/iterutils.py::research"
+      ],
+      "gold_targets_missing": [],
+      "arms": {
+        "baseline": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 4,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/iterutils.py:1058+2",
+            "boltons/iterutils.py:1132+0",
+            "boltons/iterutils.py:1198+1"
+          ]
+        },
+        "query_terms": {
+          "tokens": 252,
+          "reads": 1,
+          "read_ranges": [
+            "boltons/iterutils.py::remap@1052+16"
+          ],
+          "audit": {
+            "query": "delivered"
+          },
+          "first_hit_read": 0,
+          "text_chars": 0,
+          "editable_hunks": 4,
+          "expressible_hunks": 2,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/iterutils.py:1132+0",
+            "boltons/iterutils.py:1198+1"
+          ]
+        },
+        "history_pointer": {
+          "tokens": 253,
+          "reads": 2,
+          "read_ranges": [
+            "boltons/formatutils.py::DeferredValue@288+10",
+            "boltons/iterutils.py::strip@262+8"
+          ],
+          "audit": {
+            "boltons/formatutils.py::DeferredValue": "delivered",
+            "boltons/iterutils.py::strip": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 4,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/iterutils.py:1058+2",
+            "boltons/iterutils.py:1132+0",
+            "boltons/iterutils.py:1198+1"
+          ]
+        },
+        "explanation_disagreement": {
+          "tokens": 125,
+          "reads": 1,
+          "read_ranges": [
+            "boltons/formatutils.py::DeferredValue@288+10"
+          ],
+          "audit": {
+            "boltons/formatutils.py::DeferredValue": "delivered",
+            "boltons/iterutils.py::research": "already_shown"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 4,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/iterutils.py:1058+2",
+            "boltons/iterutils.py:1132+0",
+            "boltons/iterutils.py:1198+1"
+          ]
+        },
+        "old_fix_text": {
+          "tokens": 189,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "fix_blocks": 4
+          },
+          "first_hit_read": null,
+          "text_chars": 706,
+          "editable_hunks": 4,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/iterutils.py:1058+2",
+            "boltons/iterutils.py:1132+0",
+            "boltons/iterutils.py:1198+1"
+          ]
+        },
+        "gold_position": {
+          "tokens": 112,
+          "reads": 1,
+          "read_ranges": [
+            "boltons/iterutils.py::remap@1058+6"
+          ],
+          "audit": {
+            "boltons/iterutils.py::remap": "delivered",
+            "boltons/iterutils.py::research": "already_shown",
+            "status": "labeled"
+          },
+          "first_hit_read": 0,
+          "text_chars": 0,
+          "editable_hunks": 4,
+          "expressible_hunks": 2,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/iterutils.py:1132+0",
+            "boltons/iterutils.py:1198+1"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "boltons",
+      "task": "922e7b2bfae226efa569b4441abbe7a0fb3d47de",
+      "revision": "2ecf547be07e4458fa6b22129d208402392317c9",
+      "gold_hunks": 18,
+      "evidence_chars": 4758,
+      "gold_targets": [
+        "boltons/fileutils.py::FilePerms._FilePermProperty._update_integer",
+        "boltons/fileutils.py::FilePerms.from_int",
+        "boltons/fileutils.py::AtomicSaver.__exit__",
+        "boltons/fileutils.py::iter_find_files",
+        "boltons/namedutils.py::namedtuple",
+        "boltons/namedutils.py::namedlist",
+        "boltons/pathutils.py::shrinkuser"
+      ],
+      "gold_targets_missing": [],
+      "arms": {
+        "baseline": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 12,
+          "expressible_hunks": 3,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/fileutils.py:153+1",
+            "boltons/fileutils.py:172+1",
+            "boltons/fileutils.py:467+12",
+            "boltons/fileutils.py:480+4",
+            "boltons/fileutils.py:488+1",
+            "boltons/namedutils.py:154+0",
+            "boltons/namedutils.py:172+0",
+            "boltons/namedutils.py:313+0",
+            "boltons/namedutils.py:331+0"
+          ]
+        },
+        "query_terms": {
+          "tokens": 252,
+          "reads": 1,
+          "read_ranges": [
+            "boltons/fileutils.py::@33+27"
+          ],
+          "audit": {
+            "query": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 12,
+          "expressible_hunks": 3,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/fileutils.py:153+1",
+            "boltons/fileutils.py:172+1",
+            "boltons/fileutils.py:467+12",
+            "boltons/fileutils.py:480+4",
+            "boltons/fileutils.py:488+1",
+            "boltons/namedutils.py:154+0",
+            "boltons/namedutils.py:172+0",
+            "boltons/namedutils.py:313+0",
+            "boltons/namedutils.py:331+0"
+          ]
+        },
+        "history_pointer": {
+          "tokens": 252,
+          "reads": 2,
+          "read_ranges": [
+            "boltons/fileutils.py::AtomicSaver@335+7",
+            "boltons/mathutils.py::Bits@124+10"
+          ],
+          "audit": {
+            "boltons/fileutils.py::AtomicSaver": "delivered",
+            "boltons/mathutils.py::Bits": "delivered",
+            "boltons/namedutils.py::namedtuple": "read_limit"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 12,
+          "expressible_hunks": 3,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/fileutils.py:153+1",
+            "boltons/fileutils.py:172+1",
+            "boltons/fileutils.py:467+12",
+            "boltons/fileutils.py:480+4",
+            "boltons/fileutils.py:488+1",
+            "boltons/namedutils.py:154+0",
+            "boltons/namedutils.py:172+0",
+            "boltons/namedutils.py:313+0",
+            "boltons/namedutils.py:331+0"
+          ]
+        },
+        "explanation_disagreement": {
+          "tokens": 245,
+          "reads": 2,
+          "read_ranges": [
+            "boltons/fileutils.py::AtomicSaver@335+7",
+            "boltons/fileutils.py::FilePerms@71+14"
+          ],
+          "audit": {
+            "boltons/fileutils.py::AtomicSaver": "delivered",
+            "boltons/fileutils.py::FilePerms": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 12,
+          "expressible_hunks": 3,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/fileutils.py:153+1",
+            "boltons/fileutils.py:172+1",
+            "boltons/fileutils.py:467+12",
+            "boltons/fileutils.py:480+4",
+            "boltons/fileutils.py:488+1",
+            "boltons/namedutils.py:154+0",
+            "boltons/namedutils.py:172+0",
+            "boltons/namedutils.py:313+0",
+            "boltons/namedutils.py:331+0"
+          ]
+        },
+        "old_fix_text": {
+          "tokens": 256,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "fix_blocks": 6
+          },
+          "first_hit_read": null,
+          "text_chars": 981,
+          "editable_hunks": 12,
+          "expressible_hunks": 3,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/fileutils.py:153+1",
+            "boltons/fileutils.py:172+1",
+            "boltons/fileutils.py:467+12",
+            "boltons/fileutils.py:480+4",
+            "boltons/fileutils.py:488+1",
+            "boltons/namedutils.py:154+0",
+            "boltons/namedutils.py:172+0",
+            "boltons/namedutils.py:313+0",
+            "boltons/namedutils.py:331+0"
+          ]
+        },
+        "gold_position": {
+          "tokens": 253,
+          "reads": 2,
+          "read_ranges": [
+            "boltons/fileutils.py::FilePerms._FilePermProperty._update_integer@147+7",
+            "boltons/fileutils.py::FilePerms.from_int@162+10"
+          ],
+          "audit": {
+            "boltons/fileutils.py::FilePerms._FilePermProperty._update_integer": "delivered",
+            "boltons/fileutils.py::FilePerms.from_int": "delivered",
+            "boltons/fileutils.py::AtomicSaver.__exit__": "read_limit",
+            "boltons/fileutils.py::iter_find_files": "read_limit",
+            "boltons/namedutils.py::namedtuple": "read_limit",
+            "boltons/namedutils.py::namedlist": "read_limit",
+            "boltons/pathutils.py::shrinkuser": "read_limit",
+            "status": "labeled"
+          },
+          "first_hit_read": 0,
+          "text_chars": 0,
+          "editable_hunks": 12,
+          "expressible_hunks": 4,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/fileutils.py:172+1",
+            "boltons/fileutils.py:467+12",
+            "boltons/fileutils.py:480+4",
+            "boltons/fileutils.py:488+1",
+            "boltons/namedutils.py:154+0",
+            "boltons/namedutils.py:172+0",
+            "boltons/namedutils.py:313+0",
+            "boltons/namedutils.py:331+0"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "boltons",
+      "task": "8a49b74eb9854f781f64d3a5d55f82482fe49685",
+      "revision": "1c2db4664d24cea0f3f466772c730a5f78919b36",
+      "gold_hunks": 3,
+      "evidence_chars": 2741,
+      "gold_targets": [
+        "boltons/dictutils.py::OrderedMultiDict.update_extend",
+        "boltons/urlutils.py::OrderedMultiDict.update_extend"
+      ],
+      "gold_targets_missing": [],
+      "arms": {
+        "baseline": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 2,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/dictutils.py:325+1",
+            "boltons/urlutils.py:1229+1"
+          ]
+        },
+        "query_terms": {
+          "tokens": 251,
+          "reads": 1,
+          "read_ranges": [
+            "boltons/urlutils.py::URL.from_parts@528+16"
+          ],
+          "audit": {
+            "query": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 2,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/dictutils.py:325+1",
+            "boltons/urlutils.py:1229+1"
+          ]
+        },
+        "history_pointer": {
+          "tokens": 240,
+          "reads": 2,
+          "read_ranges": [
+            "boltons/dictutils.py::OrderedMultiDict@109+10",
+            "boltons/statsutils.py::Stats@166+8"
+          ],
+          "audit": {
+            "boltons/dictutils.py::OrderedMultiDict": "delivered",
+            "boltons/statsutils.py::Stats": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 2,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/dictutils.py:325+1",
+            "boltons/urlutils.py:1229+1"
+          ]
+        },
+        "explanation_disagreement": {
+          "tokens": 240,
+          "reads": 2,
+          "read_ranges": [
+            "boltons/dictutils.py::OrderedMultiDict@109+10",
+            "boltons/urlutils.py::QueryParamDict@1570+8"
+          ],
+          "audit": {
+            "boltons/dictutils.py::OrderedMultiDict": "delivered",
+            "boltons/urlutils.py::QueryParamDict": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 2,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/dictutils.py:325+1",
+            "boltons/urlutils.py:1229+1"
+          ]
+        },
+        "old_fix_text": {
+          "tokens": 212,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "fix_blocks": 4
+          },
+          "first_hit_read": null,
+          "text_chars": 850,
+          "editable_hunks": 2,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "boltons/dictutils.py:325+1",
+            "boltons/urlutils.py:1229+1"
+          ]
+        },
+        "gold_position": {
+          "tokens": 244,
+          "reads": 2,
+          "read_ranges": [
+            "boltons/dictutils.py::OrderedMultiDict.update_extend@318+9",
+            "boltons/urlutils.py::OrderedMultiDict.update_extend@1222+8"
+          ],
+          "audit": {
+            "boltons/dictutils.py::OrderedMultiDict.update_extend": "delivered",
+            "boltons/urlutils.py::OrderedMultiDict.update_extend": "delivered",
+            "status": "labeled"
+          },
+          "first_hit_read": 0,
+          "text_chars": 0,
+          "editable_hunks": 2,
+          "expressible_hunks": 2,
+          "expressible": true,
+          "unexpressible": []
+        }
+      }
+    },
+    {
+      "repo": "jmespath",
+      "task": "1f0ad9f038d82ec0d13f08b0c29929bde30378a7",
+      "revision": "4c87771b8d3bc88efd945943b5438ea28603e054",
+      "gold_hunks": 29,
+      "evidence_chars": 2615,
+      "gold_targets": [
+        "jmespath/lexer.py::Scanner.in_delimiter",
+        "jmespath/lexer.py::Lexer",
+        "jmespath/lexer.py::Lexer.tokenize",
+        "jmespath/lexer.py::Lexer._consume_literal",
+        "jmespath/lexer.py::Lexer._consume_quoted_identifier",
+        "jmespath/lexer.py::Lexer._consume_raw_string_literal"
+      ],
+      "gold_targets_missing": [
+        "jmespath/lexer.py:8+20"
+      ],
+      "arms": {
+        "baseline": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 26,
+          "expressible_hunks": 12,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/lexer.py:8+20",
+            "jmespath/lexer.py:65+0",
+            "jmespath/lexer.py:69+2",
+            "jmespath/lexer.py:72+1",
+            "jmespath/lexer.py:74+1",
+            "jmespath/lexer.py:76+6",
+            "jmespath/lexer.py:89+1",
+            "jmespath/lexer.py:93+1",
+            "jmespath/lexer.py:96+1",
+            "jmespath/lexer.py:103+1",
+            "jmespath/lexer.py:105+5",
+            "jmespath/lexer.py:121+3",
+            "jmespath/lexer.py:161+0",
+            "jmespath/lexer.py:163+1"
+          ]
+        },
+        "query_terms": {
+          "tokens": 251,
+          "reads": 1,
+          "read_ranges": [
+            "jmespath/lexer.py::Lexer@63+24"
+          ],
+          "audit": {
+            "query": "delivered"
+          },
+          "first_hit_read": 0,
+          "text_chars": 0,
+          "editable_hunks": 26,
+          "expressible_hunks": 17,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/lexer.py:8+20",
+            "jmespath/lexer.py:89+1",
+            "jmespath/lexer.py:93+1",
+            "jmespath/lexer.py:96+1",
+            "jmespath/lexer.py:103+1",
+            "jmespath/lexer.py:105+5",
+            "jmespath/lexer.py:121+3",
+            "jmespath/lexer.py:161+0",
+            "jmespath/lexer.py:163+1"
+          ]
+        },
+        "history_pointer": {
+          "tokens": 29,
+          "reads": 1,
+          "read_ranges": [
+            "jmespath/exceptions.py::JMESPathTypeError@99+2"
+          ],
+          "audit": {
+            "jmespath/exceptions.py::JMESPathTypeError": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 26,
+          "expressible_hunks": 12,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/lexer.py:8+20",
+            "jmespath/lexer.py:65+0",
+            "jmespath/lexer.py:69+2",
+            "jmespath/lexer.py:72+1",
+            "jmespath/lexer.py:74+1",
+            "jmespath/lexer.py:76+6",
+            "jmespath/lexer.py:89+1",
+            "jmespath/lexer.py:93+1",
+            "jmespath/lexer.py:96+1",
+            "jmespath/lexer.py:103+1",
+            "jmespath/lexer.py:105+5",
+            "jmespath/lexer.py:121+3",
+            "jmespath/lexer.py:161+0",
+            "jmespath/lexer.py:163+1"
+          ]
+        },
+        "explanation_disagreement": {
+          "tokens": 43,
+          "reads": 2,
+          "read_ranges": [
+            "jmespath/exceptions.py::JMESPathTypeError@99+2",
+            "jmespath/lexer.py::Lexer@65+1"
+          ],
+          "audit": {
+            "jmespath/exceptions.py::JMESPathTypeError": "delivered",
+            "jmespath/lexer.py::Lexer": "delivered"
+          },
+          "first_hit_read": 1,
+          "text_chars": 0,
+          "editable_hunks": 26,
+          "expressible_hunks": 13,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/lexer.py:8+20",
+            "jmespath/lexer.py:69+2",
+            "jmespath/lexer.py:72+1",
+            "jmespath/lexer.py:74+1",
+            "jmespath/lexer.py:76+6",
+            "jmespath/lexer.py:89+1",
+            "jmespath/lexer.py:93+1",
+            "jmespath/lexer.py:96+1",
+            "jmespath/lexer.py:103+1",
+            "jmespath/lexer.py:105+5",
+            "jmespath/lexer.py:121+3",
+            "jmespath/lexer.py:161+0",
+            "jmespath/lexer.py:163+1"
+          ]
+        },
+        "old_fix_text": {
+          "tokens": 256,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "fix_blocks": 8
+          },
+          "first_hit_read": null,
+          "text_chars": 984,
+          "editable_hunks": 26,
+          "expressible_hunks": 12,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/lexer.py:8+20",
+            "jmespath/lexer.py:65+0",
+            "jmespath/lexer.py:69+2",
+            "jmespath/lexer.py:72+1",
+            "jmespath/lexer.py:74+1",
+            "jmespath/lexer.py:76+6",
+            "jmespath/lexer.py:89+1",
+            "jmespath/lexer.py:93+1",
+            "jmespath/lexer.py:96+1",
+            "jmespath/lexer.py:103+1",
+            "jmespath/lexer.py:105+5",
+            "jmespath/lexer.py:121+3",
+            "jmespath/lexer.py:161+0",
+            "jmespath/lexer.py:163+1"
+          ]
+        },
+        "gold_position": {
+          "tokens": 252,
+          "reads": 2,
+          "read_ranges": [
+            "jmespath/lexer.py::Lexer@65+1",
+            "jmespath/lexer.py::Lexer.tokenize@66+21"
+          ],
+          "audit": {
+            "jmespath/lexer.py::Scanner.in_delimiter": "already_shown",
+            "jmespath/lexer.py::Lexer": "delivered",
+            "jmespath/lexer.py::Lexer.tokenize": "delivered",
+            "jmespath/lexer.py::Lexer._consume_literal": "read_limit",
+            "jmespath/lexer.py::Lexer._consume_quoted_identifier": "read_limit",
+            "jmespath/lexer.py::Lexer._consume_raw_string_literal": "read_limit",
+            "status": "labeled"
+          },
+          "first_hit_read": 0,
+          "text_chars": 0,
+          "editable_hunks": 26,
+          "expressible_hunks": 17,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/lexer.py:8+20",
+            "jmespath/lexer.py:89+1",
+            "jmespath/lexer.py:93+1",
+            "jmespath/lexer.py:96+1",
+            "jmespath/lexer.py:103+1",
+            "jmespath/lexer.py:105+5",
+            "jmespath/lexer.py:121+3",
+            "jmespath/lexer.py:161+0",
+            "jmespath/lexer.py:163+1"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "jmespath",
+      "task": "6ccaed4d9365df94b17ea8ea80ef498b3858ed8a",
+      "revision": "7b1a08ff3c9d38e61d94f52b2a089e1cdf5e38fe",
+      "gold_hunks": 7,
+      "evidence_chars": 3396,
+      "gold_targets": [
+        "jmespath/functions.py::populate_function_table",
+        "jmespath/functions.py::RuntimeFunctions",
+        "jmespath/visitor.py::TreeInterpreter.__init__"
+      ],
+      "gold_targets_missing": [
+        "jmespath/compat.py:5+0",
+        "jmespath/functions.py:6+1"
+      ],
+      "arms": {
+        "baseline": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 5,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/compat.py:5+0",
+            "jmespath/functions.py:6+1",
+            "jmespath/functions.py:37+10",
+            "jmespath/functions.py:54+4"
+          ]
+        },
+        "query_terms": {
+          "tokens": 250,
+          "reads": 1,
+          "read_ranges": [
+            "jmespath/functions.py::RuntimeFunctions@41+28"
+          ],
+          "audit": {
+            "query": "delivered"
+          },
+          "first_hit_read": 0,
+          "text_chars": 0,
+          "editable_hunks": 5,
+          "expressible_hunks": 2,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/compat.py:5+0",
+            "jmespath/functions.py:6+1",
+            "jmespath/functions.py:37+10"
+          ]
+        },
+        "history_pointer": {
+          "tokens": 250,
+          "reads": 2,
+          "read_ranges": [
+            "jmespath/parser.py::ParsedResult@516+2",
+            "jmespath/visitor.py::_is_special_integer_case@13+19"
+          ],
+          "audit": {
+            "jmespath/parser.py::ParsedResult": "delivered",
+            "jmespath/visitor.py::_is_special_integer_case": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 5,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/compat.py:5+0",
+            "jmespath/functions.py:6+1",
+            "jmespath/functions.py:37+10",
+            "jmespath/functions.py:54+4"
+          ]
+        },
+        "explanation_disagreement": {
+          "tokens": 100,
+          "reads": 2,
+          "read_ranges": [
+            "jmespath/parser.py::ParsedResult@516+2",
+            "jmespath/functions.py::RuntimeFunctions@54+8"
+          ],
+          "audit": {
+            "jmespath/parser.py::ParsedResult": "delivered",
+            "jmespath/functions.py::RuntimeFunctions": "delivered"
+          },
+          "first_hit_read": 1,
+          "text_chars": 0,
+          "editable_hunks": 5,
+          "expressible_hunks": 2,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/compat.py:5+0",
+            "jmespath/functions.py:6+1",
+            "jmespath/functions.py:37+10"
+          ]
+        },
+        "old_fix_text": {
+          "tokens": 256,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "fix_blocks": 8
+          },
+          "first_hit_read": null,
+          "text_chars": 997,
+          "editable_hunks": 5,
+          "expressible_hunks": 1,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/compat.py:5+0",
+            "jmespath/functions.py:6+1",
+            "jmespath/functions.py:37+10",
+            "jmespath/functions.py:54+4"
+          ]
+        },
+        "gold_position": {
+          "tokens": 172,
+          "reads": 2,
+          "read_ranges": [
+            "jmespath/functions.py::populate_function_table@37+8",
+            "jmespath/functions.py::RuntimeFunctions@54+8"
+          ],
+          "audit": {
+            "jmespath/functions.py::populate_function_table": "delivered",
+            "jmespath/functions.py::RuntimeFunctions": "delivered",
+            "jmespath/visitor.py::TreeInterpreter.__init__": "read_limit",
+            "status": "labeled"
+          },
+          "first_hit_read": 0,
+          "text_chars": 0,
+          "editable_hunks": 5,
+          "expressible_hunks": 2,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/compat.py:5+0",
+            "jmespath/functions.py:6+1",
+            "jmespath/functions.py:37+10"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "jmespath",
+      "task": "4a521f877596fbd22abad0f9a021c879aa97f900",
+      "revision": "577605065292796485610e22f767e63af7e33602",
+      "gold_hunks": 2,
+      "evidence_chars": 3110,
+      "gold_targets": [],
+      "gold_targets_missing": [
+        "jmespath/functions.py:31+1"
+      ],
+      "arms": {
+        "baseline": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 1,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/functions.py:31+1"
+          ]
+        },
+        "query_terms": {
+          "tokens": 253,
+          "reads": 1,
+          "read_ranges": [
+            "jmespath/functions.py::@1+29"
+          ],
+          "audit": {
+            "query": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 1,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/functions.py:31+1"
+          ]
+        },
+        "history_pointer": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "jmespath/functions.py::RuntimeFunctions": "missing",
+            "jmespath/ast.py::FunctionExpression": "missing"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 1,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/functions.py:31+1"
+          ]
+        },
+        "explanation_disagreement": {
+          "tokens": 38,
+          "reads": 1,
+          "read_ranges": [
+            "jmespath/functions.py::Functions@67+5"
+          ],
+          "audit": {
+            "jmespath/functions.py::RuntimeFunctions": "missing",
+            "jmespath/functions.py::Functions": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 1,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/functions.py:31+1"
+          ]
+        },
+        "old_fix_text": {
+          "tokens": 256,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "fix_blocks": 6
+          },
+          "first_hit_read": null,
+          "text_chars": 1067,
+          "editable_hunks": 1,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/functions.py:31+1"
+          ]
+        },
+        "gold_position": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "status": "unlabeled"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 1,
+          "expressible_hunks": 0,
+          "expressible": false,
+          "unexpressible": [
+            "jmespath/functions.py:31+1"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "markupsafe",
+      "task": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "revision": "73e6a4886564a554c4a19983d29c97f9fc95457d",
+      "gold_hunks": 3,
+      "evidence_chars": 1660,
+      "gold_targets": [
+        "src/markupsafe/__init__.py::Markup.striptags"
+      ],
+      "gold_targets_missing": [],
+      "arms": {
+        "baseline": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 2,
+          "expressible_hunks": 2,
+          "expressible": true,
+          "unexpressible": []
+        },
+        "query_terms": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "query": "no_unseen_source"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 2,
+          "expressible_hunks": 2,
+          "expressible": true,
+          "unexpressible": []
+        },
+        "history_pointer": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 2,
+          "expressible_hunks": 2,
+          "expressible": true,
+          "unexpressible": []
+        },
+        "explanation_disagreement": {
+          "tokens": 244,
+          "reads": 1,
+          "read_ranges": [
+            "src/markupsafe/__init__.py::Markup@29+18"
+          ],
+          "audit": {
+            "src/markupsafe/__init__.py::Markup": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 2,
+          "expressible_hunks": 2,
+          "expressible": true,
+          "unexpressible": []
+        },
+        "old_fix_text": {
+          "tokens": 217,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "fix_blocks": 4
+          },
+          "first_hit_read": null,
+          "text_chars": 615,
+          "editable_hunks": 2,
+          "expressible_hunks": 2,
+          "expressible": true,
+          "unexpressible": []
+        },
+        "gold_position": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "src/markupsafe/__init__.py::Markup.striptags": "already_shown",
+            "status": "labeled"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 2,
+          "expressible_hunks": 2,
+          "expressible": true,
+          "unexpressible": []
+        }
+      }
+    },
+    {
+      "repo": "markupsafe",
+      "task": "391aa07d3c68d4d0888b31fdea62516df9e19cb8",
+      "revision": "60e7eb97e65947a83fa290010f3dde71be8fed84",
+      "gold_hunks": 2,
+      "evidence_chars": 0,
+      "gold_targets": [
+        "src/markupsafe/__init__.py::Markup"
+      ],
+      "gold_targets_missing": [],
+      "arms": {
+        "baseline": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 1,
+          "expressible_hunks": 1,
+          "expressible": true,
+          "unexpressible": []
+        },
+        "query_terms": {
+          "tokens": 251,
+          "reads": 1,
+          "read_ranges": [
+            "src/markupsafe/__init__.py::EscapeFormatter.format_field@224+19"
+          ],
+          "audit": {
+            "query": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 1,
+          "expressible_hunks": 1,
+          "expressible": true,
+          "unexpressible": []
+        },
+        "history_pointer": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {},
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 1,
+          "expressible_hunks": 1,
+          "expressible": true,
+          "unexpressible": []
+        },
+        "explanation_disagreement": {
+          "tokens": 244,
+          "reads": 1,
+          "read_ranges": [
+            "src/markupsafe/__init__.py::Markup@32+18"
+          ],
+          "audit": {
+            "src/markupsafe/__init__.py::Markup": "delivered"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 1,
+          "expressible_hunks": 1,
+          "expressible": true,
+          "unexpressible": []
+        },
+        "old_fix_text": {
+          "tokens": 0,
+          "reads": 0,
+          "read_ranges": [],
+          "audit": {
+            "fix_blocks": 0
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 1,
+          "expressible_hunks": 1,
+          "expressible": true,
+          "unexpressible": []
+        },
+        "gold_position": {
+          "tokens": 244,
+          "reads": 1,
+          "read_ranges": [
+            "src/markupsafe/__init__.py::Markup@32+18"
+          ],
+          "audit": {
+            "src/markupsafe/__init__.py::Markup": "delivered",
+            "status": "labeled"
+          },
+          "first_hit_read": null,
+          "text_chars": 0,
+          "editable_hunks": 1,
+          "expressible_hunks": 1,
+          "expressible": true,
+          "unexpressible": []
+        }
+      }
+    }
+  ],
+  "caveats": "gold_position 的位置由程序从参考修复推出, 是上限诊断, 不是人工标注; 可表达只说明编辑表面够得着参考修复, 不说明模型能解对, 也不排除其他等价解法; 无关编辑量与耗时没有量, 不在此报告。本地代理指标。"
+}
