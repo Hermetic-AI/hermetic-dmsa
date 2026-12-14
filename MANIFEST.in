@@ -6,4 +6,5 @@ recursive-include deploy *.yaml *.lock
 recursive-include docs *.md
 recursive-include examples *.py
 recursive-include integrations *.md *.json *.toml
+recursive-include src/dmsa/console/static *
 include tests/container_contract.py tests/conftest.py

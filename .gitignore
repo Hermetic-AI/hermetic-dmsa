@@ -92,7 +92,27 @@ docs/papers/*.pdf
 *.sqlite3-wal
 build-logcheck*
 
+# 外部评测数据集（体积大，按 scripts/fetch_datasets.py 分层拉取；不入库）
+/datasets/
+
 # Local promotion material and leaderboard snapshots (not part of the source distribution)
 /aml-xhs-*/
 /*.zip
 /恭喜入围子能力榜前三*/
+# 跨系统归因审计的竞品独立虚拟环境（D5 授权后才会创建）
+.venv-audit/
+
+# Trae IDE 本地缓存与分享包（不入库）
+.trae/
+.trae-html-share-packages/
+
+# Goal 批执行进度日志（工作底稿，不入库）
+/.goal-progress-*.md
+
+# git-lfs 便携版安装目录（工具二进制，不入库）
+tools/git-lfs/
+
+# 评测产物：日志、中间证据 jsonl、点前缀运行时文件与控制台任务状态不入库
+benchmarks/results/*.log
+benchmarks/results/*.jsonl
+benchmarks/results/.*

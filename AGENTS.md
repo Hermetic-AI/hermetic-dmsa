@@ -23,10 +23,17 @@ L1 dmsa.memory      只能 import L0
 L2 dmsa.gradient    只能 import L1, L0
 L3 dmsa.toolbp      只能 import L2, L1, L0
 L4 dmsa.mcp_server  只能 import L3, L2, L1, L0
+L4' dmsa.console    旁路运维层：可 import L1–L4 的公共 API；禁止 import benchmarks.*（非安装包）
 L5 integrations/*   只能 import L4（通过 MCP 协议，不直接 import dmsa.*）
 ```
 
 跨层访问必须经过该层的公共 API（`dmsa/memory/__init__.py` 导出的）。
+
+`dmsa.console`（`dmsa-console`）是本机运维控制台：默认只读、只监听 127.0.0.1，
+写操作 / 后台任务 / 模型调用分别由 `--allow-writes` / `--allow-jobs` / `--allow-models`
+独立开关控制。评测只能通过白名单子进程模板发起（`sys.executable -m benchmarks.*`，
+`shell=False`），控制台自身不 import `benchmarks.*`。前端为零构建零 CDN 的原生 ES Modules，
+位于 `src/dmsa/console/static/`。所有评测界面必须展示 `official_score: null · 本地代理指标`。
 
 ## 测试
 

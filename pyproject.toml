@@ -76,7 +76,17 @@ dev = [
 ]
 # 一键装齐所有可选（生产环境 CI / 论文复现用）
 all = [
-    "hermetic-dmsa[llm,clustering,docs,dev,http]",
+    "hermetic-dmsa[llm,clustering,docs,dev,http,console,benchmarks]",
+]
+# 评测复现用：冻结语料里上游仓库测试自身 import 的第三方依赖。
+# 缺了不会报错，只会让对应行被判成 unscorable（退出码 2），把模型失败和评测环境
+# 故障混在一起——2026-12-08 实测 marshmallow 四个行因此全部无法判分。
+benchmarks = [
+    "simplejson>=3.19",
+]
+# 运维控制台（FastAPI + 静态前端），与 http extra 共用依赖
+console = [
+    "hermetic-dmsa[http]",
 ]
 http = [
     "Pillow>=10.0",
@@ -114,6 +124,8 @@ dmsa-memory-browser = "dmsa.inspect.memory_browser:main"
 dmsa-rsi-propose = "dmsa.gradient.rsi_cli:main"
 dmsa-memory-http = "dmsa.mcp_server.http.cli:main"
 dmsa-memory-smoke = "dmsa.mcp_server.http.smoke:main"
+# 运维控制台（记忆管理 / 评测 / 数据集 / 训练工作台）
+dmsa-console = "dmsa.console.cli:main"
 
 # ============================================================================
 # 工具配置（PD1）
@@ -124,6 +136,12 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "dmsa.inspect" = ["memory-explorer.html"]
+"dmsa.console" = [
+    "static/*.html",
+    "static/css/*.css",
+    "static/js/*.js",
+    "static/js/*/*.js",
+]
 
 [tool.ruff]
 # PD1：严格 ruff 规则
@@ -220,6 +238,7 @@ source = ["src/dmsa"]
 omit = [
     "src/dmsa/_version.py",
     "src/dmsa/mcp_server/cli.py",  # CLI 入口，由 smoke test 覆盖
+    "src/dmsa/console/cli.py",  # 控制台 CLI 入口，由 app 装配测试间接覆盖
 ]
 
 [tool.coverage.report]

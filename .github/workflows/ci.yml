@@ -42,6 +42,19 @@ jobs:
       - name: mypy coding benchmark
         run: mypy benchmarks/coding --strict
 
+  frontend:
+    name: Frontend checks (zero-build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Import graph + ESM syntax + route contracts
+        run: node tools/frontend_check.mjs
+      - name: DOM smoke (every view renders a non-empty root)
+        run: node tools/frontend_smoke.mjs
+
   test:
     name: Test (${{ matrix.os }} / py${{ matrix.python }})
     strategy:
