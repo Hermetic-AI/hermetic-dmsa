@@ -14,6 +14,14 @@ scope 编码为独立全文词项，与查询联合匹配后才应用候选上�
 词项数排序后再截断候选。选取阶段按会话限额和字符预算控制重复。
 证据文本包含 request/session/message 及字符 offset 引用。
 
+写入门控每次判定都记进常驻计数器 `dmsa.write.admission.<reason>`
+（reason ∈ novel / idempotent / empty_content / transient_noise / redundant /
+conflict_candidate，
+用 Counter 而不是规模直方图），拒绝分布由 `benchmarks.coding.write_gate_report`
+汇总成各 reason 的计数与占比、总拒绝率，未知 reason 单列不混入。计数器是进程内
+累积的本地代理观测，不是全量历史库统计；跨进程/跨重启的累计需要调用方导出注册表
+后再离线合并。
+
 FTS5 虚表使用 `tokenize='trigram'`（`src/dmsa/memory/coding/schema.py`）。`unicode61` 把
 一整段无空格文本当成单一 token，中文查询因此零召回；trigram 按字符三元组建索引，
 CJK 与 ASCII 混排都能命中，并支持子串匹配。三元组带来一个下限：任何短于 3 个字符的词项
@@ -147,12 +155,15 @@ embedding 在写事务之外执行，事务内再次检查幂等键。多个实�
 | `diff --git` 与 `+++ b/path` | `modifies` | path |
 | `--- a/path` | `mentions` | path |
 | ` ```lang path=x ` 代码块 | `mentions` | path |
-| `class` / `def`（按缩进归属到类） | `defines` | 限定符号及其逐级缩写 |
+| `class` / `def`（AST 优先，正则兜底） | `defines` | 限定符号及其逐级缩写 |
 | `tests/x.py::test_y` | `test` | 完整测试 id |
 | `File "x.py", line N, in f` | `frame` | path 与函数名 |
 
 补丁行先还原为真实代码行（只保留新增与上下文行，删除行不参与判定），因此 `+class`、
-`+    def` 这类带补丁前缀的声明同样能被识别为定义。每个切片的锚点写入 `code_anchors` 表，
+`+    def` 这类带补丁前缀的声明同样能被识别为定义。`defines` 抽取默认走标准库 `ast`
+（`ast.parse` 代码视图）：注释与字符串里的假定义不再计入，限定链含外层函数
+（`Outer.method.inner`）；不能整段解析时（截断 diff、非 Python）回退正则，正则只把
+类算上级（嵌套函数限定为 `Outer.inner`），两类限定符号都生成逐级缩写变体。每个切片的锚点写入 `code_anchors` 表，
 按 `(user_id, term)` 建索引；`SearchPolicy.anchor_weight`（默认 `0.6`，范围 `[0, 10]`）
 控制该通道的 RRF 权重，设为 `0` 可在配对回放里关闭锚点召回而不影响其它通道。
 
@@ -179,10 +190,23 @@ embedding 在写事务之外执行，事务内再次检查幂等键。多个实�
 
 `code_relations(user_id, chunk_id, rel_type, target)` 把锚点转成工程关系边：`defines` 锚点
 产生 `defines_symbol`，`test` 锚点产生 `validates_test`，路径锚点产生 `touches_file`。
-`SearchPolicy.relation_window`（默认 `0`，范围 `[0, 20]`）开启后，装包阶段会对前
+`SearchPolicy.relation_window`（默认 `0`，需手动开启，范围 `[0, 20]`）开启后，装包阶段会对前
 `relation_window` 条已选证据做一次同 target 的关系扩展（"改了同一文件 / 定义了同一符号 /
 被同一测试覆盖"的历史切片），扩展项分数按 `RELATION_DISCOUNT` 折扣，保证排在原始命中之后。
-关系边只来自轨迹原文里的显式锚点，不做调用图或数据流推断。
+关系边的显式锚点部分只来自轨迹原文；另有确定性 AST 结构推断部分（见下）。
+
+`coding.code_structure.extract_structure(text)` 在同一段代码文本上确定性推断三类结构
+关系边（第 17 项剩余）：调用图 `calls`（函数限定名 → 被调名字链，去掉 `self.`/`cls.`
+前缀，嵌套函数各归各的作用域）、数据流 `flows`（返回值来源符号 → 函数；本地赋值回溯，
+内建名剔除）、跨文件依赖 `imports`（`import`/`from` 目标模块，相对导入保留点前缀）。
+只做静态语法推断，不追踪 `getattr`/反射动态目标；代码视图解析失败回退为空。代码视图
+按三层取用：围栏代码块逐块成视图；无围栏时取 diff 还原的整段视图；整段解析失败时按
+顶层 `def`/`class` 切块逐块解析（统一 diff 还原出的多是函数中部截断片段，只有携带
+完整 def/class 头的块才可能成边，纯中部碎片保持无边）。关系边经
+`anchor_store.insert_structure` 写入 `code_relations`，rel_type 分别为 `calls_symbol` /
+`returns_from` / `imports_module`，与显式锚点关系一起被 `relation_window`（默认关闭，
+需手动开启）同目标扩展
+消费。单段文本最多 32 条结构边，防止长日志放大索引体积。
 
 ## 仓库维度分区
 
@@ -204,9 +228,9 @@ ABA 指纹。`save_repo_snapshot(user_id, root, repo=...)` 写入与检索相同
 
 `memory_lineage` 表只登记**派生层**的元数据，不复制原文，也不为每条切片建 PMD 节点：原文仍以 `chunks` 为唯一事实来源。边类型是封闭的 `DERIVED_FROM`（经验卡 → 本次原文切片）与 `SUPERSEDED_BY`（旧卡 → 同会话新卡）。写入经验卡时在同一事务内登记两种边；同会话更新不再物理删除旧卡，而是把旧卡 `outcome` 标为 `superseded` 并保留精确词项与 FTS 索引，因此旧经验仍可被召回。
 
-`SearchPolicy.lineage_window`（默认 `0`，范围 `[0, 3]`）控制这条通道：为 `0` 时行为与旧版完全一致——装包阶段照常过滤 `superseded` 卡；大于 `0` 时旧卡可以进入结果、带 `[superseded by ...]` 标记并降权（幅度 `2 × adjustment_weight × 0.01`，与 RRF 相邻名次差同量级）。由于新旧卡文本高度相似，旧卡常被近重过滤压掉，因此**新卡同时带 `[supersedes ...]` 标记**，保证"这条经验已有更新版本"能真正送到 Agent。降权只发生在已有候选上，不创建候选、不覆盖通道 RRF。
+`SearchPolicy.lineage_window`（默认 `0`，需手动开启，范围 `[0, 3]`）控制这条通道：为 `0` 时行为与旧版完全一致——装包阶段照常过滤 `superseded` 卡；大于 `0` 时旧卡可以进入结果、带 `[superseded by ...]` 标记并降权（幅度 `2 × adjustment_weight × 0.01`，与 RRF 相邻名次差同量级）。由于新旧卡文本高度相似，旧卡常被近重过滤压掉，因此**新卡同时带 `[supersedes ...]` 标记**，保证"这条经验已有更新版本"能真正送到 Agent。降权只发生在已有候选上，不创建候选、不覆盖通道 RRF。
 
-`SearchPolicy.verification_weight`（默认 `0`，范围 `[0, 1]`）控制验证强度先验：只在候选切片或其派生卡存在 `test` 锚点、且锚点路径与证据路径**显式重合**时加成；`pytest ... passed` 这类自述验证不构成锚点，测试通过也不推断它覆盖了整个补丁。`superseded_evidence` 诊断提案打开 lineage 通道，`overclaimed_verification` 提案提高验证权重，两者都只能由离线 RSI 提案器给出；服务不会自行激活。
+`SearchPolicy.verification_weight`（默认 `0`，需手动开启，范围 `[0, 1]`）控制验证强度先验：只在候选切片或其派生卡存在 `test` 锚点、且锚点路径与证据路径**显式重合**时加成；`pytest ... passed` 这类自述验证不构成锚点，测试通过也不推断它覆盖了整个补丁。`superseded_evidence` 诊断提案打开 lineage 通道，`overclaimed_verification` 提案提高验证权重，两者都只能由离线 RSI 提案器给出；服务不会自行激活。
 
 **但"能提案"不等于"能被门禁晋升"。** 实测配对回放（自建合成语料，非官方成绩）：
 
@@ -219,14 +243,24 @@ ABA 指纹。`save_repo_snapshot(user_id, root, repo=...)` 写入与检索相同
 
 固定门禁只认 recall / NDCG / token，要求至少一例严格改善；lineage 不制造新的相关命中，只是在已有候选上标注"这条已被取代"，因此两臂检索质量相同，门禁按设计拒绝自动激活。这是正确的行为，不是缺陷：**lineage 是透明度通道，不是排序优化通道**，它应由调用方按场景显式打开（例如需要审计"结论是否已被推翻"的调试会话），而不是靠只认排序指标的门禁自动上位。若将来要让它自动晋升，必须先扩展门禁维度（把"取代信息送达率"纳入接受条件），并重新标定。
 
+**更新（2026-12-08，待优化点 #7 已解决）：** 门禁已扩展为 `offline-rsi-gate-v3`，把「取代信息送达率 / provenance 正确性」作为全测或全不测的透明度维度纳入接受条件，并重标定成本规则（实测透明度收益可为标记文本付 token）。同语料重放下 lineage 以送达率 0.00→1.00 严格改善、无任何回退，`gate_passed: true`——lineage 现在可自动晋升。详见 `docs/algorithms/offline-rsi.md` 与 `docs/paper-mapping.md`。
+
 复现：
 
 ```bash
 python -m benchmarks.coding.lineage_ablation --out benchmarks/results/lineage.json
-python -m benchmarks.coding.lineage_replay --out benchmarks/results/lineage-replay.json
+python -m benchmarks.coding.lineage_replay --out benchmarks/results/lineage-replay-gate-v3-1208.json
 ```
 
-边界：这是"派生层 lineage"，不是完整 PMD DAG——`MemoryLayer` 与 `CodingMemory` 仍未共享记忆；边只表达"由谁派生"和"被谁取代"，不表达调用图、数据流或跨文件依赖；近重过滤仍可能在端到端检索中压掉旧卡，所以 `[supersedes]` 标记比 `[superseded]` 更可靠。
+注意：`benchmarks/results/lineage-replay.json` 是 gate v2 时期的历史结果，旧合成语料在现行写入管线下已产生不了取代关系，不可复现；新语料按 kernel 取代语义构造（早期补丁通过 → 同补丁失败验证 → 最终修复通过）。
+
+`[episode]` 经验卡是 lineage 图的一等节点：`CodingMemory.dag_view(user_id, node_id, hops, as_of)` 以任一切片/经验卡为中心做确定性双向遍历，返回 PMD 的四个面——`parents`（派生来源链，沿 `DERIVED_FROM` 上溯）、`children`（派生卡链，下行）、`siblings`（与直接派生来源共派生的其它节点）、`versions`（`SUPERSEDED_BY` 取代链，旧 → 新）。`hops` 限 1..8、视图节点数上限 200、`as_of` 时间旅行不回溯；原文表仍是唯一事实来源，视图只读不建节点、不做语义推断。
+
+条件化冲突分支：`episode_versions` 按 `(patch_key, cond)` 维护有效版本，同条件互斥才冲突——失败判定只失效同条件的有效版本，新卡只从同条件的已关闭前驱接 `SUPERSEDED_BY`；不同条件的卡并存为分支。条件只来自验证消息的显式观测行（复用 kernel 观测抽取器：`metric=... actual=... expected=... <cond>=...` 或口述条件句），同键异值视为条件歧义回退无条件语义；无条件判定（`cond=''`）维持既有互斥语义。注意条件行与判定行的口径边界：`actual=` 断言展开行按判定规则算失败，作为条件载体会额外触发失效事件，条件句应使用不含判定信号的口述形式。
+
+隐式条件（离线可选路径）：`coding/implicit_conditions.py` 用注入的文本模型从验证消息自由文本抽环境/场景限定词，严格校验（JSON 形状、键值字符集、至多 4 对）后与显式条件融合——显式键优先，模型只补显式没有的键，同一模型回答内同键异值歧义回退无条件；`rekey_conditions` 离线重算 `episode_versions.cond`（按卡的验证证据所在消息逐条融合、先者优先、原子提交，任一条抽取失败全部回滚），只改条件键分组、不重放历史失效与取代判定。写入路径不调用模型，零依赖口径不变。
+
+边界：这是"派生层 lineage"，不是完整 PMD DAG——`MemoryLayer` 与 `CodingMemory` 仍未共享记忆（经验卡不复制进 pmd 存储）；lineage 边只表达"由谁派生"和"被谁取代"，不表达调用图、数据流或跨文件依赖（那三类结构关系在 `code_relations`，见「代码结构关系推断」）；近重过滤仍可能在端到端检索中压掉旧卡，所以 `[supersedes]` 标记比 `[superseded]` 更可靠。
 
 ## 展示窗口与证据装包
 

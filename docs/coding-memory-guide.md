@@ -703,7 +703,7 @@ python examples/01_quickstart_mcp.py
 `missing_relation`、`missing_structure`、`redundancy`、`stale_evidence`、`unknown`。诊断是
 切片感知的：同类失败至少要出现两次且分布在两个不同切片才会产生候选，成功反例多于失败时
 不再提案，因此单个噪声会话改不动策略。`identifier_confusion` 会提高代码锚点通道权重，
-`stale_evidence` 会降低经验卡先验，`missing_relation` 会打开关系扩展窗口，
+`stale_evidence` 会降低经验卡先验，`missing_relation` 会打开关系扩展窗口（`relation_window` 默认 `0`，需手动开启，仅离线提案、不自动激活），
 `coarse_chunk` 会调整切片粒度。不确定原因时用 `unknown`，它只计入反馈不生成提案。
 
 策略候选必须通过 `offline-rsi-gate-v2`：逐例召回与 NDCG 都不许退化，没有召回收益的样本不许

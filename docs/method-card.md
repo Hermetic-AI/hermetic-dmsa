@@ -14,7 +14,7 @@ correct, or run tests.
 - Retrieval combines exact terms and FTS; an optional embedder enables dense
   candidates from a bounded SQLite reference scan or a Qdrant ANN index.
 - Candidate ranks are fused deterministically, checked against SQLite scope,
-  reranked with a small opt-in applicability prior, deduplicated, and packed
+  reranked with a small opt-in applicability prior (default 0, requires manual enable), deduplicated, and packed
   within explicit evidence budgets.
 - Experience cards are deterministic views over explicit source text. They do
   not invent causes, fixes, conditions, or test results. Every card maps to a

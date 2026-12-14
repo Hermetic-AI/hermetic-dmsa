@@ -104,8 +104,9 @@ schema migration，旧数据库可直接打开，分词器为 `unicode61` 的历
 并轻微降权，但原文仍然返回。没有快照时不做失效判断。快照写入与检索相同的分区，因此
 仓库级失效标注只作用于该 `repo` 的历史证据。
 `SearchPolicy.skeleton_depth`（默认 `6`，范围 `[0, 40]`）控制证据装包时追加的 `[skeleton]`
-代码结构行数，设为 `0` 关闭；`SearchPolicy.relation_window`（默认 `0`，范围 `[0, 20]`）开启后
-会按 `code_relations`（`defines_symbol` / `touches_file` / `validates_test`）对已选证据做一次
+代码结构行数，设为 `0` 关闭；`SearchPolicy.relation_window`（默认 `0`，需手动开启，范围 `[0, 20]`）开启后
+会按 `code_relations`（`defines_symbol` / `touches_file` / `validates_test` /
+`calls_symbol` / `returns_from` / `imports_module`）对已选证据做一次
 同目标关系扩展，扩展项分数打折后排在原始命中之后。两者都只影响装包，不新增召回通道。
 `SearchPolicy.evidence_limit`（默认 `200`）、`score_floor_ratio`（默认 `0.45`）、
 `min_evidence`（默认 `4`）、`per_path_limit`（默认 `12`）与 `per_session_limit`（默认 `40`）
@@ -130,8 +131,13 @@ schema migration，旧数据库可直接打开，分词器为 `unicode61` 的历
 author="")` 返回 `AdmissionResult(revision, decision, degraded="")`；`AdmissionDecision` 带
 `admitted` / `reason` / `novelty` / `duplicate_of` / `rival_author`。判定原因只有 `novel`（正常写入）、
 `idempotent`（幂等重试，返回原 revision）、`empty_content`（拒绝）、
+`transient_noise`（全部内容都是命令/调试输出且无路径、符号、测试引用与文件名锚点，拒绝；
+短句还须带瞬态标记如「刚才/ping/now」，长文本须至少 60% 非空行是调试行）、
 `redundant`（同作者近似重复，拒绝）与 `conflict_candidate`（跨作者近似重复，保留并登记
-写冲突）。`CodingMemory.add(...)` 语义不变，仍返回 scope revision。门控阈值由
+写冲突）。近似重复除词集 Jaccard 外还包括跨语言/跨表述重复：一边中文为主、另一边 ASCII
+为主，数字/路径字面量签名一致，且较少一侧归一化（去大小写与 `_`/`-` 差异）的硬锚点
+（含大写、数字或下划线的标识符，至少 2 个）是另一侧的子集时判为重复；同语言换述不在
+零依赖判重范围。`CodingMemory.add(...)` 语义不变，仍返回 scope revision。门控阈值由
 `SearchPolicy.admission_similarity`（默认 `0.95`，范围 `[0, 1]`）给出。
 
 `degraded` 记录稠密通道的降级原因，只有三个取值：`""`（未降级）、`"embedding"`（嵌入服务
@@ -148,15 +154,28 @@ vectors` 直接算出，没有额外的队列表），再把 SQLite 里已有的
 
 `dmsa.memory.MemoryGovernance` 提供治理动作，绑定在 `CodingMemory.governance` 上：
 `record_exposure(user_id, chunk_ids, repo="")` 记账曝光、`trust_report(user_id, repo="")`
-返回全部条目的信任度与观测计数、`record_verdict(user_id, chunk_ids, repo="", *, confirmed,
-contradicted, verified)` 按反馈或任务结果更新计数、`forget(user_id, repo="", *, floor=0.1,
-min_age_days=30)` 淘汰长期未使用且低信任的条目、`restore(user_id, chunk_ids, repo="")`
-取消淘汰标记。淘汰只打标记不删原文，原文仍可按 ID 追溯。
+返回全部条目的信任度与观测计数、`states(user_id, chunk_ids, repo="")` 返回切片 ID 到条目
+状态（`neutral` / `trusted` / `disputed` / `evicted`）的映射、`record_verdict(user_id,
+chunk_ids, repo="", *, confirmed, contradicted, verified)` 按反馈或任务结果更新计数、
+`forget(user_id, repo="", *, floor=0.1, min_age_days=30)` 淘汰长期未使用且低信任的条目、
+`restore(user_id, chunk_ids, repo="")` 取消淘汰标记。淘汰只打标记不删原文，原文仍可按 ID
+追溯。**已知限制**：淘汰标记是单个可变开关（`memory_stats.evicted`），检索按当前值过滤、
+不按时序坐标回看——`forget` / `restore` 会改变早于该动作的 as-of 查询结果（见
+`docs/OPEN_ISSUES.md` §6.1 仍未修第 7 项）。门控另有一处已知限制：只含 assistant 消息、
+正文与既有切片近似重复的写入按 `redundant` 拒绝，即使它带着新的验证回执（例如撤销后的
+重试）；带测试名的 `tool` 消息会豁免（同清单第 8 项）。
 
 `dmsa.memory.MemoryStat` 是单条目观测统计，信任度由计数在读取时推导（基线 `0.5`，
-确认 `+0.15`、反驳 `-0.1`、验证 `+0.05`，夹在 `[0.02, 1.0]`，再按 30 天半衰期衰减）。
-`SearchPolicy.trust_weight`（默认 `0.02`，范围 `[0, 1]`）控制信任度以乘子形式进入排序的
-幅度。
+确认 `+0.15`、反驳 `-0.1`、验证 `+0.05`，夹在 `[0.02, 1.0]`，再按 30 天半衰期衰减），
+`to_dict()` 同时给出 `trust` 与 `state`。`state` 把观测计数归类成条目状态：淘汰 > 争议 >
+可信 > 中性；连续反驳不少于 2 次且超过正向证据才判为 `disputed`，单次反驳只降排序乘子、
+不改变状态。状态进入四条决策路径：争议条目不进证据装包（原文仍可按 ID 追溯）、不参与
+合并与迁移的来源（被反复反驳的经验不借派生条目升格）、与低信任条目一样可被 `forget`
+淘汰（争议本身就是淘汰信号，不受 `floor` 保护，但仍受 `min_age_days` 门槛约束）、
+冲突列表附带双方状态供仲裁参考。`SearchPolicy.trust_weight`（默认 `0.02`，范围 `[0, 1]`）
+控制信任度以乘子形式进入排序的幅度；从 `0.02` 起步的配对回放见
+`benchmarks/coding/trust_replay.py`（合成语料只证明机制可判别，默认值保持 `0.02`，
+需手动开启更大权重）。
 
 `dmsa.gradient.attribution` 提供条目级因果归因：`attribute_feedback` /
 `attribute_task` 只消费 Agent 明示的信号，失败类型只有 `coarse_chunk`、
@@ -164,6 +183,22 @@ min_age_days=30)` 淘汰长期未使用且低信任的条目、`restore(user_id,
 `attribute_trace_task` 按轨迹的仓库子域定位分区后写入统计。两者已接进
 `RetrievalFeedbackStore.feedback_with_attribution(...)` 与
 `IntegratedRSI.record_task_result(...)`。
+
+### 条件化证据交付（规则版，2026-12-13）
+
+`dmsa.gradient.conditional_delivery.plan_delivery(units, task_conditions=(), repeat_failures=0,
+conflict_detected=False)` 是 §4.2 的可关闭规则版：纯规则引擎，不触库、默认不接入检索
+主路径。输入是 `EvidenceUnit` 交付视图（`EvidenceUnit.from_hit` 可从检索命中解析结局与
+检查节点），输出 `DeliveryPlan`：`minimal`（同源去重、按「结论→排除性检查→条件来源」
+截断的最小证据集；去重先按条件对齐分桶、再在桶内按内容摘要进行，交付结果与
+输入顺序无关（同一修法、条件各不相同的卡不互相顶掉））、`conditional_unknown`
+与 `missing_conditions`（带条件的卡缺任务取值或取值相反时标记未知、暂缓推荐）、
+`recheck_requests`（重复失败 ≥2 / 新旧冲突 / 缺前提三种卡住信号各产出一条补读
+建议，只记录不取数）、`suppressed_ids`（已被否定的证据，不再重复投喂）。
+`ContributionLedger` 按「检索到 → 进入提示 → 检查被执行 → 最终通过」
+记录每条证据的最远到达阶段，只记录不估计因果贡献；`solver_delivery.delivery_text`
+的台账按实际渲染区间记账（截断后起点在文本内才算进入提示，不做内容前缀匹配）。
+带 `conditional-rule-v0` 版本号，供离线评测决定哪些规则值得保留。
 
 ### 端到端有效性度量
 
@@ -181,6 +216,14 @@ min_age_days=30)` 淘汰长期未使用且低信任的条目、`restore(user_id,
 `CodingMemory.search_procedures(query, user_id, top_k=3, repo="")` 返回
 `ProcedureMatch`，其 `score` 是命中词项数。
 
+### 代码结构关系推断
+
+`coding.code_structure.extract_structure(text)` 返回 `StructureEdge`（`source` / `kind` /
+`target`）元组：`kind` 为 `calls`（调用图：函数 → 被调名字链）、`flows`（数据流：返回值
+来源符号 → 函数）、`imports`（跨文件依赖：导入模块）。纯静态语法推断（`ast`），动态目标
+不追踪，解析失败返回空；单段文本最多 32 条。写入路径自动把结构边落到 `code_relations`
+（`calls_symbol` / `returns_from` / `imports_module`），无需调用方额外操作。
+
 ### 团队作用域与写冲突仲裁
 
 `dmsa.memory.team_scope(team_id, repo="")` 返回带 `team:` 前缀的团队共享作用域键，
@@ -193,6 +236,8 @@ min_age_days=30)` 淘汰长期未使用且低信任的条目、`restore(user_id,
 `CodingMemory.resolve_conflict(user_id, conflict_id, resolution, repo="")` 返回
 `ConflictResolution`（`conflict` / `applied` / `confirmed` / `contradicted`）。仲裁结论
 只有 `keep_new` / `keep_rival` / `keep_both`；前两者会把结论写回双方的信任计数。
+冲突列表载荷（`dmsa_coding_memory_conflicts` 与控制台共用）在每条冲突上附带 `states`
+（双方 chunk ID → 条目状态），仲裁方能先看到哪一侧已被反复反驳。
 
 ### 多跳检索与召回解释
 
@@ -212,7 +257,23 @@ min_age_days=30)` 淘汰长期未使用且低信任的条目、`restore(user_id,
 `CodingMemory.consolidation_records(user_id, repo="")` 与
 `CodingMemory.transfer_records(user_id, repo="")` 列出历史记录（`ConsolidationRecord` /
 `TransferRecord`）。`dmsa.memory.Generalization` 与 `dmsa.memory.RuleGroup` 描述泛化后的
-规则与规则组，`transferable` 表示是否可跨仓库迁移。
+规则与规则组，`transferable` 表示是否可跨仓库迁移。2026-12-12 起
+`dmsa.memory.coding.rule_support` 提供规则的独立支持记账与目标仓验证状态：
+`classify_support(slices)` 按内容摘要区分独立成功与转载重复（同源重复不算多次独立
+支持），`record_rule_support` / `verify_rule` / `record_counterexample` 维护目标仓
+`rule_verification` 生命周期（unverified → verified；条件相反的反例转 contradicted
+并阻断晋升，`verify_rule` 拒绝静默翻案），`promotion_status` 只有「≥2 条独立支持 +
+目标仓已验证」返回 `ready`。全部尝试失败的会话会保留 `outcome=failed_attempt` 的
+失败尝试卡（附症状、修改与失败现象，不登记 `episode_versions`，永不进入已验证修法
+列表，仅用于检索提醒复核）。
+
+2026-12-13 起派生条目跟随来源状态：合并与迁移只在写入时剔除失效来源，来源在派生条目
+写入**之后**才被淘汰或判为争议时，派生规则此前照常进入检索（包括迁到别的仓库的那一份）。
+`dmsa.memory.coding.derived_support.unsupported_derived(db, user_id, chunk_ids)` 在检索排序
+阶段找出**来源全部**不可用（`evicted` / `disputed`）的派生条目，与被淘汰条目同样不进入
+结果；仍有任一来源可用则照常排序，来源恢复后自动回来；非派生条目不受影响。迁移的来源
+留在源仓库，按来源所在作用域读取状态。状态取当前值（淘汰标记本身不随时序坐标回看，
+见「写入门控与遗忘」）。
 
 ### 稠密混合检索与重排
 
@@ -232,10 +293,115 @@ min_age_days=30)` 淘汰长期未使用且低信任的条目、`restore(user_id,
 走 `memory_stats.created_at`（条目写入时刻的 Unix 秒；写入时同步建立统计行，因此覆盖
 全部新写入条目，旧库数据应改用 `revision`）。
 
+**时序单位口径**：`SourceMessage.timestamp` 与 `AsOf.timestamp` 一律是 **Unix 秒**，
+边界上限 `MAX_UNIX_SECONDS = 32_503_680_000`（公元 3000-01-01），毫秒量级（JS
+`Date.now()` 形态）的误传会在 `__post_init__` 直接抛 `CodingMemoryValidationError`
+而不是被当成秒写成公元 5 万年的 `created_at`。与之相对，`latency_ms` /
+`add_delta_ms` / `search_delta_ms` / `duration_ms` 一律是**毫秒**（由调用方上报，
+仅校验非负）。两套口径按字段名后缀区分，不做自动换算。
+
+### 事实层同键撤销与 re-promote
+
+`dmsa.memory.adapters.fact_supersede` 把同键有效性替换扩展到 `temporal_facts` 事实层：
+`reconcile_on_insert(...)` 在无界新状态入库后自动撤销冲突旧状态（有界时间窗不参与），
+`revoke(db, scope, mid, body, decided_by=..., revision=...)` 显式撤销、
+`repromote(...)` 把已撤销事实重新置为活跃（事实不存在时抛 `CodingMemoryValidationError`），
+`fact_history(db, scope, subject, relation)` 返回同键全集含已撤销行供审计。撤销不删原文、
+决定带 revision 不回溯；被撤销事实不出现在 `fact_hits` 结果里。
+
+`dmsa.memory.adapters.fact_events` 是事实状态决定的只追加账本（2026-12-12 起每次
+`set_state` 同步入账）：`append_event(...)` 追加一行（含 `event_seq` 追加顺序、
+`decided_revision` 决定版本、`state`、`decided_by` 依据、`actor_kind` 操作者类型
+`system`/`explicit`/`backfill`），`fact_state_at(db, scope, mid, body, revision)` 返回
+事实在指定写入版本的有效状态（无事件视为活跃），`event_history(...)` 返回全部事件供
+审计，`backfill_events_from_status(db)` 把旧库当前状态行回填为 `backfill` 事件（幂等，
+不伪造更早历史）。历史查询（`fact_hits` 的 revision 口径）回放不晚于指定版本的最后
+一个事件——纠错（如 `repromote`）不再改写过去的回看结果，旧库被覆盖的区间按历史
+未知处理（见 `docs/algorithms/coding-memory-extensions.md`）。
+
+`dmsa.memory.adapters.fact_support` 提供派生事实支持边（F2 失效传播）：
+`record_support(db, scope, derived_mid, derived_body, supports, strength="strong")` 登记
+派生事实到前提事实的支持边（前提/派生都必须已存在于 `temporal_facts`，强度只有
+`strong` / `weak`），`recompute(db, scope, mid, body, decided_by=..., revision=...)`
+显式重算。前提撤销/恢复自动传播：仍有落地支持 → `recomputed`（照常返回），强依赖且
+无落地支持 → `stale`（查询剔除），仅弱依赖 → `uncertain`（保留不升级）；显式 `revoked`
+不被传播覆盖。
+
+`dmsa.memory.kernel.observation_lifecycle` 把同键撤销扩展到条件观测层：
+`record_observation(db, scope, session, mid, revision, obs)` 在观测入库时双向归位同键
+（键=`(session, metric, 条件集合)`，冲突=判定相反）：撤销判定相反的旧观测，若判定相反的
+更新观测已在场则撤销自己（终态与写入顺序无关）；同 revision 并列矛盾保留出处。
+`revoke_observation(...)` / `repromote_observation(...)` 显式撤销与恢复
+（观测不存在时抛 `CodingMemoryValidationError`），`observation_history(...)` 返回同键
+全集含已撤销行供审计。撤销不删原文（原文在消息里）、决定带 revision 不回溯；已撤销
+观测不参与 `condition_notes` 条件配对，时间旅行查询按决定序号过滤。言语撤回
+（「撤回上一条报告」）仍由查询期处理，不落状态行。2026-12-12 起每次决定同时追加到
+`observation_status_events` 只追加事件表（`dmsa.memory.kernel.observation_events`：
+`observation_state_at(...)` 按版本回放状态、`event_history(...)` 审计、
+`backfill_events_from_status(...)` 旧库回填），`revoked_keys` 改按事件回放——撤销后再
+恢复不会把撤销前版本的 as-of 查询改写回来。
+
 `CodingMemory.search_as_of(query, user_id, top_k, as_of, policy=None, repo="")` 返回
 `TemporalResult`（`query` / `hits` / `as_of` / `scope_revision`）。过滤在 SQL 层完成，
 所有召回通道统一生效；`scope_revision` 给出作用域当前的写入序号。普通
 `CodingMemory.search(...)` 的行为不变。
+
+### PMD 式 DAG 视图（经验卡节点化）
+
+`CodingMemory.dag_view(user_id, node_id, hops=2, as_of=None)` 以任一切片或
+`[episode]` 经验卡为中心返回 `DagView`（`node` / `parents` / `children` /
+`siblings` / `versions` / `edges`）。经验卡是 `memory_lineage` 图的一等节点：
+派生边 `DERIVED_FROM`（卡 → 来源切片）与取代边 `SUPERSEDED_BY`（旧卡 → 新卡）
+语义与 PMD EdgeType 对齐，但不复制进 pmd 存储（原文表是唯一事实来源）。四个面
+的口径：`parents` = 派生来源链（沿 `DERIVED_FROM` 上溯）、`children` = 派生卡链
+（下行）、`siblings` = 与直接派生来源共派生的其它节点、`versions` = 取代链上的
+其它版本（旧 → 新）。`hops` 限 1..8（默认 2），视图节点数上限 200；`as_of`
+按序过滤，时间旅行不回溯（含中心节点本身，不可见时抛 `LineageNotFoundError`）。
+空节点 ID 或未知节点抛 `LineageNotFoundError`，超界 `hops` 抛
+`CodingMemoryValidationError`。只做确定性遍历，不做语义推断。
+
+### 条件化冲突分支（同条件互斥才冲突）
+
+`episode_versions` 新增 `cond` 列（旧库打开时自动迁移）：经验卡的失效与取代只在
+**同条件**之间发生——失败判定只失效同条件的有效版本，新卡只从同条件的已关闭前驱
+接 `SUPERSEDED_BY` 边；不同条件的卡并存为分支，互不取代。条件只来自验证消息的
+显式观测行（`metric=... actual=... expected=... <cond>=...` 或口述条件句如
+「跨租户价格错误」），由 `dmsa.memory.coding.conditional_branch.event_conditions`
+确定性抽取（复用 kernel 观测抽取器，不做语义推断）；同键异值视为条件歧义，回退
+无条件语义。`active_branches(db, user_id, patch_key)` 按条件键列出同一补丁下
+各分支的有效卡（条件键 → 卡 ID）。无条件判定（`cond=''`）维持既有互斥语义，
+历史行为不回归。
+
+2026-12-13 更正：`actual` 与 `expected` 成对出现且相等的观测行是**通过观测**，
+`dmsa.memory.coding.extraction.line_verdict` 不再把它当作断言展开判为失败（不等才是失败；
+行内另有失败信号或非零退出码时仍按失败计；只带 `actual=` 的断言展开行维持失败）。此前
+「修复 + 验证通过 + 带条件的通过观测」在同一消息里会产生一个虚假的失败事件，当场关闭刚建
+的经验卡——条件分支对机器可读观测等于不生效。验收用例覆盖三组正反对照
+（`tests/test_conditional_branch.py`）：同版本不同环境（不同条件并存 / 同条件取代）、
+同名接口不同语义（`module` 条件并存 / 同模块内失败只关该分支）、撤销后重试（重试通过只
+重开该条件并从已撤销前驱接取代边 / 另一条件被撤销不影响它）。两点已知口径：`cond=''`
+同时表示「未声明条件」与「确实无条件」，二者尚无显式区分；补丁键按补丁**出现的那一次**
+（所在消息 + 消息内偏移）计算，同一补丁文本在后续请求里重新出现会得到新的键，重开的
+分支靠 `(topic, path, cond)` 接取代边而不是靠补丁键。
+
+### 隐式条件抽取（离线可选，模型辅助）
+
+`dmsa.memory.coding.implicit_conditions` 提供隐式条件的语义抽取（OPEN_ISSUES 4.4
+的模型半边）：`ImplicitConditionExtractor(complete)` 接受注入的文本补全函数（单个
+提示词进、模型原文出），从验证消息自由文本抽环境/场景限定词（platform、runtime
+版本、locale、tenant、region 等），输出与显式抽取同形的条件元组。模型输出严格
+校验（容错阶梯：剥围栏 → 剥 `<think>` 块 → 从首个 `{` 取第一个完整 JSON 对象，
+只定位不改写；之后必须是 `{"conditions": {...}}`、键 `[a-z][a-z0-9_.-]{0,31}`、
+值不含空白/逗号/分号/等号、至多 4 对，逐项核对），不合即抛
+`CodingMemoryValidationError`，不静默修正；同一模型回答内同键异值视为歧义，回退
+无条件。`event_conditions_with(text, extractor)` 融合显式与隐式条件：显式键优先，
+模型只补显式没有的键，确定性键不会被模型改写。`rekey_conditions(db, user_id,
+extractor, patch_key=None)` 离线重算 `episode_versions.cond` 并返回改动行数：条件
+取自各卡验证证据所在消息（按消息 ID 顺序先者优先），整体原子提交（任一条抽取失败
+全部回滚），只改条件键分组、不重放历史失效/取代判定。写入路径保持零依赖确定性，
+模型客户端由离线管线提供；抽取质量见
+`benchmarks/results/implicit-conditions-probe-1212*.json`（合成夹具探针，本地代理
+指标，非语料级准确率）。
 
 ## stdio MCP 工具清单
 
@@ -271,7 +437,16 @@ min_age_days=30)` 淘汰长期未使用且低信任的条目、`restore(user_id,
 任务终态拼成 `TaskCase`（只有同时具备终态与确认证据的轨迹才成为样本），
 `run_task_gate(memory, baseline, candidate, cases)` 要求候选策略保留每个已成功任务当时被确认
 的证据；`TaskGateReport.passed` 为假时 `IntegratedRSI.evolve` 拒绝激活并写
-`task_gate_rejected` 事件。没有任何任务样本时门禁是空过（`checked=0`），事件里如实记录。
+`task_gate_rejected` 事件。没有任何任务样本时门禁不通过（`checked=0`）。
+
+`TaskGateReport` 自 2026-12-13 起分开显示成功样本（方案 §5.4）：
+`successful_tasks_checked` / `failed_tasks_checked` 是按任务终态拆分的已核对样本数，
+`protected_success_tasks` 是已确认证据仍被候选策略召回的成功任务数，`protection` 三取值
+互斥——`success_tasks_protected`（核对过成功任务且证据都还在）、`no_successful_tasks`
+（只核对过失败任务或没有样本，没有任何成功任务受保护）、`success_evidence_lost`。
+`passed` 只说明没有成功任务丢失已确认证据：只核对过失败任务时它同样成立（从失败中学习
+的激活回路不受影响），但此时 `protection='no_successful_tasks'`，读事件不能把 `checked > 0`
+当作成功任务已受保护。新增字段带默认值，按位置构造的旧调用不受影响；`to_dict()` 一并落盘。
 `dmsa.gradient.meta_evolution.compare_proposers(rsi, scope, budget_replays=6,
 proposer_factory=None, observer=None)` 在等回放预算下比较确定性提案器与模型辅助提案器，
 返回 `MetaEvolutionReport`（每臂 `status` / `candidates` / `replays` / `accepted` /
@@ -284,9 +459,24 @@ proposer_factory=None, observer=None)` 在等回放预算下比较确定性提�
 performs paired real retrieval against the same unchanged corpus snapshot and
 binds report hashes to policies, cases, corpus and fixed budgets. `gate(report)`
 rejects empty, mismatched, regressing or budget-invalid evidence. The current gate
-(`offline-rsi-gate-v2`) additionally requires no per-case recall regression, no per-case NDCG
-regression, no token growth on cases without a recall gain, and at least one strict improvement
-in recall or ordering quality. `PolicyRegistry.register` accepts only reports
+(`offline-rsi-gate-v3`) additionally requires no per-case recall regression, no per-case NDCG
+regression, no token growth on cases without a gain, and at least one strict improvement
+in recall, ordering quality or measured transparency. `run_replay` accepts an optional
+`transparency_scorer` (`dmsa.gradient.TransparencyScorer`) that scores each case's hits
+as `(supersession_delivery, provenance_accuracy)` in `[0, 1]` (`None` = unmeasured);
+measured dimensions must be all-or-none across the report, may not regress per case,
+count toward the strict-improvement requirement, and a measured gain exempts the cost
+rule. `CaseResult` carries the two optional fields; `ReplayReport` exposes
+`mean_supersession_before/after` and `mean_provenance_before/after` (`None` when
+unmeasured). Since 2026-12-12 `CaseResult` also exposes `ndcg_truncated`
+(ideal DCG truncated to `min(K, |relevant|)`, matching standard truncated NDCG)
+alongside the legacy `ndcg` (untruncated ideal, kept for historical traceability);
+`ReplayReport` exposes `mean_ndcg_truncated_before/after`, and `to_dict()` records
+the scoring-caliber versions in `metric_versions`. Gate verdicts still use the
+legacy caliber — the gate comparison is unchanged. Unmeasured reports keep the exact
+`offline-rsi-gate-v2` verdicts; the
+version label changed because the ruleset grew, so old reports must be re-executed.
+`PolicyRegistry.register` accepts only reports
 executed in the current process through `run_replay`; it atomically persists
 candidates and decisions. `rollback(version)` selects a previously accepted
 policy. This API is for development evidence; runtime feedback does not train
@@ -413,7 +603,7 @@ if extra is not None:
 
 ### 在比赛接口预演历史证据链
 
-用比赛原命令追加 `--candidate-chain` 即可通过普通 `POST /add`、`POST /search` 验收候选。请求 JSON 不变。新选项与 `DMSA_FROZEN_POLICY` 互斥；正式部署继续由通过门禁的冻结策略决定。通过 Python 配置 `SearchPolicy(history_chain=1)` 可看单入口对照，`2` 返回整条链，`0` 沿用原有装包。服务从该用户和仓库的已写入历史取出处，支持按写入版本查询。
+用比赛原命令追加 `--candidate-chain` 即可通过普通 `POST /add`、`POST /search` 验收候选。请求 JSON 不变。新选项与 `DMSA_FROZEN_POLICY` 互斥；正式部署继续由通过门禁的冻结策略决定。通过 Python 配置 `SearchPolicy(history_chain=1)` 可看单入口对照，`2` 返回整条链，`0` 沿用原有装包（默认 `0`，需手动开启）。服务从该用户和仓库的已写入历史取出处，支持按写入版本查询。
 
 第一条可交付证据的内容可带有如下前缀。每个 `@` 后是原始切片 ID。缺少来源的项写为 `missing`，很小的返回预算优先保住原文。检查结果描述历史补丁当时的验证。
 
@@ -424,11 +614,28 @@ implementation=p/impl.py::total @<原文 ID>
 patch_check=tests/p/test_impl.py::test_total PASSED @<原文 ID>
 ~~~
 
+`history_chain=2`（默认 `0`，需手动开启）时还会附一条 `[root-cause]` 因果链笔记（`1` 不附），把缺陷修复的
+入口前移到失败现场、后延到引入版本。链条各段只认原文证据，缺证据显式 `missing`；
+没有失败节点（pytest 判定行）就不产出该笔记：
+
+~~~text
+[root-cause]
+failure=tests/p/test_api.py::test_open FAILED @<原文 ID>
+frames=p/impl.py::load @<原文 ID>
+change=p/impl.py::total @<原文 ID>
+introduced=v1.2.3 @<原文 ID>
+~~~
+
+`failure` 是 pytest 判定为 FAILED 的唯一测试节点；`frames` 是同一段失败输出回溯里的
+最深帧（失败现场）；`change` 只从上面 `[history-chain]` 的 `entry` 复制，不自造；
+`introduced` 只认显式表述（`first bad commit` / `regressed since` / `引入版本` 等）
+中的版本号或提交哈希。链条不跨段猜链接，也不生成修复方案。
+
 本地解题器可用 `SourceReader.read(..., target=("p/impl.py", "total"), token_count=count)` 将补读限定到当前文件的指定定义。如果符号已消失、有歧义、目标行全已展示或预算不足，返回 `None`。
 
 `SourceReader.target_status((path, symbol), shown)` 在当前快照中返回 `missing`（无定义或同名有歧义）、`already_shown`（目标行都已展示）或 `unseen`。本地补读器最多返回两个有出处的未读窗口，优先后端与已通过的历史测试，然后是入口。测试正文只从父版本读取，只读。三个位置均无出处时，可按原题做一次补读。
 
-启用 `observation_weight` 后，撤回可引用返回的完整 64 位来源编号，或同时给出 `metric`、全部条件和 `expected`，可再给 `actual`。检索按同一会话和可见版本解析；模糊撤回保留历史，明确说“撤回上一条”才按最近观测处理。否认曾撤回会保留原证据。
+启用 `observation_weight`（默认 `0`，需手动开启）后，撤回可引用返回的完整 64 位来源编号，或同时给出 `metric`、全部条件和 `expected`，可再给 `actual`。检索按同一会话和可见版本解析；模糊撤回保留历史，明确说“撤回上一条”才按最近观测处理。否认曾撤回会保留原证据。
 
 ### 用历史源码给跨文件调用标出处
 
@@ -443,7 +650,7 @@ if receipts:
                [SourceMessage("tool", receipt) for receipt in receipts], repo=repo)
 ~~~
 
-HTTP 客户端可将同一批字符串放入 `POST /add` 的 tool 消息。使用已有的 `--candidate-chain` 或 `history_chain=2` 搜索时，题面点名入口且命中该观测，`static_source` 给出历史提交号、调用行和目标定义行，两端的 `@id` 指向同一条原文。它表达该版本的静态调用关系。服务校验记录的格式与导入关系，Git 内容的来源由采集端负责。
+HTTP 客户端可将同一批字符串放入 `POST /add` 的 tool 消息。使用已有的 `--candidate-chain` 或 `history_chain=2` 搜索时（`history_chain` 默认 `0`，需手动开启），题面点名入口且命中该观测，`static_source` 给出历史提交号、调用行和目标定义行，两端的 `@id` 指向同一条原文。它表达该版本的静态调用关系。服务校验记录的格式与导入关系，Git 内容的来源由采集端负责。
 
 旧版本实测通过的用例可写为两行 tool 消息，第一行是 `[historical-pytest rev=<完整提交号>]`，第二行是 `tests/test_x.py::test_rounding PASSED`。若 pytest 收集的是继承的方法，可加第三行 `definition=tests/__init__.py::SharedTests.test_rounding`。当题目与用例有共同词、且缺少直接验证补丁的用例时，Search 可返回独立的 `historical_test`。它只证明旧测试在所记版本通过。读取端在父版本重新解析定义；`SourceReader.read(..., target=(path, symbol), prefer_complete=True)` 优先返回预算放得下、尚未展示的完整函数，包括函数内部的测试辅助类。
 
@@ -467,7 +674,7 @@ hit = reader.read("store", "", {}, executed_lines={"pkg/backend.py": {2}},
 observed_operations=shallow:copy.copy@pkg.Cache
 ~~~
 
-多条观测按字符串排序、去重，用逗号连接。深拷贝写作 `deep:copy.deepcopy`。在 `history_chain=2` 下，命中有观测的候选时，明确的复制查询会优先要求操作和对象匹配。成功时，`historical_operation` 和 `historical_test` 引用同一条工具记录。候选中有复制观测却没有相符对象时会返回 `missing`。没有观测字段的旧历史继续按用例名检索。采集在调用方进行，比赛服务只读取已经写入的证据。
+多条观测按字符串排序、去重，用逗号连接。深拷贝写作 `deep:copy.deepcopy`。在 `history_chain=2` 下（默认 `0`，需手动开启），命中有观测的候选时，明确的复制查询会优先要求操作和对象匹配。成功时，`historical_operation` 和 `historical_test` 引用同一条工具记录。候选中有复制观测却没有相符对象时会返回 `missing`。没有观测字段的旧历史继续按用例名检索。采集在调用方进行，比赛服务只读取已经写入的证据。
 
 ### 写入与检索跨版本行为观测
 
@@ -485,19 +692,21 @@ int.equal_distinct callbacks 1 0
 object.same callbacks 1 1
 ~~~
 
-同一用户与仓库使用 `POST /search`，策略 `history_chain=2` 时，返回可容纳的行为摘要及原记录引用。原文可选 `helpers=<旧路径>::<函数> <当前路径>::<函数>`、`example=<输入关系> <实测示例值>` 和 `<输入关系> helper.return value address`。每个被提升的外部变化指标至少需要一个稳定对照。普通症状查询可通过发送者、等值关系、适用类型及通知症状匹配。返回头含 `behavior=`、`test=`、变化值与对照值。相同版本和操作下的第二份佐证可出现为 `corroborating_test=`。同一输入、同一指标的互斥实测显示为 `behavior_conflict=`，并附两份引用。格式不完整、仅命中半份消息或写入晚于查询截止点时，跳过相应回执。
+同一用户与仓库使用 `POST /search`，策略 `history_chain=2` 时（默认 `0`，需手动开启），返回可容纳的行为摘要及原记录引用。原文可选 `helpers=<旧路径>::<函数> <当前路径>::<函数>`、`example=<输入关系> <实测示例值>` 和 `<输入关系> helper.return value address`。每个被提升的外部变化指标至少需要一个稳定对照。普通症状查询可通过发送者、等值关系、适用类型及通知症状匹配。返回头含 `behavior=`、`test=`、变化值与对照值。相同版本和操作下的第二份佐证可出现为 `corroborating_test=`。同一输入、同一指标的互斥实测显示为 `behavior_conflict=`，并附两份引用。格式不完整、仅命中半份消息或写入晚于查询截止点时，跳过相应回执。
 
 ### 从原有测试文件和 pytest 输出查证
 
 按现有 `/add` 消息格式传入 `role="tool"`。工具展示的 Python 测试源码使用已有的 `python path=tests/test_x.py` 代码围栏。符合“复制、修改一侧、检查另一侧”或“同一对变量分别相等且不是同一对象”的直线断言会进入索引。普通 pytest 长格式失败日志需要同时包含单一失败节点、对应文件及行号、源码断言、pytest 展开的断言和失败汇总。仅有通过状态或仅有一段代码时，不会生成实测失败。
 
-`history_chain=2` 下的 Search 可以返回 `historical_expectation=<测试节点> source_message=<来源消息>`，以及带字符偏移的原文；实际失败则使用 `historical_failure=`。同一测试里的断言预期和实测失败独立检索。HTTP 服务无需运行历史代码。RSI 发布报告新增 `noisy_bug_lower`、`noisy_bug_regression_limit`；相应配对样本不足时，`missing_support` 标明缺失的分项。
+`history_chain=2`（默认 `0`，需手动开启）下的 Search 可以返回 `historical_expectation=<测试节点> source_message=<来源消息>`，以及带字符偏移的原文；实际失败则使用 `historical_failure=`。同一测试里的断言预期和实测失败独立检索。HTTP 服务无需运行历史代码。RSI 发布报告新增 `noisy_bug_lower`、`noisy_bug_regression_limit`；相应配对样本不足时，`missing_support` 标明缺失的分项。2026-12-12 起发布报告再增 `bug_relevant_lower`、`bug_relevant_regression_limit`（四个子组对称退步保护，bug/relevant 的定向退步不再被整体净增遮住）；配对完整性检查要求同一 `(split, repo, task, seed)` 的各噪声臂共享同一代码版本、测试哈希、任务类型与模型（`history_hash` 允许随噪声变化），不一致时返回 `status=insufficient_support`、`missing_support=["pairing_integrity"]` 并在 `pairing_mismatch` 列出冲突组。`trials` 携带可选 `frozen_holdout` 冻结清单（`"repo/task"` 字符串、`{"repo","task"}` 字典或二元组）时逐项核对整题缺失，缺席任务返回 `missing_support=["frozen_task_missing"]` 并在 `frozen_task_missing` 列出；未提供清单时行为不变（发布/拒绝报告含 `frozen_manifest_expected`）。
 
-查询非对称相等或明确交换比较操作数时，`history_chain=2` 可以在普通 `/search` 响应里返回两类来源。测试里有相反方向的两条明确断言时，使用 `historical_expectation=`。当依据来自测试的文档字符串，使用 `historical_test_doc=<pytest 节点> source_message=<消息 ID>`，后接带 `chars=` 偏移的完整原段落。这个标签说明测试作者写了什么。是否运行过该测试由独立回放记录。两个接口都沿用已有请求格式，升级后旧工具消息自动补建索引。
+验证证据的字段级绑定口径（2026-12-12）：同一行出现多个具名测试时，每个测试按文件名对应唯一解析到一个待测补丁、且整行判定为全通过时逐对产出验证区间（含完整 `::node` 后缀）；任一无法唯一解析或整行含失败信号时留待确认，不为覆盖率把测试挂到无关补丁。同一补丁的第二条具名验证并入开卡的验证证据区间（多对多），附加验证须与补丁正文词元相关；无关套件的匿名汇总与同包外无关具名测试（包范围回退弱绑定）不构成强验证。
+
+查询非对称相等或明确交换比较操作数时，`history_chain=2`（默认 `0`，需手动开启）可以在普通 `/search` 响应里返回两类来源。测试里有相反方向的两条明确断言时，使用 `historical_expectation=`。当依据来自测试的文档字符串，使用 `historical_test_doc=<pytest 节点> source_message=<消息 ID>`，后接带 `chars=` 偏移的完整原段落。这个标签说明测试作者写了什么。是否运行过该测试由独立回放记录。两个接口都沿用已有请求格式，升级后旧工具消息自动补建索引。
 
 ### 由旧测试定位跨文件实现
 
-启用 `history_chain=2` 时，普通 `/search` 可在已选中的测试证据下附带 `historical_dispatch=`、两行 `observed_target=` 以及可选的 `observed_helper=`。调用方须已通过 `/add` 写入同一历史提交的工具回执。服务只检索已写入的数据。
+启用 `history_chain=2`（默认 `0`，需手动开启）时，普通 `/search` 可在已选中的测试证据下附带 `historical_dispatch=`、两行 `observed_target=` 以及可选的 `observed_helper=`。调用方须已通过 `/add` 写入同一历史提交的工具回执。服务只检索已写入的数据。
 
 - `dmsa.memory.dispatch_receipts(revision, source_message, node, files, calls, hits)` 供能运行旧测试的工具调用。`calls` 按完整 pytest 参数节点记录四元组（调用文件、调用行、目的文件、限定方法名），`hits` 按同一组节点记录各文件的实测行。调用方先确认所有参数完整通过，再将返回的字符串逐条以 `role="tool"` 发送到 Add。原测试消息及回执须属于同一用户、仓库和以提交哈希命名的会话。
 - `read_dispatch(..., token_count=..., prefer_helper=False)` 用完整的 Search 返回头、调用方的提交哈希、源码和已展示行核对位置。确认另一文件尚未展示时，返回一个 `SourceRead`；选择 `prefer_helper=True` 则查找实测辅助方法。条件不足返回 `None`。
@@ -507,7 +716,7 @@ object.same callbacks 1 1
 
 `invariant_baseline(source, node, revision, recipe, runs)` 接收旧测试消息 ID、pytest 节点、提交哈希、检查配方的 SHA-256，以及至少两次独立运行的 `{检查名: bool}`。调用方负责完整运行配方。两次结果一致且至少有一项通过时，返回 `InvariantBaseline`。把 `record.encode()` 作为同提交会话的一条 tool 消息送给 `/add`。检查名只接受字母、数字、下划线、连字符和点，长度上限 160。
 
-`history_chain=2` 的普通 `/search` 可在原测试后交付 `historical_invariants=`。父版有失败时，`parent_failed_check=` 给出一个可重放的场景。找到操作和检查相同的通过样本时，`parent_passed_control=` 给出对照。完整头部还包含配方、基线、提交和回执 ID。运行器按这些字段核对本地已注册的检查程序，保留逐项父版记录供重放。
+`history_chain=2`（默认 `0`，需手动开启）的普通 `/search` 可在原测试后交付 `historical_invariants=`。父版有失败时，`parent_failed_check=` 给出一个可重放的场景。找到操作和检查相同的通过样本时，`parent_passed_control=` 给出对照。完整头部还包含配方、基线、提交和回执 ID。运行器按这些字段核对本地已注册的检查程序，保留逐项父版记录供重放。
 
 `invariant_delta(record, recipe, parent, runs)` 返回两个按名称排序的元组，依次列出原先通过而现在失败的项、原先失败而现在通过的项。调换配方、缺项或复测不一致会抛出 `DMSAError`。保护已有行为时拒绝有退步的补丁。若还要证明修复有进展，可额外要求第二个元组非空。
 
@@ -515,18 +724,179 @@ object.same callbacks 1 1
 
 `invariant_examples(record, observations)` 接受至少两次独立运行。每次都是完整的 `{检查名: (输入文本, 期望文本, 实测文本)}`，调用方使用一致的值编码。函数核对逐项真值与原基线指纹，只把指定的失败样例和通过对照编码成一条短消息。把原基线及这条消息分别以 tool 角色送入同一提交会话的 `/add`。历史输入输出可由工具执行可信配方后提供。
 
-启用 `history_chain=2` 后，普通 `/search` 可在原测试引文旁返回 `parent_failure_example=`、可选的 `parent_control_example=` 与明细出处。当两份可见明细互相矛盾时，搜索仅交付能独立核实的基线。旧库首次打开时补建同名序列断言的索引。
+启用 `history_chain=2`（默认 `0`，需手动开启）后，普通 `/search` 可在原测试引文旁返回 `parent_failure_example=`、可选的 `parent_control_example=` 与明细出处。当两份可见明细互相矛盾时，搜索仅交付能独立核实的基线。旧库首次打开时补建同名序列断言的索引。
 
 `invariant_witness(record, recipe, parent, runs)` 返回状态、失败检查名和对照检查名。有原通过项丢失时返回 `regressed`；父版指定的失败项继续失败时返回 `unresolved`；守住原通过项且修复了指定项时返回 `verified`。缺项、基线指纹不符或重复运行结果不一致会抛出 `DMSAError`。独立目标测试另行判分。
 
-启用 `history_chain=2` 时，序列类测试的历史引文可附带 `historical_preserve=chars=… assert …`。它引用前文同一个 `source_message`，只在 Search 同时获得对应父版失败明细时交付。引用来自原测试文本，调用方仍按本地测试结果判断候选补丁。
+启用 `history_chain=2`（默认 `0`，需手动开启）时，序列类测试的历史引文可附带 `historical_preserve=chars=… assert …`。它引用前文同一个 `source_message`，只在 Search 同时获得对应父版失败明细时交付。引用来自原测试文本，调用方仍按本地测试结果判断候选补丁。
 
 ### 实验性记忆适用性
 
-`SearchPolicy(applicability=1)` 在证据装包时启用适用性检查。默认值 `0`
+`SearchPolicy(applicability=1)` 在证据装包时启用适用性检查。默认值 `0`、需手动开启，
 沿用现有策略。实验策略以写入请求为单位核对已召回的来源切片。结构化观测可用
 `metric=writer mode=rollback expected=clean actual=dirty` 表达组件、条件和失败现象。
 同条件、同期望值且先失败后通过的工具记录可支持这条历史经验，后续可比结果
 如果再次失败，先前的通过记录即失效。缓存隔离场景也支持自然语言触发条件，
 并要求工具报告对应隔离检查的最后可见结果为通过。条件不足或冲突时，
 输出带历史来源的诊断提示。无法识别结构化条件或已支持场景的记忆仍按原策略装包。
+
+# Console API (dmsa-console)
+
+`dmsa-console` 是 L4 旁路运维层（`dmsa.console`），默认只读、只监听 `127.0.0.1`。
+需要 `pip install "hermetic-dmsa[console]"`（等价于 `[http]`）。
+
+```powershell
+.venv/Scripts/python.exe -m dmsa.console.cli --database ~/.dmsa/coding-memory.sqlite --repo-root .
+```
+
+能力开关（缺一即 403）：`--allow-writes` / `--allow-jobs` / `--allow-models`。
+令牌优先从 `--token-env`（默认 `DMSA_CONSOLE_TOKEN`）读取，接受 `Authorization: Bearer`、
+`Token` 或 `X-Api-Key`。环境变量为空且没有显式 `--no-auth` 时，启动会生成一个随机令牌并
+持久化到数据库同目录的 `console-token`（best-effort `chmod 600`），同时在日志里打出可直接
+打开的 `http://<host>:<port>/?token=<token>`；前端启动时读取 `token` 查询参数、写入本地
+存储并从地址栏抹掉。已存在的令牌文件会被复用，所以浏览器里保存的令牌在控制台重启后继续
+有效。`--no-auth` 保留"无令牌"旧行为。写请求会校验 `Origin`，跨站请求返回 403。
+
+所有接口的 `scope` 参数都接受 `/api/facets` 给出的 `user#repo` 分区键，后端用
+`dmsa.console.services.scope_utils.split_scope_key` 拆成 `user_id` 与 `repo` 再交给记忆层
+（显式 `repo` 参数优先于键内仓库子域；键以 `#` 开头返回 400）。检索类响应里的 `scope`
+回显拆出的 `user_id`，治理与 RSI 写接口回显调用方原值。
+
+所有 `/api/` 下的 `POST` / `PUT` / `PATCH` / `DELETE`（含 403 与失败请求）都会写入只追加的
+审计库 `benchmarks/results/.console-jobs/audit.sqlite`，可用 `GET /api/audit` 查询。
+
+## 概览与记忆（只读）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/health` | 存活探针 + 能力开关（无认证） |
+| GET | `/api/capabilities` | `writes` / `jobs` / `models` / `token_required` |
+| GET | `/api/overview` | 计数、可选表行数、冲突状态、语料身份、向量覆盖 |
+| GET | `/api/timeline?bucket=day\|week\|month&scope=` | 按时间聚合切片/请求/会话 |
+| GET | `/api/facets?limit=` | scope/角色/结果（含计数）、符号、路径候选 |
+| GET | `/api/memories` | 分页筛选（`scope` `request` `session` `role` `outcome` `kind` `facet` `path` `symbol` `vector` `embedding` `dimension` `revision` `message_index` `q` `from` `to` `char_from` `char_to` `sort` `page` `all=1`） |
+| GET | `/api/memories/{chunk_id}` | provenance、经验卡、证据字段、血缘、使用统计、同消息邻居 |
+
+## 检索（只读，执行真实检索）
+
+`POST /api/search/sparse`、`/api/search/explain`、`/api/search/hybrid`、
+`/api/search/as-of`、`/api/search/rsi`。`/api/search/rsi` 走 `IntegratedRSI.search`
+并返回 `trace_id`，供标注工作台使用。
+
+## 治理与运维
+
+只读：`GET /api/governance/trust?scope=`、`/api/governance/effectiveness?scope=`、
+`/api/conflicts?scope=`、`/api/procedures?scope=`、`/api/consolidations?scope=`、
+`/api/transfers?scope=`、`/api/graph?scope=&root=&depth=&limit=`（节点 ≤300、边 ≤900）。
+
+写（`--allow-writes`）：`POST /api/governance/forget`、`/api/governance/restore`、
+`/api/conflicts/resolve`、`/api/procedures`、`/api/consolidate`、`/api/transfer`、
+`/api/memories`（`add_guarded`）、`/api/memories/import`（单次 ≤500 条，返回
+`imported`/`skipped`/`errors`）、`/api/scope/delete`（`confirm` 必须等于 scope 名）、
+`/api/reindex`、`/api/snapshot`。
+
+## 评测
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/eval/runs?kind=&evaluation_type=&q=` | 产物摘要列表（`.plan.json` 不计入） |
+| GET | `/api/eval/runs/{run_id}` | 摘要 + arm×noise 矩阵 + 任务类型矩阵 + 退化（不含 rows） |
+| GET | `/api/eval/runs/{run_id}/rows?page=&page_size=&arm=&kind=&noise=&question_type=` | 服务端分页（默认 40，最大 200） |
+| GET | `/api/eval/compare?ids=a,b,c` | 相对第一个 run 的指标差分 |
+| GET | `/api/eval/leaderboard?metric=&evaluation_type=` | 代理指标榜单（见下） |
+| GET | `/api/eval/templates` | 三个白名单模板及参数说明 |
+| GET/POST | `/api/eval/jobs` | 任务列表（可加 `?status=`）/ 启动（`--allow-jobs`） |
+| POST | `/api/eval/jobs/matrix` | 参数矩阵批量入队（`--allow-jobs`） |
+| GET | `/api/eval/jobs/{job_id}`、`/api/eval/jobs/{job_id}/log?offset=&limit=` | 状态与增量日志（含历史任务） |
+| POST | `/api/eval/jobs/{job_id}/cancel` | 终止运行中子进程或取消排队任务（进程内任务不可取消） |
+
+榜单响应：`{official_score, badge, evaluation_type, evaluation_types, higher_is_better,
+metric, metrics[], rows[], unranked[], ranked, total}`。`metrics[]` 是全部产物 headline 指标的
+并集（`key` / `count` / `higher_is_better` / `evaluation_types`）；`metric` 为空时后端选
+`count` 最大的指标，未知 `metric` 返回 400。`rows[]` 按指标值排序（`rank` 从 1 开始），字段为
+`rank / run_id / file / kind / evaluation_type / evaluation_type_source / value / headline /
+row_count / size_bytes / modified_at / run_metadata`（不再包含 `dataset` 与 `git_commit`，请从
+`run_metadata` 取）。缺该指标的产物全部列在 `unranked[]`（`reason` 为
+`metric_not_available`，附 `available_metrics`），`total == ranked + len(unranked)`，不再静默丢弃。
+`evaluation_type` 解析顺序为产物字段 → `run_metadata.evaluation_type` → 由 `kind` 派生 →
+`unknown`，并用 `evaluation_type_source` 标明来源。
+
+任务快照字段：`job_id / kind / name / status / argv / params / started_at / queued_at /
+finished_at / exit_code / error / result / log_available / batch_id / queue_position`，
+`status ∈ {queued, running, succeeded, failed, cancelled}`。任务元数据持久化在
+`benchmarks/results/.console-jobs/jobs.sqlite`，控制台重启后历史任务仍可查看与读取日志；
+上一进程遗留的 `running` / `queued` 任务会被标记为 `failed` 且 `error="interrupted by restart"`。
+`POST /api/eval/jobs` 仍然严格：已有任务在跑时直接报错；批量请用
+`POST /api/eval/jobs/matrix`，请求体 `{template, base?, grid?, max_jobs?}`（`max_jobs` 默认 8、
+硬上限 32），响应 `{jobs, count, rejected[{params, error}]}`——非法组合与超出 `max_jobs` 的组合
+进 `rejected`，绝不抛错；`out` 不在网格里时后端按组合序号生成唯一输出文件名。队列并发固定为 1。
+
+大产物（≥256 KB）在首次读取摘要或 rows 时会惰性建立 sqlite 侧车索引
+`<artifact>.console-index.sqlite`（同目录临时文件 + `os.replace` 原子替换，按源文件大小与
+`mtime_ns` 失效重建；目录不可写时自动回落到内存解析）。侧车后缀已加入扫描黑名单，不会被当成
+运行产物，可随时删除。
+
+所有评测响应强制 `official_score: null` 并带 `badge`（本地代理指标），由
+`dmsa.console.serializers.with_official_badge` 注入，前端徽章不可关闭。
+任务模板固定为 `coding-proxy`、`vertical-longmemeval`、`coding-selftest`；
+参数经枚举/范围/路径白名单校验，`--agent-argv`、`--model`、`--api-key-env`
+永不暴露，需要 embedding 的 arm 一律拒绝。
+
+## 策略进化与训练（RSI）
+
+只读：`GET /api/rsi/policy?scope=`、`/api/rsi/events?scope=&limit=`、
+`/api/rsi/traces?scope=&labeled=&page=&page_size=`（服务端分页，默认 40、最大 200，返回
+`{scope, available, items, total, page, page_size, pages}`；`limit` 仅作兼容别名，等价于
+`page_size`，超过 200 直接 400；同一轨迹取最新一条标签，不会因多条反馈重复出现）、
+`/api/rsi/traces/{trace_id}?scope=`、`/api/rsi/diagnostics?scope=`、
+`/api/rsi/task-results?scope=`、`GET /api/training/cases?scope=&page=&page_size=&limit=`
+（同样在 SQL 层分页：`total` / `replay_ready` 都是过滤后的真实总数，不受旧 `limit=200`
+截断；该接口只返回已标注样本）、
+`POST /api/training/sandbox`（回放 + 门禁，**永不激活**，返回 `activated: false`）。
+
+写：`POST /api/rsi/feedback`、`POST /api/training/labels`（`relevant_ids` 必须由
+调用方显式提供并记录 `labeled_by`，服务端不做任何自动标注）、`POST /api/rsi/rollback`、
+`POST /api/training/import-eval-case`（把评测产物的一行变成可回放轨迹：请求体
+`{run_id, scope, row_index?, case_id?, query?, top_k?, repo?}`，后端按行字段
+`query → question → prompt → case.query → task.query` 派生查询（显式 `query` 优先），
+用控制台自己的记忆库跑一次 RSI 检索写出真实轨迹，并记 `rsi_events` 事件
+`eval_case_imported`（只存 `query_sha256`，不存查询正文）；响应
+`{trace_id, scope, query, top_k, hits, source: {run_id, row_index, case_id}, needs_label: true}`。
+它**绝不**写 `relevant_ids`，标签仍须在标注工作台人工确认；未知 run 或越界行返回 400）。
+
+任务（`--allow-jobs`）：`POST /api/rsi/evolve`、`POST /api/rsi/meta-compare`
+（`models: true` 额外需要 `--allow-models`）。两者都以 `JobManager.launch_callable`
+后台执行并立即返回任务快照。
+
+## 操作审计
+
+`GET /api/audit?page=&page_size=&action=&scope=&status=`（只读能力）返回
+`{available, items, total, page, page_size, pages}`，行字段为
+`id / created_at / actor / action / method / path / scope / status / ok / duration_ms / detail`。
+`actor` 为 `token:<sha256(bearer)[:8]>` 或 `local`；`action` 由方法与路径派生
+（如 `governance.forget`、`eval.jobs.cancel`，未知路径记 `http.<method>`）；`scope` 取请求体
+JSON 的 `scope`（请求体 ≤64 KB 时）或查询串；`detail` 在 `status >= 400` 时记录错误摘要。
+审计库只追加，写入失败只记 warning，绝不影响请求。
+
+## 数据集与清单
+
+`GET /api/datasets`、`GET /api/datasets/{key}/files?path=&depth=&limit=`、
+`GET /api/datasets/{key}/preview?path=&limit=`（>32 MB 只返回元数据与 CLI 提示）、
+`GET /api/manifests`、`POST /api/manifests`、`PUT /api/manifests/{manifest_id}`、
+`POST /api/manifests/{manifest_id}/distractors`、
+`GET /api/manifests/{manifest_id}/export`。清单写入只落在
+`benchmarks/coding/manifests/`，并由 `manifest_validator` 按 v1 规则校验
+（控制台不 import `benchmarks.*`）。
+
+## 前端工程检查
+
+前端是零构建、零 CDN 的原生 ES Modules，仓库内提供两个零依赖 Node 脚本：
+
+```powershell
+node tools/frontend_check.mjs   # 相对 import 可解析 + 具名导出齐全 + ESM 语法 + 路由契约
+node tools/frontend_smoke.mjs   # DOM 桩 + fetch 桩：每个视图 render 必须返回带子节点的元素
+```
+
+`tests/test_console_frontend.py` 会在 `node` 可用时自动跑这两个脚本（否则 `pytest.skip`）。
+注意 `node --check file.js` 对带 ESM 语法的 `.js` 会静默通过，脚本因此改用
+`vm.SourceTextModule` 显式按 ESM 解析。

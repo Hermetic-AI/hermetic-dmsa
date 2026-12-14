@@ -21,11 +21,19 @@ outnumber failures. It cannot modify code or model weights.
 against identical ordered cases, top-k, character/token budgets and a stable
 multi-scope corpus fingerprint. It checks the corpus state before and after
 both runs. Reports bind policy, case and corpus hashes. The fixed gate
-(`offline-rsi-gate-v2`) requires nonempty paired evidence, identical IDs/slices/labels,
+(`offline-rsi-gate-v3`) requires nonempty paired evidence, identical IDs/slices/labels,
 no per-case recall regression, no per-case NDCG regression, no token growth on cases
-without a recall gain, and at least one strict improvement in recall or ordering
-quality. Recall and NDCG are retrieval proxies; they do not establish coding
-success or agent pass rate.
+without a gain, and at least one strict improvement in recall, ordering quality or
+measured transparency. The transparency dimensions (supersession delivery, provenance
+accuracy) are optional per-case measurements supplied by `run_replay`'s
+`transparency_scorer`; a dimension joins the decision only when measured on every case
+of both arms (all-or-none, so favorable subsets cannot be cherry-picked). Measured
+dimensions must not regress per case, their strict improvement counts toward the
+promotion requirement, and such a gain exempts the cost rule so the extra tokens of
+lineage markers can be paid for. Unmeasured reports are judged exactly as under
+`offline-rsi-gate-v2`; the version label changed because the ruleset grew, so older
+evidence must be re-executed before registration. Recall, NDCG and the transparency
+rates are retrieval proxies; they do not establish coding success or agent pass rate.
 
 Retrieval traces now bind the corpus fingerprint, the policy digest, the repository
 partition and an optional task identifier, so a later replay can be checked against the
@@ -48,7 +56,7 @@ per failure kind but requires at least two failures across distinct slices
 (`minimum_support`, `minimum_slices`) before a kind can drive a proposal, so a single noisy
 session cannot reshape the policy. The evolvable policy space covers the retrieval channel
 weights (exact/sparse/dense/experience/anchor), chunking (`chunk_size`, `chunk_overlap`),
-stale-evidence penalty, skeleton depth and relation window; proposals remain bounded,
+stale-evidence penalty, skeleton depth and relation window (`relation_window` defaults to 0, requires manual enable); proposals remain bounded,
 declarative values generated deterministically from diagnostics.
 
 Replay cases carry the repository partition (`scope_key(user, repo)`) as their scope, and
