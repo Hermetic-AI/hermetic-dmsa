@@ -146,6 +146,16 @@ class SearchPolicy:
     slot_packing: int = 0
     history_chain: int = 0
     applicability: int = 0
+    # 1214 五个方向的分项开关, 全部默认关闭 (0 = 沿用原路径):
+    # scope_revision 条件化局部更新 (01) / support_state 失效传播与历史一致性 (05) /
+    # recheck 库内证据复查 (02) / evidence_sets 完整证据组合 (03) / source_span 原始
+    # 证据定位 (04)。取值含义见 docs/algorithms/1214-*.md, 由
+    # dmsa.memory.kernel.features 的共享加载工厂从 DMSA_FEATURE_* 读入。
+    scope_revision: int = 0
+    support_state: int = 0
+    recheck: int = 0
+    evidence_sets: int = 0
+    source_span: int = 0
 
     def __post_init__(self) -> None:
         """拒绝非有限权重、布尔整数和无界策略值."""
@@ -196,6 +206,11 @@ class SearchPolicy:
                 (self.skeleton_depth, 0, 40),
                 (self.relation_window, 0, 20),
                 (self.lineage_window, 0, 3),
+                (self.scope_revision, 0, 2),
+                (self.support_state, 0, 2),
+                (self.recheck, 0, 2),
+                (self.evidence_sets, 0, 2),
+                (self.source_span, 0, 2),
             )
         ):
             raise CodingMemoryValidationError("policy integer outside allowed bounds")

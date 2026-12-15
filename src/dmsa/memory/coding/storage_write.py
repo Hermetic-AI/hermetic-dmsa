@@ -25,6 +25,7 @@ from dmsa.memory.coding.models import (
     SourceMessage,
 )
 from dmsa.memory.coding.schema import scope_token
+from dmsa.memory.coding.scope_store import index_claims
 from dmsa.memory.coding.teams import record_author, register_conflict
 from dmsa.memory.coding.trust_store import ensure_stats
 from dmsa.memory.coding.vector_codec import encode_vector, text_hash
@@ -94,6 +95,8 @@ def publish_request(
             ),
         )
         index_fact(db, user_id, mid, revision, message)
+        # 条件化局部更新: 断言与覆盖事件在同一事务内落库, 保证原子回滚.
+        index_claims(db, user_id, mid, request_id, revision, message)
         index_message(db, user_id, session_id, mid, message.role, message.content, revision)
         if message.parts:
             store_event(db, user_id, mid, message.parts, prepared or {})
@@ -192,11 +195,15 @@ def delete_scope(db: sqlite3.Connection, user_id: str) -> None:
         "episode_versions",
         "temporal_facts",
         "fact_status",
+        "fact_status_events",
         "observation_sources",
+        "observation_status",
         "media_parts",
         "media_keys",
         "media_assets",
         "memory_stats",
+        "memory_consolidations",
+        "memory_transfers",
         "repo_snapshots",
         "procedures",
         "procedure_terms",
@@ -207,6 +214,20 @@ def delete_scope(db: sqlite3.Connection, user_id: str) -> None:
         "corpus",
     ):
         db.execute(f"DELETE FROM {table} WHERE user_id=?", (user_id,))
+    # 懒建表 (断言与覆盖事件、事实支撑、观测状态事件、规则核验): 从未用过的库可能还没有
+    # 这些表, 探测后再删, 避免在打开的事务里触发 executescript 的隐式提交. 事件与账目
+    # 必须随作用域一起清掉: 同一请求重新写入会得到同样的消息 ID, 留下的旧事件会套到新事实上。
+    for table in (
+        "scope_claims",
+        "scope_overrides",
+        "fact_support",
+        "observation_status_events",
+        "rule_verification",
+    ):
+        if db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)
+        ).fetchone():
+            db.execute(f"DELETE FROM {table} WHERE user_id=?", (user_id,))
     db.execute(
         "INSERT INTO scope_epochs VALUES(?,?) ON CONFLICT(user_id) "
         "DO UPDATE SET epoch=excluded.epoch",

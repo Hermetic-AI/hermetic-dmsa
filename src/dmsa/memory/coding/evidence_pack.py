@@ -16,15 +16,17 @@ from dmsa.memory.coding.skeleton import extract_skeleton
 from dmsa.memory.coding.snapshot import RepoSnapshot, stale_anchors
 from dmsa.memory.coding.storage import CodingStore
 from dmsa.memory.coding.temporal import AsOf
+from dmsa.memory.coding.truncate import fit_text
 from dmsa.memory.coding.trust import STATE_DISPUTED, STATE_EVICTED
 from dmsa.memory.coding.trust_store import states_map
 from dmsa.memory.kernel.history_chain import history_chain
 from dmsa.memory.kernel.root_cause import root_cause_note
 from dmsa.memory.kernel.selector import BUG
 from dmsa.memory.kernel.slots import evidence_slots
+from dmsa.memory.kernel.support_gate import GateResult
+from dmsa.memory.kernel.support_policy_gate import policy_gate, prepare_rows
+from dmsa.memory.kernel.support_sets import select_order
 
-# 截断后的正文短于该值时直接放弃, 避免只有来源头没有内容的噪声条目。
-MIN_TRUNCATED_CHARS = 160
 # 来源头里最多列出的路径与符号个数, 避免头部过长挤占正文预算。
 MAX_HEADER_PATHS = 3
 MAX_HEADER_SYMBOLS = 6
@@ -33,26 +35,6 @@ EXPANSION_DISCOUNT = 0.5
 RELATION_DISCOUNT = 0.6
 # 扩展分数与父命中之间的最小间隔, 用于在父分为负时仍保持严格递减。
 EXPANSION_EPSILON = 1e-9
-
-
-def fit_text(source: str, body: str, char_budget: int, token_budget: int) -> str | None:
-    """把正文裁到剩余预算内; 预算不足时保留可辨识前缀并显式标记截断."""
-    marker = "\n[truncated]"
-    room = min(len(body), char_budget - len(source) - len(marker))
-    if room < MIN_TRUNCATED_CHARS:
-        return None
-    if estimate_tokens(source + body[:room] + marker) <= token_budget:
-        return source + body[:room] + marker
-    low, high = 0, room
-    while low < high:
-        middle = (low + high + 1) // 2
-        if estimate_tokens(source + body[:middle] + marker) <= token_budget:
-            low = middle
-        else:
-            high = middle - 1
-    if low < MIN_TRUNCATED_CHARS:
-        return None
-    return source + body[:low] + marker
 
 
 def _discount(base: float, factor: float) -> float:
@@ -124,8 +106,9 @@ def build_hits(
     *,
     query: str = "",
     notes: dict[str, str] | None = None,
+    valid_at: str | None = None,
 ) -> list[SearchHit]:
-    """扩展后按限额、冗余与预算装包, 并附带结构化定位与骨架信息."""
+    """扩展后按限额、冗余与预算装包，并附带结构化定位与骨架信息."""
     expanded = _expand(store, user_id, ordered, ranks, policy, as_of)
     rows = store.rows_by_ids(user_id, tuple(expanded), as_of)
     # 信任状态入装包: 已淘汰与已争议(连续被反驳超过正向证据)的条目不进证据交付,
@@ -135,7 +118,27 @@ def build_hits(
         for chunk, state in states_map(store.db, user_id, tuple(expanded)).items()
         if state in (STATE_EVICTED, STATE_DISPUTED)
     }
-    by_id = {str(row["id"]): row for row in rows}
+    # 证据状态闸门 (开关打开时): 邻居与关系扩展、稠密通道和判别器带进来的候选
+    # 没有经过候选阶段的核对, 装包前在这里过一遍; 部分断言过期的切片收窄为现行行。
+    known = as_of.revision if as_of else None
+    gate: GateResult | None = None
+    if policy.support_state or policy.scope_revision:
+        gate = policy_gate(
+            store.db,
+            user_id,
+            tuple(str(row["id"]) for row in rows),
+            policy=policy,
+            query=query,
+            valid_at=valid_at,
+            known_rev=known,
+        )
+        excluded |= gate.dropped
+        if gate.notes:
+            notes = {**(notes or {}), **gate.notes}
+    # 闸门与原文定位 (04) 的收窄落到行上: 来源头区间与正文同步改写。
+    by_id = prepare_rows(
+        store.db, user_id, rows, gate, policy=policy, query=query, known_rev=known
+    )
     expanded.sort(key=lambda cid: (-ranks[cid], cid))
     ranked: list[tuple[str, float, Mapping[str, object]]] = []
     for cid in expanded:
@@ -161,6 +164,19 @@ def build_hits(
         if is_stale_write(head)
     }
     ranked = [entry for entry in ranked if str(entry[2]["message_id"]) not in stale_messages]
+    if policy.evidence_sets:
+        # 完整证据组合 (03) 只决定最终选取的优先序; 装包与预算仍在这里完成。
+        ranked = select_order(
+            store,
+            user_id,
+            query,
+            ranked,
+            policy=policy,
+            valid_at=valid_at,
+            known_rev=known,
+            top_k=top_k,
+            as_of=as_of,
+        )
     if policy.applicability and query:
         ranked = qualify(query, ranked)
     substantive = [item for item in ranked if not item[2].get("diagnostic_only")]

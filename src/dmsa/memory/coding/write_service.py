@@ -11,8 +11,14 @@ import sqlite3
 from collections.abc import Iterable, Iterator, Sequence
 from contextlib import contextmanager
 
+from dmsa.memory.adapters.claim_rescue import (
+    amounts_differ,
+    has_amount,
+    has_substantive_correction,
+)
 from dmsa.memory.adapters.code import TEST
 from dmsa.memory.adapters.media import ocr_boxes
+from dmsa.memory.adapters.scope_shadow import replay_after_commit
 from dmsa.memory.adapters.source_witness import parse_witness
 from dmsa.memory.adapters.text import FACT
 from dmsa.memory.coding.admission import (
@@ -116,8 +122,17 @@ class WriteService:
             or (msg.role in ("user", "tool") and changes_observations(msg.content))
             or (msg.role == "user" and FACT.fullmatch(msg.content.strip()))
             or (msg.role == "tool" and (TEST.search(msg.content) or parse_witness(msg.content)))
+            or (msg.role == "user" and has_substantive_correction(msg.content))
             for msg in parsed
         ):
+            verdict = AdmissionDecision(True, "novel", 1.0)
+        elif (
+            verdict.reason == "redundant"
+            and verdict.duplicate_of
+            and any(msg.role == "user" and has_amount(msg.content) for msg in parsed)
+            and self._amount_differs_from_duplicate(parsed, verdict.duplicate_of)
+        ):
+            # 只差一个金额也可能是新规则 (改为 600 元), 不能被相似去重丢弃.
             verdict = AdmissionDecision(True, "novel", 1.0)
         observe(verdict)
         if not verdict.admitted:
@@ -151,7 +166,25 @@ class WriteService:
                 rival=rival,
                 prepared=prepared,
             )
+        if selected.scope_revision >= 2:
+            # 影子实验 (01 第二阶段): 事务提交后回放固定提案, 失败不影响正式写入.
+            replay_after_commit(self.store, scope, revision)
         return AdmissionResult(revision, verdict, degraded)
+
+    def _amount_differs_from_duplicate(
+        self, messages: tuple[SourceMessage, ...], duplicate_id: str
+    ) -> bool:
+        """新消息与被判重复的既有切片金额不同: 实质性更正, 不当噪音拒绝."""
+        with self.store.lock:
+            row = self.store.db.execute(
+                "SELECT text FROM chunks WHERE id=?", (duplicate_id,)
+            ).fetchone()
+        if row is None:
+            return False
+        old_text = str(row["text"])
+        return any(
+            msg.role == "user" and amounts_differ(msg.content, old_text) for msg in messages
+        )
 
     def _embed_vectors(self, chunks: Sequence[Chunk]) -> tuple[list[tuple[float, ...]], str]:
         """计算切片向量; 嵌入服务故障时降级为空向量而不是丢弃整条写入."""

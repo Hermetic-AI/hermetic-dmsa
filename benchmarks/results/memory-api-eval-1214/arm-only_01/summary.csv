@@ -1,0 +1,21 @@
+metric,label,numerator,denominator,value,unit,status,scope,exceptions,note
+paired_both_correct_rate,成对全对率,14,24,0.5833,rate,measured,每道反事实题（两侧逐点通过且关系判定成立）,未执行的题不计入分母; 单侧缺失按未通过计,分子=两侧逐点通过且关系判定通过的题数; 分母=实际执行的题数
+side_probe_pass_rate,逐点判定通过率,35,52,0.6731,rate,measured,全部已执行的检索点,空返回按未通过计; 待审不计入通过,分子=通过或允许空档的检索点数; 分母=实际执行的检索点数
+required_evidence_coverage,必要证据覆盖率,52,52,1,rate,measured,全部已执行的检索点,空返回计为未覆盖; 允许空档的检索点仍按其声明计入,分子=必需依据齐备的检索点数; 分母=实际执行的检索点数
+first_hit_valid_rate,首条有效率,36,52,0.6923,rate,measured,全部已执行的检索点,空返回计为无效; 只看首条命中的正文,分子=首条命中即含必需依据的检索点数; 分母=实际执行的检索点数
+stale_leak_rate,旧值未标注混入率,9,52,0.1731,rate,measured,全部已执行的检索点,旧值以历史标记出现时不算混入; 含糊措辞记待审,分子=把旧值当现行结论交付的检索点数; 分母=实际执行的检索点数
+scope_violation_rate,跨作用域污染率,10,52,0.1923,rate,measured,全部已执行的检索点,任何出现都算污染（含历史说明里出现）,分子=出现其他作用域取值的检索点数; 分母=实际执行的检索点数
+foreign_leak_rate,越权返回率,0,52,0,rate,measured,全部已执行的检索点,任何出现都算越权（含历史说明里出现）,分子=出现其他用户/仓库取值的检索点数; 分母=实际执行的检索点数
+empty_response_rate,空返回率,0,52,0,rate,measured,全部已执行的检索点,"接口失败不计为空返回, 单列",分子=没有任何命中的检索点数; 分母=实际执行的检索点数
+pending_rate,待审率,0,52,0,rate,measured,全部已执行的检索点,"含糊措辞只记待审, 不算失败也不算通过",分子=措辞含糊无法判定的检索点数; 分母=实际执行的检索点数
+error_rate,接口失败率,0,52,0,rate,measured,全部已执行的检索点,HTTP 失败与非 2xx 都算失败,分子=HTTP 失败的检索点数; 分母=实际执行的检索点数
+history_probe_pass_rate,历史回看正确率,1,1,1,rate,measured,历史视图检索点（view=historical）,分母为 0 时记未测,分子=历史视图检索点通过数; 分母=历史视图检索点总数
+search_latency_p50_ms,检索延迟中位数,0,52,3.5600,ms,measured,全部检索请求,失败请求也计入延迟样本,取值=延迟中位数; 分母=检索次数
+search_latency_p95_ms,检索延迟 P95,0,52,5.0040,ms,measured,全部检索请求,失败请求也计入延迟样本,取值=延迟 P95; 分母=检索次数
+context_chars_per_search,单次检索上下文长度消耗,19293,52,371.0192,chars,measured,全部检索请求,空返回计 0 字符,分子=全部命中正文长度之和; 分母=检索次数
+complete_evidence_set_rate,完整证据组合成功率,3,4,0.7500,rate,measured,声明了可选依据组的检索点,"可选组缺失不判失败, 只拉低本项",分子=可选依据组全部出现的检索点数; 分母=声明了可选依据组的检索点数
+limit_condition_retention_rate,限制条件保留率,1,2,0.5000,rate,measured,声明了限制语的检索点,限制语出现在任一命中即算保留,分子=限制语原样保留的检索点数; 分母=声明了限制语的检索点数
+verbatim_source_rate,原文可核验率,97,97,1,rate,measured,全部返回命中,正文为空或来源头无法剥离时不计入分子,分子=正文逐字存在于本侧写入原文的命中数; 分母=全部命中数
+source_span_accuracy_rate,字符区间准确率,84,84,1,rate,measured,带字符区间且原文为 ASCII 的命中,"非 ASCII 区间口径可能是字节, 不计入分母",分子=区间确实指向该正文的命中数; 分母=带字符区间且可判定的命中数
+duplicate_hit_rate,重复来源返回率,0,52,0,rate,measured,全部检索次数,空返回计 0 条重复,分子=同一次检索中内容重复的命中条数; 分母=检索次数
+net_new_evidence_rate,补查净增证据率,6,35,0.1714,rate,measured,通过的检索点,首条即含必需依据的不计入分子,分子=通过但首条不含必需依据的检索点数; 分母=通过的检索点数

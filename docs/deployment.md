@@ -18,7 +18,8 @@ docker compose exec -T memory dmsa-memory-smoke
 默认 sparse-dev 不调用 LLM / embedding。命名卷 `memory-data` 保存
 `/data/coding.sqlite3`、WAL 与共享内存文件。记忆 API 仅发布到
 `127.0.0.1:8000`；`memory-browser` 以只读方式挂载同一卷并发布到
-`127.0.0.1:8765`。
+`127.0.0.1:8765`（compose 显式 `--port 8765`，不受本机 CLI 默认 8766 的影响——
+8765 已让位给本机运维控制台 `dmsa-console`）。
 镜像以 UID/GID 10001 运行，根文件系统只读，移除 Linux capabilities，并使用
 no-new-privileges；仅 `/data` 和临时 `/tmp` 可写。无需在镜像中放凭据。
 

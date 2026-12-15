@@ -16,7 +16,7 @@ from dmsa.gradient.replay import gate, run_replay
 from dmsa.gradient.replay_models import digest
 from dmsa.gradient.task_gate import TaskGateReport, run_task_gate, task_cases
 from dmsa.gradient.task_results import TaskResult, TaskResultStore
-from dmsa.memory import CodingMemory, scope_key
+from dmsa.memory import CodingMemory, scope_key, with_features
 
 
 class IntegratedRSI:
@@ -63,7 +63,9 @@ class IntegratedRSI:
         try:
             policy = self.policy(store, scope)
             effective = policy.search if dense else replace(policy.search, dense_weight=0.0)
-            hits = self.memory.search(query, scope, top_k, effective, repo=repo)
+            # 分项开关不随活动策略或冻结快照走, 跟随记忆实例, 让各检索入口口径一致。
+            gated = with_features(effective, self.memory.policy)
+            hits = self.memory.search(query, scope, top_k, gated, repo=repo)
             corpus_hash = self.memory.corpus_state((scope_key(scope, repo),)).fingerprint
             version = policy.artifact_version or digest(asdict(policy.search))
             trace = store.trace(

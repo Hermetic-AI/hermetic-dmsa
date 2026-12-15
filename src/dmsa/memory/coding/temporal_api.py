@@ -24,10 +24,15 @@ class TemporalApi:
         as_of: AsOf,
         policy: SearchPolicy | None = None,
         repo: str = "",
+        *,
+        valid_at: str | None = None,
     ) -> TemporalResult:
         """按写入序号或写入时刻回看历史证据.
 
         `as_of.revision` 是作用域内的写入序号, 适合复现"第 N 次写入时的记忆";
-        `as_of.timestamp` 是条目写入时刻的 Unix 秒, 只有带统计行的条目才有该值.
+        `as_of.timestamp` 是条目写入时刻的 Unix 秒, 只有带统计行的条目才有该值。
+        `valid_at` 是事实有效日, 与写入版本一起决定当时哪条断言生效。
         """
-        return self.temporal.search(query, user_id, top_k, policy=policy, repo=repo, as_of=as_of)
+        return self.temporal.search(
+            query, user_id, top_k, policy=policy, repo=repo, as_of=as_of, valid_at=valid_at
+        )

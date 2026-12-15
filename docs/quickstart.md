@@ -11,7 +11,9 @@ docker compose exec -T memory dmsa-memory-smoke
 ```
 
 `sparse-dev` 默认配置不调用 LLM 与 embedding 服务，无需任何付费凭据。
-记忆 API 监听 `127.0.0.1:8000`，只读记忆浏览器监听 `127.0.0.1:8765`。
+记忆 API 监听 `127.0.0.1:8000`，只读记忆浏览器监听 `127.0.0.1:8765`
+（容器里由 compose 显式固定；本机直接跑 `dmsa-memory-browser` CLI 默认是 8766，
+为 `dmsa-console` 控制台的 8765 让位）。
 数据保存在命名卷 `memory-data`（`/data/coding.sqlite3`），容器重建不丢。
 
 停止与清理：

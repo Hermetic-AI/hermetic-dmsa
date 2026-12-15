@@ -214,6 +214,69 @@ export async function render(ctx) {
     });
   };
 
+  const createDialog = () => {
+    openDialog({
+      title: "新建切片",
+      body: h(
+        "div",
+        { class: "stack" },
+        h("p", { class: "muted" }, "写入一条经验并回报写入门控判定：正文建议包含症状 / 根因 / 修法 / 验证；幂等键重复时不会重复入库。"),
+        h("div", { class: "form-grid" },
+          h("div", { class: "field" }, h("label", { class: "field-label", for: "create-scope" }, "scope（user#repo 或 user_id）"), h("input", { class: "input", id: "create-scope", value: state.filters.scope || "", placeholder: "例如 lyzsniper#repo-a" })),
+          h("div", { class: "field" }, h("label", { class: "field-label", for: "create-request" }, "request_id（幂等键）"), h("input", { class: "input", id: "create-request", placeholder: "例如 req-2026-01" })),
+          h("div", { class: "field" }, h("label", { class: "field-label", for: "create-session" }, "session_id"), h("input", { class: "input", id: "create-session", placeholder: "会话 ID" })),
+          h("div", { class: "field" }, h("label", { class: "field-label", for: "create-author" }, "author（可选）"), h("input", { class: "input", id: "create-author", placeholder: "留空表示控制台手工录入" })),
+        ),
+        h("div", { class: "field" }, h("label", { class: "field-label", for: "create-content" }, "正文"), h("textarea", { class: "textarea", id: "create-content", placeholder: "Bug: ...\nRoot cause: ...\nFix: ...\npytest: 3 passed" })),
+      ),
+      footer: (close) => [
+        h("button", { class: "btn btn-ghost", onclick: close }, "取消"),
+        h(
+          "button",
+          {
+            class: "btn btn-primary",
+            onclick: async () => {
+              const scope = (qs("#create-scope")?.value || "").trim();
+              const requestId = (qs("#create-request")?.value || "").trim();
+              const sessionId = (qs("#create-session")?.value || "").trim();
+              const content = qs("#create-content")?.value || "";
+              const author = (qs("#create-author")?.value || "").trim();
+              if (!scope) return toast("scope 不能为空", { kind: "warn" });
+              if (!requestId) return toast("request_id 不能为空", { kind: "warn" });
+              if (!sessionId) return toast("session_id 不能为空", { kind: "warn" });
+              if (!content.trim()) return toast("正文不能为空", { kind: "warn" });
+              try {
+                const result = await api.post("/api/memories", {
+                  scope,
+                  request_id: requestId,
+                  session_id: sessionId,
+                  content,
+                  author,
+                });
+                close();
+                const admission = result.admission || {};
+                toast(
+                  result.stored
+                    ? `已写入（revision ${result.revision}）`
+                    : `写入门控未收录：${admission.reason || "unknown"}${admission.duplicate_of ? `，重复于 ${admission.duplicate_of}` : ""}`,
+                  { kind: result.stored ? "ok" : "warn" },
+                );
+                if (scope && scope !== state.filters.scope) {
+                  state.filters.scope = scope;
+                  drawFilters();
+                }
+                fetchPage();
+              } catch (error) {
+                toast(describeError(error), { kind: "bad" });
+              }
+            },
+          },
+          "写入",
+        ),
+      ],
+    });
+  };
+
   const drawFilters = () => {
     const inputs = {};
     const field = ([key, labelText]) =>
@@ -265,6 +328,7 @@ export async function render(ctx) {
             h("span", { class: "push" }),
             h("button", { class: "btn btn-sm", onclick: () => exportAll("json") }, icon("download", { size: 14 }), "导出 JSON"),
             h("button", { class: "btn btn-sm", onclick: () => exportAll("csv") }, icon("download", { size: 14 }), "导出 CSV"),
+            canWrite() ? h("button", { class: "btn btn-sm", onclick: createDialog }, icon("plus", { size: 14 }), "新建切片") : null,
             canWrite() ? h("button", { class: "btn btn-sm", onclick: importDialog }, icon("upload", { size: 14 }), "导入") : null,
           ),
         ],

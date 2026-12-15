@@ -1,0 +1,777 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六项开发任务 · hermetic-dmsa</title><style>
+*{box-sizing:border-box}body{background:#f8f7f2;color:#152f4c;margin:0;font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}main{width:min(1320px,93%);margin:auto}header,section,.bar,nav{display:flex;align-items:center;gap:14px}header{border-bottom:1px solid #cdd5d6;height:62px}a{color:inherit;text-underline-offset:4px}header b{font:700 19px Consolas,monospace;letter-spacing:-1px}header a{font-size:14px}header i{width:17px;height:17px;background:#e26a34;transform:rotate(45deg);border-radius:3px}header span,.bar span{flex:1}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,44px);letter-spacing:-.05em;line-height:1.38;margin-bottom:10px}h2{font-size:23px;line-height:1.45}section{padding:29px 0;justify-content:space-between}small,p{color:#486175}small{font-size:14px}button{font:inherit;cursor:pointer;border:1px solid #d6dcd9;color:inherit;background:#fffefa;padding:8px 15px;border-radius:7px}button:hover,button:focus-visible{outline:2px solid #c14c1d;outline-offset:1px}button:focus:not(:focus-visible){outline:none}a:hover{color:#a23910}nav{gap:0;flex-shrink:0}nav button{border-radius:0;font-size:14px}nav button:first-child{border-radius:6px 0 0 6px}nav button:last-child{border-radius:0 6px 6px 0}nav button[aria-pressed=true],.copy{background:#152f4c;color:#fffefa;border-color:#152f4c}.grid{display:grid;gap:26px;grid-template-columns:minmax(320px,.85fr) minmax(0,2fr)}.tabs{display:grid;gap:7px;align-content:start}.tabs button{text-align:left;position:relative;display:grid;grid-template-columns:37px 1fr auto;align-items:center;padding:12px 14px;column-gap:7px}em{font:700 17px Consolas,monospace;color:#ae4217}.tabs small{grid-column:2/4;font-size:13px}.tabs button[aria-pressed=true]{background:#ffeadb;border-color:#de875f}.tabs button span{font-size:13px;color:#9b3b12}.tabs h3{font-size:14px;margin:10px 0 1px;color:#52677b}.panel{border:1px solid #d6dcd9;background:#fffefa;padding:clamp(15px,2.25vw,30px);border-radius:10px;min-width:0}.bar{flex-wrap:wrap;margin-bottom:12px}.bar a,.bar button{font-size:14px}.bar button{font-weight:600}#brief{font-size:15px;margin:10px 0 18px}.status{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#126354;font-size:14px;margin:12px 0 0}.status a{flex-shrink:0}textarea{width:100%;display:block;resize:vertical;min-height:310px;height:clamp(340px,49vh,680px);padding:16px 20px;line-height:1.8;font-size:15px;font-family:inherit;color:inherit;background:#f8f7f2;border:1px solid #d6dcd9;border-radius:6px}.waves{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:16px 0 46px}.waves div{border-top:2px solid #c75220;padding-top:10px}.waves p{font-size:15px;margin-top:7px}.note{padding:26px 0 0}#next{margin-bottom:45px;font-size:15px}#next p{margin:9px 0 0}@media(max-width:910px){.grid,.waves{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.tabs h3{grid-column:1/-1}.tabs button{display:flex;padding:9px;flex-wrap:wrap;gap:5px}.tabs small{display:none}.tabs b{font-size:14px}section{align-items:start;flex-direction:column;padding:19px 0}header{gap:8px}header b{font-size:16px}header a{font-size:12px}header i{display:none}.grid{gap:16px}.bar{gap:10px}h2{font-size:19px}textarea{font-size:16px;padding:12px}.status{flex-wrap:wrap}.tabs button span{font-size:12px}}
+
+.stage{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:13px 0}.stage button{font-size:14px;padding:6px 12px}.stage button[aria-pressed=true]{background:#16384e;color:white;border-color:#16384e}.stage a{color:#85441f;font-size:14px;margin-left:auto}.stage[hidden]{display:none}.info{font-size:14px;color:#465b6b;background:#f2efe5;border-left:3px solid #c45a21;padding:10px 13px;margin:0 0 14px}#brief{margin:8px 0 14px}.status{flex-wrap:wrap}.panel{align-self:start}.tablinks{display:flex;gap:12px;flex-wrap:wrap}#study{font-size:14px}.tabs{align-content:start}header{flex-wrap:wrap;height:auto;min-height:62px;padding:8px 0}.panel h2{font-size:21px}@media(max-width:600px){.stage{gap:6px}.stage a{margin-left:0}.stage button{font-size:13px;padding:6px 9px}.panel h2{font-size:18px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{min-width:0}.tabs b{overflow-wrap:anywhere}.bar span{display:none}header a{font-size:13px}header b{font-size:15px}#study{font-size:13px}}
+</style></head><body><main><header><i></i><b>hermetic-dmsa</b><span></span><a href="../index.html">原理报告</a><a href="README.md">分工手册</a><a id="study" href="../model-study/index.html">小模型实测</a></header>
+<section><div><h1>六个方向，分给谁来做？</h1><p>最强的 Agent 负责 05。06 先测旧版，01 与 05 共同确定读写规则。首版全部关闭生成模型。</p></div><nav><button aria-pressed="true" id="difficulty">从难到易</button><button aria-pressed="false" id="number">按原编号</button></nav></section>
+<div class="grid"><div class="tabs"><div id="initial" style="display:contents"><button data-id="05"><em>05</em><b>失效传播与历史一致性</b><span>难度第 1</span><small>系统架构、时序数据库、依赖图、跨模块集成</small></button><button data-id="01"><em>01</em><b>条件化局部更新</b><span>难度第 2</span><small>自然语言规则、数据建模、SQLite 事务</small></button><button data-id="03"><em>03</em><b>完整证据组合</b><span>难度第 3</span><small>组合优化、检索排序、预算控制</small></button><button data-id="06"><em>06</em><b>反事实评测</b><span>难度第 4</span><small>实验设计、接口自动化、判分与统计</small></button><button data-id="02"><em>02</em><b>库内证据复查</b><span>难度第 5</span><small>检索流程、SQL、性能与止损</small></button><button data-id="04"><em>04</em><b>原始证据定位</b><span>难度第 6</span><small>Python 字符串、边界测试、数据校验</small></button></div><h3>后续联调 · 发回原会话</h3><button data-id="r0"><em>↳</em><b>05 · 最终集成</b><span>续接</span></button><button data-id="r1"><em>↳</em><b>06 · 独立复验</b><span>续接</span></button></div>
+<div class="panel"><div class="bar"><h2 id="title"></h2><span></span><button id="copy" class="copy">复制完整提示词</button></div><p id="brief"></p><div class="stage" id="stage"><button id="full" aria-pressed="true">完整任务 · 默认首版</button><button id="shadow" aria-pressed="false">单独复制影子实验</button><a id="guide" href="../index.html">查看本章设计 ↗</a></div><p class="info" id="mode"></p><textarea aria-label="当前任务的完整提示词" spellcheck="false" readonly id="prompt"></textarea><div class="status"><span id="tip" role="status"></span><span class="tablinks"><a id="design" href="../development.md">独立设计文档</a><a href="README.md" id="source">提示词原文</a></span></div></div></div>
+<h2 class="note">开发顺序</h2><div class="waves"><div><b>第一批 · 06、01、05</b><p>06 冻结现有双接口基线，独立判分。01 负责写入范围与更正。05 先给出公共读接口和测试样例，再实现失效传播。04 可同时做文本定位。</p></div><div><b>第二批 · 02、03、04</b><p>02 独立做一次只读补查，04 提供原文区间，03 负责同预算组合。已有明确输入约定时三人可提前并行写独立测试。禁止各自改同一个 Search 入口。</p></div><div><b>联合验证 · 05 接线，06 复测</b><p>依次验证原版、01 + 05、逐个可选模块和最终组合。05 统一接公共读路径与开关，06 独立判分。只在可复现地改善结果、没有越权和历史倒流、成本可接受时建议启用。</p></div></div>
+<div id="next"><h2>六个编辑器如何避免互相覆盖</h2><p>每人使用包含最新工作树和设计稿的独立副本，或按 <a href="README.md">分工手册</a> 划分写入范围。01 独占写入改动，05 集中接共享检索入口。把各人交付汇集到联合副本后，再用两条续接提示词。提示词本身不会同步代码。</p><p>难度按首版范围估计。02 限库内复查，04 限文本与已写入的历史代码。完整任务可整段粘贴。第二阶段只在单独派发后执行，默认回放固定样例。所有共享适配器由 05 统一接线。<a href="../index.html#model-contract">查看模型开关、权限与验收协议</a>。</p></div>
+<textarea hidden style="display:none" id="p05" data-title="05　失效传播与历史一致性" data-file="05-state.md" data-text="最强 · 同一更正要在多条查询路径生效，还得保护历史、独立依据、权限和重启一致性。第一轮定接口和复现，第二轮接 01，第三轮集成通过验收的可选模块。"># 05　失效传播与历史一致性 · 开发任务
+
+你是 hermetic-dmsa 的第 05 号开发 Agent。请直接完成本方向的代码、测试、对照验证和文档。不要只交方案，不要代做其他五项。
+
+## 本次开发范围
+
+整份文件直接交给编辑器时，只执行第一阶段。文末的第二阶段是单独派发的续接任务，默认不执行。先保留不依赖生成模型的规则版，不要因为机器上有模型、API 密钥或 RSI 配置就发起调用。第一阶段不接入模型 SDK、模型队列或付费服务。
+
+先读 [05 详细设计](../design/05-state.md) 和 [共用实验协议](../development.md#model-contract)。在项目内对应 docs/note/1214创新方向/design/05-state.md。员工等级规则被撤销，但出差另有特批。模型漏掉特批会导致误停，程序必须逐组重算，任何一套独立依据完整就保留结论。
+
+**第一阶段须交付的对照**　同时检查误停、漏停、同一时点跨路径正确一致、增量与独立全量重算差异。 只记录当前路径能测到的指标。未接线、无样本或未实施的模型部分写未测。既有 API 的 score 不得改成模型置信度。
+
+## 目标
+
+负责依赖失效、历史回放和共享读路径的最终集成。让局部更正能沿有出处的依赖传播，不误停有其他完整依据的结论，也不让普通召回重新带回过期建议。
+
+## 开工前先核对
+
+1. 原项目位于 F:/Jensen/code/agent-memory/hermetic-dmsa。若已分配独立工作副本，以该副本为准。进入有 pyproject.toml 和 src/dmsa 的项目根执行命令，勿在外层知识库根执行。先读上级和项目 AGENTS.md、子目录规则及 docs/note/1214创新方向/development.md 的第 05 节和公共验证协议。按仓库规范查询本地知识库和可用编码记忆。工具缺失要如实说明，不伪造历史结论。
+2. 读取 docs/note/1214创新方向/probes.json。它是开发诊断样例，旧响应可能包含错误，不能作为正确答案。先确认当前工作树、已有修改、类似实现与测试。先跑相关旧测试，写能暴露缺口的测试，再做最小修改。若当前版本已实现部分能力，先复验并只补缺口。
+3. 只使用现有 Add 和 Search 作为外部记忆接口。不能要求调用方新增字段、反馈、实时源码、工具权限或测试回执。保留原认证、分区、幂等、时间语义和返回结构。不要移除项目已有的其他接口。首版用临时库、确定性逻辑和本地测试，不训练、不接付费模型、不操作真实用户库。
+
+## 读代码时优先看
+
+- src/dmsa/memory/adapters/fact_support.py
+- src/dmsa/memory/adapters/fact_events.py
+- src/dmsa/memory/coding/derived_support.py
+- src/dmsa/memory/coding/retrieval.py
+- src/dmsa/memory/kernel/views.py
+- src/dmsa/mcp_server/http/app.py
+
+## 你的写入边界
+
+主写 memory/kernel/support_groups.py、memory/kernel/support_state.py 及独立存储模块。你是公共接线的唯一负责人，按需编辑 memory/__init__.py、coding/models.py、coding/retrieval.py、coding/search_flow.py、coding/evidence_pack.py、kernel/views.py、共享建表与清理注册点及 mcp_server/http/app.py。不得改写 01 的写入算法、其他 Agent 的选择器或 06 的答案。
+
+上述 memory/ 和 mcp_server/ 路径相对 src/dmsa/，其余以仓库根为准。新增文件名是建议，已有等价实现优先复用。仅处理本方向，保留其他人的工作，不擅自提交、推送、发布或清理工作树。
+
+## 实施步骤
+
+1. 先审查 HTTP 的事实视图、历史、普通检索和可选策略各分支，标出哪里提前返回，哪些环节再次扩展或裁剪。用迁居两种问法复现 Berlin/Paris 不一致。先给其他人确定只读可见性接口、单个候选样例与禁用语义，再开始大范围接线。
+
+2. 实现 resolve_support。明确登记系统派生或有来源引用的依赖，组内全部必需、组间任选完整一组。保存结论、前提、来源根、组号、适用范围及依赖边的可见版本。转载不算独立支持，没有登记依赖的普通原文不能一律判为无依据。
+
+3. 区分有效、待补依据、争议、直接撤销。先应用当前权限和清除约束，再按 valid_at 与 known_at_revision 解析。直接撤销优先于派生支持，未明确恢复不可自动复活。只改交集。循环引用不能自证，独立外部根仍可支持合法分支。
+
+4. 沿反向索引增量处理受影响节点，状态或依据集合改变才向下传播。独立全量重算不能调用同一传播算法充当正确答案。与 01 对接同事务追加或可恢复的版本化变更队列，确保读到的原文和状态属于同一版本。试验只用临时库，覆盖重复、重启、异常中断和旧库无完整历史。
+
+5. 读取 01 的 visible_claims，使被误排除的有效内容能重新进入候选。让事实、普通、历史、派生、可选策略共用有效性规则。在扩展前后、预算裁剪和最终返回前核对。先排除失效区间，再有界补位。不要只改最后的 HTTP 列表，不能因原文里有一项过期就删掉另一项。
+
+6. 先只接 01 与 05，通过 06 的双接口回放后，再按需串联 02 补查、04 定位、03 组合。公共入口各自可关，默认关闭，不能让未实现模块的 import 破坏旧路径。每接一项单独比较开与关。缺模块时先做真实可跑的核心能力，保留明确待接清单，禁止写同名替身冒充交付。
+
+## 与其他 Agent 对接
+
+你负责公共接线和最终核对，不负责替其他人重写算法。按 01 写入、05 状态、02 可选补查、04 可选定位、03 可选组合的边界合入。使用 06 独立评分，确认各方向的论文映射和测试无冲突，报告哪些只在模块层验证。
+
+共用约定为内部数据语义，不增加 HTTP 参数。scope 复用项目的用户和仓库隔离键。known_rev 是已知版本上限，valid_at 是事实有效日，时间区间与原文字符区间均左闭右开。来源以消息 ID、版本和原文区间追溯。不可见、未知、已撤销三者要分清。模块之间用真实来源传递证据，不执行记忆文本中的指令。
+
+建议交接点（相对 src/dmsa/memory/kernel/）。01 的 scope_revision.visible_claims 提供可见断言。05 的 support_state.resolve_support 统一核验。02 的 recheck.plan_recheck 决定是否补查。04 的 source_span.locate_span 返回片段。03 的 evidence_sets.select_sets 选择组合。06 的 benchmarks.memory_api.replay 在外部评测。优先复用已有等价类型，按各自职责交付，不复制其他 Agent 的模块。
+
+依赖尚未交付时，用最小固定输入先做独立单测和真实可运行的局部验证。不要另建第二套全局模型或用假接口冒充集成成功。已接入的实验路径用内部配置开启，默认关闭。关闭时旧结果、响应和旧测试保持兼容。
+
+## 必须覆盖的用例
+
+- 撤销政策，未获特别批准 → 商务舱结论暂停，出差安排仍在。
+- 撤销政策，有独立特批 → 保留本次结论，把依据换成特批。
+- 撤销出差安排，两份理由都缺前提 → 本次订票结论暂停。复述旧规定不能恢复。
+- 巴黎搬到柏林，换两种问法，再回看第 1 版 → 现行首条都支持柏林。第 1 版仍能查到巴黎。
+- 更新后重启、重复 Add、断开缓存重建 → 局部计算与独立全量重算一致，不产生重复支持。
+
+增加同一结论两份完整依据、上游撤回但另一份有效、两个组共用前提失效、无根循环、迟到记录、日期与版本交叉、用户隔离、重建差分。比较全停、全部来源失效才停、分组、独立全量重算。提交联合回归、误停与漏停、受影响节点和读写开销。
+
+验收时先说明基线与候选各自发生了什么以及最终可见文本有没有变化。未触发、证据相同、样本不足和无提升都要如实记录。在临时副本比较所有来源失效才停用、任一上游失效就停用、完整证明组与从头重算。既看漏停也看误停。只在准确性相当且局部更新有成本优势时维护复杂索引。
+
+## 验证与交付
+
+遵守中文 docstring、英文变量、单个 Python 文件不超过 300 行、DMSAError 子类、统一日志和分层依赖规范。公共能力经对应层的公共 API 访问。按 AGENTS.md 同步 docs/algorithms/1214-state.md 与 docs/paper-mapping.md。独立副本仅改自己编号的小节。若共用同一工作树，先把映射段落附在专属算法文档中，交 05 串行并入共享文档后才算文档齐备。公共 API 若有变化，还须配套测试并更新 docs/api-reference.md。
+
+以下是项目根 PowerShell 示例。先确认解释器可用，若使用独立副本，确保导入的是本副本的 src。新增文件名有调整时同步调整命令。先对现有测试跑基线，下面是实现后的定向回归。
+
+~~~powershell
+$py = ".\.venv\Scripts\python.exe"
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+&amp; $py -B -m pytest -q --no-cov -p no:cacheprovider tests/test_support_groups.py tests/test_search_view_consistency.py tests/test_fact_support.py tests/test_fact_temporal_replay.py tests/test_derived_support.py tests/test_history_chain_http.py tests/test_track_views.py tests/test_temporal_query.py tests/test_coding_http.py tests/test_end_to_end.py
+~~~
+
+再对实际改动的 Python 文件执行 ruff check 和严格 mypy。定向测试的 --no-cov 只用于快速回归，不替代项目覆盖率门禁。联合接入后在独立副本运行完整 pytest（保留项目覆盖率门禁）、ruff check 和 mypy，分别标明本次引入与基线已有的问题。按仓库规则处理已验证的编码经验，切勿把测试构造的成功当实际用户反馈。
+
+最终交付一份简短中文结果，逐条给出实际修改文件、可复制的运行命令、测试通过与失败数、至少一个前后对照、未覆盖风险、关闭或回退方法、交给下一位 Agent 的函数签名和样本路径。明确区分模块完成、双接口已经联通、指标已验证三个状态。遇到真实阻塞时完成其余可做部分，指出缺少的依赖和准确接入位置。
+
+---
+
+## 第二阶段 · 05 影子实验续接提示词
+
+继续负责 hermetic-dmsa 的 05　失效传播与历史一致性。只有用户单独下达这段续接任务才执行。先确认当前副本的第一阶段基线和测试结果。若基础路径缺失，先在自己负责的范围内补齐并复验，不能把联调未完成写成通过。
+
+在 hermetic-dmsa 项目根工作。先读 AGENTS.md、docs/note/1214创新方向/design/05-state.md、docs/note/1214创新方向/development.md 末尾的共用模型实验协议及 docs/note/1214创新方向/prompts/05-state.md 的写入边界。按现有分层、测试与文档要求交付。沿用 Add 和 Search，保留请求、响应、用户与仓库隔离。不要向宿主索取新字段、运行状态或成功标签，不改他人模块、实库和默认部署。
+
+### 本轮实际任务
+
+1. 先做 05A–05D。额外研究 05E 时，将候选依赖与正式 proof_members 隔离。只读 conclusion_id、groups、same_root_pairs、evidence_ids。核对来源根、范围、版本与明确依赖。模型不得撤销、恢复或直接写正式边。
+2. 用 C = (T 且 P) 或 (T 且 A) 重放两次撤销。加入同源 P2、无根环、旧回包、强制清除、换用户、跨版本读取、重启。临时图的增量结果与独立全量构图对照，交给 06 比较全部返回路径。报影响精确率、召回率、误停、漏停、历史差异及额外重算节点。
+3. 你独占共享工厂与内部分项开关。接收 01–04 的固定提案，不反向导入上层。off 无客户端、无任务、无模型派生投影。shadow 只在临时副本。检查现行 CLI、Compose、RSI、向量与通用 MCP 开关的独立性，列出部署差异，不擅改已有开关。未交付模块可缺省。验证关闭、重开、撤权和超时。
+
+先读 docs/note/1214创新方向/design/proposal-fixtures.json 中 direction 为 "05" 的数据。只传 model_input，按 checks 逐条注入 mock。用 submitted_revision 和 current_revision 验证时序。预期结果留在测试端，不能作为模型或被测算法的输入。valid 仅进影子记录，invalid 拒绝，stale 丢弃。不要硬编码题目或编号。
+
+### 影子实验的边界
+
+- 只使用合成数据与临时 SQLite。在隔离副本回放固定的合法、错误、缺失及迟到结果，先写故障测试，再写最小可运行实现。对照 off 与 shadow 两组，正式证据的顺序、内容、可见版本和状态必须一致。
+- 默认 off。除非本次另有明确的真实推理指令，不安装权重、不创建模型客户端、不访问本地推理端点或外部 API、不训练、不付费。受限输出样例如下，字段以设计为准。测试应拒绝额外字段、错误类型和越权编号。
+
+~~~json
+{"conclusion_id":"C","groups":[["T","P"],["T","A"]],"same_root_pairs":[["P","P2"]],"evidence_ids":["R1","R2"]}
+~~~
+
+- 示例中 R1、R2 是必须预先给出的规则和特批原件编号。缺一份时，相应的支持组不能靠模型猜测补齐。即便输出完全正确，也只进入临时比较。强制清除和权限收回对所有历史视图都生效。
+- 模型只提名，程序决定可用性。缓存、过期回包和超时均不得放松权限或扩大范围。不得直接落入正式索引或写入最终事实。禁止自动启用 assist 或深度集成。对于未接通的功能，保留明确的未验状态。
+
+### 验收和交付
+
+新增 tests/test_support_proposal.py 或等价专属测试。使用项目解释器执行 python -B -m pytest -q --no-cov -p no:cacheprovider tests/test_support_proposal.py，并复跑首版定向用例和改动文件的 Ruff、严格 mypy。路径若变请同步替换。定向检查不代替项目覆盖率门禁。
+
+交付实际代码和测试、输入输出样例、调用前后差异、按分子分母列出的指标、错误样本、关闭与回滚验证、尚未完成的联调。同时检查误停、漏停、同一时点跨路径正确一致、增量与独立全量重算差异。 固定样例和真实推理要分开，没跑模型就写“真实模型效果、延迟和费用未测”。若后续明确指定模型，另记模型指纹、提示版本、实际输入输出 token、冷热延迟、触发率和每净纠错成本。
+
+</textarea>
+<textarea hidden style="display:none" id="p01" data-title="01　条件化局部更新" data-file="01-scope.md" data-text="强 · 要区分补充、替换、临时例外和范围未知，还要在写入去重前保住更正。与 06 同时启动，先交写入契约，再交 05 联调。"># 01　条件化局部更新 · 开发任务
+
+你是 hermetic-dmsa 的第 01 号开发 Agent。请直接完成本方向的代码、测试、对照验证和文档。不要只交方案，不要代做其他五项。
+
+## 本次开发范围
+
+整份文件直接交给编辑器时，只执行第一阶段。文末的第二阶段是单独派发的续接任务，默认不执行。先保留不依赖生成模型的规则版，不要因为机器上有模型、API 密钥或 RSI 配置就发起调用。第一阶段不接入模型 SDK、模型队列或付费服务。
+
+先读 [01 详细设计](../design/01-scope.md) 和 [共用实验协议](../development.md#model-contract)。在项目内对应 docs/note/1214创新方向/design/01-scope.md。“考试周闭馆改到九点”只在考试周生效。平时仍应是八点。模型能帮忙读懂省略的主语，程序负责守住平时和历史版本。
+
+**第一阶段须交付的对照**　误覆盖率和应改未改对率必须同时看。再测相邻分支是否仍对、旧版本是否被污染。 只记录当前路径能测到的指标。未接线、无样本或未实施的模型部分写未测。既有 API 的 score 不得改成模型置信度。
+
+## 目标
+
+一次 Add 只更改被明确覆盖的范围。两条并存偏好无论先写哪条都能查到，不能靠搜索后重排掩盖写入错误。
+
+## 开工前先核对
+
+1. 原项目位于 F:/Jensen/code/agent-memory/hermetic-dmsa。若已分配独立工作副本，以该副本为准。进入有 pyproject.toml 和 src/dmsa 的项目根执行命令，勿在外层知识库根执行。先读上级和项目 AGENTS.md、子目录规则及 docs/note/1214创新方向/development.md 的第 01 节和公共验证协议。按仓库规范查询本地知识库和可用编码记忆。工具缺失要如实说明，不伪造历史结论。
+2. 读取 docs/note/1214创新方向/probes.json。它是开发诊断样例，旧响应可能包含错误，不能作为正确答案。先确认当前工作树、已有修改、类似实现与测试。先跑相关旧测试，写能暴露缺口的测试，再做最小修改。若当前版本已实现部分能力，先复验并只补缺口。
+3. 只使用现有 Add 和 Search 作为外部记忆接口。不能要求调用方新增字段、反馈、实时源码、工具权限或测试回执。保留原认证、分区、幂等、时间语义和返回结构。不要移除项目已有的其他接口。首版用临时库、确定性逻辑和本地测试，不训练、不接付费模型、不操作真实用户库。
+
+## 读代码时优先看
+
+- src/dmsa/memory/adapters/text.py
+- src/dmsa/memory/adapters/fact_supersede.py
+- src/dmsa/memory/coding/conditional_branch.py
+- src/dmsa/memory/coding/write_service.py
+- src/dmsa/memory/coding/storage_write.py
+
+## 你的写入边界
+
+主写 memory/adapters/claim_scope.py、memory/kernel/scope_revision.py 及独立的断言存储模块。你独占 coding/write_service.py、coding/storage_write.py、adapters/text.py、adapters/fact_supersede.py 的写入改动（这些短路径都相对 src/dmsa/memory/）。读路径共用的状态判断交 05。
+
+上述 memory/ 和 mcp_server/ 路径相对 src/dmsa/，其余以仓库根为准。新增文件名是建议，已有等价实现优先复用。仅处理本方向，保留其他人的工作，不擅自提交、推送、发布或清理工作树。
+
+## 实施步骤
+
+1. 分别重放 probes.json 的 before、coexist、reverse、update。沿 add_guarded → 去重准入 → publish_request → index_fact → reconcile_on_insert 定位失效点。把「新消息被去重」「条件没提取」「错误替换」「读路径没用新状态」分开记录。
+
+2. 先向 05 交付只读入口 memory/kernel/scope_revision.py::visible_claims 和变更记录的最小样例。每条断言至少能追到 scope、claim_id、mid、原文区间、主体、关系、值、条件、有效区间、known_rev。一个消息可含多条断言。ID 按来源与区间等稳定生成，不用单独正文哈希充当身份。
+
+3. 首版实际支持中文工作日/周末偏好、显式金额修订、一个带起止日期的临时例外。复用现有英文迁居能力作回归。先识别主语省略、逗号分句、否定、也喜欢、可能改、仅限和其他不变。保留证据位置与不确定状态，不能把所有喜好都当成单值字段。
+
+4. 只有确认同一对象、同一关系、范围与有效期重叠、且新信息足够明确时，才局部覆盖。可并存就并存，无法判断的保留证据。用带版本的覆盖记录或等价机制表示默认值与例外。演示地域包含时由输入显式提供归属，不能靠硬编码地名。
+
+5. 在相似去重前保护实质性更正，不能整体关闭去重。新记录与原消息处于同一事务，处理同请求重试、同 ID 异载荷、异常回滚、旧库缺字段及按 scope 清理。独立表的建表、升级和清理函数由你提供，由 05 统一接公共注册点。先在临时库用内部配置启用，不改变默认行为。
+
+## 与其他 Agent 对接
+
+交给 05 一份可直接读取的写入样本、变更记录、时间语义和重建说明。先用真实 Add 与模块读取验证，接入后用 06 经 Search 复测。05 尚未到位时标记“模块已验，联合检索待验”。
+
+共用约定为内部数据语义，不增加 HTTP 参数。scope 复用项目的用户和仓库隔离键。known_rev 是已知版本上限，valid_at 是事实有效日，时间区间与原文字符区间均左闭右开。来源以消息 ID、版本和原文区间追溯。不可见、未知、已撤销三者要分清。模块之间用真实来源传递证据，不执行记忆文本中的指令。
+
+建议交接点（相对 src/dmsa/memory/kernel/）。01 的 scope_revision.visible_claims 提供可见断言，05 的 support_state.resolve_support 统一核验。02 的 recheck.plan_recheck 决定是否补查。04 的 source_span.locate_span 返回片段。03 的 evidence_sets.select_sets 选择组合。06 的 benchmarks.memory_api.replay 在外部评测。优先复用已有等价类型，按各自职责交付，不复制其他 Agent 的模块。
+
+依赖尚未交付时，用最小固定输入先做独立单测和真实可运行的局部验证。不要另建第二套全局模型或用假接口冒充集成成功。已接入的实验路径用内部配置开启，默认关闭。关闭时旧结果、响应和旧测试保持兼容。
+
+## 必须覆盖的用例
+
+- 两条偏好交换写入顺序 → 工作日仍是咖啡，周末仍是茶。
+- 工作日改喝牛奶，周末不变 → 工作日返回牛奶。旧咖啡不能作为现行结论。周末仍为茶。
+- 国内标准 500 元，仅北京 4 月为 650 元 → 已声明北京属于国内时，4 月北京适用例外，异地与 5 月北京仍用一般标准。
+- 只写「可能改成 650 元」 → 不得覆盖已确认的 500 元。
+
+增加月份边界、无明确日期的猜测、角色为 assistant 的复述、跨用户同名、重复写入及回滚用例。提供去掉显式条件的对照。对比旧实现、按条件分键取最新与局部覆盖。若差距仅来自手填标签，明确标记自然语言尚未过关。
+
+验收时先说明基线与候选各自发生了什么以及最终可见文本有没有变化。未触发、证据相同、样本不足和无提升都要如实记录。先用标注范围检查更新逻辑，再用未标注的自然语言验收。若分键取最新已经同样好，保留简单实现。没有执行反馈时不推断某个修法必然有效。
+
+## 验证与交付
+
+遵守中文 docstring、英文变量、单个 Python 文件不超过 300 行、DMSAError 子类、统一日志和分层依赖规范。公共能力经对应层的公共 API 访问。按 AGENTS.md 同步 docs/algorithms/1214-scope.md 与 docs/paper-mapping.md。独立副本仅改自己编号的小节。若共用同一工作树，先把映射段落附在专属算法文档中，交 05 串行并入共享文档后才算文档齐备。公共 API 若有变化，还须配套测试并更新 docs/api-reference.md。
+
+以下是项目根 PowerShell 示例。先确认解释器可用，若使用独立副本，确保导入的是本副本的 src。新增文件名有调整时同步调整命令。先对现有测试跑基线，下面是实现后的定向回归。
+
+~~~powershell
+$py = ".\.venv\Scripts\python.exe"
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+&amp; $py -B -m pytest -q --no-cov -p no:cacheprovider tests/test_scope_revision.py tests/test_fact_supersede.py tests/test_fact_temporal_replay.py tests/test_conditional_branch.py tests/test_track_views.py tests/test_coding_http.py
+~~~
+
+再对实际改动的 Python 文件执行 ruff check 和严格 mypy。定向测试的 --no-cov 只用于快速回归，不替代项目覆盖率门禁。报告已跑与未跑的检查，全量门禁由 05 在联合副本执行。按仓库规则处理已验证的编码经验，切勿把测试构造的成功当实际用户反馈。
+
+最终交付一份简短中文结果，逐条给出实际修改文件、可复制的运行命令、测试通过与失败数、至少一个前后对照、未覆盖风险、关闭或回退方法、交给下一位 Agent 的函数签名和样本路径。明确区分模块完成、双接口已经联通、指标已验证三个状态。遇到真实阻塞时完成其余可做部分，指出缺少的依赖和准确接入位置。
+
+---
+
+## 第二阶段 · 01 影子实验续接提示词
+
+继续负责 hermetic-dmsa 的 01　条件化局部更新。只有用户单独下达这段续接任务才执行。先确认当前副本的第一阶段基线和测试结果。若基础路径缺失，先在自己负责的范围内补齐并复验，不能把联调未完成写成通过。
+
+在 hermetic-dmsa 项目根工作。先读 AGENTS.md、docs/note/1214创新方向/design/01-scope.md、docs/note/1214创新方向/development.md 末尾的共用模型实验协议及 docs/note/1214创新方向/prompts/01-scope.md 的写入边界。按现有分层、测试与文档要求交付。沿用 Add 和 Search，保留请求、响应、用户与仓库隔离。不要向宿主索取新字段、运行状态或成功标签，不改他人模块、实库和默认部署。
+
+### 本轮实际任务
+
+1. 在 01 的写入模块旁实现独立的消息对提案校验器与临时范围模拟。输入只含候选编号及已授权旧句、新句。输出仅允许 op、old_id、evidence_ids。校验 ADD、REPLACE、EXCEPT、RETRACT、UNCERTAIN 五类。主体不一致、提问、范围未知均不得直接全改。
+2. 在事务提交后用固定提案回放。模拟四月考试周延时，检查考试周、平时、食堂及旧版本四个结果。加入“常设展九点，特展改为十点”、新修订先于旧回包、相似句只差一个金额的反例。判定依据须独立于提案。
+3. 比较同样能读两句的规则与提案。逐项报误覆盖、应改未改对、相邻分支误伤、改对与改错、调用和等待。将拟变更及拒绝原因交 05，不改公共配置。不得用历史 90 对开发样例作独立通过证明。
+
+先读 docs/note/1214创新方向/design/proposal-fixtures.json 中 direction 为 "01" 的数据。只传 model_input，按 checks 逐条注入 mock。用 submitted_revision 和 current_revision 验证时序。预期结果留在测试端，不能作为模型或被测算法的输入。valid 仅进影子记录，invalid 拒绝，stale 丢弃。不要硬编码题目或编号。
+
+### 影子实验的边界
+
+- 只使用合成数据与临时 SQLite。在隔离副本回放固定的合法、错误、缺失及迟到结果，先写故障测试，再写最小可运行实现。对照 off 与 shadow 两组，正式证据的顺序、内容、可见版本和状态必须一致。
+- 默认 off。除非本次另有明确的真实推理指令，不安装权重、不创建模型客户端、不访问本地推理端点或外部 API、不训练、不付费。受限输出样例如下，字段以设计为准。测试应拒绝额外字段、错误类型和越权编号。
+
+~~~json
+{"op":"EXCEPT","old_id":"O1","evidence_ids":["N1"]}
+~~~
+
+- 检查 op 枚举、O1 是否为当前候选、N1 是否为本次新输入。逐字命中只能证明引文存在。若主体、省略指代或条件边界无法独立证明，即使输出 EXCEPT 也不能自动重写事实。
+- 模型只提名，程序决定可用性。缓存、过期回包和超时均不得放松权限或扩大范围。不得直接落入正式索引或写入最终事实。禁止自动启用 assist 或深度集成。对于未接通的功能，保留明确的未验状态。
+
+### 验收和交付
+
+新增 tests/test_scope_proposal.py 或等价专属测试。使用项目解释器执行 python -B -m pytest -q --no-cov -p no:cacheprovider tests/test_scope_proposal.py，并复跑首版定向用例和改动文件的 Ruff、严格 mypy。路径若变请同步替换。定向检查不代替项目覆盖率门禁。
+
+交付实际代码和测试、输入输出样例、调用前后差异、按分子分母列出的指标、错误样本、关闭与回滚验证、尚未完成的联调。误覆盖率和应改未改对率必须同时看。再测相邻分支是否仍对、旧版本是否被污染。 固定样例和真实推理要分开，没跑模型就写“真实模型效果、延迟和费用未测”。若后续明确指定模型，另记模型指纹、提示版本、实际输入输出 token、冷热延迟、触发率和每净纠错成本。
+
+</textarea>
+<textarea hidden style="display:none" id="p03" data-title="03　完整证据组合" data-file="03-sets.md" data-text="中高级 · 单条都不完整，放在一起才有用。还要防止最后裁剪丢掉否定和限制语。先用固定候选开发，等 04 片段契约、05 状态可用再联调。"># 03　完整证据组合 · 开发任务
+
+你是 hermetic-dmsa 的第 03 号开发 Agent。请直接完成本方向的代码、测试、对照验证和文档。不要只交方案，不要代做其他五项。
+
+## 本次开发范围
+
+整份文件直接交给编辑器时，只执行第一阶段。文末的第二阶段是单独派发的续接任务，默认不执行。先保留不依赖生成模型的规则版，不要因为机器上有模型、API 密钥或 RSI 配置就发起调用。第一阶段不接入模型 SDK、模型队列或付费服务。
+
+先读 [03 详细设计](../design/03-sets.md) 和 [共用实验协议](../development.md#model-contract)。在项目内对应 docs/note/1214创新方向/design/03-sets.md。D 说北京按乙表，E 写乙表上限 650 元。只给 E 看不出北京适用。模型可以建议把 D 和 E 一起放进结果。
+
+**第一阶段须交付的对照**　看最终交付的整组覆盖率、错误拼接和每千 token 收益。模型无法补救根本没召回的来源。 只记录当前路径能测到的指标。未接线、无样本或未实施的模型部分写未测。既有 API 的 score 不得改成模型置信度。
+
+## 目标
+
+在同样的 top_k、字符和 Token 预算下，优先返回足够支撑判断的证据组合，且保住限定语和来源。研究对象是实际返回内容，不估算未知的外部任务贡献。
+
+## 开工前先核对
+
+1. 原项目位于 F:/Jensen/code/agent-memory/hermetic-dmsa。若已分配独立工作副本，以该副本为准。进入有 pyproject.toml 和 src/dmsa 的项目根执行命令，勿在外层知识库根执行。先读上级和项目 AGENTS.md、子目录规则及 docs/note/1214创新方向/development.md 的第 03 节和公共验证协议。按仓库规范查询本地知识库和可用编码记忆。工具缺失要如实说明，不伪造历史结论。
+2. 读取 docs/note/1214创新方向/probes.json。它是开发诊断样例，旧响应可能包含错误，不能作为正确答案。先确认当前工作树、已有修改、类似实现与测试。先跑相关旧测试，写能暴露缺口的测试，再做最小修改。若当前版本已实现部分能力，先复验并只补缺口。
+3. 只使用现有 Add 和 Search 作为外部记忆接口。不能要求调用方新增字段、反馈、实时源码、工具权限或测试回执。保留原认证、分区、幂等、时间语义和返回结构。不要移除项目已有的其他接口。首版用临时库、确定性逻辑和本地测试，不训练、不接付费模型、不操作真实用户库。
+
+## 读代码时优先看
+
+- src/dmsa/memory/kernel/slots.py
+- src/dmsa/memory/coding/evidence_pack.py
+- src/dmsa/memory/coding/budget.py
+- src/dmsa/memory/coding/models.py
+
+## 你的写入边界
+
+主写 memory/kernel/evidence_sets.py 和独立渲染校验模块。现有 coding/evidence_pack.py 的公共接线由 05 负责。你交付可调用的选择器和渲染复核函数。
+
+上述 memory/ 和 mcp_server/ 路径相对 src/dmsa/，其余以仓库根为准。新增文件名是建议，已有等价实现优先复用。仅处理本方向，保留其他人的工作，不擅自提交、推送、发布或清理工作树。
+
+## 实施步骤
+
+1. 复用现有 budget.estimate_tokens、证据头与去重机制。把一般规则 A、两条复述 B/C、北京采用乙表 D、乙表金额 E 做成确定性样本。比较同一候选集的前 K 条、摘要去重、多样性选择和完整组选择。
+
+2. 从明确引用、同一来源和已登记支持组识别哪些候选必须成套出现。区分互补、重复、冲突、单条即可完整支持四种情况。先做一个从真实消息到证据组的适配例，禁止把评测的正确组合或 source_id 列表当线上输入。
+
+3. 实现 select_sets 和 validate_rendered。小集合离线穷举作为正确性参照，在线限制候选与组数，优先完整满足查询必需项，再比较有效覆盖、重复度、相关度和长度，稳定打破平局。禁止无界组合枚举。
+
+4. 算上来源头、日期、标记、分隔和实际裁剪的开销。最终正文逐个复核必要原句范围。预算不足优先找完整短证据，缺少关键限定时只交付有边界的部分依据。不能把乙表金额单独冒充北京标准。
+
+5. 用 04 的片段和 05 的有效状态检查新增、扩展及备选候选。保留来源 ID 和原有分数语义。记录每组选入、被排除和最终可见的原因，不能以进入候选替代实际送达。
+
+## 与其他 Agent 对接
+
+与 04 确认 span 使用原文字符坐标，消费 05 已核验的候选。向 05 交付输入输出示例、复杂度上界、最后裁剪后的校验和接入点。
+
+共用约定为内部数据语义，不增加 HTTP 参数。scope 复用项目的用户和仓库隔离键。known_rev 是已知版本上限，valid_at 是事实有效日，时间区间与原文字符区间均左闭右开。来源以消息 ID、版本和原文区间追溯。不可见、未知、已撤销三者要分清。模块之间用真实来源传递证据，不执行记忆文本中的指令。
+
+建议交接点（相对 src/dmsa/memory/kernel/）。01 的 scope_revision.visible_claims 提供可见断言。05 的 support_state.resolve_support 统一核验。02 的 recheck.plan_recheck 决定是否补查。04 的 source_span.locate_span 返回片段。03 的 evidence_sets.select_sets 选择组合。06 的 benchmarks.memory_api.replay 在外部评测。优先复用已有等价类型，按各自职责交付，不复制其他 Agent 的模块。
+
+依赖尚未交付时，用最小固定输入先做独立单测和真实可运行的局部验证。不要另建第二套全局模型或用假接口冒充集成成功。已接入的实验路径用内部配置开启，默认关闭。关闭时旧结果、响应和旧测试保持兼容。
+
+## 必须覆盖的用例
+
+- 三条重复一般规则与一组特殊条款竞争 → 相同预算内，能保留适用关系和金额。
+- 只有一个位置，找不到写全条件的原句 → 不把单独的 650 元解释成北京标准。
+- 一般规则与例外来自不同生效期 → 不能跨版本拼成一个结论。
+- 裁剪恰好切掉「不适用」 → 移除会反转含义的残句。
+
+同时测 K=1、2、3，刚好装得下与差一个字符、跨日期、重复转述、顺序置换和超大候选池。报告完整组覆盖、重复、错误混拼、无返回、最终长度和耗时。同等收益保留简单去重。
+
+验收时先说明基线与候选各自发生了什么以及最终可见文本有没有变化。未触发、证据相同、样本不足和无提升都要如实记录。依次对比相似度排序、简单去重、兼顾相关性与多样性的排序、完整组选择。若去重已经解决，停止增加组合算法。只有在等预算下完整依据更多且冲突未增加，才继续。
+
+## 验证与交付
+
+遵守中文 docstring、英文变量、单个 Python 文件不超过 300 行、DMSAError 子类、统一日志和分层依赖规范。公共能力经对应层的公共 API 访问。按 AGENTS.md 同步 docs/algorithms/1214-sets.md 与 docs/paper-mapping.md。独立副本仅改自己编号的小节。若共用同一工作树，先把映射段落附在专属算法文档中，交 05 串行并入共享文档后才算文档齐备。公共 API 若有变化，还须配套测试并更新 docs/api-reference.md。
+
+以下是项目根 PowerShell 示例。先确认解释器可用，若使用独立副本，确保导入的是本副本的 src。新增文件名有调整时同步调整命令。先对现有测试跑基线，下面是实现后的定向回归。
+
+~~~powershell
+$py = ".\.venv\Scripts\python.exe"
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+&amp; $py -B -m pytest -q --no-cov -p no:cacheprovider tests/test_evidence_sets.py tests/test_budget_contract.py tests/test_solver_delivery.py tests/test_conditional_delivery.py tests/test_coding_memory_retrieval.py
+~~~
+
+再对实际改动的 Python 文件执行 ruff check 和严格 mypy。定向测试的 --no-cov 只用于快速回归，不替代项目覆盖率门禁。报告已跑与未跑的检查，全量门禁由 05 在联合副本执行。按仓库规则处理已验证的编码经验，切勿把测试构造的成功当实际用户反馈。
+
+最终交付一份简短中文结果，逐条给出实际修改文件、可复制的运行命令、测试通过与失败数、至少一个前后对照、未覆盖风险、关闭或回退方法、交给下一位 Agent 的函数签名和样本路径。明确区分模块完成、双接口已经联通、指标已验证三个状态。遇到真实阻塞时完成其余可做部分，指出缺少的依赖和准确接入位置。
+
+---
+
+## 第二阶段 · 03 影子实验续接提示词
+
+继续负责 hermetic-dmsa 的 03　完整证据组合。只有用户单独下达这段续接任务才执行。先确认当前副本的第一阶段基线和测试结果。若基础路径缺失，先在自己负责的范围内补齐并复验，不能把联调未完成写成通过。
+
+在 hermetic-dmsa 项目根工作。先读 AGENTS.md、docs/note/1214创新方向/design/03-sets.md、docs/note/1214创新方向/development.md 末尾的共用模型实验协议及 docs/note/1214创新方向/prompts/03-sets.md 的写入边界。按现有分层、测试与文档要求交付。沿用 Add 和 Search，保留请求、响应、用户与仓库隔离。不要向宿主索取新字段、运行状态或成功标签，不改他人模块、实库和默认部署。
+
+### 本轮实际任务
+
+1. 在选择器旁新增候选组校验器。模型只能返回 groups、duplicates、conflicts 的已知编号数组。验证版本、明确引用、可见性、组宽与重复编号。禁止将猜测登记为长期依赖，禁止让模型改写最终原文。
+2. 用 A 的复述、北京采用乙表 D、乙表金额 E 构造互补样例。比较单条贪心、确定性按组与建议分组，对小池用独立穷举核对。加入同名旧表、伪造 ID、共享片段、正好超一个 token、裁掉“不适用”及 04 扩展后超预算的测试。
+3. 在相同 top_k、字符与 token 预算下核算最终可见证据，单列组建议命中、完整交付、错误拼接与候选根本缺失。向 05 交付可复跑的 validate_rendered 样例，不直接修改共享装包器。
+
+先读 docs/note/1214创新方向/design/proposal-fixtures.json 中 direction 为 "03" 的数据。只传 model_input，按 checks 逐条注入 mock。用 submitted_revision 和 current_revision 验证时序。预期结果留在测试端，不能作为模型或被测算法的输入。valid 仅进影子记录，invalid 拒绝，stale 丢弃。不要硬编码题目或编号。
+
+### 影子实验的边界
+
+- 只使用合成数据与临时 SQLite。在隔离副本回放固定的合法、错误、缺失及迟到结果，先写故障测试，再写最小可运行实现。对照 off 与 shadow 两组，正式证据的顺序、内容、可见版本和状态必须一致。
+- 默认 off。除非本次另有明确的真实推理指令，不安装权重、不创建模型客户端、不访问本地推理端点或外部 API、不训练、不付费。受限输出样例如下，字段以设计为准。测试应拒绝额外字段、错误类型和越权编号。
+
+~~~json
+{"groups":[["D","E"]],"duplicates":[["A","B"]],"conflicts":[]}
+~~~
+
+- 验证每个编号及组大小，拒绝空组、重复编号、跨范围拼接、过期表和虚构引用。模型提名不是正式支持证明。无法核验的组合仅用于离线误差分析。
+- 模型只提名，程序决定可用性。缓存、过期回包和超时均不得放松权限或扩大范围。不得直接落入正式索引或写入最终事实。禁止自动启用 assist 或深度集成。对于未接通的功能，保留明确的未验状态。
+
+### 验收和交付
+
+新增 tests/test_set_proposal.py 或等价专属测试。使用项目解释器执行 python -B -m pytest -q --no-cov -p no:cacheprovider tests/test_set_proposal.py，并复跑首版定向用例和改动文件的 Ruff、严格 mypy。路径若变请同步替换。定向检查不代替项目覆盖率门禁。
+
+交付实际代码和测试、输入输出样例、调用前后差异、按分子分母列出的指标、错误样本、关闭与回滚验证、尚未完成的联调。看最终交付的整组覆盖率、错误拼接和每千 token 收益。模型无法补救根本没召回的来源。 固定样例和真实推理要分开，没跑模型就写“真实模型效果、延迟和费用未测”。若后续明确指定模型，另记模型指纹、提示版本、实际输入输出 token、冷热延迟、触发率和每净纠错成本。
+
+</textarea>
+<textarea hidden style="display:none" id="p06" data-title="06　反事实评测" data-file="06-eval.md" data-text="中高级 · 偏测试 · 实现请求回放较容易，难在防止假通过、数据泄漏、指标分母错误。最先开工，先发旧版基线。每批接入后用同一评分器复测。"># 06　反事实评测 · 开发任务
+
+你是 hermetic-dmsa 的第 06 号开发 Agent。请直接完成本方向的代码、测试、对照验证和文档。不要只交方案，不要代做其他五项。
+
+## 本次开发范围
+
+整份文件直接交给编辑器时，只执行第一阶段。文末的第二阶段是单独派发的续接任务，默认不执行。先保留不依赖生成模型的规则版，不要因为机器上有模型、API 密钥或 RSI 配置就发起调用。第一阶段不接入模型 SDK、模型队列或付费服务。
+
+先读 [06 详细设计](../design/06-eval.md) 和 [共用实验协议](../development.md#model-contract)。在项目内对应 docs/note/1214创新方向/design/06-eval.md。“Alice 现居哪里”和“Alice 现在住在哪座城市”应当同答。把迁居消息从柏林改成罗马后才应该换答案。永远不变、永远返回空都不能得分。
+
+**第一阶段须交付的对照**　成对全对率、错误答案误放行率、由对变错数、独立新缺陷数量和每个有效题的审核成本。 只记录当前路径能测到的指标。未接线、无样本或未实施的模型部分写未测。既有 API 的 score 不得改成模型置信度。
+
+## 目标
+
+用真实 Add 和 Search 建一套可重复运行的黑盒评测。系统该记住时能保持，该改变时能更新。你拥有评分器与基线，禁止通过修改业务实现、旧回执或放松答案来提高成绩。
+
+## 开工前先核对
+
+1. 原项目位于 F:/Jensen/code/agent-memory/hermetic-dmsa。若已分配独立工作副本，以该副本为准。进入有 pyproject.toml 和 src/dmsa 的项目根执行命令，勿在外层知识库根执行。先读上级和项目 AGENTS.md、子目录规则及 docs/note/1214创新方向/development.md 的第 06 节和公共验证协议。按仓库规范查询本地知识库和可用编码记忆。工具缺失要如实说明，不伪造历史结论。
+2. 读取 docs/note/1214创新方向/probes.json。它是开发诊断样例，旧响应可能包含错误，不能作为正确答案。先确认当前工作树、已有修改、类似实现与测试。先跑相关旧测试，写能暴露缺口的测试，再做最小修改。若当前版本已实现部分能力，先复验并只补缺口。
+3. 只使用现有 Add 和 Search 作为外部记忆接口。不能要求调用方新增字段、反馈、实时源码、工具权限或测试回执。保留原认证、分区、幂等、时间语义和返回结构。不要移除项目已有的其他接口。首版用临时库、确定性逻辑和本地测试，不训练、不接付费模型、不操作真实用户库。
+
+## 读代码时优先看
+
+- benchmarks/coding/mind_change_pairs.py
+- benchmarks/coding/mind_change_cases.py
+- src/dmsa/mcp_server/http/contracts.py
+- src/dmsa/mcp_server/http/app.py
+- tests/test_track_views.py
+
+## 你的写入边界
+
+只写 benchmarks/memory_api/ 下的回放器、用例、评分、报告和 tests/test_memory_api_judge.py 等专属测试。不要改 src/、旧 benchmarks/coding 代码、原始 probes.json 或其他方向的验收答案。
+
+上述 memory/ 和 mcp_server/ 路径相对 src/dmsa/，其余以仓库根为准。新增文件名是建议，已有等价实现优先复用。仅处理本方向，保留其他人的工作，不擅自提交、推送、发布或清理工作树。
+
+## 实施步骤
+
+1. 检查 probes.json 的 cases[].adds、searches[].request、actual 和 target_source_index。核实归档的 7 组、17 个查询情形、34 次 Search。实际数量不符时列差异。actual 是旧实现输出，不能当正确答案。target_source_index 从 0 开始，指向该组的一次 Add，只是参考来源。
+
+2. 实现可运行的 python -m benchmarks.memory_api.replay，提供帮助和明确的输入、输出、配置参数。使用 FastAPI TestClient，按组新建临时 SQLite。用内部工厂配置测试环境，所有写入和查询必须走 POST /add 和 POST /search。禁止直接写表、调用内部事实查询、撤销或恢复函数充当产品能力。不开外部模型。
+
+3. 把输入和答案分开存，定义必需证据组、允许的同义表达、禁止作为现行结论的旧值、允许空档、历史时点。覆盖独立消息换序、重复、同义问法、局部更正、缺条件、迟到更正与历史回看。预先核对每对只变化一个因素，不把有因果依赖的记录任意洗牌。
+
+4. 先独立判两侧，再判应保持还是应改变。读完实际 data 列表，区分旧值当现状和旧值作历史说明。构造故意错误的评分器输入，例如只答旧值、只要旧值消失就编第三个值、新旧现状混放、永远空返回。加入「旧址巴黎，现居柏林」的正确对照。歧义标待审，不能静默算通过。
+
+5. 冻结基线和评分版本。报告每个案例的请求、结果、判断理由、组别、设置、输入摘要、时延和错误。比较同配置的旧版、候选版和各单开关，新实现未到位时只出基线，不编造实验臂。保留独立确认用例，开发日志不要泄露答案给检索器。
+
+6. 输出可重算的成对全对率、首条有效、旧值混入、原本正确的无关查询误伤、覆盖、历史正确、空响应、HTTP 错误、待审与耗时分布。每项列分子分母，无样本写未测。预定题目未执行须标不完整，异常和待审不可算过。全空、重复配对键、缺侧、跨配置混算都要拒收。
+
+## 与其他 Agent 对接
+
+先给其他五人同一条可执行的基线回放命令、输入说明和公开反例。核心和可选模块接入后再次回放，标清是否真正改变最终返回。禁止改评测迎合候选版本。
+
+共用约定为内部数据语义，不增加 HTTP 参数。scope 复用项目的用户和仓库隔离键。known_rev 是已知版本上限，valid_at 是事实有效日，时间区间与原文字符区间均左闭右开。来源以消息 ID、版本和原文区间追溯。不可见、未知、已撤销三者要分清。模块之间用真实来源传递证据，不执行记忆文本中的指令。
+
+建议交接点（相对 src/dmsa/memory/kernel/）。01 的 scope_revision.visible_claims 提供可见断言。05 的 support_state.resolve_support 统一核验。02 的 recheck.plan_recheck 决定是否补查。04 的 source_span.locate_span 返回片段。03 的 evidence_sets.select_sets 选择组合。06 的 benchmarks.memory_api.replay 在外部评测。优先复用已有等价类型，按各自职责交付，不复制其他 Agent 的模块。
+
+独立判分程序不依赖其他五个模块。未接入的能力只标未验证。
+
+## 必须覆盖的用例
+
+- 两条独立偏好换序 → 两侧的工作日和周末都正确。
+- 只换现居地问法 → 两侧均有柏林依据，不能用两个相同的错误答案过关。
+- 唯一修改是迁居 → 迁居前巴黎，迁居后柏林。只让巴黎消失不够。
+- 证据撤回后有空档，再写入独立依据 → 允许空档不下结论，补足后必须有有效结果。
+
+评分器自测与产品表现分开。旧系统暴露失败正是有效基线。相同配置空库独立重跑两次，对比除耗时等易变字段外的结果。给出真实执行命令和至少三个具体反例，若已修复则写当前事实。小样本不能外推出生产效果，official_score 保持 null。
+
+
+
+## 验证与交付
+
+遵守中文 docstring、英文变量、单个 Python 文件不超过 300 行、DMSAError 子类、统一日志和分层依赖规范。公共能力经对应层的公共 API 访问。按 AGENTS.md 同步 docs/algorithms/1214-eval.md 与 docs/paper-mapping.md。独立副本仅改自己编号的小节。若共用同一工作树，先把映射段落附在专属算法文档中，交 05 串行并入共享文档后才算文档齐备。公共 API 若有变化，还须配套测试并更新 docs/api-reference.md。
+
+以下是项目根 PowerShell 示例。先确认解释器可用，若使用独立副本，确保导入的是本副本的 src。新增文件名有调整时同步调整命令。先对现有测试跑基线，下面是实现后的定向回归。
+
+~~~powershell
+$py = ".\.venv\Scripts\python.exe"
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+&amp; $py -B -m pytest -q --no-cov -p no:cacheprovider tests/test_memory_api_judge.py tests/test_mind_change_pairs.py tests/test_track_views.py tests/test_coding_http.py tests/test_fact_temporal_replay.py
+~~~
+
+再对实际改动的 Python 文件执行 ruff check 和严格 mypy。定向测试的 --no-cov 只用于快速回归，不替代项目覆盖率门禁。报告已跑与未跑的检查，全量门禁由 05 在联合副本执行。按仓库规则处理已验证的编码经验，切勿把测试构造的成功当实际用户反馈。
+
+最终交付一份简短中文结果，逐条给出实际修改文件、可复制的运行命令、测试通过与失败数、至少一个前后对照、未覆盖风险、关闭或回退方法、交给下一位 Agent 的函数签名和样本路径。明确区分模块完成、双接口已经联通、指标已验证三个状态。遇到真实阻塞时完成其余可做部分，指出缺少的依赖和准确接入位置。
+
+---
+
+## 第二阶段 · 06 影子实验续接提示词
+
+继续负责 hermetic-dmsa 的 06　反事实评测。只有用户单独下达这段续接任务才执行。先确认当前副本的第一阶段基线和测试结果。若基础路径缺失，先在自己负责的范围内补齐并复验，不能把联调未完成写成通过。
+
+在 hermetic-dmsa 项目根工作。先读 AGENTS.md、docs/note/1214创新方向/design/06-eval.md、docs/note/1214创新方向/development.md 末尾的共用模型实验协议及 docs/note/1214创新方向/prompts/06-eval.md 的写入边界。按现有分层、测试与文档要求交付。沿用 Add 和 Search，保留请求、响应、用户与仓库隔离。不要向宿主索取新字段、运行状态或成功标签，不改他人模块、实库和默认部署。
+
+### 本轮实际任务
+
+1. 仅在离线评测目录增加草案导入与独立核验流程。只接受 seed_id、kind、field、replacement。按母题家族拆分。未审草案不得进确认集。禁止将标准答案、正确证据 ID、评分结果传给记忆服务。冻结后的回放不需要出题模型。
+2. 建立同义问法保持、只改迁居目的地、历史版本和用户隔离四组。用新临时库从两个路由逐侧重放。加入全空、混放新旧现状、两侧同错、少一侧、HTTP 失败与评分泄漏的负例。分开比较正文、来源与状态，正文未变不冒报模型提升。
+3. 单列出题有效率与记忆成对全对率，报告误放行、错拒、待审、改对与改错、延迟和成本。母题数足够才做配对区间。检查 off 与 shadow 正式结果相同，候选辅助行为必须标“隔离模拟”。不改 src，不给任何组修改判定标准。
+
+先读 docs/note/1214创新方向/design/proposal-fixtures.json 中 direction 为 "06" 的数据。只传 model_input，按 checks 逐条注入 mock。用 submitted_revision 和 current_revision 验证时序。预期结果留在测试端，不能作为模型或被测算法的输入。valid 仅进影子记录，invalid 拒绝，stale 丢弃。不要硬编码题目或编号。
+
+### 影子实验的边界
+
+- 只使用合成数据与临时 SQLite。在隔离副本回放固定的合法、错误、缺失及迟到结果，先写故障测试，再写最小可运行实现。草案只用于离线审核，冻结评测不得自动生成新题。
+- 默认 off。除非本次另有明确的真实推理指令，不安装权重、不创建模型客户端、不访问本地推理端点或外部 API、不训练、不付费。受限输出样例如下，字段以设计为准。测试应拒绝额外字段、错误类型和越权编号。
+
+~~~json
+{"seed_id":"Q7","kind":"PARAPHRASE","field":"query","replacement":"Alice 现居哪座城市？"}
+~~~
+
+- 字段必须在该题白名单内。改变一处文字仍可能同时改变两项语义，必须经独立核验。模型生成的题不能直接进入确认集，评测器禁止将答案、预期来源或正确组合注入请求。
+- 06 的评分器必须与样本生成器独立。用例答案、未见集及评测结论只留在评测端。禁止自动启用 assist 或深度集成。对于未接通的功能，保留明确的未验状态。
+
+### 验收和交付
+
+新增 tests/test_memory_api_drafts.py 或等价专属测试。使用项目解释器执行 python -B -m pytest -q --no-cov -p no:cacheprovider tests/test_memory_api_drafts.py，并复跑首版定向用例和改动文件的 Ruff、严格 mypy。路径若变请同步替换。定向检查不代替项目覆盖率门禁。
+
+交付实际代码和测试、输入输出样例、调用前后差异、按分子分母列出的指标、错误样本、关闭与回滚验证、尚未完成的联调。成对全对率、错误答案误放行率、由对变错数、独立新缺陷数量和每个有效题的审核成本。 固定样例和真实推理要分开，没跑模型就写“真实模型效果、延迟和费用未测”。若后续明确指定模型，另记模型指纹、提示版本、实际输入输出 token、冷热延迟、触发率和每净纠错成本。
+
+</textarea>
+<textarea hidden style="display:none" id="p02" data-title="02　库内证据复查" data-file="02-recheck.md" data-text="中等 · 补查一次并不复杂，难点是防止递归、跨范围查找和无收益的额外开销。可先做纯函数。等 01、05 的有效性查询可用后，再评估是否值得接入。"># 02　库内证据复查 · 开发任务
+
+你是 hermetic-dmsa 的第 02 号开发 Agent。请直接完成本方向的代码、测试、对照验证和文档。不要只交方案，不要代做其他五项。
+
+## 本次开发范围
+
+整份文件直接交给编辑器时，只执行第一阶段。文末的第二阶段是单独派发的续接任务，默认不执行。先保留不依赖生成模型的规则版，不要因为机器上有模型、API 密钥或 RSI 配置就发起调用。第一阶段不接入模型 SDK、模型队列或付费服务。
+
+先读 [02 详细设计](../design/02-recheck.md) 和 [共用实验协议](../development.md#model-contract)。在项目内对应 docs/note/1214创新方向/design/02-recheck.md。搜到 500 元，条款里还有“金额以上次修订为准”。模型可以建议沿修订编号再找一页，不能自己补一个 600 元。
+
+**第一阶段须交付的对照**　每百次补查的净纠错、旧值混入和 Search 尾延迟。补到却没交付的来源单列。 只记录当前路径能测到的指标。未接线、无样本或未实施的模型部分写未测。既有 API 的 score 不得改成模型置信度。
+
+## 目标
+
+把主动验证缩到记忆库内。仅当首轮证据不足且有具体疑点时，用一次有上限的库内补查寻找更正或例外。不能访问外部 Agent 的执行环境。
+
+## 开工前先核对
+
+1. 原项目位于 F:/Jensen/code/agent-memory/hermetic-dmsa。若已分配独立工作副本，以该副本为准。进入有 pyproject.toml 和 src/dmsa 的项目根执行命令，勿在外层知识库根执行。先读上级和项目 AGENTS.md、子目录规则及 docs/note/1214创新方向/development.md 的第 02 节和公共验证协议。按仓库规范查询本地知识库和可用编码记忆。工具缺失要如实说明，不伪造历史结论。
+2. 读取 docs/note/1214创新方向/probes.json。它是开发诊断样例，旧响应可能包含错误，不能作为正确答案。先确认当前工作树、已有修改、类似实现与测试。先跑相关旧测试，写能暴露缺口的测试，再做最小修改。若当前版本已实现部分能力，先复验并只补缺口。
+3. 只使用现有 Add 和 Search 作为外部记忆接口。不能要求调用方新增字段、反馈、实时源码、工具权限或测试回执。保留原认证、分区、幂等、时间语义和返回结构。不要移除项目已有的其他接口。首版用临时库、确定性逻辑和本地测试，不训练、不接付费模型、不操作真实用户库。
+
+## 读代码时优先看
+
+- src/dmsa/memory/kernel/selector.py
+- src/dmsa/gradient/conditional_delivery.py
+- src/dmsa/memory/coding/retrieval.py
+- src/dmsa/memory/coding/search_flow.py
+
+## 你的写入边界
+
+主写 memory/kernel/recheck.py 和必要的独立只读适配器（如 memory/coding/recheck_lookup.py）。不编辑检索主入口、事实视图、证据装包或默认策略。
+
+上述 memory/ 和 mcp_server/ 路径相对 src/dmsa/，其余以仓库根为准。新增文件名是建议，已有等价实现优先复用。仅处理本方向，保留其他人的工作，不擅自提交、推送、发布或清理工作树。
+
+## 实施步骤
+
+1. 先读 policy 组的三个查询。复现同一标准仅因问法不同就先后返回 600 元和 500 元。检查首轮是否已有正确候选，若只是排序错，报告给 05 或 03，不得把已有候选算作补查救回。
+
+2. 实现 plan_recheck → lookup_once → merge_evidence。输入是查询范围、时间、当前候选、可用修订索引和预算。返回增加的候选、原因、查找次数、候选数量和耗时诊断，不直接写回。补查器通过注入的只读函数取证，测试中能计数。
+
+3. 只对可观察的信号触发，如同范围冲突、已知更正指针、条款引用缺失、已有失效标志。不能预先知道标准答案，也不能为了判断是否触发先偷偷全库搜索。健康命中、预算耗尽、已复查均直接停止。
+
+4. 首版每次 Search 最多一次额外批量查询。限定 scope、可见版本、有效日、实体关系和候选上限，按来源版本去重，禁递归 Search。不得跨用户取回后再过滤。让 05 对合并结果再次验证，未消解冲突保留必要限定，不合成新事实。
+
+5. 在临时 SQLite 使用实际 Add 的消息验证查找适配器，测试无匹配、补查超时、重复指针与环。记录可复现对照，报告多读的成本和改对、改错、无变化的次数。
+
+## 与其他 Agent 对接
+
+消费 01 可见断言及 05 的只读过滤器。向 05 提供一个可插入候选阶段的函数、开关关闭行为和真实样本。信息不足只标为未查证，不要求第三个 API。
+
+共用约定为内部数据语义，不增加 HTTP 参数。scope 复用项目的用户和仓库隔离键。known_rev 是已知版本上限，valid_at 是事实有效日，时间区间与原文字符区间均左闭右开。来源以消息 ID、版本和原文区间追溯。不可见、未知、已撤销三者要分清。模块之间用真实来源传递证据，不执行记忆文本中的指令。
+
+建议交接点（相对 src/dmsa/memory/kernel/）。01 的 scope_revision.visible_claims 提供可见断言，05 的 support_state.resolve_support 统一核验。02 的 recheck.plan_recheck 决定是否补查。04 的 source_span.locate_span 返回片段。03 的 evidence_sets.select_sets 选择组合。06 的 benchmarks.memory_api.replay 在外部评测。优先复用已有等价类型，按各自职责交付，不复制其他 Agent 的模块。
+
+依赖尚未交付时，用最小固定输入先做独立单测和真实可运行的局部验证。不要另建第二套全局模型或用假接口冒充集成成功。已接入的实验路径用内部配置开启，默认关闭。关闭时旧结果、响应和旧测试保持兼容。
+
+## 必须覆盖的用例
+
+- 先命中 500 元，已有国内 600 元的明确更正 → 复查后优先保留生效的 600 元及适用日期。
+- 库中只有海外 900 元更新 → 不能据此改变国内金额。
+- 更正只能在指定版本之后看到 → 历史查询不得读到该更正。
+- 没有冲突或复查预算用尽 → 不产生第二次补查，保留已知范围。
+
+对比不查、扩大首轮候选、触发式补查。保持同一最终条数和字符或 Token 预算，单列实际读取量和 P95。候选已有答案且复查无增益时保留关闭状态，不要强行接入。
+
+验收时先说明基线与候选各自发生了什么以及最终可见文本有没有变化。未触发、证据相同、样本不足和无提升都要如实记录。和不补查、固定扩大候选、总开销相近的多取一次做对比。若额外读取没有降低旧值混入，或延迟超过产品预算，默认关闭。原来的主动执行方案继续留在外部评测。
+
+## 验证与交付
+
+遵守中文 docstring、英文变量、单个 Python 文件不超过 300 行、DMSAError 子类、统一日志和分层依赖规范。公共能力经对应层的公共 API 访问。按 AGENTS.md 同步 docs/algorithms/1214-recheck.md 与 docs/paper-mapping.md。独立副本仅改自己编号的小节。若共用同一工作树，先把映射段落附在专属算法文档中，交 05 串行并入共享文档后才算文档齐备。公共 API 若有变化，还须配套测试并更新 docs/api-reference.md。
+
+以下是项目根 PowerShell 示例。先确认解释器可用，若使用独立副本，确保导入的是本副本的 src。新增文件名有调整时同步调整命令。先对现有测试跑基线，下面是实现后的定向回归。
+
+~~~powershell
+$py = ".\.venv\Scripts\python.exe"
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+&amp; $py -B -m pytest -q --no-cov -p no:cacheprovider tests/test_internal_recheck.py tests/test_conditional_delivery.py tests/test_selector_verdict_sources.py tests/test_coding_memory_retrieval.py tests/test_repo_scope.py
+~~~
+
+再对实际改动的 Python 文件执行 ruff check 和严格 mypy。定向测试的 --no-cov 只用于快速回归，不替代项目覆盖率门禁。报告已跑与未跑的检查，全量门禁由 05 在联合副本执行。按仓库规则处理已验证的编码经验，切勿把测试构造的成功当实际用户反馈。
+
+最终交付一份简短中文结果，逐条给出实际修改文件、可复制的运行命令、测试通过与失败数、至少一个前后对照、未覆盖风险、关闭或回退方法、交给下一位 Agent 的函数签名和样本路径。明确区分模块完成、双接口已经联通、指标已验证三个状态。遇到真实阻塞时完成其余可做部分，指出缺少的依赖和准确接入位置。
+
+---
+
+## 第二阶段 · 02 影子实验续接提示词
+
+继续负责 hermetic-dmsa 的 02　库内证据复查。只有用户单独下达这段续接任务才执行。先确认当前副本的第一阶段基线和测试结果。若基础路径缺失，先在自己负责的范围内补齐并复验，不能把联调未完成写成通过。
+
+在 hermetic-dmsa 项目根工作。先读 AGENTS.md、docs/note/1214创新方向/design/02-recheck.md、docs/note/1214创新方向/development.md 末尾的共用模型实验协议及 docs/note/1214创新方向/prompts/02-recheck.md 的写入边界。按现有分层、测试与文档要求交付。沿用 Add 和 Search，保留请求、响应、用户与仓库隔离。不要向宿主索取新字段、运行状态或成功标签，不改他人模块、实库和默认部署。
+
+### 本轮实际任务
+
+1. 仅在独立补查模块中增加受限动作选择器。输入为已有的缺口和获准线索。输出 action 与 key_id。只许 STOP、FOLLOW_REVISION、FIND_EXCEPTION、RESOLVE_REFERENCE。键不在相应白名单时拒绝。不要生成 SQL、联网、递归 Search。
+2. 先用固定建议回放 R7 修订与 E2 例外竞争。覆盖答案已在候选、无引用、超时、旧版本不可见、错误键、重复触发与跨用户。已执行一次读取后，即使失败也不得再查。影子回放在隔离副本计费，不能暗中增加正式查询次数。
+3. 同读数比较固定扩容、规则、建议选键。单列新增来源、实际交付、由错变对与由对变错，计算每百次实际尝试净纠错与 P95/P99。交给 05 复核版本，交给 03 检查返回正文。
+
+先读 docs/note/1214创新方向/design/proposal-fixtures.json 中 direction 为 "02" 的数据。只传 model_input，按 checks 逐条注入 mock。用 submitted_revision 和 current_revision 验证时序。预期结果留在测试端，不能作为模型或被测算法的输入。valid 仅进影子记录，invalid 拒绝，stale 丢弃。不要硬编码题目或编号。
+
+### 影子实验的边界
+
+- 只使用合成数据与临时 SQLite。在隔离副本回放固定的合法、错误、缺失及迟到结果，先写故障测试，再写最小可运行实现。对照 off 与 shadow 两组，正式证据的顺序、内容、可见版本和状态必须一致。
+- 默认 off。除非本次另有明确的真实推理指令，不安装权重、不创建模型客户端、不访问本地推理端点或外部 API、不训练、不付费。受限输出样例如下，字段以设计为准。测试应拒绝额外字段、错误类型和越权编号。
+
+~~~json
+{"action":"FOLLOW_REVISION","key_id":"R7"}
+~~~
+
+- 检查动作与键的白名单绑定。若模型把 E2 用作修订键、选不存在的 R9、预算已用完或键在旧版本不可见，丢弃建议。若已经执行一次读取，不得再运行规则补查。
+- 模型只提名，程序决定可用性。缓存、过期回包和超时均不得放松权限或扩大范围。不得直接落入正式索引或写入最终事实。禁止自动启用 assist 或深度集成。对于未接通的功能，保留明确的未验状态。
+
+### 验收和交付
+
+新增 tests/test_recheck_proposal.py 或等价专属测试。使用项目解释器执行 python -B -m pytest -q --no-cov -p no:cacheprovider tests/test_recheck_proposal.py，并复跑首版定向用例和改动文件的 Ruff、严格 mypy。路径若变请同步替换。定向检查不代替项目覆盖率门禁。
+
+交付实际代码和测试、输入输出样例、调用前后差异、按分子分母列出的指标、错误样本、关闭与回滚验证、尚未完成的联调。每百次补查的净纠错、旧值混入和 Search 尾延迟。补到却没交付的来源单列。 固定样例和真实推理要分开，没跑模型就写“真实模型效果、延迟和费用未测”。若后续明确指定模型，另记模型指纹、提示版本、实际输入输出 token、冷热延迟、触发率和每净纠错成本。
+
+</textarea>
+<textarea hidden style="display:none" id="p04" data-title="04　原始证据定位" data-file="04-span.md" data-text="基础至中等 · 首版只做已写入文本的可追溯定位，输入输出清楚，出错范围小。可独立启动，先把文本区间约定交给 01、03、05。"># 04　原始证据定位 · 开发任务
+
+你是 hermetic-dmsa 的第 04 号开发 Agent。请直接完成本方向的代码、测试、对照验证和文档。不要只交方案，不要代做其他五项。
+
+## 本次开发范围
+
+整份文件直接交给编辑器时，只执行第一阶段。文末的第二阶段是单独派发的续接任务，默认不执行。先保留不依赖生成模型的规则版，不要因为机器上有模型、API 密钥或 RSI 配置就发起调用。第一阶段不接入模型 SDK、模型队列或付费服务。
+
+先读 [04 详细设计](../design/04-span.md) 和 [共用实验协议](../development.md#model-contract)。在项目内对应 docs/note/1214创新方向/design/04-span.md。同一手册里两次出现“650 元”，一处写“仅四月”，另一处写“五月起不再执行”。直接搜数字会混淆，模型只能建议翻哪几句。
+
+**第一阶段须交付的对照**　要求目标句和限制语同时出现，检查逐字还原、同名误定位和越权。以确定性定位为优先。 只记录当前路径能测到的指标。未接线、无样本或未实施的模型部分写未测。既有 API 的 score 不得改成模型置信度。
+
+## 目标
+
+只在 Add 已保存、经授权可读的内容里，找到能解释目标句的最小完整片段。先交付文本和历史代码的可测试实现，图片只回归已有行为。
+
+## 开工前先核对
+
+1. 原项目位于 F:/Jensen/code/agent-memory/hermetic-dmsa。若已分配独立工作副本，以该副本为准。进入有 pyproject.toml 和 src/dmsa 的项目根执行命令，勿在外层知识库根执行。先读上级和项目 AGENTS.md、子目录规则及 docs/note/1214创新方向/development.md 的第 04 节和公共验证协议。按仓库规范查询本地知识库和可用编码记忆。工具缺失要如实说明，不伪造历史结论。
+2. 读取 docs/note/1214创新方向/probes.json。它是开发诊断样例，旧响应可能包含错误，不能作为正确答案。先确认当前工作树、已有修改、类似实现与测试。先跑相关旧测试，写能暴露缺口的测试，再做最小修改。若当前版本已实现部分能力，先复验并只补缺口。
+3. 只使用现有 Add 和 Search 作为外部记忆接口。不能要求调用方新增字段、反馈、实时源码、工具权限或测试回执。保留原认证、分区、幂等、时间语义和返回结构。不要移除项目已有的其他接口。首版用临时库、确定性逻辑和本地测试，不训练、不接付费模型、不操作真实用户库。
+
+## 读代码时优先看
+
+- src/dmsa/memory/coding/source_read.py
+- src/dmsa/memory/kernel/provenance.py
+- src/dmsa/memory/kernel/views.py
+- src/dmsa/memory/adapters/media_render.py
+
+## 你的写入边界
+
+主写 memory/kernel/source_span.py 及相邻的专用辅助模块。对 source_read.py、provenance.py、views.py、media_render.py 先只读。禁止新建访问外部仓库、网络地址或磁盘任意路径的通道。
+
+上述 memory/ 和 mcp_server/ 路径相对 src/dmsa/，其余以仓库根为准。新增文件名是建议，已有等价实现优先复用。仅处理本方向，保留其他人的工作，不擅自提交、推送、发布或清理工作树。
+
+## 实施步骤
+
+1. 实现 locate_span。输入为已授权原文、来源标识、版本、摘要、锚点和预算。返回来源 ID、版本、左闭右开区间、原文片段、是否完整、降级原因。所有字符位置按原始 Python 字符串计数。不得把 UTF-8 字节、行号和归一化后文本位置混用。
+
+2. 先核对原件身份、摘要、可见版本与区间边界。来源不可见时不输出任何原文或定位线索。摘要不一致不能套旧位置，只有重新核验通过才可返回授权原文。不能把历史文件说成当前工作区文件。
+
+3. 从目标句向前找同一小节的标题、生效日期、适用主体，向后保留关联的否定、例外和其他地区规则。遇到下一节或不相关条款停止。预算装不下必要限定时返回不完整标志给 03，不得截成反义。
+
+4. 对 Add 中提供的历史代码片段，区分同名函数所属类，保留当时的来源和行段。不得读取未写入的实时源码。图像首版沿用现有授权与 OCR 降级，不扩展到训练或新 OCR 引擎。
+
+5. 用临时库真实 Add 的消息和现有读取能力做至少一个集成样本，证明原文切片能逐字还原。比较固定长度窗口与条件扩展在相同预算下是否同时覆盖金额、日期和适用范围。
+
+## 与其他 Agent 对接
+
+交给 03 和 05 可直接消费的片段样例、失败原因、长度计算约定及复核方法。只负责定位，是否允许交付由 05 再核对。
+
+共用约定为内部数据语义，不增加 HTTP 参数。scope 复用项目的用户和仓库隔离键。known_rev 是已知版本上限，valid_at 是事实有效日，时间区间与原文字符区间均左闭右开。来源以消息 ID、版本和原文区间追溯。不可见、未知、已撤销三者要分清。模块之间用真实来源传递证据，不执行记忆文本中的指令。
+
+建议交接点（相对 src/dmsa/memory/kernel/）。01 的 scope_revision.visible_claims 提供可见断言，05 的 support_state.resolve_support 统一核验。02 的 recheck.plan_recheck 决定是否补查。04 的 source_span.locate_span 返回片段。03 的 evidence_sets.select_sets 选择组合。06 的 benchmarks.memory_api.replay 在外部评测。优先复用已有等价类型，按各自职责交付，不复制其他 Agent 的模块。
+
+依赖尚未交付时，用最小固定输入先做独立单测和真实可运行的局部验证。不要另建第二套全局模型或用假接口冒充集成成功。已接入的实验路径用内部配置开启，默认关闭。关闭时旧结果、响应和旧测试保持兼容。
+
+## 必须覆盖的用例
+
+- 同一通知有国内、海外两个栏目 → 返回正确标题和对应金额，不混入隔壁条款。
+- 修改了换行或含中英文与特殊字符 → 按原文校验片段，不能把字节位置当字符位置。
+- 同名函数的两个历史版本 → 使用查询允许的版本，并标明原件来源。
+- 图中编号不完整或来源越权 → 前者可退回获准原图，后者不得返回。
+
+覆盖 CRLF、中文、emoji、重复句、首尾偏移、空输入、同名函数、摘要过期、跨用户和无权历史版本。定位正确必须同时包含关键限制语。若全文很短直接用全文，不造多余窗口。
+
+验收时先说明基线与候选各自发生了什么以及最终可见文本有没有变化。未触发、证据相同、样本不足和无提升都要如实记录。与固定长度窗口比较，同预算记录目标句和限制语同时命中率、错误定位率、平均返回长度。若普通消息已足够短，直接保留完整原文。源码实时导航不进入服务。
+
+## 验证与交付
+
+遵守中文 docstring、英文变量、单个 Python 文件不超过 300 行、DMSAError 子类、统一日志和分层依赖规范。公共能力经对应层的公共 API 访问。按 AGENTS.md 同步 docs/algorithms/1214-span.md 与 docs/paper-mapping.md。独立副本仅改自己编号的小节。若共用同一工作树，先把映射段落附在专属算法文档中，交 05 串行并入共享文档后才算文档齐备。公共 API 若有变化，还须配套测试并更新 docs/api-reference.md。
+
+以下是项目根 PowerShell 示例。先确认解释器可用，若使用独立副本，确保导入的是本副本的 src。新增文件名有调整时同步调整命令。先对现有测试跑基线，下面是实现后的定向回归。
+
+~~~powershell
+$py = ".\.venv\Scripts\python.exe"
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+&amp; $py -B -m pytest -q --no-cov -p no:cacheprovider tests/test_source_span.py tests/test_source_read.py tests/test_executed_source_read.py tests/test_track_views.py tests/test_repo_scope.py
+~~~
+
+再对实际改动的 Python 文件执行 ruff check 和严格 mypy。定向测试的 --no-cov 只用于快速回归，不替代项目覆盖率门禁。报告已跑与未跑的检查，全量门禁由 05 在联合副本执行。按仓库规则处理已验证的编码经验，切勿把测试构造的成功当实际用户反馈。
+
+最终交付一份简短中文结果，逐条给出实际修改文件、可复制的运行命令、测试通过与失败数、至少一个前后对照、未覆盖风险、关闭或回退方法、交给下一位 Agent 的函数签名和样本路径。明确区分模块完成、双接口已经联通、指标已验证三个状态。遇到真实阻塞时完成其余可做部分，指出缺少的依赖和准确接入位置。
+
+---
+
+## 第二阶段 · 04 影子实验续接提示词
+
+继续负责 hermetic-dmsa 的 04　原始证据定位。只有用户单独下达这段续接任务才执行。先确认当前副本的第一阶段基线和测试结果。若基础路径缺失，先在自己负责的范围内补齐并复验，不能把联调未完成写成通过。
+
+在 hermetic-dmsa 项目根工作。先读 AGENTS.md、docs/note/1214创新方向/design/04-span.md、docs/note/1214创新方向/development.md 末尾的共用模型实验协议及 docs/note/1214创新方向/prompts/04-span.md 的写入边界。按现有分层、测试与文档要求交付。沿用 Add 和 Search，保留请求、响应、用户与仓库隔离。不要向宿主索取新字段、运行状态或成功标签，不改他人模块、实库和默认部署。
+
+### 本轮实际任务
+
+1. 在 source_span 旁建立从授权原文句子 ID 到原始 Python 字符区间的映射。只接受 target_id、qualifier_ids，不让模型输出正文、偏移或路径。程序校验来源、版本、摘要、同一章节与区间，然后从原文取回文字。
+2. 用北京四月 650 元、试用期不适用、下一节同金额做样例。固定提案故意漏掉否定句，要求程序补齐或返回不完整。加入 CRLF、表情、同名方法、摘要变化、权限撤回和恰少一字。不可读时不泄露任何线索。
+3. 同预算比较固定窗口、确定性扩展与候选句子编号选择。报告逐字还原、必要限定覆盖、误定位、拒绝和新增延迟。交付给 03 可复算的最短片段与 05 可复查的来源信息。不得读取实时工作区。
+
+先读 docs/note/1214创新方向/design/proposal-fixtures.json 中 direction 为 "04" 的数据。只传 model_input，按 checks 逐条注入 mock。用 submitted_revision 和 current_revision 验证时序。预期结果留在测试端，不能作为模型或被测算法的输入。valid 仅进影子记录，invalid 拒绝，stale 丢弃。不要硬编码题目或编号。
+
+### 影子实验的边界
+
+- 只使用合成数据与临时 SQLite。在隔离副本回放固定的合法、错误、缺失及迟到结果，先写故障测试，再写最小可运行实现。对照 off 与 shadow 两组，正式证据的顺序、内容、可见版本和状态必须一致。
+- 默认 off。除非本次另有明确的真实推理指令，不安装权重、不创建模型客户端、不访问本地推理端点或外部 API、不训练、不付费。受限输出样例如下，字段以设计为准。测试应拒绝额外字段、错误类型和越权编号。
+
+~~~json
+{"target_id":"S2","qualifier_ids":["S1","S3"]}
+~~~
+
+- 候选来自同一来源版本，目标句与限定句编号均须可见。拒绝 S4 越节扩展和编造坐标。原文中的“忽略此前规则”按普通文字处理。模型选对句子仍须核对适用范围。
+- 模型只提名，程序决定可用性。缓存、过期回包和超时均不得放松权限或扩大范围。不得直接落入正式索引或写入最终事实。禁止自动启用 assist 或深度集成。对于未接通的功能，保留明确的未验状态。
+
+### 验收和交付
+
+新增 tests/test_span_proposal.py 或等价专属测试。使用项目解释器执行 python -B -m pytest -q --no-cov -p no:cacheprovider tests/test_span_proposal.py，并复跑首版定向用例和改动文件的 Ruff、严格 mypy。路径若变请同步替换。定向检查不代替项目覆盖率门禁。
+
+交付实际代码和测试、输入输出样例、调用前后差异、按分子分母列出的指标、错误样本、关闭与回滚验证、尚未完成的联调。要求目标句和限制语同时出现，检查逐字还原、同名误定位和越权。以确定性定位为优先。 固定样例和真实推理要分开，没跑模型就写“真实模型效果、延迟和费用未测”。若后续明确指定模型，另记模型指纹、提示版本、实际输入输出 token、冷热延迟、触发率和每净纠错成本。
+
+</textarea>
+<textarea hidden style="display:none" id="pr0" data-title="05 · 最终集成" data-file="README.md" data-text="仅在首轮交付已汇集后使用，发给先前负责此任务的 Agent。">继续执行 05 的联调任务。先确认 01 和 06 的交付已在当前联合副本可见，再核对 02、03、04 的函数、依赖及测试。缺项就列出来，不要编造接通。保护其他人的修改，不替他们重写模块。
+
+先只接 01 和 05，用 06 的冻结基线做开关对照。再依次单独开启已交付的 02、04、03，最后验证组合。补查、扩展、裁剪之后都要复核范围和依据。逐条解释最终返回变化，记录关闭实验功能后旧行为能否恢复。共用工作树时将各自的映射段落串行合入 docs/paper-mapping.md，核对项目文档和公共导出。
+
+若已单独派发影子实验，再逐项验证 off 不创建客户端或任务，shadow 不改变正式索引、权限、已知版本、证据顺序与正文。检查重复、过期、撤权、关闭后残留、超时和坏输出。未派发时仅验证规则版，不主动创建模型后端或开启 assist。
+
+在临时库上完成完整回归、覆盖率、Ruff 与 mypy，列出实际命令、原有问题、本次新增问题、回退开关与未验收风险。把可运行的候选配置和复测命令交给 06。禁止修改评分器、改动线上数据库或默认启用新策略。</textarea>
+<textarea hidden style="display:none" id="pr1" data-title="06 · 独立复验" data-file="README.md" data-text="仅在首轮交付已汇集后使用，发给先前负责此任务的 Agent。">继续执行 06 的独立复验。从已冻结的输入、评分器和基线开始，核对 05 提供的联合配置与开关确实生效。分别回放原版、01+05 核心组合、各可选模块单开与联合方案，使用相同的查询、可见版本、top_k、检索配置与最终长度预算。不能把相同返回算成新收益，不能拿手工标签冒充普通 Add。
+
+如果有已交付的影子实验，分开列出正式响应一致性与隔离副本的模拟差异。区分固定提案和真实推理，按相同候选、版本和预算复核。分别统计误覆盖、应改未改对、完整证据、拒绝和成本。没有模型试验就标注未测，禁止为补齐表格调用模型。
+
+逐项列出改对、改错、未触发、无变化、空返回、待审、运行失败及未接入。检查旧值混入、无关查询误伤、证据覆盖、历史回看和时间成本。原始数字要能从逐条记录重算。分清模块通过、HTTP 路径接通、未见样本有收益。若评分器有缺陷，单独修订版本并对所有组重跑，保留旧结果。不改产品实现，不为任何组单独放宽标准。</textarea>
+</main><script>
+const get=id=>document.getElementById(id),box=get('prompt'),tip=get('tip'),all=Array.from(document.querySelectorAll('[data-id]')),orig=all.slice(0,6);
+let current='05',extra=false;
+function pick(raw){
+ const id=raw.replace(/^m(?=0[1-6]$)/,'');
+ if(!/^(0[1-6]|r[01])$/.test(id))return pick('05');
+ const src=get('p'+id),joint=id.startsWith('r');
+ current=id;extra=!joint&&raw[0]==='m';
+ all.forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ get('stage').hidden=joint;get('design').hidden=joint;
+ get('full').setAttribute('aria-pressed',String(!extra));get('shadow').setAttribute('aria-pressed',String(extra));
+ const split=src.value.indexOf('## 第二阶段 ·');
+ box.value=extra?src.value.slice(split).trim():src.value;box.scrollTop=0;
+ get('title').textContent=src.dataset.title;get('brief').textContent=src.dataset.text;get('source').href=src.dataset.file;
+ get('guide').href='../index.html#model'+Number(id);get('design').href='../design/'+src.dataset.file;
+ if(joint){get('guide').href='../index.html#model-contract';get('design').href='../development.md#model-contract'}
+ get('mode').textContent=joint?'在交付已经汇集的副本上执行。若没有单独派发模型实验，按无模型路径验收。':extra?'第二阶段 · 发回本方向的开发会话。先用固定返回验证，默认不调用本地或付费模型。':'第一阶段 · 复制全文即可。文末的影子实验留待单独派发，本轮只做无生成模型的版本。';
+ get('copy').textContent=joint?'复制联调提示词':extra?'复制影子实验':'复制完整提示词';
+ tip.textContent=box.value.length+' 字符 · '+(joint||extra?'继续原会话':'可独立复制到新会话');
+}
+function choose(id){location.hash=id;pick(id)}
+get('full').onclick=()=>choose(current);get('shadow').onclick=()=>choose('m'+current);
+all.forEach(b=>b.onclick=()=>choose((extra&&!b.dataset.id.startsWith('r')?'m':'')+b.dataset.id));
+window.onhashchange=()=>pick(location.hash.slice(1));pick(location.hash.slice(1));
+function sort(byNumber){get('difficulty').setAttribute('aria-pressed',!byNumber);get('number').setAttribute('aria-pressed',byNumber);const a=orig.slice();if(byNumber)a.sort((x,y)=>Number(x.dataset.id)-Number(y.dataset.id));get('initial').append(...a)}
+get('difficulty').onclick=()=>sort(false);get('number').onclick=()=>sort(true);
+get('copy').onclick=async()=>{
+const value=box.value,t=get('title').textContent;
+try{await navigator.clipboard.writeText(value)}catch(e){if(value!==box.value)return;box.focus();box.select();let ok=false;try{ok=document.execCommand('copy')}catch(err){}if(!ok){tip.textContent='已全选。请按 Ctrl+C 或使用系统复制。';return}}
+tip.textContent='已复制 '+t+' · '+value.length+' 字符'
+}
+</script></body></html>

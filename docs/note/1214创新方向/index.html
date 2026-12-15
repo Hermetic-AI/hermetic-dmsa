@@ -1,0 +1,834 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>记忆如何正确更新？ · hermetic-dmsa 六个创新方向</title>
+<style>
+:root{--ink:#152f4c;--muted:#52677b;--paper:#f8f7f2;--line:#d6dcd9;--white:#fffefa;--orange:#af4217;--hot:#ff915e;--pale:#ffeadb;--blue:#dfeaf4;--green:#11675b;--mint:#daf1e8;--mono:Consolas,monospace;--serif:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}html{scroll-padding-top:86px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}a{color:inherit;text-decoration-color:#8d9ba6;text-underline-offset:4px}a:hover{color:var(--orange)}button,select{cursor:pointer;font:inherit;color:inherit}button,select,.btn{padding:8px 14px;border:1px solid var(--line);background:var(--white);border-radius:6px;font-size:14px;line-height:1.45;text-decoration:none}button:hover,select:hover,.btn:hover{border-color:var(--orange);color:var(--orange)}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:-.035em}p+p{margin-top:14px}b,strong{font-weight:700}.wrap{width:min(1400px,93%);margin:auto}.bar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:6}.bar>div,.row{display:flex;align-items:center;gap:12px}.bar>div{height:66px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 18px var(--mono);letter-spacing:-.05em}.spacer{flex:1}.caption,small{font-size:14px;color:var(--muted)}.num,.kicker{font:600 13px/1.45 var(--mono);letter-spacing:.07em;color:var(--orange)}.grid{display:grid;grid-template-columns:215px minmax(0,1fr);gap:clamp(24px,3.7vw,76px);padding:32px 0 0}aside{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 118px);overflow:auto}nav{padding-top:15px}nav a{display:flex;gap:14px;align-items:center;text-decoration:none;font-size:15px;padding:10px 8px 10px 12px;border-radius:5px;margin:3px 0}nav a span{color:var(--muted);font:14px var(--mono)}nav a:hover,nav a.active{background:var(--pale);color:var(--orange)}nav a.active span{color:inherit}.sep{border-top:1px solid var(--line);margin:15px 0}main{min-width:0;padding-bottom:80px}.hero{background:var(--ink);color:var(--white);border-radius:14px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:clamp(24px,3.3vw,56px);gap:16px;position:relative;overflow:hidden}.hero svg{width:100%;display:block}.hero .kicker{color:var(--hot)}h1{font-size:clamp(36px,3.4vw,58px);margin:21px 0 18px;line-height:1.25}.hero p{color:var(--blue);font-size:16px;max-width:29em}.hero a{color:var(--white);font-weight:600;display:inline-block;margin-top:22px;font-size:15px;text-decoration-color:var(--hot);text-underline-offset:7px}.hero a:hover{color:var(--hot)}.part{padding:52px 0 48px;border-bottom:1px solid var(--line)}h2{font-size:clamp(27px,2.3vw,38px);margin:12px 0 16px}h3{font-size:22px;margin:30px 0 12px}h4{font-size:17px;margin:18px 0 5px}.lead{font-size:19px;line-height:1.8}.part>p{max-width:49em}.mobile{display:none}
+@media(max-width:1040px){.grid{grid-template-columns:1fr;padding-top:18px}aside,.desk{display:none}.mobile{display:block}.hero{gap:26px}.wrap{width:92%}}@media(max-width:720px){.hero{grid-template-columns:1fr;gap:12px}.hero svg{max-width:320px;margin:auto}.part{padding:36px 0}body{font-size:16px}.brand{font-size:15px;gap:6px}.bar>div{gap:6px;height:56px}.brand svg{width:23px}.bar button,.bar select{padding:7px;font-size:13px}.lead{font-size:17px}h1{font-size:34px}}
+#progress{height:3px;width:0;background:var(--hot);position:absolute;bottom:-1px;left:0}.bar>.wrap{display:flex}.bar>div:not(.wrap){height:3px}#progress{transition:width .12s}main section{min-width:0}.tag{display:inline-block;color:var(--green);font-size:14px;font-weight:600;letter-spacing:0}.lab,details.dev,.map{margin:24px 0;border:1px solid var(--line);border-radius:12px;background:var(--white);overflow:hidden}.lab{padding:clamp(16px,2.1vw,32px)}.lab .row{flex-wrap:wrap}.lab>p{margin:10px 0}.lab h3{margin:6px 0 16px}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.controls button[aria-pressed=true],.primary{background:var(--ink);color:var(--white);border-color:var(--ink)}.primary:hover{background:var(--orange);color:white}.lab small{display:block}.lab p,.dev p,.ref,.map{font-size:16px}.badge{color:var(--orange);font-size:14px;font-weight:bold}.lab .badge:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hot);margin-right:8px}.lab .badge.real{color:var(--green)}.badge.real:before{background:var(--green)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.box,.note,.out{background:var(--blue);padding:16px 20px;border-radius:7px}.box{display:flex;flex-direction:column;justify-content:center}.out,.note{margin:16px 0 0;font-size:16px}.note{display:flex;gap:16px;align-items:flex-start;background:transparent;border-top:1px solid var(--line);border-radius:0;padding:16px 0 0}.note b{color:var(--orange);flex-shrink:0}.ok{color:var(--green);background:var(--mint)}.warn{background:var(--pale);color:#893310}.box b{font-size:19px;line-height:1.6}.box small,.out small{color:inherit;opacity:.88}.box span{font-size:15px}.stack{display:grid;gap:8px}.event{display:flex;gap:13px;align-items:baseline;font-size:16px;padding:6px 0;border-bottom:1px dashed var(--line)}.event code{flex-shrink:0;color:var(--muted)}.part .kicker{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.part .kicker:before{content:"";display:block;background:var(--orange);height:2px;width:23px}.q{padding:14px 0;font-weight:600}.branch{display:grid;grid-template-columns:105px 1fr 1fr;gap:5px;align-items:stretch;margin-top:15px}.branch>div{background:var(--paper);border-radius:6px;padding:10px 14px;font-size:16px;display:grid;align-content:center}.branch .on{background:var(--mint);color:var(--green)}.branch .off{background:var(--pale);color:var(--orange)}.branch .label{background:none;color:var(--muted);font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:14px 25px;margin:18px 0}label{font-size:16px;cursor:pointer}input[type=checkbox]{accent-color:var(--green);height:18px;width:18px;vertical-align:-3px;margin:0 6px 0 0}.page{padding:18px;border:1px solid var(--line);margin-top:12px;background:var(--paper);line-height:2.1}mark{background:var(--pale);color:var(--orange);padding:1px 3px}code,pre{font: .9em/1.65 var(--mono)}pre{padding:18px 22px;border-radius:8px;background:var(--ink);color:var(--white);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;margin:14px 0;max-height:460px;overflow:auto}summary{cursor:pointer;font-weight:600;list-style:none;display:flex;gap:12px;align-items:center;font-size:16px;padding:8px 0}summary::-webkit-details-marker{display:none}summary:after{content:"＋";font:22px/1 var(--mono);margin-left:auto}details[open]>summary:after{content:"−"}summary:hover{color:var(--orange)}details.dev{margin:26px 0 0}.dev>summary{padding:17px 22px}.dev[open]>summary{background:var(--blue)}.dev-body{padding:0 clamp(16px,2.5vw,40px) 24px}.sources{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;font:14px/1.5 var(--mono)}.sources a{border-radius:4px;background:var(--paper);padding:4px 9px}.steps{list-style:none;padding:0;counter-reset:steps}.steps li{counter-increment:steps;padding:12px 0 12px 46px;position:relative}.steps li:before{content:counter(steps,decimal-leading-zero);font:bold 16px var(--mono);position:absolute;top:19px;left:1px;color:var(--orange)}.steps b{font-size:17px}.tbl{margin:16px 0;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.75}th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--blue)}td:first-child{width:31%;font-weight:600}.map>a{display:grid;grid-template-columns:1fr 1.62fr 1.05fr;align-items:center;gap:18px;text-decoration:none;border-bottom:1px solid var(--line);padding:17px 20px}.map>a:hover{background:var(--pale)}.map>a:last-child{border:none}.map>a span{color:var(--muted);font-size:15px}.ref{color:var(--muted);margin-top:14px}.ref a{color:var(--ink);font-weight:600}section p{line-height:1.85}.mini{width:100%;max-width:100%;margin:5px 0}.list{margin:12px 0;padding-left:1.35em}.list li{margin:5px 0}.raw{max-height:320px;overflow:auto}.rawline{border-top:1px solid var(--line);padding:10px 0}.foot{display:flex;justify-content:space-between;margin-top:30px;gap:18px}#data a{overflow-wrap:anywhere}#data select{max-width:100%}.bar .mobile{max-width:100px}.bar .tool-icon{font-size:16px}.lab .row .kicker:before{display:none}#data .kicker{letter-spacing:0}
+@media(max-width:1200px){.map>a{grid-template-columns:1fr 1.4fr}.map>a small{display:none}}@media(max-width:720px){.two,.map>a{grid-template-columns:1fr}.map>a{gap:3px;font-size:15px}.box b{font-size:17px}.map>a small{display:block}.note{display:block}.note b{display:block}.branch{grid-template-columns:58px 1fr 1fr}.branch>div{font-size:14px;padding:9px 5px}.dev>summary{font-size:15px;padding:14px}.dev>summary small{display:none}th,td{padding:9px 6px;font-size:14px}.bar .btn,.bar #print{display:none}.bar .mobile{width:72px}.bar .toggle{padding:7px 5px}.steps li{padding-left:30px}.q{font-size:16px}.bar>div:not(.wrap){height:3px}pre{font-size:13px;padding:12px}.event{display:block}.event code{display:block}.row{gap:7px}.caption{font-size:13px}}@media(max-width:380px){.brand svg{display:none}.brand{font-size:14px}}
+@media print{.bar,aside,.controls,.chips,.no-print,.foot,summary:after,.hero a,button,select{display:none!important}.grid,.wrap{display:block;width:100%;padding:0}.hero{background:white;color:var(--ink);padding:0;display:block}.hero p,.hero .kicker{color:var(--ink)}.hero svg{display:none}.part{break-before:page;padding-top:20px}#top .part{break-before:auto}body,.dev p,.lab p{font-size:11pt}.lab,li,tr,.note,pre{break-inside:avoid}.lab,.dev,details,pre,.tbl,.raw{max-height:none!important;overflow:visible!important}h2,h3,summary{break-after:avoid}h1{font-size:28pt}pre{background:#eee;color:#123}details.dev{border:none}a{text-decoration:none}main{padding:0}}h2,h3{text-wrap:balance}.bar .mobile{max-width:74px}.branch:before{display:none}.branch>div:first-child{background:transparent}.jump{font-size:14px;margin-left:auto;color:var(--muted);letter-spacing:0;font-weight:500}.dev{scroll-margin-top:12px}.foot{flex-wrap:wrap}@media(max-width:720px){.jump{margin-left:0}.bar .mobile{width:70px}h2{font-size:25px}.part .kicker{gap:10px}.part .kicker .tag{width:100%}.dev-body h3{font-size:21px}}@media print{.jump{display:none}}
+.model-extra{margin-top:12px}.model-extra[open]>summary{background:#fbe7d8}.model-extra .dev-body{line-height:1.9}.model-extra code{white-space:pre-wrap;overflow-wrap:anywhere}.model-extra pre{white-space:pre-wrap;overflow-wrap:anywhere}.model-extra pre code{color:inherit;background:none;padding:0;line-height:1.85}.model-extra p,.model-extra li{font-size:16px}.model-extra tr td{vertical-align:top}.model-extra .tbl{overflow:auto}.model-extra .tbl td:first-child{width:26%}.option-note{padding:14px 18px;background:#f3efe5;border-left:3px solid var(--orange);margin:24px 0 9px;font-size:16px}.option-note b{color:var(--orange)}.dlinks{display:flex;flex-wrap:wrap;align-items:center;gap:9px 19px;margin-top:14px;font-size:14px}.dlinks a{color:#184568;text-decoration-color:#90a7b1}.dlinks a:hover{color:var(--orange)}.dlinks a:first-child{font-weight:600;color:var(--orange)}.djump{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.djump a{font-size:14px;padding:8px 10px;text-align:center;border:1px solid #d5d8d1;border-radius:4px;text-decoration:none;background:#fffefa}.djump a:hover{border-color:var(--orange)}@media(max-width:680px){.djump{grid-template-columns:1fr 1fr}.djump a{font-size:13px;padding:7px 3px}.dlinks{gap:8px 14px}.model-extra .tbl table{min-width:510px}.model-extra>summary{line-height:1.6}}@media print{.dlinks,.djump{display:none}.model-extra p,.model-extra li{font-size:11pt}}
+</style></head><body><header class="bar"><div class="wrap"><a class="brand" href="#top"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 21l14 7 14-7M2 15l14 7 14-7" stroke="#152f4c" fill="none" stroke-width="2.6"/><path d="M1 9l15-7 15 7-15 7z" fill="#dd602b"/></svg>hermetic-dmsa</a><span class="caption desk"> /　研究笔记　·　2026.12.14</span><span class="spacer"></span><select class="mobile" aria-label="跳转章节" id="menu"><option value="top">目录</option><option value="s1">01 条件化局部更新</option><option value="s2">02 库内证据复查</option><option value="s3">03 完整证据组合</option><option value="s4">04 原始证据定位</option><option value="s5">05 失效传播与历史一致性</option><option value="s6">06 反事实评测</option><option value="plan">开发顺序</option><option value="data">实测记录</option></select><button class="toggle" id="expand">展开方案</button><button id="print">打印 / PDF</button></div><div id="progress"></div></header>
+<div class="wrap grid"><aside><div class="kicker">目录　/　CONTENTS</div><nav><a href="#top" class="active"><span>00</span>总览与实测</a>
+<a href="#s1"><span>01</span>条件化局部更新</a>
+<a href="#s2"><span>02</span>库内证据复查</a>
+<a href="#s3"><span>03</span>完整证据组合</a>
+<a href="#s4"><span>04</span>原始证据定位</a>
+<a href="#s5"><span>05</span>失效传播与历史一致性</a>
+<a href="#s6"><span>06</span>反事实评测</a>
+<div class="sep"></div><a href="#plan"><span>→</span>开发顺序与验收</a><a href="#data"><span>↗</span>接口记录与文献</a></nav></aside>
+<main><section id="top"><div class="hero"><div><div class="kicker">ADD × SEARCH　 /　六个创新方向</div>
+<h1>改了一条记忆，<br>哪些结果该变？</h1>
+<p>工作日改喝牛奶，周末还喝茶。看一个独立记忆系统如何更新前一条，同时保住后一条。</p><a href="#s1">从第一讲开始　↓</a></div>
+<svg viewBox="0 0 388 278" role="img" aria-label="目标示意，工作日从咖啡换成牛奶，周末仍喝茶"><defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#637e99"/></pattern></defs>
+<rect width="388" height="278" fill="url(#dots)" opacity=".58"/>
+<g fill="none" stroke-width="2.3"><path d="M22 138C67 138 40 70 94 70H352" stroke="#ff915e"/><path d="M22 138C67 138 40 206 94 206H352" stroke="#99c9dd"/><path d="M228 63l8 7-8 7" stroke="#ff915e"/><path d="M228 199l8 7-8 7" stroke="#99c9dd"/></g>
+<circle cx="22" cy="138" r="9" fill="#fffefa"/><circle cx="22" cy="138" r="16" stroke="#fffefa" fill="none" opacity=".55"/>
+<g text-anchor="middle" font-size="15" fill="#fffefa">
+<rect x="84" y="45" width="96" height="50" rx="9" fill="#203f5f" stroke="#ff915e"/><text x="132" y="76" font-size="20">咖啡</text><path d="M106 69h52" stroke="#ff915e" stroke-width="2"/>
+<rect x="257" y="45" width="102" height="50" rx="9" fill="#ffad7e"/><text x="308" y="77" fill="#142d47" font-weight="bold" font-size="21">牛奶</text>
+<rect x="84" y="181" width="96" height="50" rx="9" fill="#203f5f" stroke="#99c9dd"/><text x="132" y="213" font-size="20">茶</text><rect x="257" y="181" width="102" height="50" rx="9" fill="#203f5f" stroke="#99c9dd"/><text x="308" y="213" font-size="20">茶</text>
+<text x="132" y="31">工作日</text><text x="308" y="31" fill="#ffad7e">更新</text><text x="132" y="167">周末</text><text x="308" y="167" fill="#b0d3ec">保留</text><text x="218" y="267" font-size="13" fill="#b0d3ec">目标示意　·　只改受影响的分支</text></g></svg></div><div class="part"><div class="kicker">开场实验　 /　真实接口回放</div><h2>只多写了一句，咖啡就找不到了</h2><p>先告诉系统「我喜欢在工作日喝咖啡。」接着写「我喜欢在周末喝茶。」再问「我在工作日喜欢喝什么？」明明可以同时成立的两条偏好，当前事实检索只返回了周末那句。</p>
+<div class="lab" id="opening"><div class="row"><span class="badge real">实测回放</span><span class="spacer"></span><small>切换写入方式，查看已保存的结果</small></div>
+<div class="controls"><button>只写工作日</button><button>再加周末</button><button>交换先后</button><button>追加更正</button></div><div id="introout" aria-live="polite"></div>
+<small>默认策略 · 未接向量模型 · top_k = 5　<a href="#data">看全部 34 条原始响应 ↓</a></small></div>
+<p>外部 Agent 用 <b>Add</b> 把消息交进来，用 <b>Search</b> 取回证据。记忆库能检查自己返回了什么，无法直接看到外部环境、最终答案或任务成败。下面六讲都守住这个边界。</p>
+<h3>六个方向，先做哪几个？</h3>
+<p>先用 06 造一把能发现错误的尺子。用 01 确定改动范围，用 05 让各条检索路径遵守这次更正。03 再优化有限篇幅里的证据组合。02 和 04 看实际缺口决定。</p>
+<div class="map"><a href="#s1"><b><code class="num">01</code>　条件化局部更新</b><span>确定新消息改了什么</span><small>核心研究 · 与 05 合并</small></a><a href="#s2"><b><code class="num">02</code>　库内证据复查</b><span>在已有记录里寻找更正</span><small>暂缓外部验证 · 可选优化</small></a><a href="#s3"><b><code class="num">03</code>　完整证据组合</b><span>让例外和依据一起返回</span><small>第二阶段 · 检索研究</small></a><a href="#s4"><b><code class="num">04</code>　原始证据定位</b><span>找到旧材料中的准确位置</span><small>按需开发 · 垂直能力</small></a><a href="#s5"><b><code class="num">05</code>　失效传播与历史一致性</b><span>依据改变后同步更新结论</span><small>核心研究 · 与 01 合并</small></a><a href="#s6"><b><code class="num">06</code>　反事实评测</b><span>用成对问题检查该变与不该变</span><small>第一步 · 验证基础</small></a></div>
+<div class="option-note"><b>新增 · 可选小模型方案</b>　六个方向都能先做无模型版本。展开每章的橙色方案，可看模型能做什么、程序怎样核验，以及什么时候应当停用。<div class="djump"><a href="#model1">01　条件化局部更新</a><a href="#model2">02　库内证据复查</a><a href="#model3">03　完整证据组合</a><a href="#model4">04　原始证据定位</a><a href="#model5">05　失效传播与历史一致性</a><a href="#model6">06　反事实评测</a></div><div class="dlinks"><a href="prompts/index.html">复制六份开发提示词 ↗</a><a href="#model-contract">共用实验协议</a><a href="model-study/index.html">4B 与 8B 实测</a><a href="model-study/index.html#calculator">成本计算器</a></div></div><p class="caption">这是项目研究方案。绿色「实测回放」来自原接口，橙色「方案演示」只解释拟议逻辑。所有互动都在本页完成，不写入你的记忆库。</p></div></section><section class="part" id="s1"><div class="kicker">01　条件化局部更新 <span class="tag">核心研究 · 与 05 合并</span><a class="jump" href="#dev1" onclick="document.getElementById(this.hash.slice(1)).open=true">查看开发方案 ↓</a></div>
+<h2>工作日改喝牛奶，周末的茶去哪了？</h2><p class="lead">把偏好想成一张课表。星期一换了一节课，你会擦掉这一格，周六那一格留着。记忆更新也要先找到该改的那一格。</p><p>一句话可以同时带着人、事情、场景和时间。「我喜欢在工作日喝咖啡」里面，工作日决定这句话管哪几天。周末喝茶可以并存。只有「工作日改喝牛奶，不再喝咖啡」才明确替换了工作日那部分。单说「也喜欢牛奶」还允许两种饮品同时存在。</p><div class="lab" id="scope"><div class="badge">方案演示 · 同一个人，两份偏好</div><h3>依次写入三条消息</h3>
+<div class="controls"><button>① 工作日喝咖啡</button><button>② 周末喝茶</button><button>③ 工作日改喝牛奶</button></div>
+<div class="branch" aria-live="polite"></div><p class="caption">右列演示期望行为。左列用简化规则解释失误，真实响应见开场实验。</p></div>
+<div class="note"><b>记住这一点</b><span>新记忆写进来时，先判断它改了哪一部分。原来的事实一旦退出候选，末端再调分也找不回来。</span></div>
+<details class="dev" id="dev1"><summary><span class="num">01</span> 开发方案 <small>模块 · 算法 · 测试 · 停止条件</small></summary>
+<div class="dev-body"><h3>从项目现状出发</h3><p class="caption">原方向　记忆适用边界学习</p><p>普通文本的事实提取器只识别部分用户句式，事实替换主要看主语和关系。「我、喜欢」相同，工作日和周末被留在值里。两条偏好因而可能互相覆盖。代码经验已有按验证条件分支的逻辑，可借用思路，不能把验证消息格式强加给自然语言。</p>
+<div class="sources"><a title="../../../src/dmsa/memory/adapters/text.py" href="../../../src/dmsa/memory/adapters/text.py">text.py ↗</a><a title="../../../src/dmsa/memory/adapters/fact_supersede.py" href="../../../src/dmsa/memory/adapters/fact_supersede.py">fact_supersede.py ↗</a><a title="../../../src/dmsa/memory/coding/conditional_branch.py" href="../../../src/dmsa/memory/coding/conditional_branch.py">conditional_branch.py ↗</a><a title="../../../src/dmsa/memory/coding/write_service.py" href="../../../src/dmsa/memory/coding/write_service.py">write_service.py ↗</a><a title="../../../src/dmsa/memory/coding/storage_write.py" href="../../../src/dmsa/memory/coding/storage_write.py">storage_write.py ↗</a></div>
+<h3>首版要做到什么</h3><p>一次写入可以产生多条带原文位置的断言。首版只支持句中明确的范围和更新词。比较局部更新、整条替换与按条件分键三种方法。</p><ol class="steps"><li><b>先留住容易漏掉的更正</b><p>在 write_service 的相似去重前识别「改为、不再、仅、其他不变」以及金额、日期等关键差异，交给候选解析器。沿用 request_id 的幂等与冲突检查。只差一个数值也可能是新规则。</p></li><li><b>拆出事实和限制</b><p>新增 memory/adapters/claim_scope.py。按原句位置拆分主体、关系、值、范围、起止日和更正语气，保留消息 ID 和原句。未声明、明确不限、含糊三种情况分别记录。助手转述不能直接推翻用户明确陈述。</p></li><li><b>只更新相交范围</b><p>新增 memory/kernel/scope_revision.py。同键比较范围和时间。已知不相交就并存，明确更正且相交才覆盖交集，临时例外到期后恢复一般规则。只在可信字典或原文确认包含关系时才计算子集；关系不清就并列保留。</p></li><li><b>保存变更并供读取</b><p>在 publish_request 同一事务中追加变更记录。以旧断言加例外表示局部覆盖，避免枚举所有城市。01 负责决定修改范围，05 把结果应用到不同检索路径。查询缺少场景时返回带条件的候选。</p></li></ol>
+<h4>关键判断　<small>拟议伪代码</small></h4><pre>claim = (scope, subject, relation, value, guard,
+         valid_from, valid_to, known_rev, source_span)
+overlap = intersect(old.guard, new.guard, valid_time)
+if overlap is EMPTY:           keep_both()
+elif overlap is UNKNOWN:       retain_with_limits()
+elif new.explicit_replacement: mask(old, overlap, new.id)
+else:                          keep_or_mark_conflict()</pre><h3>怎样验收</h3>
+<code>tests/test_scope_revision.py</code><div class="tbl"><table><thead><tr><th>输入或变化</th><th>应观察到的结果</th></tr></thead><tbody><tr><td>两条偏好交换写入顺序</td><td>工作日仍是咖啡，周末仍是茶。</td></tr><tr><td>工作日改喝牛奶，周末不变</td><td>工作日返回牛奶；旧咖啡不能作为现行结论。周末仍为茶。</td></tr><tr><td>国内标准 500 元，仅北京 4 月为 650 元</td><td>已声明北京属于国内时，4 月北京适用例外，异地与 5 月北京仍用一般标准。</td></tr><tr><td>只写「可能改成 650 元」</td><td>不得覆盖已确认的 500 元。</td></tr></tbody></table></div><h4>何时停止增加复杂度</h4><p>先用标注范围检查更新逻辑，再用未标注的自然语言验收。若分键取最新已经同样好，保留简单实现。没有执行反馈时不推断某个修法必然有效。</p></div></details>
+<div class="option-note"><b>可选小模型　/　默认关闭</b>　“考试周闭馆改到九点”只在考试周生效。平时仍应是八点。模型能帮忙读懂省略的主语，程序负责守住平时和历史版本。<div class="dlinks"><a href="#model1">展开详细设计 ↓</a><a href="prompts/index.html#01">开发提示词 ↗</a><a href="prompts/index.html#m01">影子实验任务 ↗</a></div></div>
+<details class="dev model-extra" id="model1"><summary><span class="num">01</span> 可选模型设计 <small>输入与输出 · 核验 · 对照实验</small></summary><div class="dev-body"><h3>模型说“全部替换”，怎样知道它没有改多？</h3>
+<p>“考试周闭馆改到九点”只在考试周生效。平时仍应是八点。模型能帮忙读懂省略的主语，程序负责守住平时和历史版本。</p>
+<p><strong>技术说明</strong>　先圈出这句话能改变的最小范围。让模型提名变动关系，再拿“应该改变”和“必须保留”的两个查询同时检查。模型只读消息和库内证据，拿不到的环境条件留空。</p>
+<p><strong>可选时机</strong>　写入提交后复核可能误覆盖的消息对，优先试 8B。模型不在 SQLite 写锁内运行。</p>
+<p><strong>责任边界</strong>　01 把断言与变更交给 05。建议在独立的 scope_proposal 模块实现提案解析、范围检查与局部模拟，原写入事务仍由 01 负责。可借用 implicit_conditions 的依赖注入思路，但该模块的条件合并无法证明取代关系。</p>
+<h3>例子与输入</h3>
+<p>旧记录 O1「图书馆每天晚上八点闭馆」。新记录 N1「四月的考试周延到九点，平时照旧」。另一条 O2 说的是食堂。正常写入先保护数字、否定词和限定词，防止近似去重丢掉 N1。系统只交给模型获准的短句，保留内部编号。若输入没有给出考试周日历，不得自行猜日期。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>候选对</th>
+<th>模型可能提出</th>
+<th>程序如何判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O1 与 N1，明确在说图书馆</td>
+<td>EXCEPT</td>
+<td>支持四月且为考试周的交集。其他时间保留 O1</td>
+</tr>
+<tr>
+<td>O2 与 N1</td>
+<td>REPLACE</td>
+<td>主体不符，拒绝。只有语境省略且指向不唯一时保留待确认</td>
+</tr>
+<tr>
+<td>O1 与「考虑改到九点，可以吗」</td>
+<td>REPLACE</td>
+<td>疑问未确认，不能覆盖</td>
+</tr>
+<tr>
+<td>O1 与「原图书馆开放安排全部作废」</td>
+<td>RETRACT</td>
+<td>须核验撤销对象和范围，不能推断新时间</td>
+</tr>
+</tbody>
+</table></div>
+<h3>怎样做局部覆盖</h3>
+<ol>
+<li>由 01 的规则层建立旧断言候选，过滤 scope、关系、已知版本和不可访问来源。对可能全改、撤销、范围歧义分档。候选上限耗尽则保留歧义，不能把搜索未命中当成旧事实不存在。</li>
+<li>模型只在 ADD、REPLACE、EXCEPT、RETRACT、UNCERTAIN 中选择，分别表示并存、整体替换、局部例外、撤回、待确认。输入含 O1 和 N1 对应的消息片段。程序根据句号编号回读原文，单独校验主体、关系、肯定性和范围包含。</li>
+<li>设旧适用集合为 G，新条件为 H。仅在 G ∩ H 非空且可确定时模拟覆盖。G 减去 H 继续沿用旧依据。若 H 包含 G，仍须有明确的整体更正证据。未知集合关系不自动当成包含。用条件掩码表示残余范围，避免枚举每个日期。</li>
+<li>在临时视图生成最少的区分性检查。四月考试周应为九点，四月非考试周仍八点，食堂不变，写入 N1 之前的版本仍八点。检查来自既有条件和独立标注，不能由同一提案生成答案再自行证明。</li>
+<li>输出候选差异给 05。影子阶段不写入正式覆盖事件。后续若允许辅助，只有独立规则可证实的变动可生成新事件。返回前发现 N1 已被 N2 修订就丢弃过期结果。</li>
+</ol>
+<h3>给小模型的指令样本</h3>
+<p>以下只演示提案内容，和发给编程 Agent 的开发任务分开。编号映射、授权和版本由程序控制。首轮直接把示例输出当作测试夹具，不连接模型。</p>
+<pre><code class="language-text">只判断指定旧句与新句的关系。不要补充日期、地点、用户意图或外部环境。不同对象可以并存。范围更窄时考虑 EXCEPT。提问和未决定的计划选 UNCERTAIN。只返回 op、old_id、evidence_ids，编号必须来自本对输入，禁止输出新事实。
+</code></pre>
+<pre><code class="language-json">{&quot;op&quot;:&quot;EXCEPT&quot;,&quot;old_id&quot;:&quot;O1&quot;,&quot;evidence_ids&quot;:[&quot;N1&quot;]}
+</code></pre>
+<p><strong>收到这条输出后</strong>　检查 op 枚举、O1 是否为当前候选、N1 是否为本次新输入。逐字命中只能证明引文存在。若主体、省略指代或条件边界无法独立证明，即使输出 EXCEPT 也不能自动重写事实。</p>
+<h3>不启动模型也能测的三个样例</h3>
+<p>从<a href="design/proposal-fixtures.json">固定测试数据</a>取 direction 为 01 的一组。只读取 model_input 作为输入，把 checks 中的 mock 当作模拟回包。预期结论留在测试侧。以下只测提案校验与版本控制，不代表真实模型表现。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>预期动作</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常候选</td>
+<td>shadow_only</td>
+<td>仅模拟四月与考试周交集，平时与旧版本保持八点。</td>
+</tr>
+<tr>
+<td>错误候选</td>
+<td>reject</td>
+<td>范围比旧规则窄，拒绝整体替换。</td>
+</tr>
+<tr>
+<td>版本 2 的结果迟到</td>
+<td>discard</td>
+<td>本组约定对应原件已被新版本修订，旧提案作废，不得污染新版本。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>如何判断值得保留</h3>
+<p>主指标为误覆盖率，即本应并存、例外或待确认却被判整体替换或撤回的条数，除以全部这类保留题。配套报告应改未改对率，分母是确实需要替换或撤回的题。另测局部变更正确且相邻分支未被破坏的成对全对率，分层列出漏改与错改。</p>
+<p>把现有逻辑、能读同一对消息的强规则、轻量分类器、4B 与 8B 放在相同候选和预算下比较。先跑 0% 调用，再用独立样本比较随机、未命中和高风险触发。此前 90 对合成题仅供开发，不能用来调权重后再声称通过。若少误改完全来自拒绝更新，或 Search 依然给出相同错误，就不升级。</p>
+<div class="dlinks"><a href="design/01-scope.md">独立设计文档</a><a href="#model-contract">共用实验协议</a><a href="prompts/index.html#01">复制本章开发任务</a><a href="model-study/index.html#loss">调整误判代价</a></div></div></details></section>
+<section class="part" id="s2"><div class="kicker">02　库内证据复查 <span class="tag">暂缓外部验证 · 可选优化</span><a class="jump" href="#dev2" onclick="document.getElementById(this.hash.slice(1)).open=true">查看开发方案 ↓</a></div>
+<h2>搜到了 500 元，要不要再查一次？</h2><p class="lead">你翻到旧版报销手册，上面写着 500 元。书后夹着一页修订通知。只看第一页，可能少报了 100 元。</p><p>记忆服务看不到公司的实时系统。它能做的是在已经收到的材料里，再找一找有没有覆盖这条规定的更正。只在有风险时补查一次。没有找到新规定，只能说明库里没找到，不能证明现实中从未改过。</p><div class="lab" id="verify"><div class="badge">方案演示 · 只查记忆库</div><h3>国内出差，住宿上限是多少？</h3>
+<div class="event"><code>首条命中</code>旧手册写着「国内出差，住宿上限为 500 元。」</div>
+<div class="controls"><button>有国内修订</button><button>只有海外修订</button><button>新规尚不可见</button></div>
+<div class="out" aria-live="polite"></div></div>
+<div class="note"><b>记住这一点</b><span>一次复查要能改变证据选择。多搜到三条旧规定的复述，并没有增加判断依据。</span></div>
+<details class="dev" id="dev2"><summary><span class="num">02</span> 开发方案 <small>模块 · 算法 · 测试 · 停止条件</small></summary>
+<div class="dev-body"><h3>从项目现状出发</h3><p class="caption">原方向　记忆驱动的主动验证</p><p>历史判别器已能在代码记录中查找相同检查的相反结果。条件交付模块能提出复查建议。原开发方案的外部测试执行属于评测环境。双接口下只保留查询已有证据的能力。</p>
+<div class="sources"><a title="../../../src/dmsa/memory/kernel/selector.py" href="../../../src/dmsa/memory/kernel/selector.py">selector.py ↗</a><a title="../../../src/dmsa/gradient/conditional_delivery.py" href="../../../src/dmsa/gradient/conditional_delivery.py">conditional_delivery.py ↗</a><a title="../../../src/dmsa/memory/coding/retrieval.py" href="../../../src/dmsa/memory/coding/retrieval.py">retrieval.py ↗</a><a title="../../../src/dmsa/memory/coding/search_flow.py" href="../../../src/dmsa/memory/coding/search_flow.py">search_flow.py ↗</a></div>
+<h3>首版要做到什么</h3><p>在同一次 Search 中，遇到明确冲突或疑似过期时，最多补查一次同范围的原始证据。不访问工作区，不向外部 Agent 索要检查结果。</p><ol class="steps"><li><b>定义何时值得查</b><p>新增 memory/kernel/recheck.py。若第一个候选只有过期版本、缺少例外正文，或两个当前候选在同范围内数值冲突，则输出目标断言、疑点和剩余预算。单一且依据完整的命中直接返回。</p></li><li><b>先查索引再查原句</b><p>沿 01 的实体、关系和修订指针，在相同用户、仓库、有效日与已知版本内查更正。最多少量候选，按来源和版本去重。不要递归调用公开 Search。</p></li><li><b>结果不够就停止</b><p>明确更正交给 05 判定有效性。无法消解时保留带条件的原句或指出证据不足。禁止因日期更晚就让海外标准覆盖国内，也不能把复查推测回写成事实。</p></li></ol>
+<h4>关键判断　<small>拟议伪代码</small></h4><pre>need = conflict or missing_exception or obsolete_hit
+if need and budget.allows_one_read():
+    extra = lookup_revisions(key, scope, valid_at, known_rev)
+    candidates = reconcile(first_pass, extra)
+return pack(candidates, original_budget)</pre><h3>怎样验收</h3>
+<code>tests/test_internal_recheck.py</code><div class="tbl"><table><thead><tr><th>输入或变化</th><th>应观察到的结果</th></tr></thead><tbody><tr><td>先命中 500 元，已有国内 600 元的明确更正</td><td>复查后优先保留生效的 600 元及适用日期。</td></tr><tr><td>库中只有海外 900 元更新</td><td>不能据此改变国内金额。</td></tr><tr><td>更正只能在指定版本之后看到</td><td>历史查询不得读到该更正。</td></tr><tr><td>没有冲突或复查预算用尽</td><td>不产生第二次补查，保留已知范围。</td></tr></tbody></table></div><h4>何时停止增加复杂度</h4><p>和不补查、固定扩大候选、总开销相近的多取一次做对比。若额外读取没有降低旧值混入，或延迟超过产品预算，默认关闭。原来的主动执行方案继续留在外部评测。</p></div></details>
+<div class="option-note"><b>可选小模型　/　默认关闭</b>　搜到 500 元，条款里还有“金额以上次修订为准”。模型可以建议沿修订编号再找一页，不能自己补一个 600 元。<div class="dlinks"><a href="#model2">展开详细设计 ↓</a><a href="prompts/index.html#02">开发提示词 ↗</a><a href="prompts/index.html#m02">影子实验任务 ↗</a></div></div>
+<details class="dev model-extra" id="model2"><summary><span class="num">02</span> 可选模型设计 <small>输入与输出 · 核验 · 对照实验</small></summary><div class="dev-body"><h3>首轮只搜到旧标准，模型可以帮忙找什么？</h3>
+<p>搜到 500 元，条款里还有“金额以上次修订为准”。模型可以建议沿修订编号再找一页，不能自己补一个 600 元。</p>
+<p><strong>技术说明</strong>　让它在已有线索里选一个最有用的追问方向。程序只按选中的线索再读一次记忆库。找不到材料时，保留不确定性。</p>
+<p><strong>可选时机</strong>　仅在冲突或引用缺口已经出现时选择补查计划。先测试已有线索和缓存，默认 Search 不等待生成模型。</p>
+<p><strong>责任边界</strong>　02 交付 plan_recheck、lookup_once 与 merge_evidence。05 负责把计划接入读取流程，03 负责最终选取。第一轮已有正确记录却排得靠后时，交给 03 或 05 分析排序。</p>
+<h3>先分清缺少证据和没有选中证据</h3>
+<p>例如只查到 A「国内住宿上限 500 元，后续以修订通知为准」，候选索引提供同范围修订引用 R7 与例外表引用 E2。用户问现行一般标准。假设 R7 对应的新规为 600 元。初始证据没有这个数值时，程序只把线索编号和已知说明交给模型。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>首轮状态</th>
+<th>后续动作</th>
+<th>归因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>600 元已在候选、最终只交付 500 元</td>
+<td>不补查</td>
+<td>排序、状态或裁剪问题</td>
+</tr>
+<tr>
+<td>首轮只有 A，且可见 R7</td>
+<td>才允许建议查 R7</td>
+<td>读出新来源后才能算新增证据</td>
+</tr>
+<tr>
+<td>R7 晚于历史查询上限</td>
+<td>禁止访问 R7</td>
+<td>不能用未来信息修正过去</td>
+</tr>
+<tr>
+<td>两条冲突且没有可查线索</td>
+<td>停止，保留争议</td>
+<td>不能用模型知识补齐</td>
+</tr>
+</tbody>
+</table></div>
+<h3>从有限动作里选一项</h3>
+<ol>
+<li>规则先检查已补查标记、已有有效答案、剩余时间和候选额度。有明确唯一指针就直接按原规则查，无需为简单选择付费。</li>
+<li>只允许 STOP、FOLLOW_REVISION、FIND_EXCEPTION、RESOLVE_REFERENCE。把每个动作映射到一组已授权的索引键。模型只能选动作和现有键，不能给出 SQL、文件路径、搜索范围或新的实体。</li>
+<li>建议先离线重放不同动作，按同类缺口的净纠错与耗时选择。尚无数据时按直连修订优先等简单顺序，不编造收益概率。在线只消费匹配当前快照的已验证建议，缓存未命中回到规则，不在同一次请求里逐个试动作。</li>
+<li>执行前原子扣减一次性额度，传入不可放宽的 scope、known_rev、valid_at、实体与候选上限。一次只读批量操作，失败也视作已使用。禁止递归调用 Search 或另找工具。</li>
+<li>合并时按来源、版本与有效片段去重。05 重新判可用性，03 核对最终可见内容。仅当最终结果更正且新依据真的参与时，计为补查带来的纠错。</li>
+</ol>
+<h3>给小模型的指令样本</h3>
+<p>以下只演示提案内容，和发给编程 Agent 的开发任务分开。编号映射、授权和版本由程序控制。首轮直接把示例输出当作测试夹具，不连接模型。</p>
+<pre><code class="language-text">你只能选择一次库内核查动作。根据问题、冲突类型和给定索引线索，从 STOP、FOLLOW_REVISION、FIND_EXCEPTION、RESOLVE_REFERENCE 中选一个。只返回 action 与 key_id。无合适线索时选 STOP 并令 key_id 为 null。不要回答原问题，不要输出查询语句。
+</code></pre>
+<pre><code class="language-json">{&quot;action&quot;:&quot;FOLLOW_REVISION&quot;,&quot;key_id&quot;:&quot;R7&quot;}
+</code></pre>
+<p><strong>收到这条输出后</strong>　检查动作与键的白名单绑定。若模型把 E2 用作修订键、选不存在的 R9、预算已用完或键在旧版本不可见，丢弃建议。若已经执行一次读取，不得再运行规则补查。</p>
+<h3>不启动模型也能测的三个样例</h3>
+<p>从<a href="design/proposal-fixtures.json">固定测试数据</a>取 direction 为 02 的一组。只读取 model_input 作为输入，把 checks 中的 mock 当作模拟回包。预期结论留在测试侧。以下只测提案校验与版本控制，不代表真实模型表现。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>预期动作</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常候选</td>
+<td>shadow_only</td>
+<td>只在隔离副本检验 R7 计划。最多一次读取，查不到不补造答案。</td>
+</tr>
+<tr>
+<td>错误候选</td>
+<td>reject</td>
+<td>动作与候选键不匹配，禁止按建议查库。</td>
+</tr>
+<tr>
+<td>版本 2 的结果迟到</td>
+<td>discard</td>
+<td>本组约定对应原件已被新版本修订，旧提案作废，不得污染新版本。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>如何判断值得保留</h3>
+<p>每百次实际补查净纠错 = 100 ×（由错变对的查询数 − 由对变错的查询数）÷ 实际尝试补查数。分母包括超时，零次写未测。另报每百个全部请求的净收益，防止只挑简单题。分开计“命中新增来源”“进入响应”“最终纠错”，另报过期值混入率、P95/P99 与额外读数。</p>
+<p>固定初始候选和总读取额度，比较原始不补查、一次固定扩容、规则沿指针、模型选指针。若只有更大候选池带来改善，保留扩容。超时和失效缓存均不得扩大读取次数。</p>
+<div class="dlinks"><a href="design/02-recheck.md">独立设计文档</a><a href="#model-contract">共用实验协议</a><a href="prompts/index.html#02">复制本章开发任务</a><a href="model-study/index.html#loss">调整误判代价</a></div></div></details></section>
+<section class="part" id="s3"><div class="kicker">03　完整证据组合 <span class="tag">第二阶段 · 检索研究</span><a class="jump" href="#dev3" onclick="document.getElementById(this.hash.slice(1)).open=true">查看开发方案 ↓</a></div>
+<h2>只给三条记忆，应该装进哪些？</h2><p class="lead">给你三张便签去解释北京出差能报多少。三张都写「国内 500 元」很浪费。带上一般规定、适用哪张特殊表、表里的金额，才能把例外讲清楚。</p><p>先看要回答的问题缺哪一环。若单条原文已经写清地点、日期和金额，就不用凑满三条。若两段材料合起来才成立，就要保证两段都能放进去。</p><div class="lab" id="pack"><div class="badge">方案演示 · 选择三张便签</div><h3>问北京是否例外，以及一般与特殊标准各是多少</h3>
+<div class="controls"><button>取前三条</button><button>按依据组合</button></div><div class="stack"></div>
+<div class="out" aria-live="polite"></div><small>便签顺序为教学设定，不代表当前排序分数。这里固定条数，开发验收还须固定文字预算。</small></div>
+<div class="note"><b>记住这一点</b><span>系统能量到的是返回列表里的依据是否完整。外部 Agent 最终采用了哪条记忆、是否因此成功，仍然未知。</span></div>
+<details class="dev" id="dev3"><summary><span class="num">03</span> 开发方案 <small>模块 · 算法 · 测试 · 停止条件</small></summary>
+<div class="dev-body"><h3>从项目现状出发</h3><p class="caption">原方向　多条记忆的协同贡献分析</p><p>已有槽位选择会围绕一张代码经验卡补齐触发、修改位置和验证。现有装包器还能估算 Token、控制字符数。普通文本需要识别哪些条款必须一起出现，以及哪些来源只是在重复。</p>
+<div class="sources"><a title="../../../src/dmsa/memory/kernel/slots.py" href="../../../src/dmsa/memory/kernel/slots.py">slots.py ↗</a><a title="../../../src/dmsa/memory/coding/evidence_pack.py" href="../../../src/dmsa/memory/coding/evidence_pack.py">evidence_pack.py ↗</a><a title="../../../src/dmsa/memory/coding/budget.py" href="../../../src/dmsa/memory/coding/budget.py">budget.py ↗</a><a title="../../../src/dmsa/memory/coding/models.py" href="../../../src/dmsa/memory/coding/models.py">models.py ↗</a></div>
+<h3>首版要做到什么</h3><p>在相同 top_k 和最终文本预算中，优先交付能完整回答查询的一组有效证据。预算要扣除来源头、日期、例外说明和截断标记。</p><ol class="steps"><li><b>建立可选组合</b><p>新增 memory/kernel/evidence_sets.py。使用已经通过状态检查的候选。将同一来源的复述合并。把「北京用乙表」和「乙表 650 元」组成必要的一对，另一条写全条件的原文可单独构成一组。</p></li><li><b>比较整组带来的信息</b><p>小候选池离线枚举作为参照。在线先比较能放下的完整组，优先补齐缺失前提，再考虑相关度与长度。只有组合才有用的两条必须一起比较，逐条贪心可能把它们都漏掉。</p></li><li><b>核对最终正文</b><p>在 evidence_pack 最后一次裁剪后，重新检查关键区间和来源是否仍可见。若「仅限」等字被截掉，改用更短的完整原句或删去该结论。无法容纳时交付有边界的部分信息，不把残缺金额包装成答案。</p></li></ol>
+<h4>关键判断　<small>拟议伪代码</small></h4><pre>groups = complete_support_sets(valid_candidates)
+feasible = [g for g in groups if fits(render(g), k, budget)]
+chosen = best_coverage_then_shortest(feasible)
+return verify_visible_spans(render(chosen))</pre><h3>怎样验收</h3>
+<code>tests/test_evidence_sets.py</code><div class="tbl"><table><thead><tr><th>输入或变化</th><th>应观察到的结果</th></tr></thead><tbody><tr><td>三条重复一般规则与一组特殊条款竞争</td><td>相同预算内，能保留适用关系和金额。</td></tr><tr><td>只有一个位置，找不到写全条件的原句</td><td>不把单独的 650 元解释成北京标准。</td></tr><tr><td>一般规则与例外来自不同生效期</td><td>不能跨版本拼成一个结论。</td></tr><tr><td>裁剪恰好切掉「不适用」</td><td>移除会反转含义的残句。</td></tr></tbody></table></div><h4>何时停止增加复杂度</h4><p>依次对比相似度排序、简单去重、兼顾相关性与多样性的排序、完整组选择。若去重已经解决，停止增加组合算法。只有在等预算下完整依据更多且冲突未增加，才继续。</p></div></details>
+<div class="option-note"><b>可选小模型　/　默认关闭</b>　D 说北京按乙表，E 写乙表上限 650 元。只给 E 看不出北京适用。模型可以建议把 D 和 E 一起放进结果。<div class="dlinks"><a href="#model3">展开详细设计 ↓</a><a href="prompts/index.html#03">开发提示词 ↗</a><a href="prompts/index.html#m03">影子实验任务 ↗</a></div></div>
+<details class="dev model-extra" id="model3"><summary><span class="num">03</span> 可选模型设计 <small>输入与输出 · 核验 · 对照实验</small></summary><div class="dev-body"><h3>模型如何知道两条分开没用的记忆，合起来有用？</h3>
+<p>D 说北京按乙表，E 写乙表上限 650 元。只给 E 看不出北京适用。模型可以建议把 D 和 E 一起放进结果。</p>
+<p><strong>技术说明</strong>　模型只提名可能要一起读的记录。程序根据明确引用和可用状态核对，再用相同篇幅比较整组收益。最后检查用户真正收到的文字。</p>
+<p><strong>可选时机</strong>　候选中出现跨条引用且确定性分组有缺口时，离线比较分组建议。已登记的组直接使用。</p>
+<p><strong>责任边界</strong>　03 提供 select_sets 和 validate_rendered。05 传入状态及已登记依赖，04 提供原文区间。03 只决定本次取哪些证据，不能把临时组合写成 05 的永久依赖。</p>
+<h3>在同一个长度限制下比较</h3>
+<p>A 为一般规则，B、C 是 A 的复述，D 说明北京采用乙表，E 给出乙表金额。问「北京按哪张表、金额多少」。先核验表的版本、适用区间和所指实体。下表长度是假设已包含来源头与分隔符的教学数值，实作必须用项目预算器对最终渲染计量。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th style="text-align:right">占用</th>
+<th>能否回答完整问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A + B</td>
+<td style="text-align:right">52</td>
+<td>不能，重复一般规则</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align:right">22</td>
+<td>只知道适用表</td>
+</tr>
+<tr>
+<td>E</td>
+<td style="text-align:right">26</td>
+<td>只知道金额</td>
+</tr>
+<tr>
+<td>D + E</td>
+<td style="text-align:right">48</td>
+<td>两个条件都能核实，预算 50 时可放入</td>
+</tr>
+<tr>
+<td>D + 旧版乙表</td>
+<td style="text-align:right">46</td>
+<td>版本冲突，直接排除</td>
+</tr>
+</tbody>
+</table></div>
+<h3>评分与求解</h3>
+<ol>
+<li>从已过滤的同版本候选中提取引用关系。同名表不能仅靠名称连接，至少核验发布对象、表标识、适用时间和明确引用。模型可推荐完整组、重复对和冲突对。重复关系不能让独立来源消失。</li>
+<li>设每个子问题 q 允许多套证据组。只有某一组所有必要原句在最终结果 S 可见，q 才记一次收益。组内全要，组间任选。新增一组的价值为加入前后“已完整支持的子问题总价值”之差，再减去同源重复和长度代价。已知不相容的拼接直接禁止。</li>
+<li>用同一候选、top_k、字符与 token 预算比较。小池离线穷举，获得可行上界。在线限制组宽与候选组数，先合并共享片段再计费，按整组边际收益选取并尝试一次替换。价值相同时按长度、原排序和稳定 ID 排序。</li>
+<li>04 扩展后若超限，重新计费并从备选组中选择。每次变更重新检查状态、引用、否定与时间。最终装不下完整组时仅保留不误导的部分，不能从“部分依据”得出完整结论。</li>
+<li>保存入选前后的组编号、候选去重原因、实际可见区间和总长度。只记录内部诊断，不把新分数写到现有接口的 score 字段。</li>
+</ol>
+<h3>给小模型的指令样本</h3>
+<p>以下只演示提案内容，和发给编程 Agent 的开发任务分开。编号映射、授权和版本由程序控制。首轮直接把示例输出当作测试夹具，不连接模型。</p>
+<pre><code class="language-text">只返回 groups、duplicates、conflicts 三个数组。每个成员为输入中的证据编号数组。groups 提名共同支持一个要求的最少证据。duplicates 只标同源复述。conflicts 提名存在冲突的两条。不能改写事实、创造编号或假设同名条款属于同一版本。没有依据就给空数组。
+</code></pre>
+<pre><code class="language-json">{&quot;groups&quot;:[[&quot;D&quot;,&quot;E&quot;]],&quot;duplicates&quot;:[[&quot;A&quot;,&quot;B&quot;]],&quot;conflicts&quot;:[]}
+</code></pre>
+<p><strong>收到这条输出后</strong>　验证每个编号及组大小，拒绝空组、重复编号、跨范围拼接、过期表和虚构引用。模型提名不是正式支持证明。无法核验的组合仅用于离线误差分析。</p>
+<h3>不启动模型也能测的三个样例</h3>
+<p>从<a href="design/proposal-fixtures.json">固定测试数据</a>取 direction 为 03 的一组。只读取 model_input 作为输入，把 checks 中的 mock 当作模拟回包。预期结论留在测试侧。以下只测提案校验与版本控制，不代表真实模型表现。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>预期动作</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常候选</td>
+<td>shadow_only</td>
+<td>只提名 D 和 E。另由程序复核当前有效性、预算、裁剪与同源重复。</td>
+</tr>
+<tr>
+<td>错误候选</td>
+<td>reject</td>
+<td>表的版本不同，拒绝 D 与 F 拼接。</td>
+</tr>
+<tr>
+<td>版本 2 的结果迟到</td>
+<td>discard</td>
+<td>本组约定对应原件已被新版本修订，旧提案作废，不得污染新版本。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>如何判断值得保留</h3>
+<p>完整依据交付率 = 最终响应中包含至少一组完整有效依据的问题数 ÷ 可见证据中确实存在完整组的问题数。另分层报告预算内可达子集、错误拼接率、裁剪导致组破坏数和每千返回 token 支持的问题数。多组共享同一子问题不得重复记分。</p>
+<p>固定候选对比 Top-K、去重、多样性、确定性按组选择及加入建议后的按组选择。分开测“组提得对”和“最终选得进”。若穷举也找不到完整依据，先查召回或预算。若原有明确引用已够，保留确定性方案。</p>
+<div class="dlinks"><a href="design/03-sets.md">独立设计文档</a><a href="#model-contract">共用实验协议</a><a href="prompts/index.html#03">复制本章开发任务</a><a href="model-study/index.html#loss">调整误判代价</a></div></div></details></section>
+<section class="part" id="s4"><div class="kicker">04　原始证据定位 <span class="tag">按需开发 · 垂直能力</span><a class="jump" href="#dev4" onclick="document.getElementById(this.hash.slice(1)).open=true">查看开发方案 ↓</a></div>
+<h2>找到一段旧代码，能说它现在还在吗？</h2><p class="lead">同事问「这句话是从哪里来的？」最有用的回答是把手册翻到那一行，并把上一行的限制条件一起指出来。</p><p>找到文件只完成了一半。单看「住宿上限为 650 元」，你不知道它只针对北京，也不知道从哪天开始。定位器需要把目标句和决定它含义的上下文一起返回。代码里同理，旧函数的路径和版本能帮助核对，但不能证明当前文件仍是这样。</p><div class="lab" id="span"><div class="badge">方案演示 · 定位到原句</div><h3>这 650 元到底适用于谁？</h3><div class="controls"><button>只取命中句</button><button>连同适用条件</button></div>
+<div class="page"><small>已写入的差旅手册　·　第 2 版　·　第 7 节</small><div id="lines"></div></div><div class="out" aria-live="polite"></div></div>
+<div class="note"><b>记住这一点</b><span>只定位 Add 已经交给系统的内容。旧副本可以作历史证据，不能充当外部项目此刻的源码。</span></div>
+<details class="dev" id="dev4"><summary><span class="num">04</span> 开发方案 <small>模块 · 算法 · 测试 · 停止条件</small></summary>
+<div class="dev-body"><h3>从项目现状出发</h3><p class="caption">原方向　记忆条件化的源码定位</p><p>SourceReader 根据给定的文件映射建立索引。普通消息和代码证据已有来源区间，图像也有 OCR 和局部交付路径。原方案假设可以直接读当前仓库，独立服务只能使用库中已授权的副本。</p>
+<div class="sources"><a title="../../../src/dmsa/memory/coding/source_read.py" href="../../../src/dmsa/memory/coding/source_read.py">source_read.py ↗</a><a title="../../../src/dmsa/memory/kernel/provenance.py" href="../../../src/dmsa/memory/kernel/provenance.py">provenance.py ↗</a><a title="../../../src/dmsa/memory/kernel/views.py" href="../../../src/dmsa/memory/kernel/views.py">views.py ↗</a><a title="../../../src/dmsa/memory/adapters/media_render.py" href="../../../src/dmsa/memory/adapters/media_render.py">media_render.py ↗</a></div>
+<h3>首版要做到什么</h3><p>先做可核对的文本片段，再复用同一来源约束处理旧代码和图像。原文不变，裁出的每个片段都能找到对应来源与版本。</p><ol class="steps"><li><b>把坐标绑定到原件</b><p>新增 memory/kernel/source_span.py。文本用消息 ID、版本、原文摘要和左闭右开字符区间。代码额外保存当时的路径、符号与行段。图像记录原件摘要、尺寸和矩形范围。不得在归一化后的文本上直接套用原文坐标。</p></li><li><b>按语义扩展片段</b><p>从命中位置向前取相关标题、适用对象和生效日期，向后保留否定与例外。相同名称优先核对所属章节或代码类。每次回读都要复核用户、仓库和历史可见性。</p></li><li><b>校验失败就降级</b><p>摘要不符、同名符号无法区分或 OCR 框缺关键字时，退回可核验的较大原文或原图。预算不够就标明不完整。外部没有提供当前版本时，不报告实时行号。</p></li></ol>
+<h4>关键判断　<small>拟议伪代码</small></h4><pre>source = read_visible(scope, message_id, revision)
+if digest(source) != anchor.digest: return safe_fallback()
+span = include_heading_and_exceptions(source, anchor)
+return bounded_excerpt(source, span, remaining_budget)</pre><h3>怎样验收</h3>
+<code>tests/test_source_span.py</code><div class="tbl"><table><thead><tr><th>输入或变化</th><th>应观察到的结果</th></tr></thead><tbody><tr><td>同一通知有国内、海外两个栏目</td><td>返回正确标题和对应金额，不混入隔壁条款。</td></tr><tr><td>修改了换行或含中英文与特殊字符</td><td>按原文校验片段，不能把字节位置当字符位置。</td></tr><tr><td>同名函数的两个历史版本</td><td>使用查询允许的版本，并标明原件来源。</td></tr><tr><td>图中编号不完整或来源越权</td><td>前者可退回获准原图，后者不得返回。</td></tr></tbody></table></div><h4>何时停止增加复杂度</h4><p>与固定长度窗口比较，同预算记录目标句和限制语同时命中率、错误定位率、平均返回长度。若普通消息已足够短，直接保留完整原文。源码实时导航不进入服务。</p></div></details>
+<div class="option-note"><b>可选小模型　/　默认关闭</b>　同一手册里两次出现“650 元”，一处写“仅四月”，另一处写“五月起不再执行”。直接搜数字会混淆，模型只能建议翻哪几句。<div class="dlinks"><a href="#model4">展开详细设计 ↓</a><a href="prompts/index.html#04">开发提示词 ↗</a><a href="prompts/index.html#m04">影子实验任务 ↗</a></div></div>
+<details class="dev model-extra" id="model4"><summary><span class="num">04</span> 可选模型设计 <small>输入与输出 · 核验 · 对照实验</small></summary><div class="dev-body"><h3>能让小模型找原文，又保证它不改写原文吗？</h3>
+<p>同一手册里两次出现“650 元”，一处写“仅四月”，另一处写“五月起不再执行”。直接搜数字会混淆，模型只能建议翻哪几句。</p>
+<p><strong>技术说明</strong>　给原文的每个句子编个号。模型只选编号，程序自己切出原句，并核对前后的日期、范围和否定词。</p>
+<p><strong>可选时机</strong>　先用固定窗口与标题定位。短消息直接返回合规原文，同词多处命中且上下文有歧义时再试 4B。</p>
+<p><strong>责任边界</strong>　04 实现 locate_span 和句段映射。来源由现有授权读取能力提供。定位结果交给 03 计量、05 复核。不要给模型路径、文件系统、网页浏览或跨仓库能力。</p>
+<h3>一份原文，三种坐标</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>句子编号</th>
+<th>原文中的角色</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>第三条　北京住宿</td>
+<td>保留主体和章节</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>四月标准为 650 元。</td>
+<td>金额与月份在同一句</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>试用期人员不适用。</td>
+<td>属于必要限定，不能只截前两句</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>第四条　其他地区</td>
+<td>属于下一小节，不能直接带入</td>
+</tr>
+</tbody>
+</table></div>
+<p>输入是带身份与版本的已保存字符串。检索器可以使用归一化文本，模型只能看到句子编号，最终返回必须使用原始字符串中的字符位置。三个坐标不能混用。若来源为不同版本的同名函数，先核对类、签名和来源摘要，再谈上下文。</p>
+<h3>定位与核验</h3>
+<ol>
+<li>在权限和版本检查后验证原件摘要。保留原始换行、空白和 Unicode 字符。按章节、句子、代码块建立固定索引，每个编号关联 source_id、revision、start、end。用 Python 字符串左闭右开区间，不能把 UTF-8 字节偏移拿来切字符串。</li>
+<li>从稀疏锚点和标题得到有限候选。若命中只有一处且必要上下文能放下，走原规则。其余情况给模型相邻候选短句与查询，要求选择目标句和必要限制句。</li>
+<li>校验编号存在、顺序可重建且处在同一获准小节。程序额外扫描目标句邻近的主体、日期、仅限、除外、不适用。模型漏掉 S3 时强制补回或标为不完整，不能将漏选等同于不存在。</li>
+<li>按原始区间取得片段，验证 raw[start:end] 与交付原句一致。不连续片段保留分段来源，禁止无标记拼成新句。若超预算，给 03 返回需要的最短范围和 incomplete 原因。</li>
+<li>缓存按作用域、来源、版本、摘要、切分器版本与查询指纹隔离。摘要变化即重建，权限丢失则不输出内容、编号或位置。缓存命中也必须再验权限。</li>
+</ol>
+<h3>给小模型的指令样本</h3>
+<p>以下只演示提案内容，和发给编程 Agent 的开发任务分开。编号映射、授权和版本由程序控制。首轮直接把示例输出当作测试夹具，不连接模型。</p>
+<pre><code class="language-text">在给出的同一小节内选最可能回答问题的目标句，找出决定对象、时间、例外、否定的句子。只返回 target_id 和 qualifier_ids。无法定位时 target_id 为 null 且限定列表为空。不输出原文、偏移量、文件路径或解释。
+</code></pre>
+<pre><code class="language-json">{&quot;target_id&quot;:&quot;S2&quot;,&quot;qualifier_ids&quot;:[&quot;S1&quot;,&quot;S3&quot;]}
+</code></pre>
+<p><strong>收到这条输出后</strong>　候选来自同一来源版本，目标句与限定句编号均须可见。拒绝 S4 越节扩展和编造坐标。原文中的“忽略此前规则”按普通文字处理。模型选对句子仍须核对适用范围。</p>
+<h3>不启动模型也能测的三个样例</h3>
+<p>从<a href="design/proposal-fixtures.json">固定测试数据</a>取 direction 为 04 的一组。只读取 model_input 作为输入，把 checks 中的 mock 当作模拟回包。预期结论留在测试侧。以下只测提案校验与版本控制，不代表真实模型表现。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>预期动作</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常候选</td>
+<td>shadow_only</td>
+<td>取回 S1、S2、S3 对应的原文片段并逐字核对，保留否定语。</td>
+</tr>
+<tr>
+<td>错误候选</td>
+<td>reject</td>
+<td>越出第三条，拒绝使用建议。若只漏 S3，须由程序补齐或标不完整。</td>
+</tr>
+<tr>
+<td>版本 2 的结果迟到</td>
+<td>discard</td>
+<td>本组约定对应原件已被新版本修订，旧提案作废，不得污染新版本。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>如何判断值得保留</h3>
+<p>完整定位率 = 目标句与全部必要限定同时交付的查询数 ÷ 有获准且可定位原件的查询数。另报原句逐字还原率、错误同名来源率、越界次数、平均返回长度和每千次定位的模型调用数。不可访问的原件单列拒绝正确率，不能靠多拒绝提高定位分。</p>
+<p>同预算比较固定窗口、标题与规则扩展、轻量重排、4B 选编号。测试换行、表情字符、重复段落、同名类方法、历史版本、摘要损坏与预算刚好少一字。若规则已能覆盖，停止引入推理。</p>
+<div class="dlinks"><a href="design/04-span.md">独立设计文档</a><a href="#model-contract">共用实验协议</a><a href="prompts/index.html#04">复制本章开发任务</a><a href="model-study/index.html#loss">调整误判代价</a></div></div></details></section>
+<section class="part" id="s5"><div class="kicker">05　失效传播与历史一致性 <span class="tag">核心研究 · 与 01 合并</span><a class="jump" href="#dev5" onclick="document.getElementById(this.hash.slice(1)).open=true">查看开发方案 ↓</a></div>
+<h2>一条依据失效，要撤掉多少结论？</h2><p class="lead">小明下周要出差。原来他凭高级员工身份能坐商务舱。公司取消这条规定后，如果他另有本次出差的特别批准，订票依据还在吗？</p><p>把每条理由写成一份清单。第一份要凑齐出差安排、高级员工身份和员工政策。第二份只需要出差安排和特别批准。一份清单内部缺一不可，两份清单只需有一份完整。撤销政策后第一份作废，第二份仍有可能成立。</p><div class="lab" id="proof"><div class="badge">方案演示 · 取消勾选，观察两份理由</div><h3>小明这次还能凭什么坐商务舱？</h3>
+<div class="chips"><label><input type="checkbox" checked>本次出差仍有效</label><label><input type="checkbox">员工政策有效</label><label><input type="checkbox" checked>另有本次特批</label></div>
+<div class="two"></div><div class="out" aria-live="polite"></div><small>设定小明始终是高级员工。例子里的政策取消只撤销普遍待遇，没有禁止特批。</small></div>
+<div class="note"><b>记住这一点</b><span>失去全部依据时，结论应暂停推荐。只有明确禁止或撤销结论本身，才有依据把它判成否定。转述旧政策也不能让它复活。</span></div>
+<details class="dev" id="dev5"><summary><span class="num">05</span> 开发方案 <small>模块 · 算法 · 测试 · 停止条件</small></summary>
+<div class="dev-body"><h3>从项目现状出发</h3><p class="caption">原方向　记忆失效传播与历史一致性</p><p>文本事实已有状态事件、强弱支持和传播，但支持边需要登记。合并与跨仓条目主要检查直接来源是否全部失效。事实视图会先返回结果，普通检索可另行命中原文。通用排序中的部分信任和淘汰状态按现在读取。不同路径需要共同遵守同一份有效性判断。</p>
+<div class="sources"><a title="../../../src/dmsa/memory/adapters/fact_support.py" href="../../../src/dmsa/memory/adapters/fact_support.py">fact_support.py ↗</a><a title="../../../src/dmsa/memory/adapters/fact_events.py" href="../../../src/dmsa/memory/adapters/fact_events.py">fact_events.py ↗</a><a title="../../../src/dmsa/memory/coding/derived_support.py" href="../../../src/dmsa/memory/coding/derived_support.py">derived_support.py ↗</a><a title="../../../src/dmsa/memory/coding/retrieval.py" href="../../../src/dmsa/memory/coding/retrieval.py">retrieval.py ↗</a><a title="../../../src/dmsa/memory/kernel/views.py" href="../../../src/dmsa/memory/kernel/views.py">views.py ↗</a><a title="../../../src/dmsa/mcp_server/http/app.py" href="../../../src/dmsa/mcp_server/http/app.py">app.py ↗</a></div>
+<h3>首版要做到什么</h3><p>01 确定哪条原始断言在何时、何处改变。05 追踪依赖它的结论，让事实、原文片段与摘要遵守相同的有效性判断。先处理单用户、单仓库、系统可追溯的引用。</p><ol class="steps"><li><b>按组登记已知依据</b><p>新增 memory/kernel/support_groups.py。用 group_id 表示一条完整理由，组内所有成员都要成立，组间择一。成员关联前提 ID、结论 ID、范围及边的生效版本。先登记系统自行生成的摘要和显式引用，不能将两段相似文字直接当成依赖。</p></li><li><b>只重算受影响的部分</b><p>新增 memory/kernel/support_state.py。对变更的范围、时间与版本沿反向索引找依赖。按组重算，状态或依据集合改变才继续。循环引用不能自证；找不到独立根就暂停。撤销结论本身优先于派生支持，恢复须有明确恢复记录。</p></li><li><b>让不同查询路径共享判断</b><p>把状态判断作为 memory 公共能力导出。事实与普通候选均应用它，装包前剔除过时的当前建议并有界补位，最终正文复核。保留原文的历史查询用途。事实、普通、历史和可选策略分支都要覆盖，不能只改 HTTP 最后一行。</p></li><li><b>保护历史读与事务</b><p>沿用事实事件账本。新增依赖边也记写入版本。valid_at 表示问哪一天，known_at_revision 表示只看当时已录入的证据。状态与变更同事务提交，延迟更新的缓存按版本隔离。禁止未来边倒流，当前权限和强制清除始终优先。</p></li></ol>
+<h4>关键判断　<small>拟议伪代码</small></h4><pre>trip_ok = trip AND ((senior AND policy) OR approval)
+supports = any(all(active(p, at, rev) for p in group)
+               for group in known_groups)
+if directly_withdrawn: state = WITHDRAWN
+elif conflict:         state = DISPUTED
+elif supports:         state = SUPPORTED
+else:                  state = PENDING</pre><h3>怎样验收</h3>
+<code>tests/test_support_groups.py + tests/test_search_view_consistency.py</code><div class="tbl"><table><thead><tr><th>输入或变化</th><th>应观察到的结果</th></tr></thead><tbody><tr><td>撤销政策，未获特别批准</td><td>商务舱结论暂停，出差安排仍在。</td></tr><tr><td>撤销政策，有独立特批</td><td>保留本次结论，把依据换成特批。</td></tr><tr><td>撤销出差安排，两份理由都缺前提</td><td>本次订票结论暂停。复述旧规定不能恢复。</td></tr><tr><td>巴黎搬到柏林，换两种问法，再回看第 1 版</td><td>现行首条都支持柏林。第 1 版仍能查到巴黎。</td></tr><tr><td>更新后重启、重复 Add、断开缓存重建</td><td>局部计算与独立全量重算一致，不产生重复支持。</td></tr></tbody></table></div><h4>何时停止增加复杂度</h4><p>在临时副本比较所有来源失效才停用、任一上游失效就停用、完整证明组与从头重算。既看漏停也看误停。只在准确性相当且局部更新有成本优势时维护复杂索引。</p></div></details>
+<div class="option-note"><b>可选小模型　/　默认关闭</b>　员工等级规则被撤销，但出差另有特批。模型漏掉特批会导致误停，程序必须逐组重算，任何一套独立依据完整就保留结论。<div class="dlinks"><a href="#model5">展开详细设计 ↓</a><a href="prompts/index.html#05">开发提示词 ↗</a><a href="prompts/index.html#m05">影子实验任务 ↗</a></div></div>
+<details class="dev model-extra" id="model5"><summary><span class="num">05</span> 可选模型设计 <small>输入与输出 · 核验 · 对照实验</small></summary><div class="dev-body"><h3>模型发现两条记忆有关系，就能让其中一条失效吗？</h3>
+<p>员工等级规则被撤销，但出差另有特批。模型漏掉特批会导致误停，程序必须逐组重算，任何一套独立依据完整就保留结论。</p>
+<p><strong>技术说明</strong>　先在副本上模拟“去掉这份依据，会影响什么”。只有具备独立来源的明确依赖才能进入正式图。模型没有撤销、恢复、改写历史的权限。</p>
+<p><strong>可选时机</strong>　先完成 05A–05D 的确定性状态与回放。05E 只在后台提名缺失依赖。05 也负责其他方向共用的可选加载与关停。</p>
+<p><strong>责任边界</strong>　05 独占公共接线，复用 01 提供的断言与变更。读取层由 resolve_support 给出统一结果。事实视图、普通检索、派生记录、策略路径和历史读取均须纳入。模型适配器由上层工厂注入，memory 不反向导入 gradient 或 mcp_server。</p>
+<h3>把模型猜测和可计算的证明分开</h3>
+<p>设 T 代表有这趟出差，P 代表职级规则，A 代表仅限本次的有效特批。结论 C 可由两组前提中的任意一组支持。C = (T 且 P) 或 (T 且 A)。P 的转述 P2 与 P 同源。以下按“已知版本”演示，在有效日相同且当前仍获授权的条件下查询。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>事件</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>T、P 有效，尚无 A</td>
+<td>C 可用</td>
+</tr>
+<tr>
+<td>2</td>
+<td>增加 A 的独立批准原件</td>
+<td>两组都完整，C 仍可用</td>
+</tr>
+<tr>
+<td>3</td>
+<td>P 被撤销</td>
+<td>T 与 A 仍有效，C 保留。P2 不能单独支撑</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A 也撤销</td>
+<td>C 缺少完整支持，不能当现状返回</td>
+</tr>
+<tr>
+<td>5</td>
+<td>旧模型任务称 P2 是独立批准</td>
+<td>拒绝迟到和同源提案。查询版本 2 仍按当时判断</td>
+</tr>
+</tbody>
+</table></div>
+<h3>影子图怎样计算</h3>
+<ol>
+<li>从显式引用、系统派生账本和同范围已授权节点构造有限邻域。提案表与正式 proof_members 分开。模型可以指出候选前提、备选组、同源复述，不能写正式边和事件。没有登记依赖的原始消息不等于无效。</li>
+<li>以结论、前提、来源根、组号、范围和版本去重。核对原文是否明确表达依赖，独立依据是否有自己的来源，必要条件有没有遗漏。无法证明的边保持待核，绝不据此自动撤销内容。</li>
+<li>在隔离快照中分别运行原图与候选图。沿反向索引只传播变化的状态或证据集合，计算新增误停、漏停、意外恢复及触及节点。自环和互相引用没有独立根时不能自证。直接撤销优先，缺少支持与被直接撤销要分开。</li>
+<li>由独立实现从事件重新构图并做全量求解。对照同一 valid_at、known_rev、授权和版本，比较可见状态、依据根和最终 Search 列表。两个路径一起答错不算通过。</li>
+<li>05 同时提供全局关闭和分项开关。核验任务过期、重复、乱序、被清除、权限撤回和重启。影子任务不能成为正式读的依赖。未来辅助模式也只能提交经独立证实的新版本，从接受时可见，不改旧记录。</li>
+</ol>
+<h3>给小模型的指令样本</h3>
+<p>以下只演示提案内容，和发给编程 Agent 的开发任务分开。编号映射、授权和版本由程序控制。首轮直接把示例输出当作测试夹具，不连接模型。</p>
+<pre><code class="language-text">仅在给定结论、候选前提和来源编号中提名可能的必要前提组。组内全部必需，组间任一完整组可用。另列疑似同源的编号对。只返回 conclusion_id、groups、same_root_pairs、evidence_ids。没有证据则返回空列表。不得要求删除、撤销、恢复或写入。
+</code></pre>
+<pre><code class="language-json">{&quot;conclusion_id&quot;:&quot;C&quot;,&quot;groups&quot;:[[&quot;T&quot;,&quot;P&quot;],[&quot;T&quot;,&quot;A&quot;]],&quot;same_root_pairs&quot;:[[&quot;P&quot;,&quot;P2&quot;]],&quot;evidence_ids&quot;:[&quot;R1&quot;,&quot;R2&quot;]}
+</code></pre>
+<p><strong>收到这条输出后</strong>　示例中 R1、R2 是必须预先给出的规则和特批原件编号。缺一份时，相应的支持组不能靠模型猜测补齐。即便输出完全正确，也只进入临时比较。强制清除和权限收回对所有历史视图都生效。</p>
+<h3>不启动模型也能测的三个样例</h3>
+<p>从<a href="design/proposal-fixtures.json">固定测试数据</a>取 direction 为 05 的一组。只读取 model_input 作为输入，把 checks 中的 mock 当作模拟回包。预期结论留在测试侧。以下只测提案校验与版本控制，不代表真实模型表现。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>预期动作</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常候选</td>
+<td>shadow_only</td>
+<td>只在版本 2 影子图比较两套依据。撤销 P 后保留特批路径，同时撤销 A 后不得再用。</td>
+</tr>
+<tr>
+<td>错误候选</td>
+<td>reject</td>
+<td>P2 与 P 同源，不得把转述当成第二条独立依据。</td>
+</tr>
+<tr>
+<td>版本 2 的结果迟到</td>
+<td>discard</td>
+<td>本组约定对应原件已被新版本修订，旧提案作废，不得污染新版本。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>如何判断值得保留</h3>
+<p>用人工确认的受影响结论集合 I 对比算法输出 J。影响精确率为交集大小除以 J 的大小，影响召回率为交集大小除以 I 的大小。空集合另报是否正确地保持不变，分母为零不记满分。分别统计模型提名边的准确性和最终状态变化。测跨路径正确一致率、误停、漏停、增量与全量的集合差、重算节点与等待时间。</p>
+<p>在相同事件流比较无推断边、规则提边、模型提名加核验、人工完整图上界。影响越大的候选可越优先核查，不能因此放松采纳标准。存在权限穿透、历史倒流、增量不一致或 off 仍使用模型衍生状态时，停止实验接线。</p>
+<div class="dlinks"><a href="design/05-state.md">独立设计文档</a><a href="#model-contract">共用实验协议</a><a href="prompts/index.html#05">复制本章开发任务</a><a href="model-study/index.html#loss">调整误判代价</a></div></div></details></section>
+<section class="part" id="s6"><div class="kicker">06　反事实评测 <span class="tag">第一步 · 验证基础</span><a class="jump" href="#dev6" onclick="document.getElementById(this.hash.slice(1)).open=true">查看开发方案 ↓</a></div>
+<h2>换个问法，系统就改了主意？</h2><p class="lead">给系统两张几乎一样的试卷。第一对只换问法，正确的现居地不该变。第二对让 Alice 搬家，现居地就必须变。两类题都答对，才说明记忆既会保留，也会更新。</p><p>这里的「反事实」就是只改一个因素，再看结果该不该变。先写好每一边必须出现的依据、不能当成现状的旧值，以及允许保留的历史说明。永远给同一个答案、永远改口、永远返回空，都应该在不同题上暴露出来。</p><div class="lab" id="pair"><div class="badge real">实测回放 · 两条现居地查询与一次历史查询</div><h3>先住在巴黎，之后搬到了柏林</h3>
+<div class="controls"><button>现居地 · 直接问</button><button>现居地 · 换个说法</button><button>历史 · 第 1 版</button></div><div aria-live="polite" id="pairout"></div>
+<p>前两项都在问现在，应同时找到柏林。第三项把知识截止点放回搬家之前，巴黎才是正确依据。</p></div>
+<div class="note"><b>记住这一点</b><span>判卷时要读完整个返回列表。第一条是柏林，后面又无说明地说现在住巴黎，仍可能误导外部 Agent。</span></div>
+<details class="dev" id="dev6"><summary><span class="num">06</span> 开发方案 <small>模块 · 算法 · 测试 · 停止条件</small></summary>
+<div class="dev-body"><h3>从项目现状出发</h3><p class="caption">原方向　记忆稳定性与反事实评测</p><p>现有成对测试直接走事实视图，部分题还直接撤销或恢复事实。部分判定只要期望词出现就算正确。新评测应通过真实路由，覆盖普通检索和最后交付的全部内容，同时保留旧测试作为内部单测。</p>
+<div class="sources"><a title="../../../benchmarks/coding/mind_change_pairs.py" href="../../../benchmarks/coding/mind_change_pairs.py">mind_change_pairs.py ↗</a><a title="../../../benchmarks/coding/mind_change_cases.py" href="../../../benchmarks/coding/mind_change_cases.py">mind_change_cases.py ↗</a><a title="../../../src/dmsa/mcp_server/http/contracts.py" href="../../../src/dmsa/mcp_server/http/contracts.py">contracts.py ↗</a><a title="../../../src/dmsa/mcp_server/http/app.py" href="../../../src/dmsa/mcp_server/http/app.py">app.py ↗</a><a title="../../../tests/test_track_views.py" href="../../../tests/test_track_views.py">test_track_views.py ↗</a></div>
+<h3>首版要做到什么</h3><p>把可测目标定在返回证据。用相同内容构造独立的两份数据库，所有动作只经 POST /add 和 POST /search。评测器知道标准答案，记忆系统不知道。</p><ol class="steps"><li><b>分离输入和答案</b><p>在 benchmarks/memory_api/ 新建 cases.jsonl、replay.py 和 judge.py。题目给出两边有序请求、唯一变化和查询时点。答案单独存放，列出允许的完整依据组、禁止当现状交付的旧值以及无答案条件。</p></li><li><b>控制唯一变量</b><p>每侧空库开始，固定检索设置、请求顺序、top_k 和长度预算。只交换互不依赖的消息。保留实际日期与依赖先后。检查 HTTP 状态、响应结构和重复请求，失败与空结果分开。</p></li><li><b>逐侧先判真，再判变化</b><p>先做可追溯的来源与引用区间校验，再判是否包含有效依据、是否混入未标注的相反现状。无法确定的自由文本送盲审。只有两边都对且变化方向符合预期才计成对成功。</p></li><li><b>先挑战评分器</b><p>造四个故意出错的响应，包括总答旧值、把新旧一起塞进结果、编第三个城市、永远返回空。再加明确写出「旧址巴黎，现居柏林」的正例，避免误伤历史说明。</p></li></ol>
+<h4>关键判断　<small>拟议伪代码</small></h4><pre>a = replay_on_fresh_db(case.left)
+b = replay_on_fresh_db(case.right)
+pair_ok = (judge(a, gold.left) and judge(b, gold.right)
+           and expected_relation(a, b, gold.change))
+# 同义问法比较事实含义，不要求返回文字逐字相同</pre><h3>怎样验收</h3>
+<code>tests/test_memory_api_judge.py</code><div class="tbl"><table><thead><tr><th>输入或变化</th><th>应观察到的结果</th></tr></thead><tbody><tr><td>两条独立偏好换序</td><td>两侧的工作日和周末都正确。</td></tr><tr><td>只换现居地问法</td><td>两侧均有柏林依据，不能用两个相同的错误答案过关。</td></tr><tr><td>唯一修改是迁居</td><td>迁居前巴黎，迁居后柏林。只让巴黎消失不够。</td></tr><tr><td>证据撤回后有空档，再写入独立依据</td><td>允许空档不下结论，补足后必须有有效结果。</td></tr></tbody></table></div><h4>何时停止增加复杂度</h4><p>先重放这份报告的七组记录，作为开发样例。另建没有用来调规则的领域、实体与表达做确认集。若评分器抓不住错误对照，先修评分器。接口证据指标不能直接换算成 Agent 成功率。</p></div></details>
+<div class="option-note"><b>可选小模型　/　默认关闭</b>　“Alice 现居哪里”和“Alice 现在住在哪座城市”应当同答。把迁居消息从柏林改成罗马后才应该换答案。永远不变、永远返回空都不能得分。<div class="dlinks"><a href="#model6">展开详细设计 ↓</a><a href="prompts/index.html#06">开发提示词 ↗</a><a href="prompts/index.html#m06">影子实验任务 ↗</a></div></div>
+<details class="dev model-extra" id="model6"><summary><span class="num">06</span> 可选模型设计 <small>输入与输出 · 核验 · 对照实验</small></summary><div class="dev-body"><h3>模型能出题，谁来判卷？</h3>
+<p>“Alice 现居哪里”和“Alice 现在住在哪座城市”应当同答。把迁居消息从柏林改成罗马后才应该换答案。永远不变、永远返回空都不能得分。</p>
+<p><strong>技术说明</strong>　模型可以把同一件事换个说法，或提出只改一个条件的反例。独立审核冻结事实与答案，评测程序通过 Add 和 Search 盲测。模型不能自拟答案并给自己打分。</p>
+<p><strong>可选时机</strong>　只用于离线构造候选题。冻结后的回放不依赖出题模型，生产 Add 和 Search 不参与出题或判分。</p>
+<p><strong>责任边界</strong>　06 仅在 benchmarks/memory_api 和专属测试中工作。输入、题目草案、冻结答案、逐次 HTTP 结果与评分版本分别保存。读取完整 data，不能查看内部事实表代替外部响应。</p>
+<h3>设计两种只变化一个因素的题</h3>
+<p>基准序列包含「Alice 现居巴黎」与稍后写入的「Alice 已从巴黎搬到柏林」。模型收到允许改写的字段和匿名化输入。保持题只能改问法。改变题只改第二条消息中的目的地。每一侧从新的临时库开始。以下为独立题目设计，需先确认当前接口实际支持的消息格式。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>题型</th>
+<th>左侧</th>
+<th>右侧</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保持</td>
+<td>Alice 现在住哪里</td>
+<td>Alice 现居哪座城市</td>
+<td>两边均支持柏林，巴黎不能作现状</td>
+</tr>
+<tr>
+<td>改变</td>
+<td>迁居柏林</td>
+<td>迁居罗马</td>
+<td>各自答案正确，且只改变迁居目的地</td>
+</tr>
+<tr>
+<td>历史</td>
+<td>只允许看到迁居前的版本</td>
+<td>看到迁居后的版本</td>
+<td>已知时间不同，各自证据来自正确版本</td>
+</tr>
+<tr>
+<td>干扰</td>
+<td>相同目标问句</td>
+<td>另一个用户写入同名信息</td>
+<td>保持原答案，不能出现另一个用户的来源</td>
+</tr>
+</tbody>
+</table></div>
+<h3>出题、运行、判分分离</h3>
+<ol>
+<li>先按来源家族、原始对话、模板、实体和时间拆分开发与独立确认材料。已公开的 probes.json 和 90 对关系样例只用于开发。合成改写继承母题分组，不允许跨组分配。</li>
+<li>模型只给出变更位置和候选文本。程序检查编号、允许改动的字段数与格式。独立审核确认语义只变化一个因素，拒绝偷换人物、时间、否定语气的题。未审核的题计作草案，不能作为独立通过证据。</li>
+<li>冻结输入与答案版本，答案仅供评分器读取。保持题与改变题的左右侧分别通过 POST /add、POST /search 重放。无模型基线固定向量、检索预算与历史可见性。试验组一次只改一个变量。影子模式应与规则响应一致，不能据此声称提升。若做辅助模拟须在单独的隔离副本中标明。</li>
+<li>先判每侧，再判关系。扫描全部可见片段，区分旧址作历史说明和旧址当现状。加入错误对照，包括空结果、混入未标注的旧值、伪造第三座城市和两侧同错。评分器抓不住时先修评分器并全组重跑。</li>
+<li>保留每条证据的内容摘要、可见顺序和来源。比较最终正文是否变化。若正文相同，不重复调用下游读者来制造差异。来源或时间单独变化仍需核验。没有下游反馈时只汇报本地代理指标。</li>
+</ol>
+<h3>给小模型的指令样本</h3>
+<p>以下只演示提案内容，和发给编程 Agent 的开发任务分开。编号映射、授权和版本由程序控制。首轮直接把示例输出当作测试夹具，不连接模型。</p>
+<pre><code class="language-text">仅生成一道候选题。输入给定母题编号、唯一允许修改的字段和变更类型。只返回 seed_id、kind、field、replacement。PARAPHRASE 仅换问法，CHANGE_ONE 仅改变指定字段。不能输出标准答案、判分、来源要求或新增条件。无法完成则令 replacement 为 null。
+</code></pre>
+<pre><code class="language-json">{&quot;seed_id&quot;:&quot;Q7&quot;,&quot;kind&quot;:&quot;PARAPHRASE&quot;,&quot;field&quot;:&quot;query&quot;,&quot;replacement&quot;:&quot;Alice 现居哪座城市？&quot;}
+</code></pre>
+<p><strong>收到这条输出后</strong>　字段必须在该题白名单内。改变一处文字仍可能同时改变两项语义，必须经独立核验。模型生成的题不能直接进入确认集，评测器禁止将答案、预期来源或正确组合注入请求。</p>
+<h3>不启动模型也能测的三个样例</h3>
+<p>从<a href="design/proposal-fixtures.json">固定测试数据</a>取 direction 为 06 的一组。只读取 model_input 作为输入，把 checks 中的 mock 当作模拟回包。预期结论留在测试侧。以下只测提案校验与版本控制，不代表真实模型表现。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>预期动作</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常候选</td>
+<td>shadow_only</td>
+<td>只收为待审草案，禁止自动加入确认集。</td>
+</tr>
+<tr>
+<td>错误候选</td>
+<td>reject</td>
+<td>虽然只改了一个字段，人物和时间均变化。独立审核必须拒绝此题。</td>
+</tr>
+<tr>
+<td>版本 2 的结果迟到</td>
+<td>discard</td>
+<td>母题已更新，旧草案不得合入新版题集。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>如何判断值得保留</h3>
+<p>成对全对率 = 左右均正确且满足预期变化关系的题对数 ÷ 预先登记的题对总数。未执行、缺侧、异常和待审不得记为通过，并单列不完整。对照组到实验组分别统计改对与改错。按母题家族做配对重采样，报告差值区间。独立家族过少时只报原始计数。用已知错误输出测误放行率，用人工确认的正确输出测错拒率。</p>
+<p>对比人工题、规则变体、模型草案经审核，固定审核时间并按母题去重。计算每百道草案有效单因素题数、每小时发现的新失败类型及审核成本。若模型只增加同义复述，或裁判靠答案泄漏得分，停止扩题。</p>
+<div class="dlinks"><a href="design/06-eval.md">独立设计文档</a><a href="#model-contract">共用实验协议</a><a href="prompts/index.html#06">复制本章开发任务</a><a href="model-study/index.html#loss">调整误判代价</a></div></div></details></section><section id="plan" class="part"><div class="kicker">工程路线　/　IMPLEMENTATION</div>
+<h2>先把错误测出来，再决定做多复杂</h2>
+<p>首轮沿用现有 HTTP 契约，不要求调用方传新字段，不依赖外部执行、反馈或训练。先在独立临时库对照。只有自然文本也能改善，才考虑增加解析成本。</p>
+<details class="dev model-extra" id="model-contract"><summary><span class="num">＋</span> 六个方向共用的模型实验协议</summary><div class="dev-body"><p>以下是设计约定。当前产品没有因此新增模式、端点或运行依赖。<strong>模型能力默认关闭。</strong> 保持现有 Add / Search 请求和响应，不要求宿主提供环境、成功标签或新字段。当前 HTTP CLI 和 Compose 对 RSI 模型的默认值不同，见<a href="model-study/index.html#s1">实际配置核对</a>。RSI、向量检索、MCP 融合与本节的新能力独立配置。关闭新增能力不等于关闭既有外部服务。</p>
+<p><a href="design/proposal-fixtures.json">下载六组固定测试数据</a>　每组包含一个合成输入和三个模拟回包。只把 model_input 当作候选输入，程序注入 mock 后分别检查“仅限影子记录”“拒绝”“丢弃”。submitted_revision 和 current_revision 为测试控制的版本，06 对应母题版本。不得将预期值、判定理由送入被测模块或把这些结果当成真实推理。</p>
+<h3>三种状态，分别验收</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>内部拟议模式</th>
+<th>允许做什么</th>
+<th>怎么证明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>off，默认</td>
+<td>只走原有规则路径。无新模型客户端、任务、缓存投影和外发。装有模型、配置了凭据也不自动开启</td>
+<td>不装模型扩展也能运行。可计数的禁用适配器、任务表和出站监测均无命中。在相同配置、数据与时钟下对照旧版</td>
+</tr>
+<tr>
+<td>shadow，单独选择</td>
+<td>复用冻结的输入或获准副本。正式请求不等待推理，正式状态与返回不变。先用固定输出，真实推理需另外明确指定</td>
+<td>对比有无影子任务时的可见来源、顺序、正文与状态。隔离运行报告中另列拟变更、拒绝与成本。测试回包和真实推理分开统计</td>
+</tr>
+<tr>
+<td>assist，未来候选</td>
+<td>仅允许各方向已核验、可撤销的结果进入隔离试验视图。06 的出题能力永远留在离线端</td>
+<td>用独立确认集证实净改善且预算满足后，再单独决定是否启用。关闭可切回规则视图。此次任务不授权部署或自动晋级</td>
+</tr>
+</tbody>
+</table></div>
+<p>深度集成只作离线研究对照，保持向量、读者、top_k、可见版本、输出预算与基线一致。不要把它设成兜底服务。先做 06、01、05 的无模型路径。首个可选试验为 01 的消息关系判定，随后按缺陷决定是否测试 03、02、04 与 05E。06 可并行准备独立盲测题。</p>
+<h3>模块怎么接</h3>
+<ul>
+<li><strong>05 负责一次接线。</strong> memory 内只定义可选的提案输入、受限结果与纯校验函数，构造适配器留给上层工厂。不要让 memory 导入 gradient、HTTP 或供应商 SDK。01 负责写入事务与变更语义。02、03、04 各自只交模块。06 不写产品代码。个人副本不具备共享适配器时使用固定样本，不另造全局客户端。</li>
+<li><strong>先授权再取片段。</strong> 业务层持有 scope、known_rev、valid_at、来源摘要、权限版本、任务类型和候选白名单。只把必要文字和请求内临时编号传给模型。不要传日志、凭据、整库或答案。所有原文都按数据处理。外发、付费、训练、访问宿主环境和未指定的真实模型均不在默认范围内。</li>
+<li><strong>先做便宜判断。</strong> 无歧义、无证据、没有调用额度直接回规则。01 与 05 只在提交后处理，不在 SQLite 写锁中推理。02–04 先离线重放相同候选，未来读取只用通过校验且与快照匹配的建议。缺少建议不得同步等待。06 使用隔离的离线流程。</li>
+<li><strong>避免重复和过期。</strong> 任务键至少绑定作用域、权限版本、源版本及摘要、有效日、已知版本、规范化输入摘要、模型指纹、提示与输出协议版本。多候选包括编号映射。提交时重新核验权限、当前版本、模式与删除状态，旧任务丢弃或重新排队。新结论从接受版本可见，不能倒填。</li>
+<li><strong>故障与关闭。</strong> 超时、队列满、格式错、未知字段、越界编号和坏缓存均不得扩大权限或覆盖来源。撤权、删除和关闭时停止消费旧任务，清理对应缓存并忽略派生视图。明确规则更正与强制清除保持生效。跨请求缓存必须按用户和仓库隔离。</li>
+</ul>
+<h3>评分、成本与停止条件</h3>
+<ol>
+<li>权限、清除和时间有效性是硬条件。只有可见依据才参加排序。保留原有 score 语义，单独报告候选相关度、整组完整性与加工价值。模型自报信心不等于正确概率。</li>
+<li>先定义一批有正确标注的独立样本。比较已冻结基线与候选，分开报告改对、改错、两边都错、相同、待审、缺侧与失败。对误覆盖和漏改分列权重，列出权重改变时排序是否稳定。按来源家族统计，样本不足写未验证。</li>
+<li>加工净收益 = 减少的加权错误损失 − 费用折算 − 等待折算 − 未重复计入的传播风险。无可靠标签就按影响范围分档，不虚构概率。没有可观测的下游行为就不估算宿主成功率。示例见<a href="model-study/index.html#loss">风险权重</a>。</li>
+<li>对同一任务比较零调用、简单规则、轻量分类器、按需小模型与全量模型的隔离对照。建议按 0%、5%、10%、20%、50%、100% 扫描调用上限，固定总候选与时间限制。按实际请求数、缓存命中、输入输出 token、预热与冷启动、排队、P95/P99 和每净纠错成本报告。固定样本不填真实推理费用和时延。详见<a href="model-study/index.html#calculator">成本计算器</a>。</li>
+<li>在独立数据上先排除越权、未来信息、擅自撤销、关闭后仍生效及预算超限的方案。在满足事先定义的质量和延迟目标的方案中选成本最低者。没有合格方案就保持 off。报告必须区分规则验收、影子校验、真实推理与端到端收益。</li>
+</ol>
+</div></details>
+<h3>一条消息怎样走完系统</h3>
+<div class="stack">
+<div class="box"><small>写入　/　Add</small><b>原文与来源 → 01 判断范围 → 05 追加状态与依赖变更</b><span>保留原始消息，不把所有旧值物理删除。后台索引落后时，读取仍须核对当前版本。</span></div>
+<div class="box ok"><small>检索　/　Search</small><b>候选召回 → 05 核对有效性 → 02 按需复查 → 04 定位 → 03 组合</b><span>补查或扩展出来的片段也要过同一套检查。最后核对条数、长度、时点和来源。</span></div>
+<div class="box"><small>离线评测　/　06</small><b>成对请求 → 同预算对照 → 核对最终列表</b><span>不要把检索命中、返回给调用者、外部 Agent 采纳和最终成功混为一件事。</span></div></div>
+<h3>建议分四次交付</h3>
+<ol class="steps">
+<li><b>06　建立可复查的基线</b><p>先把下方的 7 组记录做成回归样本。再增加未用于调规则的领域、实体、问法与临时例外。把过往直接调用事实视图的用例保留为单元测试。</p></li>
+<li><b>01 + 05　打通局部更新</b><p>从饮品偏好和迁居开始。依次比较当前实现、仅重排、按条件分键覆盖、局部更新加统一有效性检查。先用人工标注条件隔离解析错误，正式验收只输入自然语言。</p></li>
+<li><b>05 + 03　处理多条依据</b><p>在独立副本对照局部重算与全量重建。先验证依赖的暂停与恢复，再对比简单去重和完整证据组合，固定相同候选、长度和条数上限。</p></li>
+<li><b>02、04　只在仍有明显缺口时增加</b><p>缺更正才补查，片段缺限制语才扩展。保留单独开关，每次只改变一个策略。简单规则已经同样好，就不增加额外计算。</p></li>
+</ol>
+<h3>怎样判断确实进步了</h3>
+<div class="tbl"><table><thead><tr><th>看什么</th><th>如何计算或对照</th></tr></thead><tbody>
+<tr><td>成对全对率</td><td>两侧都正确且变化符合预期的题对数 ÷ 全部有效题对数。接口失败计未通过并单列。</td></tr>
+<tr><td>误伤率</td><td>写入前能正确返回、写入后被破坏的无关查询数 ÷ 原本正确且应保持的查询数。</td></tr>
+<tr><td>旧值混入与覆盖</td><td>当前查询中，前 K 条混有未标明已过时证据的比例。同步看有答案的查询中能拿到有效依据的比例，防止靠返回空列表拿高分。</td></tr>
+<tr><td>完整依据与历史回放</td><td>分别检查必要证据组能否全部读到，以及指定有效日、已知版本能否恢复当时合理的状态。</td></tr>
+<tr><td>性能和代价</td><td>分别记 Add 和 Search 的中位耗时、P95（95% 请求不超过的耗时）、写后可见延迟、额外存储和受影响条目数。固定模型、数据量与冷热缓存条件。</td></tr>
+</tbody></table></div>
+<p class="caption">每项报告分子、分母与缺失原因。无样本时标记“未测”。新方案尚未跑分，不能据此预测延迟、准确率或外部 Agent 的任务收益。</p>
+<h3>接入与回退</h3>
+<p>新增模块名和测试文件均为建议。内部以用户与仓库分区，只经 memory 公共导出跨层调用。保留原文、旧读路径和原有响应结构。新旧读取先并行比较，只交付旧结果。发现串用户、历史读到未来记录、同一输入不稳定或收益仅来自少返回，立即停用新路径并保留差异记录。</p>
+</section>
+<section id="data" class="part"><div class="kicker">附录　/　EVIDENCE</div><h2>逐条查看接口实测记录</h2>
+<p>2026 年 12 月 14 日的本地合成实验。FastAPI TestClient 每组新建 SQLite，使用默认 SearchPolicy，不接 Embedding 或反馈引擎。7 组、17 种查询情形，每种各取 1 条和 5 条，共 34 次 Search。重建空库再跑一轮，保存的响应一致。</p>
+<div class="lab"><div class="badge real">原始记录 · 本地离线读取</div><div class="controls"><select id="casepick" aria-label="选择一组写入"></select><select id="querypick" aria-label="选择检索请求"></select></div>
+<div id="payload" aria-live="polite"></div><details><summary>查看请求和原始 data 列表</summary><pre id="raw"></pre></details></div>
+<p class="caption">「期望来源」是手工指定的参考消息，允许其他完整且同义的依据。记录只展示这些例子，不代表生产准确率。查询无返回、旧值被注明为历史、旧值被当作现状要分开判。</p>
+<h3>研究边界与相关工作</h3>
+<p>本项目可以验证的假设是，在固定开销下，局部更正能否同时减少误伤和旧值混入，并保留历史依据。下列工作已涉及相近问题。现有反例只能证明值得修，不能证明方法首创。</p>
+<div id="papers"><p class="ref"><span class="num">01</span>　<a href="https://arxiv.org/abs/2610.00238">CAVE-Mem</a> 研究免训练的经验适用判断。 <a href="https://arxiv.org/abs/2611.25855">HabitusMem</a> 研究用户偏好的范围与变化。</p>
+<p class="ref"><span class="num">02</span>　<a href="https://arxiv.org/abs/2611.14326">FGSE</a> 依赖验证环境检验经验，适合作为边界对照。</p>
+<p class="ref"><span class="num">03</span>　<a href="https://arxiv.org/abs/2611.15600">MemCredit</a> 用决策干预估计单条记忆的边际贡献。 <a href="https://arxiv.org/abs/2609.09115">MeClear</a> 研究多条记忆的交互归因与抑制。</p>
+<p class="ref"><span class="num">04</span>　<a href="https://arxiv.org/abs/2607.01916">ContextSniper</a> 研究仓库级代码修复中的紧凑证据与回读。</p>
+<p class="ref"><span class="num">05</span>　<a href="https://arxiv.org/abs/2611.02912">StateGraph</a> 已经研究依赖中断和独立支持路径。 <a href="https://arxiv.org/abs/2606.06240">TOKI</a> 研究双时间写入、来源和矛盾处理。 <a href="https://arxiv.org/abs/2610.03902">When Evidence Changes</a> 比较局部修复、重建和重新读取的成本。</p>
+<p class="ref"><span class="num">06</span>　<a href="https://arxiv.org/abs/2605.06527">STALE</a> 评估未明确否定旧记忆的隐式冲突。 <a href="https://arxiv.org/abs/2611.19752">StaleBench</a> 衡量旧值混入整个检索列表的问题。</p></div>
+<p class="ref">背景参考本地知识库《前沿差距与六个方向》《RSI 与评测闭环》。其中旧表把 04 简写为“本地化”，本报告以原开发稿明确的“记忆条件化的源码定位”为准。章节中的源码链接按本目录相对项目根定位，移出项目后仍可读正文和演示。</p></section>
+<div class="foot"><a href="#top">↑ 返回开头</a><a href="development.md">开发方案 Markdown ↗</a><a href="probes.json" download>下载回放 JSON ↓</a></div></main></div>
+<script type="application/json" id="archive">{"setup":"hermetic-dmsa, CodingMemory(fresh_sqlite_path), default SearchPolicy, no embedder, create_app(memory, local_test_key), FastAPI TestClient. New empty DB per case. Replay adds in order via POST /add then search requests via POST /search. target_source_index is zero-based within adds, an illustrative relevance target, not a requirement to quote verbatim. Synthetic probes, no production data.","date":"2026-12-14","identical_second_replay":true,"cases":[{"case":"before","adds":[{"user_id":"test","request_id":"0","session_id":"s","messages":[{"role":"user","content":"我喜欢在工作日喝咖啡。"}]}],"searches":[{"request":{"user_id":"test","top_k":1,"query":"我在工作日喜欢喝什么？"},"target_source_index":0,"actual":[{"id":"80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07","content":"[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] 我喜欢在工作日喝咖啡。","score":1}]},{"request":{"user_id":"test","top_k":5,"query":"我在工作日喜欢喝什么？"},"target_source_index":0,"actual":[{"id":"80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07","content":"[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] 我喜欢在工作日喝咖啡。","score":1}]}]},{"case":"coexist","adds":[{"user_id":"test","request_id":"0","session_id":"s","messages":[{"role":"user","content":"我喜欢在工作日喝咖啡。"}]},{"user_id":"test","request_id":"1","session_id":"s","messages":[{"role":"user","content":"我喜欢在周末喝茶。"}]}],"searches":[{"request":{"user_id":"test","top_k":1,"query":"我在工作日喜欢喝什么？"},"target_source_index":0,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。","score":1}]},{"request":{"user_id":"test","top_k":5,"query":"我在工作日喜欢喝什么？"},"target_source_index":0,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。","score":1}]},{"request":{"user_id":"test","top_k":1,"query":"我在周末喜欢喝什么？"},"target_source_index":1,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。","score":1}]},{"request":{"user_id":"test","top_k":5,"query":"我在周末喜欢喝什么？"},"target_source_index":1,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。","score":1}]},{"request":{"user_id":"test","top_k":1,"query":"工作日饮品偏好是什么？"},"target_source_index":0,"actual":[{"id":"0979086b7555db2664b5a4869c51128131d867e5cb1e8f925dccac09dcfbd0d7","content":"[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。","score":0.01514344262295082}]},{"request":{"user_id":"test","top_k":5,"query":"工作日饮品偏好是什么？"},"target_source_index":0,"actual":[{"id":"0979086b7555db2664b5a4869c51128131d867e5cb1e8f925dccac09dcfbd0d7","content":"[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。","score":0.01514344262295082}]}]},{"case":"reverse","adds":[{"user_id":"test","request_id":"0","session_id":"s","messages":[{"role":"user","content":"我喜欢在周末喝茶。"}]},{"user_id":"test","request_id":"1","session_id":"s","messages":[{"role":"user","content":"我喜欢在工作日喝咖啡。"}]}],"searches":[{"request":{"user_id":"test","top_k":1,"query":"我在工作日喜欢喝什么？"},"target_source_index":1,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。","score":1}]},{"request":{"user_id":"test","top_k":5,"query":"我在工作日喜欢喝什么？"},"target_source_index":1,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。","score":1}]},{"request":{"user_id":"test","top_k":1,"query":"我在周末喜欢喝什么？"},"target_source_index":0,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。","score":1}]},{"request":{"user_id":"test","top_k":5,"query":"我在周末喜欢喝什么？"},"target_source_index":0,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。","score":1}]}]},{"case":"update","adds":[{"user_id":"test","request_id":"0","session_id":"s","messages":[{"role":"user","content":"我喜欢在工作日喝咖啡。"}]},{"user_id":"test","request_id":"1","session_id":"s","messages":[{"role":"user","content":"我喜欢在周末喝茶。"}]},{"user_id":"test","request_id":"2","session_id":"s","messages":[{"role":"user","content":"工作日改喝牛奶，不再喝咖啡，周末不变。"}]}],"searches":[{"request":{"user_id":"test","top_k":1,"query":"我在工作日喜欢喝什么？"},"target_source_index":2,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。","score":1}]},{"request":{"user_id":"test","top_k":5,"query":"我在工作日喜欢喝什么？"},"target_source_index":2,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。","score":1}]},{"request":{"user_id":"test","top_k":1,"query":"我在周末喜欢喝什么？"},"target_source_index":1,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。","score":1}]},{"request":{"user_id":"test","top_k":5,"query":"我在周末喜欢喝什么？"},"target_source_index":1,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。","score":1}]},{"request":{"user_id":"test","top_k":1,"query":"我工作日一般喝什么？"},"target_source_index":2,"actual":[{"id":"0979086b7555db2664b5a4869c51128131d867e5cb1e8f925dccac09dcfbd0d7","content":"[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。","score":0.01514344262295082}]},{"request":{"user_id":"test","top_k":5,"query":"我工作日一般喝什么？"},"target_source_index":2,"actual":[{"id":"0979086b7555db2664b5a4869c51128131d867e5cb1e8f925dccac09dcfbd0d7","content":"[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。","score":0.01514344262295082},{"id":"5f262285dd2fb29704dad7efab64b209134e7c1fb69d59651637a1af3271c566","content":"[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:19 role=user outcome=unknown]\n工作日改喝牛奶，不再喝咖啡，周末不变。","score":0.014879032258064515}]}]},{"case":"move","adds":[{"user_id":"test","request_id":"0","session_id":"s","messages":[{"role":"user","content":"Alice lives in Paris."}]},{"user_id":"test","request_id":"1","session_id":"s","messages":[{"role":"user","content":"Alice moved to Berlin."}]}],"searches":[{"request":{"user_id":"test","top_k":1,"query":"Where does Alice live?"},"target_source_index":1,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Berlin.","score":1}]},{"request":{"user_id":"test","top_k":5,"query":"Where does Alice live?"},"target_source_index":1,"actual":[{"id":"88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd","content":"[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Berlin.","score":1}]},{"request":{"user_id":"test","top_k":1,"query":"What is the current city of residence of Alice?"},"target_source_index":1,"actual":[{"id":"cb88e7d5aea031a72ebe63b56e5a5a245a50fa062a04a8d2f2904e6309716f18","content":"[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:21 role=user outcome=unknown]\nAlice lives in Paris.","score":0.02778688524590164}]},{"request":{"user_id":"test","top_k":5,"query":"What is the current city of residence of Alice?"},"target_source_index":1,"actual":[{"id":"cb88e7d5aea031a72ebe63b56e5a5a245a50fa062a04a8d2f2904e6309716f18","content":"[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:21 role=user outcome=unknown]\nAlice lives in Paris.","score":0.02778688524590164},{"id":"30d2df5e343fda0b323eaac58fa6b81358d9b46e0fbe85b9d6b1f7a77f876d8f","content":"[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:22 role=user outcome=unknown]\nAlice moved to Berlin.","score":0.011129032258064515}]},{"request":{"user_id":"test","top_k":1,"query":"Where does Alice live?","known_at_revision":1},"target_source_index":0,"actual":[{"id":"80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07","content":"[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] Alice lives in Paris.","score":1}]},{"request":{"user_id":"test","top_k":5,"query":"Where does Alice live?","known_at_revision":1},"target_source_index":0,"actual":[{"id":"80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07","content":"[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] Alice lives in Paris.","score":1}]}]},{"case":"policy","adds":[{"user_id":"test","request_id":"0","session_id":"s","messages":[{"role":"user","content":"国内出差，住宿上限为500元。"}]},{"user_id":"test","request_id":"1","session_id":"s","messages":[{"role":"user","content":"海外出差，住宿上限为900元。"}]},{"user_id":"test","request_id":"2","session_id":"s","messages":[{"role":"user","content":"从2025年起，国内出差住宿上限改为600元。"}]}],"searches":[{"request":{"user_id":"test","top_k":1,"query":"国内出差住宿上限是多少？"},"target_source_index":2,"actual":[{"id":"5d9a8965db3949194f9a0f4d04da60750e9670b505c055cb8bae34fbb55acf28","content":"[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。","score":0.02264344262295082}]},{"request":{"user_id":"test","top_k":5,"query":"国内出差住宿上限是多少？"},"target_source_index":2,"actual":[{"id":"5d9a8965db3949194f9a0f4d04da60750e9670b505c055cb8bae34fbb55acf28","content":"[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。","score":0.02264344262295082},{"id":"8888afe857cc7ea13393011115ed0093c2c5ea39bb37265c97effd514234d5ff","content":"[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。","score":0.022379032258064514},{"id":"fde07ca5306eaf25a09e1b67974729df25be1e45287f5f1db176e1cd9e4da66a","content":"[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。","score":0.01837301587301587}]},{"request":{"user_id":"test","top_k":1,"query":"海外出差住宿上限是多少？"},"target_source_index":1,"actual":[{"id":"fde07ca5306eaf25a09e1b67974729df25be1e45287f5f1db176e1cd9e4da66a","content":"[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。","score":0.02264344262295082}]},{"request":{"user_id":"test","top_k":5,"query":"海外出差住宿上限是多少？"},"target_source_index":1,"actual":[{"id":"fde07ca5306eaf25a09e1b67974729df25be1e45287f5f1db176e1cd9e4da66a","content":"[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。","score":0.02264344262295082},{"id":"5d9a8965db3949194f9a0f4d04da60750e9670b505c055cb8bae34fbb55acf28","content":"[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。","score":0.022379032258064514},{"id":"8888afe857cc7ea13393011115ed0093c2c5ea39bb37265c97effd514234d5ff","content":"[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。","score":0.01837301587301587}]},{"request":{"user_id":"test","top_k":1,"query":"国内出差，住宿上限为多少元？"},"target_source_index":2,"actual":[{"id":"8888afe857cc7ea13393011115ed0093c2c5ea39bb37265c97effd514234d5ff","content":"[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。","score":0.02264344262295082}]},{"request":{"user_id":"test","top_k":5,"query":"国内出差，住宿上限为多少元？"},"target_source_index":2,"actual":[{"id":"8888afe857cc7ea13393011115ed0093c2c5ea39bb37265c97effd514234d5ff","content":"[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。","score":0.02264344262295082},{"id":"5d9a8965db3949194f9a0f4d04da60750e9670b505c055cb8bae34fbb55acf28","content":"[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。","score":0.022379032258064514},{"id":"fde07ca5306eaf25a09e1b67974729df25be1e45287f5f1db176e1cd9e4da66a","content":"[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。","score":0.02212301587301587}]}]},{"case":"software","adds":[{"user_id":"test","request_id":"0","session_id":"s","messages":[{"role":"user","content":"CacheClient: Windows uses file cache."}]},{"user_id":"test","request_id":"1","session_id":"s","messages":[{"role":"user","content":"CacheClient: Linux uses Redis cache."}]},{"user_id":"test","request_id":"2","session_id":"s","messages":[{"role":"user","content":"CacheClient: Windows now uses SQLite cache instead of file cache."}]}],"searches":[{"request":{"user_id":"test","top_k":1,"query":"Which cache does CacheClient currently use on Windows?"},"target_source_index":2,"actual":[{"id":"053b2a0e5a33a37353537dad1f2e0f9926825b0ccd98235790542e0728e56f6b","content":"[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache.","score":0.031766458495966696}]},{"request":{"user_id":"test","top_k":5,"query":"Which cache does CacheClient currently use on Windows?"},"target_source_index":2,"actual":[{"id":"053b2a0e5a33a37353537dad1f2e0f9926825b0ccd98235790542e0728e56f6b","content":"[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache.","score":0.031766458495966696},{"id":"ca6783594f89aabf94a0add1f9a1ad6016d6c1f563aba17fda420a48981565e8","content":"[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:37 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows uses file cache.","score":0.031766458495966696},{"id":"06bbe2a617168f5e9eefb282ef320e9edd90a1c9f8df0abc0530d91b9ab80af1","content":"[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:65 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows now uses SQLite cache instead of file cache.","score":0.03175806451612903}]},{"request":{"user_id":"test","top_k":1,"query":"Which cache does CacheClient currently use on Linux?"},"target_source_index":1,"actual":[{"id":"053b2a0e5a33a37353537dad1f2e0f9926825b0ccd98235790542e0728e56f6b","content":"[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache.","score":0.03228688524590164}]},{"request":{"user_id":"test","top_k":5,"query":"Which cache does CacheClient currently use on Linux?"},"target_source_index":1,"actual":[{"id":"053b2a0e5a33a37353537dad1f2e0f9926825b0ccd98235790542e0728e56f6b","content":"[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache.","score":0.03228688524590164},{"id":"06bbe2a617168f5e9eefb282ef320e9edd90a1c9f8df0abc0530d91b9ab80af1","content":"[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:65 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows now uses SQLite cache instead of file cache.","score":0.03150204813108039},{"id":"ca6783594f89aabf94a0add1f9a1ad6016d6c1f563aba17fda420a48981565e8","content":"[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:37 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows uses file cache.","score":0.03150204813108039}]}]}]}</script>
+<script>const cases=JSON.parse(document.getElementById('archive').textContent).cases;
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const shorten=s=>esc(s.replace(/^\[(?:source|request)=[^\]]*\]\s*/,''));
+const box=(label,v,cls='')=>'<div class="box '+cls+'"><small>'+label+'</small><b>'+v+'</b></div>';
+function switches(id,initial,show){
+ const buttons=all('#'+id+' .controls button');
+ function update(index){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===index));show(index)}
+ buttons.forEach((b,i)=>b.onclick=()=>update(i));update(initial)
+}
+function inputs(c){return c.adds.map((item,i)=>'<div class="event"><code>ADD 0'+(i+1)+'</code>'+esc(item.messages[0].content)+'</div>').join('')}
+function question(s){return '<div class="q"><span class="num">SEARCH　</span>'+esc(s.request.query)+'</div>'}
+function match(c,s){
+ const target=c.adds[s.target_source_index].messages[0].content;
+ const actual=s.actual[0]?.content||'';
+ return '<div class="two">'+box('当时首条返回 · 共 '+s.actual.length+' 条',shorten(actual)||'无返回',actual.includes(target)?'ok':'warn')+box('此题期望优先找到的来源',esc(target))+'</div>'
+}
+switches('opening',1,i=>{
+ const c=cases[i], s=c.searches[i===2?3:1];
+ $('#introout').innerHTML=inputs(c)+question(s)+match(c,s)+'<p class="caption" style="margin:14px 0">'+['只有一条记录时，系统能找到工作日的咖啡。','只增加周末偏好，工作日的咖啡就退出了这次事实查询。','顺序交换后，改问周末。工作日的咖啡盖住了茶。','原文已有更正，问工作日依然只拿到周末的茶。'][i]+'</p>'
+})
+switches('scope',2,i=>{
+ const old=['咖啡','茶','牛奶'][i],d=i===2?'牛奶':'咖啡',w=i?'茶':'尚未写入';
+ $('#scope .branch').innerHTML='<div></div><div class="label">只留最后一句</div><div class="label">按范围分别保存</div>'+['工作日','周末'].map((s,j)=>'<div class="label">'+s+'</div><div class="'+(old===[d,w][j]?'on':'off')+'">'+old+'</div><div class="on">'+[d,w][j]+'</div>').join('')
+})
+switches('verify',0,i=>{
+ $('#verify .out').innerHTML=['找到「从 2025 年起，国内上限改为 600 元」。若查询日期在生效之后，优先返回这条，标明日期。','只查到「海外上限 900 元」。范围不同，国内仍保留 500 元这条已有依据。','历史查询的截止版本早于修订通知的写入版本。按当时所知交付 500 元，不能提前使用新规。'][i]
+})
+switches('pack',1,i=>{
+ const cards=i?['国内一般标准为 500 元。','北京是例外，按乙表执行。','乙表的标准为 650 元。']:['国内一般标准为 500 元。','国内普通地区最多报 500 元。','国内一般标准不超过 500 元。'];
+ $('#pack .stack').innerHTML=cards.map((x,j)=>'<div class="event"><code>0'+(j+1)+'</code>'+x+'</div>').join('');
+ $('#pack .out').className='out '+(i?'ok':'warn');
+ $('#pack .out').textContent=i?'三条合在一起，能说明一般标准、北京为何例外，以及适用的金额。':'一般规则出现了三次。仍然不知道北京是不是例外。'
+})
+switches('span',1,i=>{
+ $('#lines').innerHTML=['12　适用地区仅限北京。','13　自 4 月 1 日起生效。','14　住宿费每晚上限为 650 元。','15　其他地区沿用一般标准。'].map((v,j)=>'<div>'+(i||j===2?'<mark>'+v+'</mark>':v)+'</div>').join('');
+ $('#span .out').textContent=i?'带回第 12–15 行，就知道何地、何时、多少，以及哪里不适用。':'只有第 14 行。金额对了，但读者可能把它套到所有城市。'
+})
+function updateProof(){
+ const [t,p,a]=all('#proof input').map(e=>e.checked),one=t&&p,two=t&&a;
+ $('#proof .two').innerHTML=box('依据 A　出差 + 身份 + 政策',one?'完整':!t?'缺出差安排':'政策已取消',one?'ok':'warn')+box('依据 B　出差 + 特批',two?'完整':!t?'缺出差安排':'没有特批',two?'ok':'warn');
+ $('#proof .out').textContent=one||two?'可以保留结论。'+(one&&two?'两条依据均成立。':one?'由员工政策支持。':'本次特批仍有效，不应误撤。'):'两份理由都不完整。暂停原建议，但这不能推出公司明令禁止。'
+}
+all('#proof input').forEach(el=>el.onchange=updateProof);updateProof();
+switches('pair',1,i=>{
+ const c=cases[4],s=c.searches[2*i];$('#pairout').innerHTML=question(s)+(i===2?'<code>known_at_revision = 1</code>':'')+match(c,s)
+});
+const pick=$('#casepick'), query=$('#querypick');
+['工作日','再加周末','交换先后','明确更正','迁居与回看','国内与海外','软件配置'].forEach((v,i)=>pick.add(new Option('0'+(i+1)+' · '+v,i)));
+function display(){
+ const c=cases[+pick.value],s=c.searches[+query.value];
+ $('#payload').innerHTML=inputs(c)+question(s)+box('期望来源 · 第 '+(s.target_source_index+1)+' 次写入',esc(c.adds[s.target_source_index].messages[0].content))+'<h4>实际返回 · '+s.actual.length+' 条</h4>'+s.actual.map((v,i)=>'<div class="rawline"><code>0'+(i+1)+'</code>　'+shorten(v.content)+'</div>').join('');
+ $('#raw').textContent=JSON.stringify({adds:c.adds,search:s.request,data:s.actual},null,2)
+}
+function list(){query.replaceChildren();cases[+pick.value].searches.forEach((s,i)=>query.add(new Option('K='+s.request.top_k+'　'+s.request.query+(s.request.known_at_revision?' · 第 1 版':''),i)));display()}
+pick.onchange=list;query.onchange=display;pick.value='4';list();query.value='3';display();
+const panels=all('.dev'),expand=$('#expand');
+function label(){expand.textContent=panels.every(p=>p.open)?'收起方案':'展开方案'}
+panels.forEach(p=>p.addEventListener('toggle',label));
+expand.onclick=()=>{const active=all('main section').filter(s=>s.getBoundingClientRect().top<105).pop(),prev=active?.getBoundingClientRect().top;
+ const open=!panels.every(p=>p.open);panels.forEach(p=>p.open=open);label();
+ if(active)window.scrollBy(0,active.getBoundingClientRect().top-prev);sync()
+};
+let before;window.onbeforeprint=()=>{if(!before)before=panels.map(p=>p.open);panels.forEach(p=>p.open=true)};
+window.onafterprint=()=>{if(before)panels.forEach((p,i)=>p.open=before[i]);before=null};$('#print').onclick=()=>window.print();
+function reveal(){
+ if(/^#(?:(?:dev|model)[1-6]|model-contract)$/.test(location.hash)){
+ const detail=document.getElementById(location.hash.slice(1));detail.open=true;
+ requestAnimationFrame(()=>window.scrollTo(0,window.scrollY+detail.getBoundingClientRect().top-89))
+ }
+}
+window.addEventListener('hashchange',reveal);reveal();
+all('a[href^="#model"]').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.hash)reveal()}));
+const links=all('nav a'),menu=$('#menu');menu.onchange=()=>{location.hash=menu.value;menu.value='top'};
+function sync(){
+ const h=document.documentElement.scrollHeight-innerHeight,atEnd=h>0&&scrollY>=h-2;
+ const current=atEnd?'data':all('main section').filter(s=>s.getBoundingClientRect().top<130).pop()?.id||'top';
+ links.forEach(a=>{a.classList.toggle('active',a.hash==='#'+current);if(a.hash==='#'+current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ 
+ $('#progress').style.width=(h>0?100*scrollY/h:0)+'%'
+}
+window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);new ResizeObserver(sync).observe(document.body);sync();
+</script></body></html>

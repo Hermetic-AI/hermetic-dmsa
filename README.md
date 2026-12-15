@@ -90,7 +90,8 @@ docker compose exec -T memory dmsa-memory-smoke
 ```
 
 The memory API listens on `127.0.0.1:8000`; the read-only memory browser listens on
-`127.0.0.1:8765`. Data persists in the `memory-data` volume.
+`127.0.0.1:8765` (pinned by compose; the local CLI default is 8766, yielding 8765 to
+the full ops console `dmsa-console`). Data persists in the `memory-data` volume.
 
 ```bash
 export DMSA_MEMORY_API_KEY=dev-secret

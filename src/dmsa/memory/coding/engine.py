@@ -41,16 +41,18 @@ from dmsa.memory.coding.retrieval import CodingRetriever
 from dmsa.memory.coding.search_flow import operation, run_search
 from dmsa.memory.coding.snapshot import RepoSnapshot, build_snapshot
 from dmsa.memory.coding.storage import CodingStore
+from dmsa.memory.coding.support_api import SupportApi
 from dmsa.memory.coding.team_service import TeamMemoryService
 from dmsa.memory.coding.teams import ConflictResolution, WriteConflict
 from dmsa.memory.coding.temporal_api import TemporalApi
 from dmsa.memory.coding.temporal_service import TemporalService
 from dmsa.memory.coding.vector_index import VectorIndex
 from dmsa.memory.coding.write_service import WriteService
+from dmsa.memory.kernel.features import load_policy
 from dmsa.memory.kernel.views import EvidenceViews
 
 
-class CodingMemory(ConsolidationApi, DagApi, HybridApi, TemporalApi):
+class CodingMemory(ConsolidationApi, DagApi, HybridApi, TemporalApi, SupportApi):
     """提供 scope 隔离、耐久写入与来源可追溯检索。."""
 
     def __init__(
@@ -72,7 +74,8 @@ class CodingMemory(ConsolidationApi, DagApi, HybridApi, TemporalApi):
             self.retriever = CodingRetriever(self.store, embedder, vector_index)
             self.views = EvidenceViews(self.store)
             self.governance = MemoryGovernance(self.store)
-            self.policy = policy or SearchPolicy()
+            # 未显式给策略时经共享加载工厂取默认策略 (1214 分项开关的唯一读入口)。
+            self.policy = policy or load_policy()
             if not isinstance(self.policy, SearchPolicy):
                 raise CodingMemoryValidationError("policy must be SearchPolicy")
             self.writes = WriteService(self.store, self.retriever, self.policy)
@@ -172,11 +175,14 @@ class CodingMemory(ConsolidationApi, DagApi, HybridApi, TemporalApi):
         top_k: int,
         policy: SearchPolicy | None = None,
         repo: str = "",
+        *,
+        valid_at: str | None = None,
     ) -> list[SearchHit]:
         """检索 scope 内证据; policy 可用于无副作用配对回放。
 
         外部调用 (查询向量化、远端向量检索) 在数据库锁之外执行, 避免慢上游
-        阻塞同进程的其他 Add/Search。
+        阻塞同进程的其他 Add/Search。`valid_at` 是事实有效日, 仅在
+        `SearchPolicy.support_state` 打开时参与有效性判定。
         """
         require_text(query, "query")
         require_identifier(user_id, "user_id")
@@ -185,7 +191,9 @@ class CodingMemory(ConsolidationApi, DagApi, HybridApi, TemporalApi):
         if not isinstance(selected, SearchPolicy):
             raise CodingMemoryValidationError("policy must be SearchPolicy")
         scope = scope_key(user_id, repo)
-        return run_search(self.store, self.retriever, selected, query, scope, top_k)
+        return run_search(
+            self.store, self.retriever, selected, query, scope, top_k, valid_at=valid_at
+        )
 
     def search_explained(
         self,

@@ -1,0 +1,3 @@
+direction,cases,probes,passed,pass_rate,defects
+01,6,14,7,0.5,旧值被当作现行结论x3; 跨作用域污染x4
+05,3,6,6,1.0,

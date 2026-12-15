@@ -17,8 +17,10 @@ from dmsa.memory.coding.models import (
 )
 from dmsa.memory.coding.ranking import QueryFeatures, evidence_adjustment
 from dmsa.memory.coding.recall import (
+    ChannelRecall,
     add_channel,
     collect_candidates,
+    collect_channels,
     dense_index_ids,
     dense_scan_rows,
     dense_scan_scores,
@@ -101,6 +103,16 @@ class CodingRetriever:
     ) -> tuple[dict[str, float], QueryFeatures]:
         """只做库内召回, 返回通道分数与查询特征; 不含任何外部调用."""
         return collect_candidates(self.store, query, user_id, policy, as_of)
+
+    def collect_channels(
+        self,
+        query: str,
+        user_id: str,
+        policy: SearchPolicy,
+        as_of: AsOf | None = None,
+    ) -> tuple[dict[str, ChannelRecall], QueryFeatures]:
+        """只做库内召回, 返回各通道的命中顺序; 供候选阶段的有效性闸门与补位使用."""
+        return collect_channels(self.store, query, user_id, policy, as_of)
 
     def query_vector(self, query: str) -> tuple[float, ...] | None:
         """计算查询向量; 属于外部调用, 必须在数据库锁之外执行."""
@@ -232,6 +244,7 @@ class CodingRetriever:
         *,
         query: str = "",
         notes: dict[str, str] | None = None,
+        valid_at: str | None = None,
     ) -> list[SearchHit]:
         """按分数排序并装包, 返回带来源引用与定位信息的证据."""
         ordered = sorted(ranks, key=lambda key: (-ranks[key], key))
@@ -246,6 +259,7 @@ class CodingRetriever:
             as_of,
             query=query,
             notes=notes,
+            valid_at=valid_at,
         )
 
     def assemble(
@@ -258,6 +272,8 @@ class CodingRetriever:
         features: QueryFeatures,
         dense_rows: list[sqlite3.Row],
         as_of: AsOf | None = None,
+        *,
+        valid_at: str | None = None,
     ) -> list[SearchHit]:
         """融合稠密通道、打经验分并装包; 只做库内读取."""
         if type(top_k) is not int or top_k < 1:
@@ -271,5 +287,13 @@ class CodingRetriever:
             observed = condition_notes(self.store, user_id, ranks, as_of, policy.observation_weight)
             notes.update(observed)
         return self.pack_hits(
-            user_id, top_k, policy, ranks, snapshot, as_of, query=query, notes=notes
+            user_id,
+            top_k,
+            policy,
+            ranks,
+            snapshot,
+            as_of,
+            query=query,
+            notes=notes,
+            valid_at=valid_at,
         )

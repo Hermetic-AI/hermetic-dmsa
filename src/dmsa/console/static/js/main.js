@@ -11,26 +11,26 @@ import { openDialog, closeDialog } from "./components/drawer.js";
 import { badge } from "./components/badge.js";
 
 const THEME_KEY = "dmsa.console.theme";
-const GROUP_ORDER = ["记忆", "评测", "数据集", "训练"];
+const GROUP_ORDER = ["记忆", "评测", "数据集", "训练", "运维"];
 
 const ROUTES = [
-  { path: "/overview", title: "概览", group: "记忆", icon: "overview", load: () => import("./views/overview.js") },
-  { path: "/memories", title: "记忆浏览", group: "记忆", icon: "memories", load: () => import("./views/memories.js") },
+  { path: "/overview", title: "概览", group: "记忆", icon: "overview", description: "库内规模、作用域分布与能力开关一览", load: () => import("./views/overview.js") },
+  { path: "/memories", title: "记忆浏览", group: "记忆", icon: "memories", description: "按 scope、请求、槽位与符号筛选记忆切片，查看来源与血缘", load: () => import("./views/memories.js") },
   { path: "/memories/:chunkId", title: "切片详情", group: "记忆", icon: "memories", hidden: true, load: () => import("./views/memories.js") },
-  { path: "/search", title: "检索实验室", group: "记忆", icon: "search", load: () => import("./views/search.js") },
-  { path: "/graph", title: "记忆图谱", group: "记忆", icon: "graph", load: () => import("./views/graph.js") },
-  { path: "/governance", title: "治理与运维", group: "记忆", icon: "governance", load: () => import("./views/governance.js") },
-  { path: "/audit", title: "操作审计", group: "记忆", icon: "activity", load: () => import("./views/audit.js") },
-  { path: "/eval/runs", title: "评测运行", group: "评测", icon: "runs", load: () => import("./views/eval-runs.js") },
+  { path: "/search", title: "检索实验室", group: "记忆", icon: "search", description: "对比稀疏 / 混合 / 时序检索，并解释每条命中的原因", load: () => import("./views/search.js") },
+  { path: "/graph", title: "记忆图谱", group: "记忆", icon: "graph", description: "查看记忆条目之间的调用、支持与派生关系子图", load: () => import("./views/graph.js") },
+  { path: "/governance", title: "治理与运维", group: "记忆", icon: "governance", description: "信任报告、冲突仲裁、遗忘恢复、合并迁移与索引维护", load: () => import("./views/governance.js") },
+  { path: "/audit", title: "操作审计", group: "运维", icon: "activity", description: "控制台全部变更操作的只追加审计流水", load: () => import("./views/audit.js") },
+  { path: "/eval/runs", title: "评测运行", group: "评测", icon: "runs", description: "浏览本地评测产物与逐题明细（official_score 恒为 null）", load: () => import("./views/eval-runs.js") },
   { path: "/eval/runs/:runId", title: "运行详情", group: "评测", icon: "eval", hidden: true, load: () => import("./views/eval-detail.js") },
-  { path: "/eval/compare", title: "运行对比", group: "评测", icon: "compare", load: () => import("./views/eval-compare.js") },
-  { path: "/eval/leaderboard", title: "指标榜单", group: "评测", icon: "chart", load: () => import("./views/eval-leaderboard.js") },
-  { path: "/eval/launch", title: "发起评测", group: "评测", icon: "launch", load: () => import("./views/eval-launch.js") },
-  { path: "/datasets", title: "数据集注册表", group: "数据集", icon: "datasets", load: () => import("./views/datasets.js") },
-  { path: "/datasets/builder", title: "清单构建器", group: "数据集", icon: "builder", load: () => import("./views/dataset-builder.js") },
-  { path: "/training", title: "策略进化", group: "训练", icon: "policy", load: () => import("./views/training-policy.js") },
-  { path: "/training/labeling", title: "标注工作台", group: "训练", icon: "labeling", load: () => import("./views/training-labeling.js") },
-  { path: "/training/sandbox", title: "策略沙箱", group: "训练", icon: "sandbox", load: () => import("./views/training-sandbox.js") },
+  { path: "/eval/compare", title: "运行对比", group: "评测", icon: "compare", description: "并排比较多次评测运行的关键指标与差异行", load: () => import("./views/eval-compare.js") },
+  { path: "/eval/leaderboard", title: "指标榜单", group: "评测", icon: "chart", description: "跨运行汇聚的本地代理指标榜单，非官方成绩", load: () => import("./views/eval-leaderboard.js") },
+  { path: "/eval/launch", title: "发起评测", group: "评测", icon: "launch", description: "通过白名单子进程模板发起本地评测任务（需 --allow-jobs）", load: () => import("./views/eval-launch.js") },
+  { path: "/datasets", title: "数据集注册表", group: "数据集", icon: "datasets", description: "管理本地评测数据集、清单与干扰项", load: () => import("./views/datasets.js") },
+  { path: "/datasets/builder", title: "清单构建器", group: "数据集", icon: "builder", description: "确定性构建可复现的评测清单与干扰项", load: () => import("./views/dataset-builder.js") },
+  { path: "/training", title: "策略进化", group: "训练", icon: "policy", description: "查看 RSI 策略版本、事件流水与回放门禁证据", load: () => import("./views/training-policy.js") },
+  { path: "/training/labeling", title: "标注工作台", group: "训练", icon: "labeling", description: "人工逐条确认相关证据并写入显式标签（回放门禁唯一信任来源）", load: () => import("./views/training-labeling.js") },
+  { path: "/training/sandbox", title: "策略沙箱", group: "训练", icon: "sandbox", description: "以只读沙箱试算策略变体，不影响线上策略", load: () => import("./views/training-sandbox.js") },
 ];
 
 function registerRoutes() {

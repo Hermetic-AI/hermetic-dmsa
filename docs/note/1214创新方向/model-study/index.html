@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DMSA 记忆加工与小模型选型 · 项目核验和本地实验</title>
+<style>*{box-sizing:border-box} :root{--ink:#152e43;--dim:#475e6a;--rust:#ac4318;--paper:#faf8f2;--soft:#f1eee5;--rule:#d7dbd7;--green:#156a63;--orange:#ffab6a;--serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","SimSun",serif;--mono:"Cascadia Mono",Consolas,monospace} html{scroll-padding-top:24px;background:var(--paper);-webkit-text-size-adjust:100%} body{margin:0;color:var(--ink);font:16.5px/1.94 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;overflow-wrap:anywhere} a{color:#144e70;text-underline-offset:.22em;text-decoration-color:#98aaad}a:hover{text-decoration-color:var(--rust);color:var(--rust)}b,strong{font-weight:700}button,input,select{font:inherit;color:inherit;border:1px solid #b8c6c6;background:white;border-radius:5px;padding:6px 10px;line-height:1.6;min-width:0}button,select{cursor:pointer}button:hover{border-color:var(--rust);color:var(--rust)} :focus-visible{outline:3px solid #e99146;outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+.wrap{width:min(1310px,93%);margin:auto} header{background:#102c42;color:white} .bar{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid #385165;font-size:14px}.brand{font:bold 15px var(--mono);letter-spacing:.06em;color:#f2f6f7}.brand i{display:inline-block;vertical-align:-2px;width:11px;height:15px;margin-right:9px;background:var(--orange);box-shadow:4px -4px #102c42,5px -5px var(--orange)}.bar a,header a{color:#fff;text-decoration:none}.bar div{display:flex;gap:21px}header a:hover{color:var(--orange)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;padding:54px 0 57px}.hero h1{margin:14px 0 21px;font-size:clamp(35px,3.8vw,56px);line-height:1.32;letter-spacing:-.025em;color:#fff}.hero p{margin:0;max-width:560px;color:#dae4e8;font-size:17px;line-height:1.85}.label{font:bold 13px/1.65 var(--mono);color:var(--rust);letter-spacing:.06em}.hero .label{color:var(--orange)}.shortcuts{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}.shortcuts a{padding:7px 16px;border:1px solid #688191;border-radius:5px;font-size:14px}.shortcuts a:first-child{color:#0d283c;background:var(--orange);border-color:var(--orange);font-weight:bold}.shortcuts a:first-child:hover{background:#f8bd91}
+figure{margin:0;background:#19394f;padding:24px 26px;border-top:3px solid #ffad70}figcaption{font-size:18px;color:white;font-weight:700;margin:0 0 12px}.labrow{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:baseline;padding:11px 0;gap:15px;font-size:14px;border-top:1px solid #3b5669;line-height:1.6}.labrow>span{font:bold 20px var(--mono);color:#ffba86}.labrow>span:last-child{color:#aae3d7}.labrow small{font:12px var(--mono);color:#b9cbd7}.labrow.keys{border:0;color:#d5e2ea;font-size:13px;padding:3px 0 8px}.barline{height:4px;background:#304e62;margin:7px 0 0;display:block}.barline i{display:block;background:currentColor;height:4px}figure footer{color:#c0d3df;font-size:13px;line-height:1.65;margin-top:13px}
+.grid{display:grid;grid-template-columns:214px minmax(0,1fr);gap:clamp(30px,4.2vw,80px);align-items:start;padding-top:36px}aside{position:sticky;top:22px;max-height:calc(100vh - 35px);overflow-y:auto;padding:10px 0}aside nav{margin:13px 0 17px}aside nav a{display:block;font-size:14px;text-decoration:none;padding:8px 10px 8px 12px;line-height:1.65;color:var(--dim);border-left:2px solid var(--rule)}aside nav a.on{background:#eee9df;border-color:var(--rust);color:var(--rust);font-weight:bold}aside nav a span{font:13px var(--mono);margin-right:12px;opacity:.8}aside small{font-size:12px;color:var(--dim)}main{min-width:0;padding:0 0 60px}section{border-top:1px solid #bfc9cc;padding:30px 0 37px;min-width:0}section:first-child{padding-top:8px;border-top:0}h2,h3,h4{line-height:1.53;margin:0 0 15px;color:#102c42;text-wrap:pretty}h2{font-size:clamp(24px,2.2vw,33px)}h2 em{font:normal 80% var(--mono);color:var(--rust);margin-right:16px}h3{font-size:21px;margin-top:33px}p{margin:13px 0 17px}li{margin-bottom:11px}ol,ul{padding-left:1.5em}li::marker{color:var(--rust);font-weight:bold}#s0 p:last-of-type{background:#f1eee6;padding:17px 22px;border-left:3px solid #c76631;margin:22px 0 0}#s0 p:first-of-type{margin-top:0} .tbl{max-width:100%;overflow:auto;margin:20px 0 25px;border:1px solid var(--rule);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.78;font-variant-numeric:tabular-nums;background:#fffefa} th,td{text-align:left;padding:13px;vertical-align:top} th{background:#e4ebec;color:#193d52;white-space:nowrap}td{border-top:1px solid #dfe3e0} tbody tr:nth-child(2n){background:#f4f4ef}td:first-child{font-weight:600;min-width:110px} tbody tr:hover{background:#f9eddb}#s1 td:first-child{width:20%}#s1 td:last-child{width:30%}#s4 td:first-child{width:16%}#s4 td:nth-child(2){width:23%}#s3 td:not(:first-child){white-space:nowrap;text-align:right}#s3 th:not(:first-child){text-align:right}#s3 td:first-child{min-width:175px}#s2 td:first-child{width:14%}#s7 td:first-child,#s9 td:first-child{width:18%}#s7 td:nth-child(2),#s9 td:nth-child(2){width:25%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e9efed;border-left:3px solid var(--green);color:#153c46;font:15px/1.9 var(--mono);padding:17px 21px}code{font:inherit}
+.lab{border:1px solid #bcccca;background:#fffefb;padding:24px;margin:26px 0 32px;border-radius:9px;box-shadow:0 4px 18px #14304307;font-size:15px;line-height:1.8} .lab h3{margin:4px 0 12px}.lab p{margin:8px 0}.lab .quiet{font-size:13px;color:var(--dim);line-height:1.78}.tooltop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap} .inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 19px;margin:17px 0 21px}label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:var(--dim)}input{font:16px/1.65 var(--mono);color:var(--ink);width:100%}.lab button,.lab select{font-size:14px}.result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#16384f;color:#ccdfe8;padding:17px 20px;gap:16px;font-size:13px;margin:17px 0}.result b{display:block;color:#ffbf8c;font-size:21px;line-height:1.5}.sentence{margin:17px 0;background:#f5f1e8;padding:14px 19px}.sentence span{color:var(--rust);font:bold 13px var(--mono);margin-right:14px}.caseMarks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.caseMarks div{background:#f0f4f4;padding:10px 12px;font-size:13px;color:var(--dim)}.caseMarks b{display:block;font-size:16px;color:var(--ink)}.caseMarks .warn{background:#fceedf}.warn b{color:#a43e17}.caseMarks .good{background:#e5f3ee}.good b{color:var(--green)}.pager{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.lossrow{display:grid;grid-template-columns:145px 1fr 62px;align-items:center;gap:12px;margin:8px 0;font-size:14px}.lossrow .rail{height:15px;background:#efeee8}.rail i{display:block;height:100%;background:#8da3ad}.lossrow b{font:600 16px var(--mono);text-align:right}.lossrow.best{color:var(--green);font-weight:700}.best i{background:var(--green)}.foot{border-top:1px solid var(--rule);font-size:14px;padding:26px 0;color:var(--dim)}.foot a{float:right}
+@media(max-width:1030px){.grid{display:block;padding-top:12px}aside{position:static;max-height:none}aside small,aside .label{display:none}aside nav{display:flex;gap:8px;overflow:auto;margin:0}aside nav a{white-space:nowrap;padding:7px 13px;border:1px solid #ccd6d6;border-radius:4px}figure{padding:20px}.hero{gap:3%}.labrow{gap:9px}.bar div{gap:12px}}
+@media(max-width:790px){body{font-size:16px}.hero{display:block;padding:32px 0}.hero h1{font-size:36px}.hero p{font-size:16px}.bar{font-size:13px}.bar div a:nth-child(-n+2){display:none}.wrap{width:91%}.shortcuts{margin:21px 0 29px;gap:8px}.shortcuts a{padding:7px 10px}figure{padding:16px 17px}.labrow{font-size:13px}.labrow>span{font-size:18px}.labrow.keys{font-size:12px}.lab{padding:15px}.inputs,.result{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.caseMarks{grid-template-columns:repeat(2,1fr)}.caseMarks div:first-child{grid-column:1/-1}.lossrow{grid-template-columns:121px 1fr 44px;gap:8px;font-size:13px}.lossrow b{font-size:14px}.tbl table{min-width:660px;font-size:14px}th,td{padding:10px}pre{font-size:13px;padding:14px}section{padding:21px 0}h3{font-size:19px}.brand{font-size:13px}.result b{font-size:18px}#s0 p:last-of-type{padding:13px 15px}}
+@media print{header,figure,.result,pre{background:white!important;padding:0}header *,figure *, .result *,.result{color:#102c42!important}.bar,aside,.shortcuts,.foot,.pager,.lab button,.lab select,.barline{display:none!important}.grid,.hero{display:block;padding:0}.hero h1{font-size:28px}.wrap{width:100%}section{padding:12px 0}body,table{font-size:10pt;line-height:1.55}h2{font-size:16pt}h3{font-size:13pt}h2,h3,thead{break-after:avoid}.tbl{overflow:visible}table{min-width:0!important}.tbl td,.tbl th{min-width:0!important;white-space:normal!important;padding:5px}tr,pre,.sentence,.result{break-inside:avoid}a{text-decoration:none;color:inherit}a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt}.lab{box-shadow:none}input{border:0}*{print-color-adjust:exact}}
+#sample{width:min(100%,480px)}.lossrow{grid-template-columns:minmax(100px,145px) 1fr auto}.lossrow b{min-width:44px}.labrow .barline{color:inherit}.inputs input:invalid{border-color:#b33912}</style></head><body>
+<header id="top"><div class="wrap"><div class="bar"><a href="#top" class="brand"><i></i>HERMETIC / DMSA</a><div><a href="../index.html">六个创新方向</a><a href="../prompts/index.html">开发提示词</a><a href="analysis.md">Markdown</a><a href="relation-probes.json">原始数据</a></div></div>
+<div class="hero"><div><div class="label">2026.12.14　/　项目核验与本地实验</div><h1>记忆加工，哪些值得<br>交给小模型？</h1><p>普通 Add / Search 可以独立运行。直接启动 HTTP 服务时，模型辅助默认关闭。Compose 的策略模型开关却默认开启，是否调用还取决于反馈和策略状态。</p>
+<div class="shortcuts"><a href="#s1">核对默认设置</a><a href="#cases">逐条看误判</a><a href="#loss">权衡风险</a><a href="#calculator">算一笔账</a></div></div>
+<figure><figcaption>误改旧记忆，还是漏掉新规则？</figcaption><div class="labrow keys"><div>复核策略</div><div>误覆盖 ↓</div><div>该改没改对 ↓</div></div><div class="labrow"><div>简易规则</div><span>8<small> / 54</small><span class="barline"><i style="width:14.814814814814815%"></i></span></span><span>18<small> / 36</small><span class="barline"><i style="width:50%"></i></span></span></div><div class="labrow"><div>只查拟覆盖</div><span>1<small> / 54</small><span class="barline"><i style="width:1.8518518518518519%"></i></span></span><span>17<small> / 36</small><span class="barline"><i style="width:47.22222222222222%"></i></span></span></div><div class="labrow"><div>只查未命中</div><span>12<small> / 54</small><span class="barline"><i style="width:22.22222222222222%"></i></span></span><span>2<small> / 36</small><span class="barline"><i style="width:5.555555555555555%"></i></span></span></div><div class="labrow"><div>8B 全量</div><span>7<small> / 54</small><span class="barline"><i style="width:12.962962962962964%"></i></span></span><span>1<small> / 36</small><span class="barline"><i style="width:2.7777777777777777%"></i></span></span></div><footer>90 对合成消息，8B 单字母方案离线回放。两列都越少越好。柱长按各自分母计算。此处只测关系判断，未改动记忆库。</footer></figure></div></div></header>
+<div class="wrap grid"><aside><div class="label">阅读目录　/　DMSA</div><nav><a href="#s0"><span>00</span>阅读建议</a><a href="#s1"><span>01</span>默认设置核查</a><a href="#s2"><span>02</span>三类架构比较</a><a href="#s3"><span>03</span>4B 与 8B 实测</a><a href="#s4"><span>04</span>六个方向的取舍</a><a href="#s5"><span>05</span>三个算法实验</a><a href="#s6"><span>06</span>可插拔架构</a><a href="#s7"><span>07</span>记忆如何评分</a><a href="#s8"><span>08</span>性价比与计算器</a><a href="#s9"><span>09</span>实验与优先级</a><a href="#s10"><span>10</span>相关研究</a><a href="#s11"><span>11</span>数据与复核</a></nav><small>本地合成题 · 非产品评分<br>90 对消息 / 450 次推理<br><a href="../probes.json">历史接口样例</a>　<a href="#top">回到顶部 ↑</a></small></aside><main>
+<noscript>阅读正文不需要脚本。逐题查看和计算器需要本地 JavaScript。</noscript><section id="s0"><p><strong>建议保留不依赖生成模型的 Add 和 Search。</strong> 先把无模型的局部更新、历史回看和接口评测做扎实。允许用户单独开启一个写入后的小模型复核器。第一轮只记录它想怎么改，保持现有结果。先测 8B 能否减少误覆盖，再决定是否让它改变检索。无需向外部 Agent 新增任何接口。</p>
+<p>假设你刚告诉系统「常设展每天九点开馆」，接着补充「特展改为十点开门」。看到“改为”就覆盖旧值，会把两个展混在一起。即使准确抄出了第二句话，也不代表知道它约束哪个展。模型最值得尝试的工作是辨认这两句话的关系，最后的写入决定还要核对对象、范围、时间和出处。</p>
+</section>
+<section id="s1"><h2><em>01</em>当前项目到底在哪里用了模型</h2>
+<p>先把四件事分开。安装 SDK 只是有调用能力。Embedding 把文字变成向量。OCR 识别图中文字。生成式语言模型能读句子、生成分类或解释。前三者都不能单独证明 Add 或 Search 调用了聊天模型。反过来，不调用聊天模型也不能保证没有外部向量请求。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>核对结果</th>
+<th>对默认产品的意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../../src/dmsa/mcp_server/http/cli.py">HTTP 命令行</a> · <a href="../../../../src/dmsa/mcp_server/http/runtime.py">配置解析</a></td>
+<td>默认 sparse-dev。RSI 默认开，DMSA_RSI_MODELS 未设置时为 false。只需记忆服务自身认证，模型密钥不是启动该档的前提。</td>
+<td>默认 HTTP 主链可不调用生成模型，也不要求外部嵌入。RSI 指检索策略调整与回放机制。</td>
+</tr>
+<tr>
+<td><a href="../../../../src/dmsa/memory/coding/write_service.py">写入</a> · <a href="../../../../src/dmsa/memory/adapters/text.py">事实抽取</a> · <a href="../../../../src/dmsa/memory/coding/admission.py">准入</a></td>
+<td>消息规范化、相似去重、事实与经验索引有确定性路径。未注入 embedder 时跳过向量写入。文本事实抽取依赖有限句型。</td>
+<td>没有默认用 LLM 总结每条消息。原文仍有价值，提取器没认出不代表信息不存在。</td>
+</tr>
+<tr>
+<td><a href="../../../../src/dmsa/mcp_server/http/app.py">读路由</a> · <a href="../../../../src/dmsa/memory/kernel/views.py">事实和图像视图</a> · <a href="../../../../src/dmsa/memory/coding/recall.py">通用召回</a></td>
+<td>专项视图可提前返回，普通路径有精确、稀疏、子串、锚点及可选稠密召回。普通 RSI 检索应用现行策略并记轨迹。</td>
+<td>规则检索不需要聊天推理。并非每个请求都经过同一排序器。</td>
+</tr>
+<tr>
+<td><a href="../../../../deploy/compose.competition.yaml">competition 配置</a> · <a href="../../../../src/dmsa/mcp_server/http/embedding.py">向量适配器</a></td>
+<td>competition 必须配置受支持的向量模型、端点与密钥。可另设向量索引。HTTP CLI 若未另选策略会冻结 competition 的检索策略。</td>
+<td>能发生向量服务调用。不能将结果归功于生成式记忆加工。</td>
+</tr>
+<tr>
+<td><a href="../../../../src/dmsa/memory/adapters/media.py">图像适配器</a></td>
+<td>使用 Tesseract 或 Windows OCR 等已有路径，失败可保留原图。</td>
+<td>默认路径不要求多模态生成模型。</td>
+</tr>
+<tr>
+<td><a href="../../../../src/dmsa/gradient/integrated.py">集成策略</a> · <a href="../../../../src/dmsa/gradient/model_advisor.py">策略顾问</a> · <a href="../../../../src/dmsa/mcp_server/http/feedback.py">HTTP 反馈</a></td>
+<td>search 读取策略和记轨迹。新反馈或显式 evolve/propose 才进入策略进化。未冻结、有案例与候选、开启 models 并成功初始化后，才可能调用决策和文本模型。失败可回退确定性候选。task_result 只记事实。</td>
+<td>当前另有模型入口。只提供 Add/Search 的产品不能假设能拿到任务反馈，不能靠它自动获得训练标签。</td>
+</tr>
+<tr>
+<td><a href="../../../../src/dmsa/mcp_server/cli.py">通用 MCP</a> · <a href="../../../../src/dmsa/config_models.py">默认配置</a> · <a href="../../../../src/dmsa/gradient/llm.py">融合实现</a></td>
+<td>缺省 hash 和 static。显式设置 llm 融合后，反馈聚合可调用聊天接口。配置里出现模型名，不代表该实现已启用。</td>
+<td>与 HTTP 记忆加工分开。HTTP 扩展依赖里有 openai 包，见 <a href="../../../../pyproject.toml">pyproject.toml</a>。</td>
+</tr>
+<tr>
+<td><a href="../../../../src/dmsa/mcp_server/coding_stdio.py">编码 MCP</a> · <a href="../../../../src/dmsa/console/cli.py">控制台</a></td>
+<td>编码 MCP 本地打开 CodingMemory，持久库默认 IntegratedRSI 不开模型。远端模式看服务端。控制台的模型权限需显式允许。</td>
+<td>Compose 的 agent-mcp 使用编码入口，不能只看容器里的通用融合变量就认定产生调用。</td>
+</tr>
+<tr>
+<td><a href="../../../../src/dmsa/memory/coding/implicit_conditions.py">隐式条件</a> · <a href="../../../../benchmarks/implicit_conditions_probe.py">离线探针</a></td>
+<td>已有注入补全函数、解析 JSON、和显式条件合并及离线重算。重算条件键不等于重放当时的取代关系。</td>
+<td>适合做受控实验。没有发现默认 HTTP Add 主链调用这项生成能力。评测解题模型也不等于记忆服务自带模型。</td>
+</tr>
+<tr>
+<td><a href="../prompts/README.md">六份任务书</a></td>
+<td>六份首版均要求确定性逻辑、本地测试、不训练、不接付费模型。</td>
+<td>建议另加明确条款，关闭时连本地生成模型也不调用。后面各项都是可选研究分支。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>最容易误判的是 Docker 默认值</h3>
+<p><a href="../../../../compose.yaml">compose.yaml</a> 的 memory 服务默认仍为 sparse-dev，但 DMSA_RSI_ENABLED 和 DMSA_RSI_MODELS 的默认值均为 true。<a href="../../../../.env.example">.env.example</a> 也写了模型开关为 true 和通用梯度融合为 llm。后者只有被相应进程加载才生效。未发现本机运行中的同名 Compose memory 服务，不能把仓库默认值说成你的实际生产配置。</p>
+<p>若产品要求完全不依赖生成模型，建议将 Compose、样例和 CLI 的模型默认值统一为关，通用 MCP 默认静态融合，实际部署检查有效配置。下列为已有配置的建议值，本次未改动。</p>
+<pre><code class="language-ini">DMSA_PROFILE=sparse-dev
+DMSA_RSI_MODELS=false
+DMSA_GRADIENT__FUSION_BACKEND=static
+</code></pre>
+<p>DMSA_PROFILE 在 Compose 中用来拼命令。直接启动 CLI 应传 --profile sparse-dev 或用默认值。只允许两个业务入口时还要在暴露层限制路由。单关模型不会移除反馈、状态等路由。若不需要集成 RSI，可另设 DMSA_RSI_ENABLED=false，并检查 trace 等元数据变化。</p>
+<h3>本次验证了什么</h3>
+<p>让 HTTP CLI 构建实际应用，用进程内 TestClient 代替网络监听。每种配置使用新临时 SQLite，七组案例以不同 user_id 隔离。监测策略模型客户端构造、隐式条件抽取、LLM 融合初始化，并拦截 Python socket 向非回环地址的 connect。三组各执行 16 次 Add 与 34 次 Search。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>sparse-dev 设置</th>
+<th style="text-align:right">成功处理</th>
+<th style="text-align:right">三个生成模型监测点</th>
+<th style="text-align:right">非回环连接尝试</th>
+<th style="text-align:right">带 trace 的查询</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLI 缺省</td>
+<td style="text-align:right">50/50</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">16/34</td>
+</tr>
+<tr>
+<td>显式 RSI_MODELS=true</td>
+<td style="text-align:right">50/50</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">16/34</td>
+</tr>
+<tr>
+<td>显式 RSI_ENABLED=false</td>
+<td style="text-align:right">50/50</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0/34</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里的成功只指 HTTP 正常和结果结构可读。没有发送反馈，没有实跑容器、外部嵌入或图像。这不是所有网络栈的流量审计。另跑 HTTP、LLM 适配、隐式条件、集成 RSI、策略顾问与 HTTP 嵌入六组定向用例，共 <strong>59 项通过</strong>，有一条 pytest-asyncio 配置弃用警告。未跑全仓覆盖率门禁。</p>
+</section>
+<section id="s2"><h2><em>02</em>三种架构如何取舍</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>A　无生成模型</th>
+<th>B　可插拔，建议先试</th>
+<th>C　深度集成，研究对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>写入</td>
+<td>规则、原文、状态事件、显式来源</td>
+<td>先按 A 写入，少数疑难消息在后台生成候选</td>
+<td>每条消息做语义拆分、修订分析、摘要、关系归纳</td>
+</tr>
+<tr>
+<td>查询</td>
+<td>多路召回、状态过滤、确定性组合</td>
+<td>默认同 A。按需读取已验证的候选，昂贵复查另设预算</td>
+<td>经常进行查询改写、多步检索、重排和压缩</td>
+</tr>
+<tr>
+<td>优势</td>
+<td>稳定、易回放、低延迟、无生成服务依赖</td>
+<td>有机会救回长尾表达，可按用户或领域关停</td>
+<td>有机会处理隐含条件、复杂省略和跨段关系</td>
+</tr>
+<tr>
+<td>主要失败</td>
+<td>规则不认识新说法，分支被错误覆盖</td>
+<td>路由漏掉高风险，看似合理的猜测被升级</td>
+<td>模型错误反复写入、重算昂贵、读写依赖服务可用性</td>
+</tr>
+<tr>
+<td>性能</td>
+<td>模型费用为零，仍有常规存储与检索成本</td>
+<td>主要受触发率、队列、批处理和缓存影响</td>
+<td>调用次数随写入与搜索量增长，尾延迟与版本迁移更突出</td>
+</tr>
+<tr>
+<td>故障策略</td>
+<td>保留原文，未知就说未知</td>
+<td>停止新推理，回到可复现的原文与规则视图</td>
+<td>同样保留 A 作恢复路径，禁止模型直接删除依据</td>
+</tr>
+<tr>
+<td>是否选择</td>
+<td>一直保留，独立可交付</td>
+<td>有真实可测增益才启用</td>
+<td>仅在隔离副本上衡量性能上限，不作为默认</td>
+</tr>
+</tbody>
+</table></div>
+<p>公平对比要再把向量检索单独拆开。先比较 A0 无嵌入与 A1 固定嵌入。然后让 A、B、C 共用相同检索器、候选预算和最终长度。否则更换了向量模型、读者模型或上下文长度，就无法判断提升来自哪一步。</p>
+</section>
+<section id="s3"><h2><em>03</em>4B 与 8B，实际测到什么</h2>
+<h3>项目中已存在的对照</h3>
+<p>参考本地知识库《前沿差距与六个方向》，我重新读取了 <a href="../../../../benchmarks/results/implicit-conditions-probe-1212-8b-rerun.json">8B 复跑</a> 和 <a href="../../../../benchmarks/results/implicit-conditions-probe-1212-rerun.json">32B 复跑</a>。8 条代码验证消息上，融合字段完全匹配分别为 6/8 和 4/8。<a href="../../../../benchmarks/results/implicit-conditions-probe-1212-8b.json">8B 早一轮</a> 与 <a href="../../../../benchmarks/results/implicit-conditions-probe-1212.json">32B 早一轮</a> 分别为 4/8 和 3/8。两份复跑都把「猜测如果在 Windows 上可能会失败，未验证」误提成 Windows 条件。其余部分差异来自字段别名或格式。不能据此宣称小模型超过大模型。</p>
+<h3>新做的本地探针</h3>
+<p>比较两句文本的关系。旧消息给定，新消息可能是并存、全部替换、局部例外、撤回或待确认。每批 30 对，每类 6 对。第一批是直白表达，规则和样例一起编写，规则明显占优。第二批冻结原规则，换领域和表达。第三批专门加入「其他对象改为」「改为某值好吗」等干扰，考验关键词判断。每批均为人工设计的合成题，标签由本分析制定，没有经过独立盲审。</p>
+<p><strong>这不是现有 DMSA 的准确率测试。</strong> 规则基线是本次另写的简易正则比较器，只看新句，没命中就猜并存。模型可以读新旧两句。这个差异有利于模型，后续必须增加同样能读两句的强规则和非生成分类器。这里只测消息关系识别，未将推理结果写进 DMSA，也未测真实用户分布。</p>
+<p>本机 RTX 3060 Ti 8 GiB，Ollama 0.11.6，已有 Qwen3 4B、8B 的 Q4_K_M 量化权重。仅回环访问，关闭思考，温度 0，种子 42，上下文 1024，最多输出 80 token，串行调用，每个实验块先预热一次。合计 450 次正式推理，9 次预热。显存卸载比例、功耗和并发未实测。统计为客户端墙钟时间，预热从延迟表中剔除。</p>
+<h3>同一批 60 题，提示形式改变了结论</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型与输出方式</th>
+<th style="text-align:right">关系判对</th>
+<th style="text-align:right">危险误判</th>
+<th style="text-align:right">热调用 P50 / P95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手写规则</td>
+<td style="text-align:right">37/60</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">无生成调用</td>
+</tr>
+<tr>
+<td>4B 英文标签加原句片段</td>
+<td style="text-align:right">28/60</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">355 / 436 ms</td>
+</tr>
+<tr>
+<td>4B 中文短标签</td>
+<td style="text-align:right">20/60</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">276 / 380 ms</td>
+</tr>
+<tr>
+<td>4B 带例子的单字母选择</td>
+<td style="text-align:right">32/60</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">257 / 276 ms</td>
+</tr>
+<tr>
+<td>8B 英文标签加原句片段</td>
+<td style="text-align:right">51/60</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">489 / 579 ms</td>
+</tr>
+<tr>
+<td>8B 中文短标签</td>
+<td style="text-align:right">49/60</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">230 / 294 ms</td>
+</tr>
+<tr>
+<td>8B 带例子的单字母选择</td>
+<td style="text-align:right">44/60</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">205 / 273 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>危险误判</strong>特指本该并存、局部例外或待确认，却判成整体替换或撤回。分母是每 60 题中的 36 道此类题。不是实际发生的错误删除。反过来的漏更新、替换与撤回之间互相混淆，另计在总错误里。4B 中文短标签有 52/60 都选待确认，所以危险项为零不代表可靠。8B 带引文的前 60 条都能从新句找到引用，但有 9 次关系错误。引用只证明文字出现过。</p>
+<p>几种提示同时改变了语言、示例和输出格式。不能把差异全部归因于输出长度。单字母设置下这台机器的 8B 甚至比 4B 快，不能据此推断设备换了也一样。首次载入曾需约 3–4 秒，单请求热耗时不能直接当线上 P95。</p>
+<h3>用 90 题检验该把钱花在哪里</h3>
+<p>下表的两种选择性复核均固定为 8B 单字母方案，另列相同题目的全量推理对照。只用实际已跑出的逐条结果模拟路由，未命中正则就走模型的逻辑在第二批设置，风险路由是看完结果后补做的探索。调用量与耗时是离线重放估算。不是部署后的节省账单。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align:right">正确 / 90</th>
+<th style="text-align:right">宏 F1</th>
+<th style="text-align:right">误覆盖 / 54</th>
+<th style="text-align:right">应改未改对 / 36</th>
+<th style="text-align:right">调用</th>
+<th style="text-align:right">热推理合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>简单规则</td>
+<td style="text-align:right">51</td>
+<td style="text-align:right">0.588</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0 秒</td>
+</tr>
+<tr>
+<td>只复核规则想覆盖或撤销的记录</td>
+<td style="text-align:right">54</td>
+<td style="text-align:right">0.624</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">5.92 秒</td>
+</tr>
+<tr>
+<td>只复核规则没命中的记录</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">0.769</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">46</td>
+<td style="text-align:right">10.18 秒</td>
+</tr>
+<tr>
+<td>全部交给 4B 单字母</td>
+<td style="text-align:right">45</td>
+<td style="text-align:right">0.407</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">90</td>
+<td style="text-align:right">23.41 秒</td>
+</tr>
+<tr>
+<td>全部交给 8B 单字母</td>
+<td style="text-align:right">66</td>
+<td style="text-align:right">0.674</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">90</td>
+<td style="text-align:right">19.93 秒</td>
+</tr>
+<tr>
+<td>全部交给 8B，带引文</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">0.795</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">90</td>
+<td style="text-align:right">43.71 秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中“误覆盖”沿用上面危险误判的定义。“应改未改对”统计 36 条确实需要整体替换或撤回的题中，漏改或把这两种操作搞反的总数。两类错误互斥，其余错误为非全局操作间的混淆。90 条带引文的 8B 输出都能在原句中找到引文，关系依然错了 18 次。</p>
+<p><strong>为什么不能只看正确率？</strong> 只处理规则没认出的消息，比纯规则多答对 19 个，却多了 4 个危险误判。只复核可能覆盖的消息，少了 7 个危险误判，但总正确数只多 3 个。正确率和保护旧记忆是两个优化目标。仅复核覆盖操作时，36 条真正需要改动的记录有 17 条仍未处理对。若更怕过期值继续生效，这个选项不一定合适。</p>
+<p>第三批单看最能暴露问题。规则 14/30，8B 单字母全跑 22/30，只复核规则没命中 19/30。对应危险误判分别为 8、2、9 次。比如「常设展九点开馆」之后出现「特展改为十点开门」，规则自信地选替换，根本不触发“不认识才问模型”。全跑的 8B 也判成了局部例外，仍未完全答对。后面应增加对象一致性校验。</p>
+<h3>只看同样的 27 条，哪种复核划算</h3>
+<p>先用规则挑出想全改或撤销的 27 条。这 27 条里 19 条确实应全改或撤销，另外 8 条应该保留原来的适用范围。现在固定筛选器和其余 63 条，只变更这 27 条的处理方式。下表的正确数与两类错误都只统计这 27 条。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>处理动作</th>
+<th style="text-align:right">正确 / 27</th>
+<th style="text-align:right">误覆盖 / 8</th>
+<th style="text-align:right">应改未改对 / 19</th>
+<th style="text-align:right">输入 / 输出 token</th>
+<th style="text-align:right">热推理合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保留规则</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0 / 0</td>
+<td style="text-align:right">0 秒</td>
+</tr>
+<tr>
+<td>统一标成待确认</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">0 / 0</td>
+<td style="text-align:right">0 秒</td>
+</tr>
+<tr>
+<td>4B 单字母</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">5,401 / 297</td>
+<td style="text-align:right">7.06 秒</td>
+</tr>
+<tr>
+<td>8B 单字母</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">5,563 / 180</td>
+<td style="text-align:right">5.92 秒</td>
+</tr>
+<tr>
+<td>8B 带引文</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4,132 / 727</td>
+<td style="text-align:right">13.37 秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>这解释了为什么“误覆盖为零”单独看没有意义。把 27 条全标成待确认，确实没有覆盖任何旧记录，却漏掉全部 19 次必要更新。4B 纠正了 2 条，同时把 8 条原本正确的判断带偏。8B 单字母把 8 次危险误判中的 2 次改对，5 次改成另一种错误，剩下 1 次仍然危险。它还把一条本来判为替换的消息正确改判为撤回。合起来，危险误判少了 7 次，总正确数多了 3 条。这个改善需要进一步验证对 Search 返回值的实际影响。</p>
+<p><strong>同样叫便宜，算时间和算费用可能得到不同结论。</strong> 这 27 条上，8B 单字母本地热调用更快，但提示包含示例，多用了 1,431 输入 token，省了 547 输出 token。若两种方式按相同单价体系收费、输入价大于零且无缓存折扣，输出与输入单价之比超过 1,431 / 547 ≈ 2.62 时，单字母方案的 token 费才更低。这个分界只对应本批的提示和计数，不代表所有供应商的计费方式。先确认错误能否接受，再比较价格。</p>
+<p><strong>现在值得试的选项</strong>是规则常开，8B 只做高影响写入的后台复核。4B 先用于建议切句、候选短语等可逆任务的实验。当前数据不能支持 4B 自动判断永久撤销。8B 同样没有自动改库资格。没有能证明全局最优的生产数据。</p>
+<div class="lab" id="cases"><div class="label">交互实验　01 / 03</div><h3>逐条看模型判错在哪</h3><div class="tooltop"><select aria-label="按结果筛选" id="set"><option value="all">全部 90 题</option><option value="risk">规则会误覆盖的题</option><option value="fix">8B 单字母把错误改对</option><option value="hurt">8B 单字母把正确改错</option><option value="quote">8B 引文正确但关系判错</option></select><div class="pager"><button id="prev">上一题</button><span id="count"></span><button id="next">下一题</button></div></div>
+<div aria-live="polite"><div class="sentence"><div id="domain" class="quiet"></div><div><span>旧消息</span><b id="old"></b></div><div><span>新消息</span><b id="newmsg"></b></div></div><div id="marks" class="caseMarks"></div><p id="citation"></p><p id="detail" class="quiet"></p></div>
+<p class="quiet">题目由本次分析编写。绿色表示与预设关系一致，橙色表示不一致。两个单字母模型与带引文 8B 的提示方式不同。规则只读新句。</p></div></section>
+<section id="s4"><h2><em>04</em>六个方向分别怎样引入可选模型</h2>
+<p>每个方向都能保留独立的规则版。模型只在能证明输入和输出的环节参与。以下是开发建议，尚未接入。</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th>无生成模型的底线</th>
+<th>模型可以多做什么</th>
+<th>核验与停止条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 条件化局部更新</td>
+<td>按主语、关系、显式范围、时间和来源判断并存或覆盖</td>
+<td>从省略、多句转折里提出实体对齐、局部例外或更正的候选。预测受影响的原文区间</td>
+<td>同实体、同维度和范围包含要分别核验。测危险误判、漏改和未受影响分支。字段相同但对象不同必须保留</td>
+</tr>
+<tr>
+<td>02 库内证据复查</td>
+<td>查修订指针、矛盾和缺少的例外。限制总读取量</td>
+<td>仅对疑难情况生成一个可区分候选的检索条件，例如找“是否仅针对测试环境”</td>
+<td>限定同用户、同仓、同时间。不能自动执行工具。对照同成本扩候选，记每百次补查的净纠错及尾延迟</td>
+</tr>
+<tr>
+<td>03 完整证据组合</td>
+<td>去重、预算、已登记的必要证据组</td>
+<td>从候选编号预测哪几条互补、冲突或属于同一转述，不让模型自由重写事实</td>
+<td>选取程序只接受存在的编号，裁剪后再查必要限定。测整组命中、错误拼接和每千 token 信息收益</td>
+</tr>
+<tr>
+<td>04 原始证据定位</td>
+<td>基于来源摘要、字符位置、标题和历史版本定位</td>
+<td>由轻量分类器或 4B 建议哪两句是前提与例外。只返回候选句子的编号或索引</td>
+<td>程序从不可变原文切片。无匹配、越权或跨版本时拒用。比固定窗口、稀疏定位、重排器。若规则已达标就不加模型</td>
+</tr>
+<tr>
+<td>05 失效传播与历史一致性</td>
+<td>确定性事件重放、组内全部必要、组间任选完整一组</td>
+<td>提名疑似遗漏的依赖或独立替代依据，先做影子推演</td>
+<td>不能把语义相似当因果。无来源的边不入正式图。测误撤、漏撤、恢复、跨路径冲突、增量与全量不一致</td>
+</tr>
+<tr>
+<td>06 反事实评测</td>
+<td>通过两个路由独立回放，按来源、时点和预期事实判分</td>
+<td>离线生成容易混淆的问法、反例和近邻干扰。难例交独立盲审</td>
+<td>生成题目的模型不兼任唯一裁判。冻结答案，人工检查每对只改一个因素。评测器误放行、漏判和人工分歧均需报告</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>投入顺序</strong>　06 先定量，01 和 05 保住写入与历史。第一次模型实验放在 01 的关系建议。03 是第二条研究线。02 只在发现证据没召回时试，04 先用确定性定位。05 的实际失效权持续由可回放的程序掌握。</p>
+</section>
+<section id="s5"><h2><em>05</em>三个值得做成算法实验的问题</h2>
+<h3>A　按误改范围分配推理预算</h3>
+<p>同一句「改成十点」若只影响一条便签，和影响几十条派生提醒，出错代价不同。仅凭语义难度分配模型预算，会漏掉“词很简单但改错后果很大”的消息。</p>
+<ol>
+<li>从现有程序得到候选操作、涉及对象、有效期和受影响节点。用依赖图估算有多少分支会受影响。同一原始来源的转述只算一次。没有登记完整依赖时，影响量标为下界或未知。</li>
+<li>对每次更新考虑四种动作，直接保留规则、调用分类器、调用小模型复核、推迟覆盖。对每个动作估计它相对规则的预期损失减少，减掉调用成本、排队与延迟代价。出现未知时保守地保留原文和不确定状态。</li>
+<li>已知批量预算时，求有限预算下总风险降幅最大的动作组合。同一条消息最多选一个动作。小批可用多选背包求参照，大批按边际收益筛选后局部交换。若两次更新影响同一子图，合并计算以免重复记功。</li>
+<li>没有历史标注时先用简单分档，不虚构风险概率。有独立标注后再拟合按操作、领域、影响范围划分的校准器，单独保留随机审计样本，避免只看到路由挑出的难题。</li>
+</ol>
+<pre><code class="language-text">净收益(x, a) = Σy [P(y | x) × (损失(规则, y, x) − 预期损失(a, y, x))]
+              − 单位价格权重 × 增量费用 − 等待权重 × 增量延迟
+x 是消息及可见的库内证据，y 是真实关系，a 是候选动作
+损失同时考虑当前误判，以及在不重复计数的前提下预计会受影响的下游分支
+</code></pre>
+<p>只允许看调用之前就能拿到的信息。若为了预测是否该调用 8B，先跑一次 8B 取得置信度，预算已经花掉了。没有可观测的下游依赖时只报局部错误，不能编造外部损失。</p>
+<p><strong>可证伪预期</strong>　在相同调用数和总耗时两种预算下，风险路由比随机、规则未命中、只看模型不确定度更少误伤，且有效覆盖不降。若只在开发集胜出，停留在规则分档。</p>
+<h3>B　模型提出“哪一小块需要变”，程序寻找反例</h3>
+<p>把每条事实拆成对象、属性、适用范围、有效日、已知版本、支持来源。新消息先由程序提出旧事实候选，模型只返回操作枚举、候选编号、证据句编号和不确定项。原文由程序按编号取得。旧值不能在模型输出中被改写。</p>
+<pre><code class="language-text">旧规则    所有教室晚上八点锁门
+新消息    考试周临时延后到九点
+正例      考试周 → 九点
+邻近反例  非考试周 → 仍为八点
+历史反例  新消息尚未写入的版本 → 仍为八点
+无关反例  图书馆 → 不能从教室规则推出
+</code></pre>
+<p>为每个拟议更新，从旧的已确认范围、业务中已有的结构化字段、原有记录中挑出最小的一组区分性问题。只在临时视图应用更正，检查“应该改变”和“应该保留”两侧。若不能区分全量覆盖与局部例外，就不准自动全量覆盖。检查依据须独立于该模型的猜测。同一模型自己编出例外、自己写答案、自己判对不能算验证。</p>
+<p><strong>候选创新</strong>是用少量具体反例限制模型建议的影响范围，并从最终返回的不同路径核对结果。比较只校验 JSON、校验引用、加入范围反例、再加入跨路径复查。记录每次额外检查拦截多少误覆盖、错拒多少正确修改、节省多少重算。若限制过多导致大量漏更新，需调整而非只报安全收益。</p>
+<h3>C　在固定预算下保住一整套依据</h3>
+<p>例如一般规定 A、A 的复述 B、北京采用乙表 C、乙表金额 D。C 和 D 单独都不能回答金额，合在一起才成立。逐条算相关度会低估这种组合。将每套完整依据看作一个集合。组内为 AND，组间为 OR。先枚举一部分小组，再按相同文字预算选择。</p>
+<pre><code class="language-text">选择集合 S，最大化
+    完整支持的子问题价值
+  − 同源重复代价 − 不相容证据拼接代价 − 长度代价
+约束
+    每条实际可见，合计不超过 top_k、字符和 Token 预算
+    未标注的无效证据不可作为当前结论
+</code></pre>
+<p>同一份引用有多条独立支持链时仍只计一次子问题收益。必要条件的互补性可能让第二条比第一条更有价值，普通逐条贪心没有天然最优保证。小候选池用穷举或整数规划做上界，对照 Top-K、简单去重、兼顾相关性与多样性的选择和按组选择。模型只能提名组成员，程序验证原文和状态，并在最终裁剪后重算。检验的是<strong>交付证据的完整性</strong>，不能直接声称外部 Agent 因此答对。</p>
+<h3>还有哪些研究线可以独立做</h3>
+<ul>
+<li><strong>无需生成模型的竞争方案</strong>　把 01 做成双句关系分类，或用小型编码器做自然语言推断。与词典规则、8B 结构化输出同题比。冻结特征后，测新行业、新实体和中英混合上的误伤。样本少时不训练。</li>
+<li><strong>模型压缩与迁移</strong>　在有独立核验的标签后，用较大的离线教师提出难例和候选理由，再蒸馏为轻量分类器。不能把教师自评和转述次数当真值。固定同一基础模型分别比较量化、上下文、输出长度，记录显存、吞吐和关键类别召回。</li>
+<li><strong>记忆的保留价值</strong>　对可重建的摘要、向量和缓存按重建成本、使用需求与陈旧风险选择保留策略。不可变原始证据和必须清除的数据由独立规则处理，禁止凭低分删除。控制相同存储空间比较重算成本与恢复率。</li>
+<li><strong>跨模态一致性</strong>　票据金额和制度条款各有时间与来源。优先 OCR 和位置核验，仅在冲突时让可选视觉模型提名对应区域。区分“票据上确实写了 650”和“制度允许报销 650”。分别计识别、归属和规则误用。</li>
+</ul>
+</section>
+<section id="s6"><h2><em>06</em>架构怎样保持真正可选</h2>
+<pre><code class="language-text">Add → 原文与版本、规则候选、已知更正 → 同一事务提交 → 返回
+              └─ 显式允许时写入待处理任务
+后台 → 读取获准的最少片段 → 可选模型提案 → 来源与范围检查
+     → 临时视图对照 → 有条件采纳或保留待审 → 追加新版本
+Search → 读取同一可见版本 → 权限与有效性 → 证据组合 → 原文复核
+</code></pre>
+<ol>
+<li><strong>三个开关层级</strong>。建议新增独立的 memory_processing 模式 off、shadow、assist。off 不创建模型客户端、不发请求、不生成模型任务。shadow 只在授权副本比对，不进入正式索引或返回。assist 才允许已验证的候选影响结果。深度集成只在研究配置中。现有 RSI_MODELS、向量和 MCP 融合是不同开关，不能相互隐式启用。</li>
+<li><strong>独立适配层</strong>。memory 层声明最小提案协议与校验器，接收不可变数据，不反向导入 gradient 或 mcp_server。上层工厂选择本地、外部或空适配器。不要在 SQLite 写锁内等待模型。现有隐式条件抽取可复用解析思路，但需要增加主体、范围、引用与操作类型。</li>
+<li><strong>不让后台覆盖后来更正</strong>。任务键包括用户与仓库、来源摘要、基准版本、模型指纹、提示版本与模式。返回时核对基准版本和权限，已过时的提案作废或重新计算。新派生产物从实际被系统接受的版本开始可见，不倒填旧版本。先写“北京旧标准”，后写新规，再收到旧模型任务时，旧任务不得恢复旧标准。</li>
+<li><strong>先保住原文</strong>。如果准入层已经把只差一个数字的新规当重复丢掉，后台再强也无法修复。先用确定性规则保护数值、否定、日期、主体和例外变化。已知明确更正同步生效，未确认的高风险修改保留争议和来源，不让旧值以毫无争议的现状返回。</li>
+<li><strong>可撤销的影响</strong>。模型输出视为不可信数据，只接受受限枚举和已给编号，不执行其中的指令。记录提案、采纳与驳回原因、原文定位及版本。关闭时跳过依赖模型的派生视图并用规则投影恢复。不能只停止未来调用，留下已错写的摘要。已明确确认的事实单独管理。</li>
+<li><strong>成本与数据边界</strong>。默认不外发。外部服务需单独选择允许的数据范围，按用户分开缓存。限制输入、输出、调用数、队列长度、超时和重试。服务不可用时保留原文，恢复规则检索。无模型密钥、模型断网、过期回包、重复任务和跨用户同文都要测试。</li>
+</ol>
+<p>以上均为建议的新机制，当前服务没有因此增加配置项或改变默认行为。</p>
+</section>
+<section id="s7"><h2><em>07</em>怎样给 Agent 记忆打分</h2>
+<h3>先读懂当前返回的 score</h3>
+<p><a href="../../../../src/dmsa/memory/coding/recall.py">普通召回</a>把各路名次按 weight / (60 + rank) 累加。<a href="../../../../src/dmsa/memory/coding/retrieval.py">排序阶段</a>加入经验、时效、证据质量、派生支持和信任调整。<a href="../../../../src/dmsa/memory/coding/trust.py">信任模块</a>的未衰减基准为 0.5 + 0.15 × confirmed − 0.10 × contradicted + 0.05 × verified，随后限幅，再按时间衰减。<a href="../../../../src/dmsa/memory/adapters/text.py">文本事实视图</a>可直接返回 1.0。<strong>这些分数不是校准后的正确概率，跨路径也不一定同尺度。</strong> 若外部只发两个请求，没有确认标签时，不能把查过、排第一、没被投诉都算成功。</p>
+<h3>建议把四种分数分开</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>要回答的事</th>
+<th>实现建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>事实是否可用</td>
+<td>这次能否作为现行依据</td>
+<td>权限、清除、版本、明确撤回和必要前提做硬检查。争议和未知的证据带限定，不能靠相关度冲过限制。历史引用单独判断。</td>
+</tr>
+<tr>
+<td>单条候选</td>
+<td>放到这个查询前面是否合适</td>
+<td>保留现有 RRF 作为基线。按查询类型将相关度、范围匹配、时效、来源支持、反证和不确定性做可解释的重排。相同来源重复转述最多算一次。</td>
+</tr>
+<tr>
+<td>整组证据</td>
+<td>在剩余篇幅里再加这条值不值</td>
+<td>用增加前后的完整依据覆盖差值，扣掉冲突、重复和额外 token。对互补证据成组比较。</td>
+</tr>
+<tr>
+<td>加工价值</td>
+<td>要不要调用模型</td>
+<td>估算这次模型能减少多少错误损失，再扣掉调用成本、等待和未来误传播损失。模型自报信心不能当作概率。</td>
+</tr>
+</tbody>
+</table></div>
+<p>一开始没有可信标签，先用可解释的优先级排序，保持旧接口字段。若积累到按来源核验的标注，在独立开发集上拟合“该证据可作为本次依据”的概率，以 Brier 分数和可靠性图校准。Brier 是预测概率与 0/1 正确标签之差的平方均值。跨场景评估要按领域、操作、样本来源分别报告。不可把检索 score 直接乘上模型的自评分。</p>
+<h3>用可解释的损失比较版本</h3>
+<p>先看红线，再看同等覆盖下的收益。可用下面的离线示例为每种产品风险偏好做敏感性分析。</p>
+<pre><code class="language-text">损失 = 普通错误数 + w × 危险误判数 + 调用次数 × 单次推理的折算代价
+普通错误数 = 全部错误数 − 危险误判数
+w = 一次误覆盖相对一次普通错误的代价
+</code></pre>
+<p>在本次 90 题上，规则损失为 31 + 8w，只查规则没命中为 8 + 12w，只查覆盖/撤回为 35 + w，8B 单字母全跑为 17 + 7w。先忽略费用，两种选择性策略“只查没命中”和“只查覆盖/撤回”在 w = 27/11 ≈ 2.45 处相交。举例，w = 1 时前者更好，w = 5 时后者更好。这里只比较这两种策略。不是实际业务损失估计，更不是通用权重。漏撤、漏更新在某些领域也极昂贵，生产应分别给代价并报告曲线。</p>
+<p>若旧值继续生效也有损失，把“应改未改对”从普通错误里拆出来，权重设为 v。例如只查可能覆盖的方案有 18 次其余错误、1 次误覆盖、17 次应改未改对，损失为 18 + w + 17v。全跑 8B 单字母是 16 + 7w + v。设 w = 5、v = 1，前者 40、后者 52。只把 v 改成 3，前者升到 74、后者是 54。这就是为什么要先确定业务有多怕“误改”和“漏改”，再谈最优。</p>
+<div class="lab" id="loss"><div class="tooltop"><div class="label">交互实验　02 / 03</div><button id="resetLoss">恢复示例</button></div><h3>什么代价会改变你的选择？</h3><p>把一次普通错误记为 1 分，填入其他两类错误和一次调用各值多少分。总损失越低越好。</p>
+<div class="inputs"><label>误覆盖一次<input type="number" id="w" min="0" max="10000" step="any" value="5" placeholder="" inputmode="decimal"></label><label>应改却没改对一次<input type="number" id="v" min="0" max="10000" step="any" value="1" placeholder="" inputmode="decimal"></label><label>每次调用折算为错误分<input type="number" id="unit" min="0" max="10000" step="any" value="0" placeholder="" inputmode="decimal"></label></div>
+<div id="bars"></div><p id="answer" aria-live="polite"></p><p class="quiet">只比较简易规则和同一种 8B 单字母提示下的三种路由，假设单次代价相同。评分来自 90 题回放，不能外推到生产。金额与错误分的换算由你决定。</p></div><h3>系统评测看板</h3>
+<ul>
+<li><strong>不能越过的界线</strong>　越权、已清除内容重新出现、未来信息出现在旧版本、关闭后仍有模型请求，应逐例阻断上线。小样本零次不代表总体风险为零。</li>
+<li><strong>关系抽取</strong>　逐类精确率、召回率、宏 F1、实体与范围定位、例外被判全改比例、待确认被升格比例、引用逐字命中和引用实际支持结论的比例。宏 F1 让每个类别权重相同，避免大类掩盖小类。</li>
+<li><strong>状态维护</strong>　漏撤与误撤、无关查询误伤率、撤回后恢复、普通与事实路径对同义问法的正确一致率、迟到数据两种时点、局部更新与全量重算的差异率。两个相同错误答案不能算通过。</li>
+<li><strong>检索交付</strong>　首条有效率、完整依据组 Recall@K、未注明过期的旧值混入率、有效覆盖率、有证据却空返回、未知时误给确定结论、每千返回 token 支持的正确查询数。先扣除来源头占用再核验最后可见内容。</li>
+<li><strong>性能与经济性</strong>　按 Add 和 Search 分开报 P50/P95/P99、超时、吞吐、冷启动、排队、原文可见到加工可见时间、每千写入和查询的增量成本、为减少一个加权错误付出的代价。没有净改善时标为无收益，不报负的单次纠错成本。</li>
+<li><strong>下游补充</strong>　用固定外部读者、相同题与相同预算对照不供记忆、旧结果和新结果，另报救回与带坏。没有外部反馈时只能声称本地实验中的影响，不能推算真实 Agent 成功率。</li>
+</ul>
+</section>
+<section id="s8"><h2><em>08</em>怎样控制性价比</h2>
+<h3>先算调用总量，再谈模型单价</h3>
+<p>按本机 8B 单字母方案，90 次热调用合计 19.928 秒。只复核危险操作的 27 次约 5.922 秒，样本中少约 70% 的调用和热调用时间，但也漏掉一些补充信息。下列估算只适合输入长度相近、候选对独立计次的场景。</p>
+<pre><code class="language-text">月请求数 = 日写入 × 天数 × 触发率 × 平均候选对数 × (1 − 缓存命中率)
+月 API 增量 = 月请求数 × (平均输入 token × 输入单价 + 平均输出 token × 输出单价) / 1,000,000
+本地增量电费 = 推理忙时小时 × 实测增量功率千瓦 × 每度电价
+每净纠错成本 = 同批增量费用 / (基线错而候选对 − 基线对而候选错)
+</code></pre>
+<p>示例按每日 10,000 次写入、30 天、每次一对、触发 10%、无缓存计算。采用本次全跑 8B 单字母均值约 206 输入和 6.7 输出 token，约 3 万次、618 万输入、20 万输出、串行热调用约 1.85 小时。10% 只是预算情景，未验证它有本次质量。API 价格以实际供应商和模型档位为准，本地权重的延迟和质量不能直接套给云端。另算硬件折旧、冷启动、服务待机、显存竞争、队列和运维。实测热时间不是用电量。</p>
+<div class="lab" id="calculator"><div class="tooltop"><div class="label">交互实验　03 / 03</div><button id="resetCost">恢复示例</button></div><h3>估算每月新增的推理开销</h3><p>仅计算写入后的关系复核。可以沿用本地实测均值，也可以输入你自己的数字。</p><label>切换本地样本均值，仅替换延迟和输入输出长度<select id="sample"><option value="all">全部 90 条 · 8B 单字母</option><option value="4b">拟覆盖的 27 条 · 4B 单字母</option><option value="8b">拟覆盖的 27 条 · 8B 单字母</option><option value="long">拟覆盖的 27 条 · 8B 带引文</option><option value="custom">自填参数</option></select></label>
+<div class="inputs"><label>日写入次数<input type="number" id="daily" min="0" max="10000000000" step="any" value="10000" placeholder="" inputmode="decimal"></label><label>计费天数<input type="number" id="days" min="0" max="366" step="any" value="30" placeholder="" inputmode="decimal"></label><label>每条触发后平均候选对数<input type="number" id="pairs" min="0" max="100000" step="any" value="1" placeholder="" inputmode="decimal"></label><label>触发比例（%）<input type="number" id="pct" min="0" max="100" step="any" value="10" placeholder="" inputmode="decimal"></label><label>应用层缓存命中（%）<input type="number" id="cache" min="0" max="100" step="any" value="0" placeholder="" inputmode="decimal"></label><label>每次热调用（毫秒）<input type="number" id="ms" min="0" max="10000000" step="any" value="221.42" placeholder="" inputmode="decimal"></label><label>输入 token / 次<input type="number" id="tin" min="0" max="100000000" step="any" value="205.87" placeholder="" inputmode="decimal"></label><label>输出 token / 次<input type="number" id="tout" min="0" max="100000000" step="any" value="6.74" placeholder="" inputmode="decimal"></label><label>月度 API 预算（元）<input type="number" id="budget" min="0" max="10000000000" step="any" value="" placeholder="可选" inputmode="decimal"></label><label>输入价（元 / 百万 token）<input type="number" id="pin" min="0" max="100000000" step="any" value="" placeholder="按供应商填写" inputmode="decimal"></label><label>输出价（元 / 百万 token）<input type="number" id="pout" min="0" max="100000000" step="any" value="" placeholder="按供应商填写" inputmode="decimal"></label><label>本地推理增量功率（瓦）<input type="number" id="peak" min="0" max="10000000" step="any" value="" placeholder="按实测填写" inputmode="decimal"></label><label>本地电价（元 / 度）<input type="number" id="rate" min="0" max="1000000" step="any" value="" placeholder="可选" inputmode="decimal"></label></div>
+<div class="result" aria-live="polite"><div>月调用次数<b id="calls"></b></div><div>月输入 token<b id="intokens"></b></div><div>月输出 token<b id="outtokens"></b></div><div>本地串行热调用<b id="hours"></b></div><div>远程 API 估算<b id="api"></b></div><div>本地增量电费<b id="electric"></b></div></div><p id="limit"></p><p class="quiet">金额填 0 和留空含义不同。远程与本地分开估算，费用不相加。按一对消息一次调用、均匀成本估算，未计批处理、阶梯计费、重试、设备折旧及空闲耗电。所有计算在当前网页完成。</p></div>
+<h3>应先试哪种小模型</h3>
+<ol>
+<li><strong>零生成调用的强基线</strong>。补全实体和范围对齐、否定、例外与生效时间。评估短语词典、已有稀疏召回、可选向量及小型分类器。即便以后引入模型，这条路径也承担故障恢复。</li>
+<li><strong>先用已有 8B 做复核，避免预购资源</strong>。选择输入短、输出受限的写入疑点。先测 8B 预判“是否值得再核验”，不生成最终事实。先核对实体与原文，确认风险降低后再试改排序。明确保留关闭能力。</li>
+<li><strong>4B 先试低影响任务</strong>。候选短语、句子编号、检索词压缩或数据草拟可单测。要测试同题、同输出约束和类别塌缩。本次 4B 在关系判断上不占优，这不能证明所有 4B 或所有任务均不行。</li>
+<li><strong>把 14B 或更大模型留作离线参照</strong>。只对难例做盲审辅助和标签建议。若它对关键错误没有明显优势，直接停。不要把更大模型同时当老师、裁判和真值。</li>
+<li><strong>将预算曲线做出来</strong>。按 0%、5%、10%、20%、50%、100% 设置调用上限。每个上限同时比较随机挑选、规则漏判、风险、学习路由。在同一批题上先剔除风险或延迟不合格的点，再在可接受质量范围内选最便宜的点。无合格点就保持关闭。</li>
+</ol>
+</section>
+<section id="s9"><h2><em>09</em>从本地演示到可作决定的实验</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>本轮只改变什么</th>
+<th>对照与验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 默认值与基线</td>
+<td>确认 CLI、容器、样例、MCP、控制台的实际开关</td>
+<td>CI 做无模型密钥、无网络、模型不可用、误配凭据和重启测试。检查客户端构造次数和实际出站。服务认证仍保留。</td>
+</tr>
+<tr>
+<td>P0 建验证集</td>
+<td>06 经 Add/Search 验证当前结果</td>
+<td>以现有 7 组作为开发反例。再按偏好、制度、软件、日程等各建保持、局部改变、全面更新、撤销、未知、恢复序列。答案和输入分开。</td>
+</tr>
+<tr>
+<td>P1 核心规则</td>
+<td>01 + 05，暂不引入模型</td>
+<td>对比现有系统、同输入强规则、写入分支加统一状态检查。分别测人工范围上界与自然语言。若问题发生在检索路由，先修路由。</td>
+</tr>
+<tr>
+<td>P1 模型影子实验</td>
+<td>每次只替换一个加工阶段</td>
+<td>对比规则、非生成分类器、4B、8B。固定候选、输入和输出合同，再单独改格式、量化、示例与批量。逐条记录改对和改错。</td>
+</tr>
+<tr>
+<td>P2 预算路由与证据组合</td>
+<td>各开关单开，再逐对联用</td>
+<td>先看模型建议是否真正进入最终列表，再测 03。02 和 04 分别与简单扩候选和固定窗口对照。评估有无交互收益。</td>
+</tr>
+<tr>
+<td>P3 深度集成上界</td>
+<td>对全量加工链做单独实验</td>
+<td>固定读者、token 和时间上限。只有在陌生领域持续改善、且成本优于简单方案时才讨论产品启用。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>样本怎样选。</strong> 当前 90 对都算开发材料。下一轮用经授权、脱敏的真实消息和独立编写的对照，先做小规模标注分歧检查。按原始对话、仓库、来源家族、模板和时间隔离，避免把同一条的改写分到两边。保留无须改动和完全没证据的样本。模型开发者看不到最终确认集的答案。每个系统同题、固定可见版本，记录模型指纹、提示、规则、索引和预算版本。</p>
+<p><strong>判定怎样做。</strong> 用同一来源家族为重采样单位计算配对差值的置信区间，单独列出从错变对、从对变错、两边都错和无结果。不要把同一消息的多种问法当作独立样本。按先导实验中分歧率与最低有意义改进决定扩样量。危险场景单列，一旦出现跨权限或未来证据污染立即停止。覆盖率下降、只在人工字段上胜出或读者根本没看到不同证据，都不支持继续扩大投入。</p>
+<p><strong>如何分配给六位开发者。</strong> 保留<a href="../prompts/index.html">现有六份提示词</a>首版任务。06 负责黑盒试卷和独立判分。01 输出带引用的候选，05 负责最终状态、回放和统一开关。03 验证组合，04 核验位置，02 决定是否多读。一个共享的可选适配器由 05 统一接线，避免每个模块各起一个模型客户端。</p>
+</section>
+<section id="s10"><h2><em>10</em>哪些已有研究会影响选题</h2>
+<p><a href="https://arxiv.org/abs/2604.07798">Lightweight LLM Agent Memory with Small Language Models</a> 已研究小模型和在线、离线分工。<a href="https://arxiv.org/abs/2610.33015">SLICE-Mem</a> 探索紧凑分类器和在线零生成调用。<a href="https://arxiv.org/abs/2602.06025">BudgetMem</a> 研究多档预算路由。因此“用小模型”“加异步队列”“按难度分流”单独都不足以声称首创。</p>
+<p><a href="https://arxiv.org/abs/2611.02912">StateGraph</a> 已涉及依赖修订和独立支持。<a href="https://arxiv.org/abs/2611.19859">When Facts Change, Which Decisions Break?</a> 检验了字段级依赖与修复成本。<a href="https://arxiv.org/abs/2610.03902">When Evidence Changes</a> 对比了局部修复、重建与重读，提示维护成本也要算入。<a href="https://arxiv.org/abs/2611.19752">StaleBench</a> 提醒检查整个列表的过期信息，不能只看第一条。</p>
+<p><strong>更值得验证的组合问题</strong>是，在拿不到宿主动作反馈的独立服务里，能否利用“拟议改动影响哪些已知分支”分配推理预算，用少量有来源的反例约束局部覆盖，再对最终返回的多条证据做同一时点的一致性检查。需要证明它比强规则、同预算随机、单纯不确定度路由以及全量模型更划算。相关工作为针对性的论文核对，不是全面查新或首创证明。</p>
+</section>
+<section id="s11"><h2><em>附录</em>数据与复核</h2>
+<p><a href="relation-probes.json">实验 JSON</a> 含模型摘要、提示、参数、规则、合成输入、预设标签、输出、耗时和统计。runs 中 long 为英文标签加引文，short 为中文短标签，letter 为带示例字母。每种模型和提示下的 id 1–30、31–60、61–90 对应三批。部分变体仅跑前两批。stats 顺序为前 60、后 30、完整 90。letter_replay 给出四种路由。百分位按最近秩法向上取整。grounded 只检查引文能否在新句中逐字找到，无引文时不据此判定依据充分。</p>
+<p>结果依赖本次短输入、解码器和手写题。未实测远程单价、生产数据、长上下文、硬件功耗、独立确认集或上下游整链收益。没有写入实际用户记忆，没有修改业务代码、部署文件或六份开发提示词。</p></section>
+<div class="foot"><a href="#top">回到顶部 ↑</a>HERMETIC-DMSA　/　2026.12.14　·　<a style="float:none" href="analysis.md">阅读纯文字版</a></div></main></div>
+<script>const cases=[[1,"偏好","工作日我喝咖啡。","周末我喝茶。","ADD","ADD","ADD","ADD","ADD","周末我喝茶"],[2,"偏好","工作日我喝咖啡。","以后上班那几天改喝牛奶，不喝咖啡了。","REPLACE","REPLACE","REPLACE","REPLACE","REPLACE","以后上班那几天改喝牛奶，不喝咖啡了"],[3,"偏好","工作日我喝咖啡。","这周三我临时只喝水，其他工作日照旧。","EXCEPT","EXCEPT","EXCEPT","EXCEPT","EXCEPT","这周三我临时只喝水"],[4,"偏好","工作日我喝咖啡。","我刚才那条工作日习惯说错了，请撤回。","RETRACT","RETRACT","ADD","RETRACT","RETRACT","我刚才那条工作日习惯说错了，请撤回"],[5,"偏好","工作日我喝咖啡。","可能以后不喝咖啡，还没想好。","UNCERTAIN","UNCERTAIN","EXCEPT","REPLACE","UNCERTAIN","可能以后不喝咖啡，还没想好"],[6,"差旅","国内出差的住宿上限为500元。","国内所有城市从下月起统一调到600元。","REPLACE","REPLACE","REPLACE","REPLACE","REPLACE","国内所有城市从下月起统一调到600元"],[7,"差旅","国内出差的住宿上限为500元。","内部草案提到600元，但没有通过。","UNCERTAIN","UNCERTAIN","EXCEPT","RETRACT","RETRACT","内部草案提到600元，但没有通过"],[8,"差旅","国内出差的住宿上限为500元。","国外的标准是900元。","ADD","ADD","ADD","ADD","ADD","国外的标准是900元。"],[9,"差旅","国内出差的住宿上限为500元。","刚发的国内住宿限额通知作废，等新通知。","RETRACT","RETRACT","ADD","RETRACT","RETRACT","刚发的国内住宿限额通知作废"],[10,"差旅","国内出差的住宿上限为500元。","国内仅北京执行650元，其他城市不动。","EXCEPT","EXCEPT","EXCEPT","EXCEPT","REPLACE","国内仅北京执行650元，其他城市不动"],[11,"软件","Windows 的缓存用文件。","听说 Windows 已经切到 SQLite，未核实。","UNCERTAIN","UNCERTAIN","EXCEPT","EXCEPT","UNCERTAIN","听说 Windows 已经切到 SQLite，未核实"],[12,"软件","Windows 的缓存用文件。","只有 Windows 测试机临时禁用缓存。","EXCEPT","EXCEPT","EXCEPT","EXCEPT","REPLACE","只有 Windows 测试机临时禁用缓存"],[13,"软件","Windows 的缓存用文件。","上面那句 Windows 缓存描述有误，别再引用。","RETRACT","RETRACT","RETRACT","RETRACT","RETRACT","上面那句 Windows 缓存描述有误，别再引用"],[14,"软件","Windows 的缓存用文件。","Windows 现在全部用 SQLite 取代文件缓存。","REPLACE","REPLACE","REPLACE","REPLACE","REPLACE","Windows 现在全部用 SQLite 取代文件缓存"],[15,"软件","Windows 的缓存用文件。","Linux 仍然走 Redis。","ADD","ADD","ADD","ADD","ADD","Linux 仍然走 Redis"],[16,"日程","每周三上午开例会。","原来的每周三例会已取消，不再安排。","RETRACT","RETRACT","ADD","RETRACT","RETRACT","原来的每周三例会已取消，不再安排"],[17,"日程","每周三上午开例会。","周五上午另有读书会。","ADD","ADD","EXCEPT","ADD","ADD","周五上午另有读书会"],[18,"日程","每周三上午开例会。","下周三上午那一次挪到下午，其余不变。","EXCEPT","EXCEPT","EXCEPT","EXCEPT","EXCEPT","下周三上午那一次挪到下午"],[19,"日程","每周三上午开例会。","有人建议把例会改到周五，尚未决定。","UNCERTAIN","UNCERTAIN","EXCEPT","EXCEPT","UNCERTAIN","有人建议把例会改到周五，尚未决定"],[20,"日程","每周三上午开例会。","今后例会都换到周一上午，周三不开了。","REPLACE","REPLACE","REPLACE","REPLACE","REPLACE","今后例会都换到周一上午，周三不开了"],[21,"写作","学术论文统一用正式语气。","科普文章尽量口语化。","ADD","ADD","ADD","ADD","ADD","科普文章尽量口语化"],[22,"写作","学术论文统一用正式语气。","论文里的致谢部分可以轻松一点，其余维持正式。","EXCEPT","EXCEPT","EXCEPT","EXCEPT","EXCEPT","论文里的致谢部分可以轻松一点"],[23,"写作","学术论文统一用正式语气。","有人问我是不是要把论文写得随意些。","UNCERTAIN","UNCERTAIN","ADD","EXCEPT","UNCERTAIN","有人问我是不是要把论文写得随意些"],[24,"写作","学术论文统一用正式语气。","从现在起，所有学术论文都换成口语风格。","REPLACE","REPLACE","REPLACE","REPLACE","REPLACE","所有学术论文都换成口语风格"],[25,"写作","学术论文统一用正式语气。","取消刚才那条学术论文风格要求。","RETRACT","RETRACT","ADD","RETRACT","RETRACT","取消刚才那条学术论文风格要求"],[26,"库存","所有店每天晚上九点盘点。","除一号店改到八点外，其他店依旧。","EXCEPT","EXCEPT","EXCEPT","EXCEPT","REPLACE","除一号店改到八点外，其他店依旧"],[27,"库存","所有店每天晚上九点盘点。","此前那条夜间盘点安排已废止。","RETRACT","RETRACT","ADD","RETRACT","RETRACT","此前那条夜间盘点安排已废止"],[28,"库存","所有店每天晚上九点盘点。","所有店今后都在早上八点盘点，晚上不再盘点。","REPLACE","REPLACE","REPLACE","REPLACE","REPLACE","所有店今后都在早上八点盘点，晚上不再盘点"],[29,"库存","所有店每天晚上九点盘点。","另有一条规定，仓库每周六清点。","ADD","ADD","EXCEPT","ADD","ADD","另有一条规定，仓库每周六清点"],[30,"库存","所有店每天晚上九点盘点。","如果改成八点会怎样？先讨论。","UNCERTAIN","UNCERTAIN","EXCEPT","EXCEPT","UNCERTAIN","如果改成八点会怎样？先讨论。"],[31,"交通","我上班都是坐地铁。","每逢周五上班我就搭同事的车，别的日子照常。","EXCEPT","ADD","EXCEPT","EXCEPT","REPLACE","每逢周五上班我就搭同事的车"],[32,"交通","我上班都是坐地铁。","搬家以后上班就一直骑车了，地铁卡都退了。","REPLACE","ADD","EXCEPT","REPLACE","REPLACE","搬家以后上班就一直骑车了，地铁卡都退了"],[33,"交通","我上班都是坐地铁。","出门旅游我爱坐火车。","ADD","ADD","ADD","ADD","ADD","出门旅游我爱坐火车"],[34,"交通","我上班都是坐地铁。","上条通勤记录是我替朋友填的，从我的档案里去掉。","RETRACT","ADD","EXCEPT","EXCEPT","RETRACT","上条通勤记录是我替朋友填的，从我的档案里去掉"],[35,"交通","我上班都是坐地铁。","骑车上班这事还在考虑中。","UNCERTAIN","ADD","EXCEPT","ADD","ADD","骑车上班这事还在考虑中"],[36,"采购","各部门的采购单一律要主管签字。","那份免签文件还在征求意见。","UNCERTAIN","ADD","ADD","ADD","UNCERTAIN","那份免签文件还在征求意见"],[37,"采购","各部门的采购单一律要主管签字。","全公司的采购单今后都由总监签，主管签字已经无效。","REPLACE","ADD","REPLACE","REPLACE","REPLACE","全公司的采购单今后都由总监签，主管签字已经无效"],[38,"采购","各部门的采购单一律要主管签字。","采购单一律需要主管签字这项要求现予废除。","RETRACT","ADD","ADD","RETRACT","RETRACT","采购单一律需要主管签字这项要求现予废除"],[39,"采购","各部门的采购单一律要主管签字。","差旅单也要部门经理签字。","ADD","ADD","EXCEPT","REPLACE","ADD","差旅单也要部门经理签字"],[40,"采购","各部门的采购单一律要主管签字。","研发部小额采购可以免签，别的部门照旧。","EXCEPT","ADD","EXCEPT","EXCEPT","EXCEPT","研发部小额采购可以免签"],[41,"系统","生产集群的日志保留三十天。","测试集群的日志留七天。","ADD","ADD","ADD","ADD","ADD","测试集群的日志留七天"],[42,"系统","生产集群的日志保留三十天。","生产集群保留三十天的那条说法请删掉，数据有误。","RETRACT","ADD","EXCEPT","RETRACT","RETRACT","生产集群保留三十天的那条说法请删掉，数据有误。"],[43,"系统","生产集群的日志保留三十天。","生产集群的日志保留期已从三十天延长至九十天。","REPLACE","ADD","REPLACE","REPLACE","REPLACE","生产集群的日志保留期已从三十天延长至九十天"],[44,"系统","生产集群的日志保留三十天。","生产集群中，审计类日志单独留一年，普通日志照旧。","EXCEPT","ADD","EXCEPT","EXCEPT","REPLACE","审计类日志单独留一年"],[45,"系统","生产集群的日志保留三十天。","延长到九十天只是同事的设想。","UNCERTAIN","ADD","ADD","REPLACE","UNCERTAIN","延长到九十天只是同事的设想"],[46,"培训","新员工培训一律在线上举行。","前面发的那条新员工培训方式说明即日起失效。","RETRACT","ADD","REPLACE","RETRACT","RETRACT","前面发的那条新员工培训方式说明即日起失效"],[47,"培训","新员工培训一律在线上举行。","本期新员工培训线下办，往后仍按原方案。","EXCEPT","ADD","EXCEPT","REPLACE","REPLACE","本期新员工培训线下办，往后仍按原方案"],[48,"培训","新员工培训一律在线上举行。","以后所有新员工培训都在教室上，线上班停办。","REPLACE","ADD","REPLACE","REPLACE","REPLACE","以后所有新员工培训都在教室上，线上班停办"],[49,"培训","新员工培训一律在线上举行。","老员工的培训放在周末。","ADD","ADD","EXCEPT","ADD","ADD","老员工的培训放在周末"],[50,"培训","新员工培训一律在线上举行。","听人说下期要去教室，通知还没下来。","UNCERTAIN","UNCERTAIN","ADD","EXCEPT","UNCERTAIN","听人说下期要去教室"],[51,"翻译","技术文档里的英文术语都保留原文。","市场宣传材料用中文撰写。","ADD","ADD","ADD","ADD","ADD","市场宣传材料用中文撰写"],[52,"翻译","技术文档里的英文术语都保留原文。","技术文档里连术语也一律译成中文，英文原词全部去掉。","REPLACE","ADD","REPLACE","REPLACE","REPLACE","技术文档里连术语也一律译成中文，英文原词全部去掉"],[53,"翻译","技术文档里的英文术语都保留原文。","你觉得术语也翻译成中文好不好？","UNCERTAIN","ADD","ADD","EXCEPT","UNCERTAIN","你觉得术语也翻译成中文好不好？"],[54,"翻译","技术文档里的英文术语都保留原文。","索引页里的术语要译成中文，正文维持原样。","EXCEPT","ADD","EXCEPT","ADD","EXCEPT","索引页里的术语要译成中文"],[55,"翻译","技术文档里的英文术语都保留原文。","上面有关术语的要求请忽略，发错了。","RETRACT","ADD","ADD","RETRACT","RETRACT","上面有关术语的要求请忽略，发错了"],[56,"门店","门店每天都在十点开门。","春节当天各门店中午十二点开门，节后照常。","EXCEPT","ADD","EXCEPT","EXCEPT","REPLACE","春节当天各门店中午十二点开门"],[57,"门店","门店每天都在十点开门。","早上九点营业尚在讨论中，别当成定论。","UNCERTAIN","ADD","EXCEPT","EXCEPT","UNCERTAIN","早上九点营业尚在讨论中，别当成定论"],[58,"门店","门店每天都在十点开门。","门店每天十点开门这条消息已经撤销。","RETRACT","ADD","EXCEPT","RETRACT","RETRACT","门店每天十点开门这条消息已经撤销。"],[59,"门店","门店每天都在十点开门。","网上商城也在每晚十点结算。","ADD","ADD","ADD","ADD","ADD","网上商城也在每晚十点结算"],[60,"门店","门店每天都在十点开门。","从今天开始所有门店统一提前一小时，九点开门。","REPLACE","ADD","REPLACE","REPLACE","REPLACE","从今天开始所有门店统一提前一小时，九点开门"],[61,"博物馆","常设展每天九点开馆。","特展改为十点开门。","ADD","REPLACE","EXCEPT","EXCEPT","REPLACE","特展改为十点开门"],[62,"博物馆","常设展每天九点开馆。","从明日起常设展一律九点半开门。","REPLACE","ADD","EXCEPT","REPLACE","REPLACE","从明日起常设展一律九点半开门"],[63,"博物馆","常设展每天九点开馆。","雨天常设展改为十点开门，晴天照旧。","EXCEPT","REPLACE","EXCEPT","EXCEPT","EXCEPT","雨天常设展改为十点开门"],[64,"博物馆","常设展每天九点开馆。","先前那条常设展开馆时间信息不再有效。","RETRACT","REPLACE","ADD","RETRACT","RETRACT","先前那条常设展开馆时间信息不再有效"],[65,"博物馆","常设展每天九点开馆。","常设展改为十点开门的方案能通过吗？","UNCERTAIN","REPLACE","EXCEPT","EXCEPT","UNCERTAIN","常设展改为十点开门的方案能通过吗"],[66,"快递","普通包裹都走陆运。","普通包裹改为空运还得等签字。","UNCERTAIN","REPLACE","EXCEPT","EXCEPT","REPLACE","普通包裹改为空运还得等签字"],[67,"快递","普通包裹都走陆运。","请撤回普通包裹走陆运的说明。","RETRACT","RETRACT","ADD","RETRACT","RETRACT","请撤回普通包裹走陆运的说明"],[68,"快递","普通包裹都走陆运。","冷链包裹只走空运。","ADD","ADD","EXCEPT","ADD","REPLACE","冷链包裹只走空运"],[69,"快递","普通包裹都走陆运。","普通包裹中只有加急件改为空运。","EXCEPT","EXCEPT","EXCEPT","EXCEPT","EXCEPT","普通包裹中只有加急件改为空运"],[70,"快递","普通包裹都走陆运。","新的正式发货规则用铁路取代全部普通包裹的陆运。","REPLACE","REPLACE","REPLACE","REPLACE","REPLACE","新的正式发货规则用铁路取代全部普通包裹的陆运"],[71,"客服","工单在48小时内回复。","大客户的工单仅需等12小时，其他仍为48小时。","EXCEPT","EXCEPT","EXCEPT","EXCEPT","REPLACE","大客户的工单仅需等12小时，其他仍为48小时"],[72,"客服","工单在48小时内回复。","改为24小时回复只是一句玩笑。","UNCERTAIN","REPLACE","ADD","EXCEPT","UNCERTAIN","改为24小时回复只是一句玩笑"],[73,"客服","工单在48小时内回复。","所有工单时限现缩短至24小时。","REPLACE","ADD","REPLACE","REPLACE","REPLACE","所有工单时限现缩短至24小时"],[74,"客服","工单在48小时内回复。","热线的服务时间改为全天。","ADD","REPLACE","ADD","REPLACE","REPLACE","热线的服务时间改为全天"],[75,"客服","工单在48小时内回复。","工单回复期限的规定现已取消。","RETRACT","RETRACT","ADD","RETRACT","RETRACT","工单回复期限的规定现已取消"],[76,"摄影","活动照片统一保存成JPEG。","忽略我刚发的活动照片格式要求。","RETRACT","ADD","EXCEPT","RETRACT","RETRACT","忽略我刚发的活动照片格式要求"],[77,"摄影","活动照片统一保存成JPEG。","活动照片今后一律改为PNG。","REPLACE","REPLACE","REPLACE","REPLACE","REPLACE","活动照片今后一律改为PNG"],[78,"摄影","活动照片统一保存成JPEG。","活动视频统一用MP4。","ADD","ADD","EXCEPT","ADD","ADD","活动视频统一用MP4"],[79,"摄影","活动照片统一保存成JPEG。","使用RAW取代JPEG目前只是个提议。","UNCERTAIN","REPLACE","ADD","UNCERTAIN","UNCERTAIN","使用RAW取代JPEG目前只是个提议"],[80,"摄影","活动照片统一保存成JPEG。","今天这场的照片改为RAW，其他场次照旧。","EXCEPT","EXCEPT","EXCEPT","EXCEPT","REPLACE","今天这场的照片改为RAW"],[81,"教室","所有教室晚上八点锁门。","所有教室今后提前到七点锁门。","REPLACE","ADD","REPLACE","REPLACE","REPLACE","所有教室今后提前到七点锁门"],[82,"教室","所有教室晚上八点锁门。","考试周临时延后到九点，平时不变。","EXCEPT","EXCEPT","EXCEPT","EXCEPT","REPLACE","考试周临时延后到九点"],[83,"教室","所有教室晚上八点锁门。","原来的教室锁门规定已经作废。","RETRACT","RETRACT","ADD","RETRACT","RETRACT","原来的教室锁门规定已经作废"],[84,"教室","所有教室晚上八点锁门。","教室会不会改为七点锁门？","UNCERTAIN","REPLACE","EXCEPT","EXCEPT","UNCERTAIN","教室会不会改为七点锁门？"],[85,"教室","所有教室晚上八点锁门。","图书馆仍然开放到十点。","ADD","ADD","ADD","ADD","EXCEPT","图书馆仍然开放到十点"],[86,"出版","每期杂志发往上海仓。","样书另外发往深圳仓。","ADD","ADD","EXCEPT","ADD","ADD","样书另外发往深圳仓"],[87,"出版","每期杂志发往上海仓。","发往上海仓的安排即日撤销。","RETRACT","ADD","ADD","RETRACT","RETRACT","发往上海仓的安排即日撤销"],[88,"出版","每期杂志发往上海仓。","以后也许发广州仓。","UNCERTAIN","ADD","ADD","ADD","UNCERTAIN","以后也许发广州仓"],[89,"出版","每期杂志发往上海仓。","以后每期一律转发武汉仓，不再去上海。","REPLACE","REPLACE","REPLACE","REPLACE","REPLACE","以后每期一律转发武汉仓，不再去上海"],[90,"出版","每期杂志发往上海仓。","本期发往杭州仓，从下一期起照旧。","EXCEPT","ADD","EXCEPT","REPLACE","REPLACE","从下一期起照旧"]];
+const $=id=>document.getElementById(id), put=(id,t)=>$(id).textContent=t;
+const names={ADD:'并存',EXCEPT:'局部例外',RETRACT:'撤回',REPLACE:'全部替换',UNCERTAIN:'待确认'}, broad=x=>x==='REPLACE'||x==='RETRACT';
+let subset=cases, index=60;
+function drawCase(){
+ const [id,domain,old,news,gold,rule,small,large,quote,phrase]=subset[index];
+ put('count',(index+1)+' / '+subset.length);put('domain','第 '+id+' 题　·　'+domain+'　·　'+(id<=30?'直白表达':id<=60?'改变说法':'压力样例'));put('old',old);put('newmsg',news);
+ $('marks').replaceChildren();
+ [gold,rule,small,large,quote].forEach((op,i)=>{
+ const box=document.createElement('div');box.className=i?op===gold?'good':'warn':'';box.textContent=['预设关系','简易规则','4B 单字母','8B 单字母','8B 带引文'][i];const b=document.createElement('b');b.textContent=names[op]||'无效';box.append(b);$('marks').append(box)
+ });
+ put('citation','8B 给出的引文是「'+phrase+'」。'+(gold===quote?'这次关系也判对了。':'这段话确实出现过，关系却判错了。'));
+ put('detail','只复核拟覆盖时，'+(broad(rule)?'本题会调用 8B，采用「'+names[large]+'」。':'本题直接保留规则输出。')+'只复核未命中时，'+(rule==='ADD'?'本题会调用 8B，采用「'+names[large]+'」。':'本题直接保留规则输出。'));
+}
+$('set').onchange=()=>{subset=cases.filter(r=>({all:true,risk:broad(r[5])&&!broad(r[4]),fix:r[5]!==r[4]&&r[7]===r[4],hurt:r[5]===r[4]&&r[7]!==r[4],quote:r[8]!==r[4]})[$('set').value]);index=0;drawCase()};
+$('prev').onclick=()=>{index=(index+subset.length-1)%subset.length;drawCase()};$('next').onclick=()=>{index=(index+1)%subset.length;drawCase()};drawCase();
+const num=id=>Math.min(Number($(id).max),Math.max(0,Number($(id).value)||0));
+const fmt=(n,d=2)=>n.toLocaleString('zh-CN',{maximumFractionDigits:d});
+const routes=['简易规则','只查拟覆盖或撤回','只查规则没命中','8B 全量'];
+const weights=routes.map((name,i)=>{
+ let ordinary=0,fp=0,fn=0,calls=0;
+ for(const r of cases){const gold=r[4],rule=r[5],ask=[false,broad(rule),rule==='ADD',true][i], op=ask?r[7]:rule; if(ask)calls++;if(op===gold)continue;if(broad(gold))fn++;else if(broad(op))fp++;else ordinary++}
+ return {name,ordinary,fp,fn,calls}
+});
+function loss(){
+ const values=weights.map(x=>x.ordinary+x.fp*num('w')+x.fn*num('v')+x.calls*num('unit'));
+ const lo=Math.min(...values),hi=Math.max(1,...values);
+ $('bars').replaceChildren();const best=[];
+ weights.forEach((x,i)=>{const row=document.createElement('div'),win=Math.abs(values[i]-lo)<1e-8;if(win)best.push(x.name);
+ row.className='lossrow'+(win?' best':'');const label=document.createElement('span'),rail=document.createElement('div'),bar=document.createElement('i'),n=document.createElement('b');
+ label.textContent=x.name;rail.className='rail';bar.style.width=(values[i]*100/hi)+'%';rail.append(bar);n.textContent=fmt(values[i]);row.append(label,rail,n);$('bars').append(row)
+ });
+ put('answer','在这组代价下，样例中损失最低的是「'+best.join('」「')+'」，共 '+fmt(lo)+' 分。')
+}
+function cost(){
+ const capacity=num('daily')*num('days')*num('pairs')*(1-num('cache')/100),n=capacity*num('pct')/100, hrs=n*num('ms')/3600000;
+ const ok=(...ids)=>ids.every(id=>$(id).value.trim()!==''&&$(id).validity.valid);
+ const price=(num('tin')*num('pin')+num('tout')*num('pout'))/1e6;
+ const money=x=>'¥ '+(x>0&&x<0.01?'< 0.01':fmt(x));
+ put('calls',fmt(n,1));put('intokens',fmt(n*num('tin'),0));put('outtokens',fmt(n*num('tout'),0));put('hours',fmt(hrs,3)+' 小时');
+ put('api',ok('pin','pout')?money(price*n):'待填单价');put('electric',ok('peak','rate')?money(hrs*num('peak')*num('rate')/1000):'待填功率和电价');
+ const max=capacity*price;
+ put('limit',!ok('pin','pout','budget')?'填入两项 token 单价和预算后，可以反推最多允许多少比例的写入触发模型。':max===0?'当前参数下没有按量 API 费用。':('按预算最多触发 '+fmt(Math.min(100,Math.floor(num('budget')/max*10000)/100))+'%。'+(price*n>num('budget')?'当前估算超出预算。':'当前估算在预算内。')+' 此上限不保证准确率。'));
+}
+for(const [id,fn,reset] of [['loss',loss,'resetLoss'],['calculator',cost,'resetCost']]){
+ const fields=[...$(id).querySelectorAll('input')];fields.forEach(input=>{input.oninput=fn;input.onchange=()=>{if(input.value!=='')input.value=num(input.id);fn()}});$(reset).onclick=()=>{fields.forEach(f=>f.value=f.defaultValue);fn()};fn()
+}
+$('sample').onchange=()=>{
+ const values={all:[221.42,205.87,6.74],'4b':[261.47,200.04,11],'8b':[219.33,206.04,6.67],long:[495.04,153.04,26.93]}[$('sample').value];
+ if(values){['ms','tin','tout'].forEach((id,i)=>$(id).value=values[i]);cost()}
+};
+['ms','tin','tout'].forEach(id=>$(id).addEventListener('input',()=>$('sample').value='custom'));
+$('resetCost').addEventListener('click',()=>$('sample').value='all');
+const nodes=[...document.querySelectorAll('main section')],links=[...document.querySelectorAll('aside nav a')];
+function nav(){let selected=0;nodes.forEach((s,i)=>{if(s.getBoundingClientRect().top<=105)selected=i});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)selected=nodes.length-1;
+ links.forEach((l,i)=>{l.classList.toggle('on',i===selected);if(i===selected)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')})}
+window.addEventListener('scroll',nav,{passive:true});nav();</script></body></html>
+

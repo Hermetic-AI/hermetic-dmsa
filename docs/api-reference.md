@@ -346,6 +346,75 @@ conflict_detected=False)` 是 §4.2 的可关闭规则版：纯规则引擎，�
 所有召回通道统一生效；`scope_revision` 给出作用域当前的写入序号。普通
 `CodingMemory.search(...)` 的行为不变。
 
+### 证据状态层：统一有效性判定与失效传播（2026-12-14）
+
+`dmsa.memory` 导出 `SupportState`（`supported` 有效 / `pending` 待补 / `disputed` 争议 /
+`withdrawn` 撤销）、`SupportContext`、`SupportVerdict`、`SupportNode`（即
+`dmsa.memory.kernel.support_nodes.Node`）、`SupportError` 与
+`resolve_support(db, context, nodes) -> dict[str, SupportVerdict]`。每个断言或片段在该上下文
+下的结论只有一个来源，通用检索、证据装包、事实视图、历史回看、派生条目与下面的公共方法
+共用它。
+
+- 节点用规范 ID 指称，字段间 U+001F：`SupportNode.fact(scope, mid, body)`、
+  `SupportNode.chunk(scope, chunk_id)`、`SupportNode.line(scope, mid, body)`；`.id` 是规范 ID。
+  ID 自带作用域，调用方只能问自己作用域内的节点；
+- `SupportContext(scope, valid_at=None, known_rev=None, claims=False, query="")`：`valid_at`
+  是事实有效日（空 = 今天，格式不合法抛 `CodingMemoryValidationError`）；`known_rev` 是已知
+  版本上限（空 = 不限制）；`claims` 为真时读取方向 01 的可见断言；`query` 给出查询原文时
+  按它的条件语境（如「工作日」）判定适用范围，`claims` 随之为真；
+- `SupportVerdict(node, state, visible, reason, groups, roots, successors)`：`visible` 为假表示
+  对该上下文不可见（不存在、版本尚未到达或不在调用方作用域内）；`reason` 是原因码
+  （`superseded` / `revoked` / `outside_validity` / `conflict` / `support_lost` / `contested`
+  / `not_known_yet` / `scope` …）；`groups` 是当前完整的依据组（成员为节点 ID），`roots` 是这些
+  依据的来源根，`successors` 是取代它的现行断言，三者都只含调用方作用域内的节点；
+  `current` 表示能否作现状交付（有效，或带说明的争议）；`to_dict()` 可序列化。
+
+`CodingMemory` 上的五个方法（`dmsa.memory.coding.support_api.SupportApi`）：
+
+| 方法 | 返回 | 说明 |
+| --- | --- | --- |
+| `resolve_support(user_id, nodes, *, repo="", valid_at=None, known_rev=None, query="")` | `dict[str, SupportVerdict]` | 统一核验 |
+| `register_support(user_id, conclusion, premises, *, origin, repo="", root=None, evidence=(), known_rev=None)` | 组号 `str` | 登记一条完整理由（组内全必需）；同一结论登记多组即组间任选；`origin` 取 `"system"` 或 `"explicit"`；`root` 声明这条依赖的来源根（缺省取前提本身，须真实存在于该作用域），与原件同源的转述在原件撤销后不能再单独支撑结论 |
+| `decide_support(user_id, node, action, *, repo="", decided_by)` | 事件序号 `int` | `action` 取 `"withdraw"` / `"restore"`；决定占用作用域的一个新版本号（口径与 Add 相同），自该版本起生效，更早的回看不受影响 |
+| `sync_support(user_id, repo="", *, force=False)` | `dict` | 把增量索引追到当前坐标：`rebuilt` / `seeds` / `touched` / `changed` / `graph_nodes` / `overflow` / `elapsed_ms`；可选能力，读取路径不依赖它 |
+| `verify_support_index(user_id, repo="")` | `dict` | 比对增量索引与独立全量重算：`consistent` / `mismatched` / `missing` / `extra` |
+
+入参不合法（跨作用域、节点不存在于该作用域、版本超前、`origin` 取值不对、结论把自己
+当成前提）抛 `SupportError`（`DMSAError` 子类）。依赖的来源只有两类：有原件可追溯的显式
+引用——使用者消息里独占一行的 `This is because …` / `这是因为 …`，每个子句都要能在本作用域
+逐字找到，按 scope 惰性物化（幂等、可重放）——与调用方登记；两段文字相似不构成依赖。
+
+读取路径（`SearchPolicy.support_state` 打开时，默认 0）：闸门核对候选切片**承载的断言行**；
+每一行都不是现状 → 整条不交付并让位给后面的候选；只有一部分行过期 → 不删掉其余行，
+收窄为剩余现行行的子区间（来源头 `chars=S:E` 同步改写）或就地留一句
+`[no longer current: line omitted]`；争议行照常交付、来源头加 `[disputed]`。`CodingMemory.search`
+的 `valid_at` 只在该开关打开时参与切片判定（事实层本来就有）。事实视图（HTTP Search 的
+事实层）在同一开关下先补入被同键最新取值排除的有效断言，再做有界补位。
+
+**分项开关**（12-14 五个方向，`SearchPolicy` 字段，全部默认 0）：
+
+| 字段 | 环境变量 | 作用 |
+| --- | --- | --- |
+| `support_state` | `DMSA_FEATURE_SUPPORT_STATE` | 05：证据状态闸门与统一核验进入检索路径 |
+| `scope_revision` | `DMSA_FEATURE_SCOPE_REVISION` | 01：可见断言进入闸门、事实判定与事实视图（断言文法首版只覆盖中文） |
+| `recheck` | `DMSA_FEATURE_RECHECK` | 02：首轮证据露出线索时做一次只读补查 |
+| `evidence_sets` | `DMSA_FEATURE_EVIDENCE_SETS` | 03：候选装不下时按完整证据组合选取 |
+| `source_span` | `DMSA_FEATURE_SOURCE_SPAN` | 04：长切片（> 600 字符）定位到与查询相关的区间 |
+
+`support_state` 与 `scope_revision` 严格独立：前者单开不读 01 的任何表，后者单开只按 01 的
+可见性生效。`dmsa.memory.kernel.features.load_policy(base=None, environ=None)` 是唯一的
+默认策略读入口（`1` / `true` / `yes` / `on` 或档位整数，其他取值抛
+`InvalidConfigValueError`）；显式传入的 `SearchPolicy` 不受环境变量影响。HTTP `/status` 的
+`features` 字段给出实例实测到的档位。关闭任一开关即恢复原路径；没有新增 HTTP 参数或
+MCP 工具，既有 `score` 不变。
+
+按作用域清理（`CodingMemory.delete_scope`）时一并删除证据状态层的六张表
+（`support_groups` / `support_members` / `support_decisions` / `support_status` /
+`support_current` / `support_progress`）以及此前漏登记的 `fact_support`、`fact_status_events`、
+`scope_claims`、`scope_overrides`、`observation_status`、`observation_status_events`、
+`rule_verification`、`memory_consolidations`、`memory_transfers`。设计、对照与回放数字见
+`docs/algorithms/1214-state.md`。
+
 ### PMD 式 DAG 视图（经验卡节点化）
 
 `CodingMemory.dag_view(user_id, node_id, hops=2, as_of=None)` 以任一切片或
@@ -742,8 +811,11 @@ object.same callbacks 1 1
 
 # Console API (dmsa-console)
 
-`dmsa-console` 是 L4 旁路运维层（`dmsa.console`），默认只读、只监听 `127.0.0.1`。
+`dmsa-console` 是 L4 旁路运维层（`dmsa.console`），默认只读、只监听 `127.0.0.1`
+（默认端口 8765，是项目唯一的前端控制台）。
 需要 `pip install "hermetic-dmsa[console]"`（等价于 `[http]`）。
+FastAPI 不可用的精简环境可用零依赖只读备胎 `dmsa-memory-browser`
+（默认端口 8766，为控制台让位；无写操作、无评测板块）。
 
 ```powershell
 .venv/Scripts/python.exe -m dmsa.console.cli --database ~/.dmsa/coding-memory.sqlite --repo-root .
@@ -900,3 +972,45 @@ node tools/frontend_smoke.mjs   # DOM 桩 + fetch 桩：每个视图 render 必�
 `tests/test_console_frontend.py` 会在 `node` 可用时自动跑这两个脚本（否则 `pytest.skip`）。
 注意 `node --check file.js` 对带 ESM 语法的 `.js` 会静默通过，脚本因此改用
 `vm.SourceTextModule` 显式按 ESM 解析。
+
+## 完整证据组合（内核模块，供 05 接线）
+
+`dmsa.memory.kernel` 下新增一组纯函数模块，只决定"这次交付哪几条证据、按什么顺序、
+边界说明写什么"，不改写原文、不改写既有 `score`、不新增 HTTP 参数。当前未接入公共
+检索路径，删除这些模块即可回退。
+
+- `dmsa.memory.kernel.evidence_sets.select_sets(candidates, *, specs=(), budget=DEFAULT_BUDGET, registered_groups=None, aliases=None, conflict_inputs=(), valid_at=None, prefer_revision=None, duplicate_threshold=0.93, max_group_width=4, max_candidates=64, allow_partial=True, annotate_missing=True) -> SelectionPlan`
+  在给定字符/token/条数预算下选出能共同支撑完整结论的证据组合。返回 `SelectionPlan`：
+  `groups`（组与成员）、`order`（交付顺序）、`rendered`（最终正文）、`covered_facets`
+  与 `missing_facets`（子问题覆盖）、`exclusions`（排除原因）、`degraded`（降级说明）、
+  `delivered`、`annotation`（覆盖边界说明）、`diagnostics`。
+- `dmsa.memory.kernel.evidence_render.validate_rendered(rendered, plan) -> RenderReport`
+  复核裁剪之后的最终正文：来源头、必要原句、否定与限制原句、降级边界说明、覆盖边界
+  说明是否仍可见；任一缺失即给出原因并标记残缺组。
+- `dmsa.memory.kernel.evidence_render.repair_rendered(rendered, plan, report) -> (str, RenderReport)`
+  撤掉被裁坏的成员整块（不改写原文），给因此失去同批前提的幸存成员补边界说明。
+- `dmsa.memory.kernel.evidence_adapter.candidates_from_messages(records, specs=())`
+  把上游已核验的消息记录适配成候选：搬运字段，并从正文派生核心原句与否定限制原句。
+- `dmsa.memory.kernel.evidence_exact.exhaustive_reference(candidates, ...)`
+  小候选池下的离线穷举参照（≤16 组），用于核对在线贪心没有明显跑偏。
+- `dmsa.memory.kernel.evidence_baseline.ranked_baseline / dedup_baseline /
+  diversity_baseline`：等预算对照用的逐条基线，与组合算法共用同一套渲染与计费口径。
+
+数据结构：`EvidenceCandidate`、`FacetSpec`、`EvidenceBudget`、`EvidenceGroup`、
+`Exclusion`、`DegradedMember`、`SelectionPlan`、`MemberCheck`、`RenderReport`，
+异常统一为 `EvidenceSetError`（继承 `CodingMemoryValidationError`）。
+
+第二阶段（影子实验，默认关闭，不接生成模型）：
+
+- `dmsa.memory.kernel.evidence_proposal.parse_proposal(payload, allowed_ids, *, max_group_width=4) -> SetProposal`
+  解析模型回包并记录结构性问题（多余字段、错类型、空组、重复编号、越权编号、组宽）。
+- `dmsa.memory.kernel.evidence_proposal.validate_proposal(proposal, candidates, *, submitted_revision=None, current_revision=None, known_version=None) -> ProposalDecision`
+  核对时序、可见性、同源复述、表版本与表对象，返回 `shadow_only` / `reject` / `discard`。
+- `dmsa.memory.kernel.evidence_shadow.run_shadow(payload, *, candidates, formal_order, formal_text, submitted_revision=None, current_revision=None, known_version=None, mode="off", case="", authorized=True, expired=False) -> ShadowRecord`
+  影子通道。`mode="off"` 时不解析回包、不建任务、不出站；开启时只产出隔离记录，
+  `applied` 恒为 `False`，撤权、回包过期与版本落后均直接丢弃。`counters()` 返回影子侧计数。
+- `dmsa.memory.kernel.evidence_integration.hit_to_candidate(hit, specs=())` /
+  `candidates_from_hits(hits, specs=(), *, visible_ids=None, active_ids=None)`
+  把真实检索命中还原成候选（读回来源头的 message / chars / rev / date）。
+- `dmsa.memory.kernel.evidence_integration.build_evidence_block(candidates, *, specs=(), budget=DEFAULT_BUDGET, registered_groups=None, valid_at=None, prefer_revision=None, repair=True) -> EvidenceBlock`
+  05 的接线入口：选出证据组合、渲染并复核，返回 `plan` / `text` / `report`。

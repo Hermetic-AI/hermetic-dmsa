@@ -9,6 +9,7 @@ from dmsa.memory.coding.schema_events import (
     OBSERVATION_STATUS_EVENTS_BACKFILL,
     OBSERVATION_STATUS_EVENTS_SCHEMA,
 )
+from dmsa.memory.kernel.support_schema import SUPPORT_SCHEMA
 
 
 def scope_token(user_id: str) -> str:
@@ -170,7 +171,8 @@ CREATE TABLE IF NOT EXISTS requests(
     + """
             CREATE TABLE IF NOT EXISTS temporal_facts(
               user_id TEXT, mid TEXT, subject TEXT, relation TEXT, value TEXT, valid_from TEXT,
-              valid_until TEXT, revision INTEGER, body TEXT, PRIMARY KEY(user_id,mid,body));
+              valid_until TEXT, revision INTEGER, body TEXT,
+              guard TEXT NOT NULL DEFAULT '', PRIMARY KEY(user_id,mid,body));
             CREATE INDEX IF NOT EXISTS facts_lookup ON temporal_facts(
                 user_id,subject,relation,revision);
             CREATE TABLE IF NOT EXISTS observation_sources(
@@ -212,6 +214,7 @@ CREATE TABLE IF NOT EXISTS requests(
     + FACT_STATUS_EVENTS_SCHEMA
     + OBSERVATION_STATUS_SCHEMA
     + OBSERVATION_STATUS_EVENTS_SCHEMA
+    + SUPPORT_SCHEMA
 )
 
 
@@ -231,6 +234,14 @@ def _episode_cond_column(db: sqlite3.Connection) -> str:
     return "ALTER TABLE episode_versions ADD COLUMN cond TEXT NOT NULL DEFAULT '';"
 
 
+def _fact_guard_column(db: sqlite3.Connection) -> str:
+    """为既有 temporal_facts 表补 guard 列 (适用范围); 新库由建表语句直接给出."""
+    columns = {str(row[1]) for row in db.execute("PRAGMA table_info(temporal_facts)")}
+    if not columns or "guard" in columns:
+        return ""
+    return "ALTER TABLE temporal_facts ADD COLUMN guard TEXT NOT NULL DEFAULT '';"
+
+
 def _fts_uses_trigram(db: sqlite3.Connection) -> bool:
     """判断既有虚表是否已是 trigram 分词; 不存在时视为无需迁移."""
     row = db.execute("SELECT sql FROM sqlite_master WHERE name='chunk_fts'").fetchone()
@@ -244,6 +255,7 @@ def initialize(db: sqlite3.Connection) -> None:
     prefix = "ALTER TABLE chunks RENAME TO legacy_chunks;" if legacy else ""
     prefix += _vector_hash_column(db)
     prefix += _episode_cond_column(db)
+    prefix += _fact_guard_column(db)
     suffix = ""
     if legacy:
         suffix = (

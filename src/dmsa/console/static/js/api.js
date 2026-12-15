@@ -12,11 +12,13 @@ export class ApiError extends Error {
   }
 }
 
+let memoryToken = "";
+
 export function getToken() {
   try {
     return localStorage.getItem(TOKEN_KEY) || "";
   } catch {
-    return "";
+    return memoryToken;
   }
 }
 
@@ -26,11 +28,9 @@ export function setToken(value) {
     else localStorage.removeItem(TOKEN_KEY);
   } catch {
     // 隐私模式下 localStorage 可能不可用；退化为内存令牌。
-    memoryToken = value;
   }
+  memoryToken = value;
 }
-
-let memoryToken = "";
 
 function authHeaders() {
   const token = getToken() || memoryToken;
@@ -116,10 +116,23 @@ export function describeError(error) {
   if (error.name === "AbortError") return "已取消";
   if (error instanceof ApiError) {
     if (error.status === 401) return "未授权：请在命令面板中设置访问令牌";
-    if (error.status === 403) return error.detail || "该能力未开启（需要对应的 --allow 开关）";
+    if (error.status === 403) return describeForbidden(error);
     if (error.status === 404) return "接口或资源不存在";
     if (error.status === 503) return error.detail || "后端暂不可用";
     return error.detail || `请求失败（${error.status}）`;
   }
   return error.message || String(error);
+}
+
+/** 403 专属翻译：能力开关给足中文指引，跨站拒绝说明原因。 */
+function describeForbidden(error) {
+  const detail = error.detail || "";
+  const capability = /capability '([a-z]+)' is disabled/i.exec(detail);
+  if (capability) {
+    const flags = { writes: "--allow-writes", jobs: "--allow-jobs", models: "--allow-models" };
+    const flag = flags[capability[1]] || "对应的 --allow 开关";
+    return `该操作需要重启控制台并开启 ${flag}（当前未开启）`;
+  }
+  if (/cross-origin/i.test(detail)) return "请求被跨站校验拒绝：请从控制台页面本身发起操作";
+  return detail || "该能力未开启（需要对应的 --allow 开关）";
 }

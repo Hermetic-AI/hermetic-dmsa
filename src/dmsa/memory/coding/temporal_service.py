@@ -38,8 +38,13 @@ class TemporalService:
         policy: SearchPolicy | None = None,
         repo: str = "",
         as_of: AsOf | None = None,
+        valid_at: str | None = None,
     ) -> TemporalResult:
-        """按时序坐标检索历史证据, 并回报作用域当前的写入序号."""
+        """按时序坐标检索历史证据, 并回报作用域当前的写入序号.
+
+        ``valid_at`` 是事实有效日; 只在证据状态开关打开时参与有效性判定, 让
+        「当时所知」(写入版本) 与「当时是否生效」(有效日) 可以分开回看。
+        """
         require_text(query, "query")
         require_identifier(user_id, "user_id")
         require_optional_identifier(repo, "repo")
@@ -51,7 +56,9 @@ class TemporalService:
         if not isinstance(as_of, AsOf):
             raise CodingMemoryValidationError("as_of must be AsOf")
         scope = scope_key(user_id, repo)
-        hits = run_search(self.store, self.retriever, selected, query, scope, top_k, as_of)
+        hits = run_search(
+            self.store, self.retriever, selected, query, scope, top_k, as_of, valid_at=valid_at
+        )
         with operation(self.store):
             revision = self.store.revision(scope)
         return TemporalResult(query=query, hits=tuple(hits), as_of=as_of, scope_revision=revision)

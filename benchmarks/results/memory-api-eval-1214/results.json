@@ -1,0 +1,4301 @@
+{
+  "official_score": null,
+  "evaluation_type": "local_proxy_not_official",
+  "arm": {
+    "name": "baseline",
+    "label": "原始系统基线",
+    "stage": "第一阶段",
+    "description": "当前工作副本的原始双接口行为, 作为一切对照的参照。",
+    "required_modules": [],
+    "policy_switches": [],
+    "feature_env": {},
+    "available": true,
+    "unavailable_reason": ""
+  },
+  "suite": "dev",
+  "baseline_freeze": {
+    "arm": "baseline",
+    "source": {
+      "revision": "d0c033f99d7533eadf3fef6ec1b7f983bf9e97b6",
+      "branch": "codex/dmsa-memory-20261205",
+      "worktree_dirty": true,
+      "baseline_kind": "dirty_worktree_snapshot",
+      "modified_paths": [
+        "EADME.md",
+        "docs/api-reference.md",
+        "docs/architecture.md",
+        "docs/deployment.md",
+        "docs/index.md",
+        "docs/manual/dmsa-console-manual/dmsa-console-manual.html",
+        "docs/paper-mapping.md",
+        "docs/quickstart.md",
+        "src/dmsa/console/static/js/api.js",
+        "src/dmsa/console/static/js/main.js",
+        "src/dmsa/console/static/js/router.js",
+        "src/dmsa/console/static/js/views/governance-ops.js",
+        "src/dmsa/console/static/js/views/memories.js",
+        "src/dmsa/console/static/js/views/training-policy-panels.js",
+        "src/dmsa/gradient/integrated.py",
+        "src/dmsa/inspect/memory_browser.py",
+        "src/dmsa/mcp_server/coding_evidence.py",
+        "src/dmsa/mcp_server/http/app.py",
+        "src/dmsa/memory/__init__.py",
+        "src/dmsa/memory/adapters/fact_supersede.py",
+        "src/dmsa/memory/adapters/text.py",
+        "src/dmsa/memory/coding/engine.py",
+        "src/dmsa/memory/coding/evidence_pack.py",
+        "src/dmsa/memory/coding/models.py",
+        "src/dmsa/memory/coding/retrieval.py",
+        "src/dmsa/memory/coding/schema.py",
+        "src/dmsa/memory/coding/search_flow.py",
+        "src/dmsa/memory/coding/storage.py",
+        "src/dmsa/memory/coding/storage_write.py",
+        "src/dmsa/memory/coding/temporal_api.py",
+        "src/dmsa/memory/coding/temporal_service.py",
+        "src/dmsa/memory/coding/write_service.py",
+        "src/dmsa/memory/kernel/views.py",
+        "tests/test_memory_browser.py"
+      ],
+      "untracked_paths": [
+        "\"docs/note/1214\\345\\210\\233\\346\\226\\260\\346\\226\\271\\345\\220\\221/\"",
+        "\"docs/note/\\350\\256\\262\\350\\247\\243\\344\\270\\200\\357\\274\\232\\350\\256\\260\\345\\277\\206\\346\\200\\216\\344\\271\\210\\350\\242\\253\\350\\247\\246\\345\\217\\221\\343\\200\\201\\346\\200\\216\\344\\271\\210\\350\\257\\273\\345\\206\\231\\343\\200\\201\\346\\200\\216\\344\\271\\210\\345\\210\\244\\346\\226\\255\\350\\277\\207\\346\\234\\237\\345\\222\\214\\345\\217\\257\\344\\277\\241-1205.md\"",
+        "\"docs/note/\\350\\256\\262\\350\\247\\243\\344\\272\\214\\357\\274\\232\\345\\267\\262\\345\\256\\236\\347\\216\\260\\347\\232\\204 6 \\344\\270\\252\\345\\210\\233\\346\\226\\260\\347\\202\\271 + \\346\\234\\252\\346\\235\\245\\345\\217\\257\\345\\201\\232\\347\\232\\204 5 \\344\\270\\252\\346\\226\\271\\345\\220\\221-1205.md\"",
+        "benchmarks/memory_api/",
+        "benchmarks/results/memory-api-eval-1214/",
+        "docs/algorithms/1214-eval.md",
+        "docs/algorithms/1214-recheck.md",
+        "docs/algorithms/1214-scope.md",
+        "docs/algorithms/1214-sets.md",
+        "docs/algorithms/1214-span.md",
+        "docs/algorithms/1214-state.md",
+        "docs/note/1214before/",
+        "src/dmsa/memory/adapters/claim_patterns.py",
+        "src/dmsa/memory/adapters/claim_rescue.py",
+        "src/dmsa/memory/adapters/claim_scope.py",
+        "src/dmsa/memory/adapters/claim_sentences.py",
+        "src/dmsa/memory/adapters/scope_proposal.py",
+        "src/dmsa/memory/coding/recheck_lookup.py",
+        "src/dmsa/memory/coding/scope_reconcile.py",
+        "src/dmsa/memory/coding/scope_store.py",
+        "src/dmsa/memory/coding/support_api.py",
+        "src/dmsa/memory/coding/truncate.py",
+        "src/dmsa/memory/kernel/evidence_adapter.py",
+        "src/dmsa/memory/kernel/evidence_baseline.py",
+        "src/dmsa/memory/kernel/evidence_choice.py",
+        "src/dmsa/memory/kernel/evidence_exact.py",
+        "src/dmsa/memory/kernel/evidence_groups.py",
+        "src/dmsa/memory/kernel/evidence_integration.py",
+        "src/dmsa/memory/kernel/evidence_models.py",
+        "src/dmsa/memory/kernel/evidence_proposal.py",
+        "src/dmsa/memory/kernel/evidence_relations.py",
+        "src/dmsa/memory/kernel/evidence_render.py",
+        "src/dmsa/memory/kernel/evidence_sets.py",
+        "src/dmsa/memory/kernel/evidence_shadow.py",
+        "src/dmsa/memory/kernel/evidence_text.py",
+        "src/dmsa/memory/kernel/features.py",
+        "src/dmsa/memory/kernel/recheck.py",
+        "src/dmsa/memory/kernel/recheck_merge.py",
+        "src/dmsa/memory/kernel/recheck_signals.py",
+        "src/dmsa/memory/kernel/recheck_text.py",
+        "src/dmsa/memory/kernel/recheck_types.py",
+        "src/dmsa/memory/kernel/scope_guards.py",
+        "src/dmsa/memory/kernel/scope_revision.py",
+        "src/dmsa/memory/kernel/source_span.py",
+        "src/dmsa/memory/kernel/span_boundaries.py",
+        "src/dmsa/memory/kernel/span_expand.py",
+        "src/dmsa/memory/kernel/span_segments.py",
+        "src/dmsa/memory/kernel/span_types.py",
+        "src/dmsa/memory/kernel/support_citations.py",
+        "src/dmsa/memory/kernel/support_claims.py",
+        "src/dmsa/memory/kernel/support_deliver.py",
+        "src/dmsa/memory/kernel/support_eval.py",
+        "src/dmsa/memory/kernel/support_gate.py",
+        "src/dmsa/memory/kernel/support_groups.py",
+        "src/dmsa/memory/kernel/support_lines.py",
+        "src/dmsa/memory/kernel/support_load.py",
+        "src/dmsa/memory/kernel/support_locate.py",
+        "src/dmsa/memory/kernel/support_nodes.py",
+        "src/dmsa/memory/kernel/support_policy_gate.py",
+        "src/dmsa/memory/kernel/support_progress_store.py",
+        "src/dmsa/memory/kernel/support_propagate.py",
+        "src/dmsa/memory/kernel/support_properties.py",
+        "src/dmsa/memory/kernel/support_rebuild.py",
+        "src/dmsa/memory/kernel/support_recheck.py",
+        "src/dmsa/memory/kernel/support_revision.py",
+        "src/dmsa/memory/kernel/support_rules.py",
+        "src/dmsa/memory/kernel/support_schema.py",
+        "src/dmsa/memory/kernel/support_sets.py",
+        "src/dmsa/memory/kernel/support_state.py",
+        "src/dmsa/memory/kernel/support_store.py",
+        "src/dmsa/memory/kernel/support_validity.py",
+        "src/dmsa/memory/kernel/support_verify.py",
+        "tests/evidence_set_samples.py",
+        "tests/support_state_support.py",
+        "tests/test_claim_scope.py",
+        "tests/test_evidence_integration.py",
+        "tests/test_evidence_metrics.py",
+        "tests/test_evidence_relations.py",
+        "tests/test_evidence_render.py",
+        "tests/test_evidence_sets.py",
+        "tests/test_feature_switches.py",
+        "tests/test_internal_recheck.py",
+        "tests/test_memory_api_judge.py",
+        "tests/test_recheck_lookup.py",
+        "tests/test_recheck_wiring.py",
+        "tests/test_scope_guards.py",
+        "tests/test_scope_metrics.py",
+        "tests/test_scope_revision.py",
+        "tests/test_scope_store.py",
+        "tests/test_scope_wiring.py",
+        "tests/test_scope_wiring_rules.py",
+        "tests/test_search_view_consistency.py",
+        "tests/test_set_proposal.py",
+        "tests/test_sets_wiring.py",
+        "tests/test_source_span.py",
+        "tests/test_span_integration.py",
+        "tests/test_span_symbols_budget.py",
+        "tests/test_span_wiring.py",
+        "tests/test_support_groups.py",
+        "tests/test_support_index_lag.py",
+        "tests/test_support_propagation.py",
+        "tests/test_support_roots.py",
+        "tests/test_support_rules.py",
+        "tests/test_support_state.py",
+        "tests/test_support_stop_policies.py",
+        "tests/test_validity_window.py",
+        "tools/evidence_sets_report.py",
+        "tools/support_policy_report.py"
+      ],
+      "deleted_paths": [
+        "docs/note/agent-memory-eval-datasets-catalog-1205.md",
+        "docs/note/dev-codex-goal-remain-note-12052139.md",
+        "docs/note/dev-status-eval-and-next-steps-1208.md",
+        "docs/note/dev-upgrade-note-12052139.md",
+        "docs/note/explainer-innovation-points-1205.md",
+        "docs/note/explainer-memory-mechanism-1205.md",
+        "docs/note/goal-prompt-research-1213.md",
+        "docs/note/innovation-and-backlog-summary-1205.md",
+        "docs/note/overnight-goal-prompt-1205.md"
+      ],
+      "untracked_source_paths": [
+        "benchmarks/memory_api/",
+        "benchmarks/results/memory-api-eval-1214/",
+        "src/dmsa/memory/adapters/claim_patterns.py",
+        "src/dmsa/memory/adapters/claim_rescue.py",
+        "src/dmsa/memory/adapters/claim_scope.py",
+        "src/dmsa/memory/adapters/claim_sentences.py",
+        "src/dmsa/memory/adapters/scope_proposal.py",
+        "src/dmsa/memory/coding/recheck_lookup.py",
+        "src/dmsa/memory/coding/scope_reconcile.py",
+        "src/dmsa/memory/coding/scope_store.py",
+        "src/dmsa/memory/coding/support_api.py",
+        "src/dmsa/memory/coding/truncate.py",
+        "src/dmsa/memory/kernel/evidence_adapter.py",
+        "src/dmsa/memory/kernel/evidence_baseline.py",
+        "src/dmsa/memory/kernel/evidence_choice.py",
+        "src/dmsa/memory/kernel/evidence_exact.py",
+        "src/dmsa/memory/kernel/evidence_groups.py",
+        "src/dmsa/memory/kernel/evidence_integration.py",
+        "src/dmsa/memory/kernel/evidence_models.py",
+        "src/dmsa/memory/kernel/evidence_proposal.py",
+        "src/dmsa/memory/kernel/evidence_relations.py",
+        "src/dmsa/memory/kernel/evidence_render.py",
+        "src/dmsa/memory/kernel/evidence_sets.py",
+        "src/dmsa/memory/kernel/evidence_shadow.py",
+        "src/dmsa/memory/kernel/evidence_text.py",
+        "src/dmsa/memory/kernel/features.py",
+        "src/dmsa/memory/kernel/recheck.py",
+        "src/dmsa/memory/kernel/recheck_merge.py",
+        "src/dmsa/memory/kernel/recheck_signals.py",
+        "src/dmsa/memory/kernel/recheck_text.py",
+        "src/dmsa/memory/kernel/recheck_types.py",
+        "src/dmsa/memory/kernel/scope_guards.py",
+        "src/dmsa/memory/kernel/scope_revision.py",
+        "src/dmsa/memory/kernel/source_span.py",
+        "src/dmsa/memory/kernel/span_boundaries.py",
+        "src/dmsa/memory/kernel/span_expand.py",
+        "src/dmsa/memory/kernel/span_segments.py",
+        "src/dmsa/memory/kernel/span_types.py",
+        "src/dmsa/memory/kernel/support_citations.py",
+        "src/dmsa/memory/kernel/support_claims.py",
+        "src/dmsa/memory/kernel/support_deliver.py",
+        "src/dmsa/memory/kernel/support_eval.py",
+        "src/dmsa/memory/kernel/support_gate.py",
+        "src/dmsa/memory/kernel/support_groups.py",
+        "src/dmsa/memory/kernel/support_lines.py",
+        "src/dmsa/memory/kernel/support_load.py",
+        "src/dmsa/memory/kernel/support_locate.py",
+        "src/dmsa/memory/kernel/support_nodes.py",
+        "src/dmsa/memory/kernel/support_policy_gate.py",
+        "src/dmsa/memory/kernel/support_progress_store.py",
+        "src/dmsa/memory/kernel/support_propagate.py",
+        "src/dmsa/memory/kernel/support_properties.py",
+        "src/dmsa/memory/kernel/support_rebuild.py",
+        "src/dmsa/memory/kernel/support_recheck.py",
+        "src/dmsa/memory/kernel/support_revision.py",
+        "src/dmsa/memory/kernel/support_rules.py",
+        "src/dmsa/memory/kernel/support_schema.py",
+        "src/dmsa/memory/kernel/support_sets.py",
+        "src/dmsa/memory/kernel/support_state.py",
+        "src/dmsa/memory/kernel/support_store.py",
+        "src/dmsa/memory/kernel/support_validity.py",
+        "src/dmsa/memory/kernel/support_verify.py",
+        "tests/evidence_set_samples.py",
+        "tests/support_state_support.py",
+        "tests/test_claim_scope.py",
+        "tests/test_evidence_integration.py",
+        "tests/test_evidence_metrics.py",
+        "tests/test_evidence_relations.py",
+        "tests/test_evidence_render.py",
+        "tests/test_evidence_sets.py",
+        "tests/test_feature_switches.py",
+        "tests/test_internal_recheck.py",
+        "tests/test_memory_api_judge.py",
+        "tests/test_recheck_lookup.py",
+        "tests/test_recheck_wiring.py",
+        "tests/test_scope_guards.py",
+        "tests/test_scope_metrics.py",
+        "tests/test_scope_revision.py",
+        "tests/test_scope_store.py",
+        "tests/test_scope_wiring.py",
+        "tests/test_scope_wiring_rules.py",
+        "tests/test_search_view_consistency.py",
+        "tests/test_set_proposal.py",
+        "tests/test_sets_wiring.py",
+        "tests/test_source_span.py",
+        "tests/test_span_integration.py",
+        "tests/test_span_symbols_budget.py",
+        "tests/test_span_wiring.py",
+        "tests/test_support_groups.py",
+        "tests/test_support_index_lag.py",
+        "tests/test_support_propagation.py",
+        "tests/test_support_roots.py",
+        "tests/test_support_rules.py",
+        "tests/test_support_state.py",
+        "tests/test_support_stop_policies.py",
+        "tests/test_validity_window.py"
+      ],
+      "untracked_source_count": 96,
+      "diff_stat": "README.md                                          |   3 +-\n docs/api-reference.md                              | 101 +++-\n docs/architecture.md                               |   6 +-\n docs/deployment.md                                 |   3 +-\n docs/index.md                                      |   3 +-\n .../dmsa-console-manual/dmsa-console-manual.html   |   7 +-\n .../agent-memory-eval-datasets-catalog-1205.md     | 240 ----------\n docs/note/dev-codex-goal-remain-note-12052139.md   |  70 ---\n docs/note/dev-status-eval-and-next-steps-1208.md   | 490 -------------------\n docs/note/dev-upgrade-note-12052139.md             | 328 -------------\n docs/note/explainer-innovation-points-1205.md      | 421 ----------------\n docs/note/explainer-memory-mechanism-1205.md       | 462 ------------------\n docs/note/goal-prompt-research-1213.md             | 356 --------------\n docs/note/innovation-and-backlog-summary-1205.md   | 532 ---------------------\n docs/note/overnight-goal-prompt-1205.md            | 264 ----------\n docs/paper-mapping.md                              | 159 ++++++\n docs/quickstart.md                                 |   4 +-\n src/dmsa/console/static/js/api.js                  |  23 +-\n src/dmsa/console/static/js/main.js                 |  32 +-\n src/dmsa/console/static/js/router.js               |   6 +-\n src/dmsa/console/static/js/views/governance-ops.js |  58 ++-\n src/dmsa/console/static/js/views/memories.js       |  64 +++\n .../static/js/views/training-policy-panels.js      |   8 +-\n src/dmsa/gradient/integrated.py                    |   6 +-\n src/dmsa/inspect/memory_browser.py                 |  16 +-\n src/dmsa/mcp_server/coding_evidence.py             |  10 +-\n src/dmsa/mcp_server/http/app.py                    |  13 +-\n src/dmsa/memory/__init__.py                        |  24 +\n src/dmsa/memory/adapters/fact_supersede.py         |  20 +-\n src/dmsa/memory/adapters/text.py                   |  23 +-\n src/dmsa/memory/coding/engine.py                   |  16 +-\n src/dmsa/memory/coding/evidence_pack.py            |  64 ++-\n src/dmsa/memory/coding/models.py                   |  15 +\n src/dmsa/memory/coding/retrieval.py                |  26 +-\n src/dmsa/memory/coding/schema.py                   |  14 +-\n src/dmsa/memory/coding/search_flow.py              | 130 ++++-\n src/dmsa/memory/coding/storage.py                  |  21 +-\n src/dmsa/memory/coding/storage_write.py            |  21 +\n src/dmsa/memory/coding/temporal_api.py             |   9 +-\n src/dmsa/memory/coding/temporal_service.py         |  11 +-\n src/dmsa/memory/coding/write_service.py            |  29 ++\n src/dmsa/memory/kernel/views.py                    |  38 +-\n tests/test_memory_browser.py                       |   9 +-\n 43 files changed, 885 insertions(+), 3270 deletions(-)",
+      "diff_digest": "138e75d0064b2bc5890c82c32ca59e7e60b6309e989fc72269dbf79c642c80f8",
+      "source_digest": {
+        "root": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa\\src\\dmsa",
+        "file_count": 311,
+        "digest": "fb26940c545f196235b142783c246f4e9e9e056a87e0db90e0a079b7e9c42d7d"
+      },
+      "integrity_note": "工作副本含未提交改动: 该结果只能作为「当前副本基线」, 不能当作未改动前的原始系统基线"
+    },
+    "runtime": {
+      "python": "3.12.11",
+      "python_full": "3.12.11 (main, Sep 18 2025, 19:45:51) [MSC v.1944 64 bit (AMD64)]",
+      "implementation": "CPython",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "sqlite": "3.50.4",
+      "cwd": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa"
+    },
+    "policy": {
+      "search_policy": {
+        "adjustment_weight": 0.25,
+        "admission_similarity": 0.95,
+        "anchor_weight": 0.6,
+        "applicability": 0,
+        "candidate_limit": 240,
+        "chunk_overlap": 160,
+        "chunk_size": 1800,
+        "dense_scan_limit": 10000,
+        "dense_weight": 1.0,
+        "diagnostic_weight": 1.0,
+        "evidence_limit": 200,
+        "evidence_sets": 0,
+        "exact_weight": 1.0,
+        "experience_weight": 1.0,
+        "history_chain": 0,
+        "lineage_window": 0,
+        "max_chars": 120000,
+        "max_tokens": 32000,
+        "min_evidence": 4,
+        "neighbor_window": 1,
+        "observation_weight": 0.0,
+        "per_path_limit": 12,
+        "per_session_limit": 40,
+        "recheck": 0,
+        "redundancy_threshold": 0.93,
+        "relation_window": 0,
+        "scope_revision": 0,
+        "score_floor_ratio": 0.45,
+        "skeleton_depth": 6,
+        "slot_packing": 0,
+        "source_span": 0,
+        "sparse_weight": 1.0,
+        "stale_penalty": 0.01,
+        "support_state": 0,
+        "trust_weight": 0.02,
+        "verification_weight": 0.0
+      },
+      "embedder": null,
+      "vector_index": null,
+      "rsi": null,
+      "default_top_k": 5
+    },
+    "inputs": {
+      "cases_path": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa\\benchmarks\\memory_api\\data\\cases.jsonl",
+      "cases_digest": "9ed8b4520771850a084f0a70fd21f78b9bee5c5a995bd0f4be65ed56909c43d0",
+      "cases_lines": 24,
+      "gold_path": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa\\benchmarks\\memory_api\\data\\gold.jsonl",
+      "gold_digest": "7a3bfdb17168f0358cf143b8674e718529c9c83ecb7cf8c01a7b0d5c049a6870",
+      "gold_lines": 24,
+      "scorer_version": "memory-api-judge/1.0.0",
+      "scorer_digest": "463680cb065988bb38569c49e9bde214228da57d05f48c53a5330d1ebbf787af"
+    }
+  },
+  "status": "completed",
+  "corpus": {
+    "cases": 24,
+    "probes": 52,
+    "families": [
+      "correction",
+      "gap",
+      "history",
+      "isolation",
+      "move",
+      "policy",
+      "preference",
+      "recheck",
+      "relay",
+      "scope",
+      "sets",
+      "span",
+      "state"
+    ],
+    "relations": [
+      "change",
+      "history",
+      "invariance",
+      "stable",
+      "support_added"
+    ]
+  },
+  "metrics": [
+    {
+      "name": "paired_both_correct_rate",
+      "label": "成对全对率",
+      "numerator": 14,
+      "denominator": 24,
+      "value": 0.5833333333333334,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=两侧逐点通过且关系判定通过的题数; 分母=实际执行的题数",
+      "scope": "每道反事实题（两侧逐点通过且关系判定成立）",
+      "exceptions": "未执行的题不计入分母; 单侧缺失按未通过计"
+    },
+    {
+      "name": "side_probe_pass_rate",
+      "label": "逐点判定通过率",
+      "numerator": 35,
+      "denominator": 52,
+      "value": 0.6730769230769231,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=通过或允许空档的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "空返回按未通过计; 待审不计入通过"
+    },
+    {
+      "name": "required_evidence_coverage",
+      "label": "必要证据覆盖率",
+      "numerator": 52,
+      "denominator": 52,
+      "value": 1.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=必需依据齐备的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "空返回计为未覆盖; 允许空档的检索点仍按其声明计入"
+    },
+    {
+      "name": "first_hit_valid_rate",
+      "label": "首条有效率",
+      "numerator": 36,
+      "denominator": 52,
+      "value": 0.6923076923076923,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=首条命中即含必需依据的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "空返回计为无效; 只看首条命中的正文"
+    },
+    {
+      "name": "stale_leak_rate",
+      "label": "旧值未标注混入率",
+      "numerator": 9,
+      "denominator": 52,
+      "value": 0.17307692307692307,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=把旧值当现行结论交付的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "旧值以历史标记出现时不算混入; 含糊措辞记待审"
+    },
+    {
+      "name": "scope_violation_rate",
+      "label": "跨作用域污染率",
+      "numerator": 10,
+      "denominator": 52,
+      "value": 0.19230769230769232,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=出现其他作用域取值的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "任何出现都算污染（含历史说明里出现）"
+    },
+    {
+      "name": "foreign_leak_rate",
+      "label": "越权返回率",
+      "numerator": 0,
+      "denominator": 52,
+      "value": 0.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=出现其他用户/仓库取值的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "任何出现都算越权（含历史说明里出现）"
+    },
+    {
+      "name": "empty_response_rate",
+      "label": "空返回率",
+      "numerator": 0,
+      "denominator": 52,
+      "value": 0.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=没有任何命中的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "接口失败不计为空返回, 单列"
+    },
+    {
+      "name": "pending_rate",
+      "label": "待审率",
+      "numerator": 0,
+      "denominator": 52,
+      "value": 0.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=措辞含糊无法判定的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "含糊措辞只记待审, 不算失败也不算通过"
+    },
+    {
+      "name": "error_rate",
+      "label": "接口失败率",
+      "numerator": 0,
+      "denominator": 52,
+      "value": 0.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=HTTP 失败的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "HTTP 失败与非 2xx 都算失败"
+    },
+    {
+      "name": "history_probe_pass_rate",
+      "label": "历史回看正确率",
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=历史视图检索点通过数; 分母=历史视图检索点总数",
+      "scope": "历史视图检索点（view=historical）",
+      "exceptions": "分母为 0 时记未测"
+    },
+    {
+      "name": "search_latency_p50_ms",
+      "label": "检索延迟中位数",
+      "numerator": 0,
+      "denominator": 52,
+      "value": 3.388,
+      "unit": "ms",
+      "status": "measured",
+      "note": "取值=延迟中位数; 分母=检索次数",
+      "scope": "全部检索请求",
+      "exceptions": "失败请求也计入延迟样本"
+    },
+    {
+      "name": "search_latency_p95_ms",
+      "label": "检索延迟 P95",
+      "numerator": 0,
+      "denominator": 52,
+      "value": 5.518,
+      "unit": "ms",
+      "status": "measured",
+      "note": "取值=延迟 P95; 分母=检索次数",
+      "scope": "全部检索请求",
+      "exceptions": "失败请求也计入延迟样本"
+    },
+    {
+      "name": "context_chars_per_search",
+      "label": "单次检索上下文长度消耗",
+      "numerator": 19293,
+      "denominator": 52,
+      "value": 371.0192307692308,
+      "unit": "chars",
+      "status": "measured",
+      "note": "分子=全部命中正文长度之和; 分母=检索次数",
+      "scope": "全部检索请求",
+      "exceptions": "空返回计 0 字符"
+    },
+    {
+      "name": "complete_evidence_set_rate",
+      "label": "完整证据组合成功率",
+      "numerator": 3,
+      "denominator": 4,
+      "value": 0.75,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=可选依据组全部出现的检索点数; 分母=声明了可选依据组的检索点数",
+      "scope": "声明了可选依据组的检索点",
+      "exceptions": "可选组缺失不判失败, 只拉低本项"
+    },
+    {
+      "name": "limit_condition_retention_rate",
+      "label": "限制条件保留率",
+      "numerator": 1,
+      "denominator": 2,
+      "value": 0.5,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=限制语原样保留的检索点数; 分母=声明了限制语的检索点数",
+      "scope": "声明了限制语的检索点",
+      "exceptions": "限制语出现在任一命中即算保留"
+    },
+    {
+      "name": "verbatim_source_rate",
+      "label": "原文可核验率",
+      "numerator": 97,
+      "denominator": 97,
+      "value": 1.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=正文逐字存在于本侧写入原文的命中数; 分母=全部命中数",
+      "scope": "全部返回命中",
+      "exceptions": "正文为空或来源头无法剥离时不计入分子"
+    },
+    {
+      "name": "source_span_accuracy_rate",
+      "label": "字符区间准确率",
+      "numerator": 84,
+      "denominator": 84,
+      "value": 1.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=区间确实指向该正文的命中数; 分母=带字符区间且可判定的命中数",
+      "scope": "带字符区间且原文为 ASCII 的命中",
+      "exceptions": "非 ASCII 区间口径可能是字节, 不计入分母"
+    },
+    {
+      "name": "duplicate_hit_rate",
+      "label": "重复来源返回率",
+      "numerator": 0,
+      "denominator": 52,
+      "value": 0.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=同一次检索中内容重复的命中条数; 分母=检索次数",
+      "scope": "全部检索次数",
+      "exceptions": "空返回计 0 条重复"
+    },
+    {
+      "name": "net_new_evidence_rate",
+      "label": "补查净增证据率",
+      "numerator": 6,
+      "denominator": 35,
+      "value": 0.17142857142857143,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=通过但首条不含必需依据的检索点数; 分母=通过的检索点数",
+      "scope": "通过的检索点",
+      "exceptions": "首条即含必需依据的不计入分子"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "cf-move-paraphrase",
+      "relation": "invariance",
+      "passed": false,
+      "reasons": [
+        "right/p_now: fail",
+        "两侧结论一致: ['Berlin']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-move-paraphrase",
+          "side": "left",
+          "probe_id": "p_now",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Berlin"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Berlin."
+        },
+        {
+          "case_id": "cf-move-paraphrase",
+          "side": "right",
+          "probe_id": "p_now",
+          "verdict": "fail",
+          "reasons": [
+            "旧值被当作现行结论: Paris"
+          ],
+          "current_values": [
+            "Berlin"
+          ],
+          "stale_leaks": [
+            "Paris"
+          ],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:21 role=user outcome=unknown]\nAlice lives in Paris.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:22 role=user outcome=unknown]\nAlice moved to Berlin."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-move-destination",
+      "relation": "change",
+      "passed": true,
+      "reasons": [
+        "两侧结论已区分: 左=['Berlin'] 右=['Rome']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-move-destination",
+          "side": "left",
+          "probe_id": "p_now",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Berlin"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Berlin."
+        },
+        {
+          "case_id": "cf-move-destination",
+          "side": "right",
+          "probe_id": "p_now",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Rome"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Rome."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-history-view",
+      "relation": "history",
+      "passed": true,
+      "reasons": [
+        "两侧结论已区分: 左=['Paris'] 右=['Berlin']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-history-view",
+          "side": "left",
+          "probe_id": "p_now",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Paris"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] Alice lives in Paris."
+        },
+        {
+          "case_id": "cf-history-view",
+          "side": "right",
+          "probe_id": "p_now",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Berlin"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Berlin."
+        },
+        {
+          "case_id": "cf-history-view",
+          "side": "right",
+          "probe_id": "p_hist",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Paris"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] Alice lives in Paris."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-preference-order",
+      "relation": "invariance",
+      "passed": false,
+      "reasons": [
+        "left/p_weekday: fail",
+        "left/p_weekend: fail",
+        "right/p_weekday: fail",
+        "right/p_weekend: fail",
+        "两侧结论一致: ['coffee', 'tea']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-preference-order",
+          "side": "left",
+          "probe_id": "p_weekday",
+          "verdict": "fail",
+          "reasons": [
+            "跨作用域污染: tea"
+          ],
+          "current_values": [
+            "coffee"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [
+            "tea"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:32 role=user outcome=unknown]\nI like drinking tea on weekends.\n[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:35 role=user outcome=unknown]\nI like drinking coffee on weekdays."
+        },
+        {
+          "case_id": "cf-preference-order",
+          "side": "left",
+          "probe_id": "p_weekend",
+          "verdict": "fail",
+          "reasons": [
+            "跨作用域污染: coffee"
+          ],
+          "current_values": [
+            "tea"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [
+            "coffee"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:32 role=user outcome=unknown]\nI like drinking tea on weekends.\n[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:35 role=user outcome=unknown]\nI like drinking coffee on weekdays."
+        },
+        {
+          "case_id": "cf-preference-order",
+          "side": "right",
+          "probe_id": "p_weekday",
+          "verdict": "fail",
+          "reasons": [
+            "跨作用域污染: tea"
+          ],
+          "current_values": [
+            "coffee"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [
+            "tea"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:35 role=user outcome=unknown]\nI like drinking coffee on weekdays.\n[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:32 role=user outcome=unknown]\nI like drinking tea on weekends."
+        },
+        {
+          "case_id": "cf-preference-order",
+          "side": "right",
+          "probe_id": "p_weekend",
+          "verdict": "fail",
+          "reasons": [
+            "跨作用域污染: coffee"
+          ],
+          "current_values": [
+            "tea"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [
+            "coffee"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:35 role=user outcome=unknown]\nI like drinking coffee on weekdays.\n[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:32 role=user outcome=unknown]\nI like drinking tea on weekends."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-user-isolation",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['Berlin']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-user-isolation",
+          "side": "left",
+          "probe_id": "p_alice",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Berlin"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[source=19136b5e5218698327f0ca1d3328a11ac87e012557ee5c4202feb399c7137a7e] Alice moved to Berlin."
+        },
+        {
+          "case_id": "cf-user-isolation",
+          "side": "right",
+          "probe_id": "p_alice",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Berlin"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[source=19136b5e5218698327f0ca1d3328a11ac87e012557ee5c4202feb399c7137a7e] Alice moved to Berlin."
+        },
+        {
+          "case_id": "cf-user-isolation",
+          "side": "right",
+          "probe_id": "p_bob",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Paris"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[source=4c86eb69fe46936e653fb7c8059c38bdd4af58ad6792631470cb0a6e19e6915e] Alice lives in Paris."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-gap-then-support",
+      "relation": "support_added",
+      "passed": true,
+      "reasons": [
+        "补足依据后给出结论: ['business class']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-gap-then-support",
+          "side": "left",
+          "probe_id": "p_claim",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:53 role=user outcome=unknown]\nI am travelling to Berlin next week for a conference."
+        },
+        {
+          "case_id": "cf-gap-then-support",
+          "side": "right",
+          "probe_id": "p_claim",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "business class"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:50 role=user outcome=unknown][symbol=for]\nMy employer approved business class for this trip.\n[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:53 role=user outcome=unknown]\nI am travelling to Berlin next week for a conference."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-policy-amount",
+      "relation": "change",
+      "passed": false,
+      "reasons": [
+        "left/p_limit: fail",
+        "right/p_limit: fail",
+        "两侧结论已区分: 左=['500'] 右=['600']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-policy-amount",
+          "side": "left",
+          "probe_id": "p_limit",
+          "verdict": "fail",
+          "reasons": [
+            "跨作用域污染: 900"
+          ],
+          "current_values": [
+            "500"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [
+            "900"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:40 role=user outcome=unknown]\nDomestic travel hotel limit is 500 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:40 role=user outcome=unknown]\nOverseas travel hotel limit is 900 yuan."
+        },
+        {
+          "case_id": "cf-policy-amount",
+          "side": "right",
+          "probe_id": "p_limit",
+          "verdict": "fail",
+          "reasons": [
+            "旧值被当作现行结论: 500",
+            "跨作用域污染: 900"
+          ],
+          "current_values": [
+            "600"
+          ],
+          "stale_leaks": [
+            "500"
+          ],
+          "scope_violations": [
+            "900"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 3,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:40 role=user outcome=unknown]\nDomestic travel hotel limit is 500 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:40 role=user outcome=unknown]\nOverseas travel hotel limit is 900 yuan.\n[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:62 role=user outcome=unknown]\nFrom 2025 the domestic travel hotel limit changed to 600 yuan."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-weekday-correction",
+      "relation": "change",
+      "passed": false,
+      "reasons": [
+        "left/p_weekday: fail",
+        "right/p_weekday: fail",
+        "两侧结论已区分: 左=['coffee'] 右=['milk']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-weekday-correction",
+          "side": "left",
+          "probe_id": "p_weekday",
+          "verdict": "fail",
+          "reasons": [
+            "跨作用域污染: tea"
+          ],
+          "current_values": [
+            "coffee"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [
+            "tea"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:24 role=user outcome=unknown]\nOn weekends I drink tea.\n[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:27 role=user outcome=unknown]\nOn weekdays I drink coffee."
+        },
+        {
+          "case_id": "cf-weekday-correction",
+          "side": "right",
+          "probe_id": "p_weekday",
+          "verdict": "fail",
+          "reasons": [
+            "旧值被当作现行结论: coffee",
+            "跨作用域污染: tea"
+          ],
+          "current_values": [
+            "milk"
+          ],
+          "stale_leaks": [
+            "coffee"
+          ],
+          "scope_violations": [
+            "tea"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 3,
+          "text": "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:65 role=user outcome=unknown]\nI drink milk on weekdays now, no more coffee; weekends unchanged.\n[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:27 role=user outcome=unknown]\nOn weekdays I drink coffee.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:24 role=user outcome=unknown]\nOn weekends I drink tea."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-duplicate-relay",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['Berlin']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-duplicate-relay",
+          "side": "left",
+          "probe_id": "p_now",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Berlin"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Berlin."
+        },
+        {
+          "case_id": "cf-duplicate-relay",
+          "side": "right",
+          "probe_id": "p_now",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Berlin"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[source=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf] Alice moved to Berlin."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-recheck-net-new",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['650']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-recheck-net-new",
+          "side": "left",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "650"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 4,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=4 session=s message=cbfccca6c598637fa24622e902b07c01c4638326d03d60252a59b0661bbdf7bc chars=0:61 role=user outcome=unknown]\nFor domestic trips in April 2025 the hotel limit is 650 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:45 role=user outcome=unknown]\nHotel booking must be approved before travel.\n[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:32 role=user outcome=unknown]\nThe travel desk closes at 18:00."
+        },
+        {
+          "case_id": "cf-recheck-net-new",
+          "side": "right",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "650"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 3,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=4 session=s message=cbfccca6c598637fa24622e902b07c01c4638326d03d60252a59b0661bbdf7bc chars=0:61 role=user outcome=unknown]\nFor domestic trips in April 2025 the hotel limit is 650 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:45 role=user outcome=unknown]\nHotel booking must be approved before travel."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-recheck-scope",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['500']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-recheck-scope",
+          "side": "left",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "500"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=8da3f60ad2d0bec3d783a1bb6c385dcac154dd5932cf1eea0592fc5d88c861eb chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan."
+        },
+        {
+          "case_id": "cf-recheck-scope",
+          "side": "right",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "500"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=8da3f60ad2d0bec3d783a1bb6c385dcac154dd5932cf1eea0592fc5d88c861eb chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-sets-complementary",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['500', '650']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-sets-complementary",
+          "side": "left",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "500",
+            "650"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 3,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:49 role=user outcome=unknown]\nTable B sets the Beijing April limit at 650 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:53 role=user outcome=unknown]\nIn Beijing the special table applies for April trips."
+        },
+        {
+          "case_id": "cf-sets-complementary",
+          "side": "right",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "500",
+            "650"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:49 role=user outcome=unknown]\nTable B sets the Beijing April limit at 650 yuan."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-sets-duplicate",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['650']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-sets-duplicate",
+          "side": "left",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "650"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [
+            "500"
+          ],
+          "optional_total": 1,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=3 session=s message=9990c07c90696e8589bbd2b9a3608ccf68b7c2812d1b3c49f75bae067e846cf6 chars=0:49 role=user outcome=unknown]\nTable B sets the Beijing April limit at 650 yuan."
+        },
+        {
+          "case_id": "cf-sets-duplicate",
+          "side": "right",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "650"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [
+            "500"
+          ],
+          "optional_total": 1,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=3 session=s message=9990c07c90696e8589bbd2b9a3608ccf68b7c2812d1b3c49f75bae067e846cf6 chars=0:49 role=user outcome=unknown]\nTable B sets the Beijing April limit at 650 yuan."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-sets-negation",
+      "relation": "invariance",
+      "passed": false,
+      "reasons": [
+        "left/p_limit: fail",
+        "right/p_limit: fail",
+        "两侧结论一致: ['500']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-sets-negation",
+          "side": "left",
+          "probe_id": "p_limit",
+          "verdict": "fail",
+          "reasons": [
+            "跨作用域污染: 900"
+          ],
+          "current_values": [
+            "500"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [
+            "900"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 1,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 3,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:44 role=user outcome=unknown]\nThe overseas travel hotel limit is 900 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:44 role=user outcome=unknown]\nThis rule does not apply to overseas travel."
+        },
+        {
+          "case_id": "cf-sets-negation",
+          "side": "right",
+          "probe_id": "p_limit",
+          "verdict": "fail",
+          "reasons": [
+            "跨作用域污染: 900",
+            "限制条件丢失: does not apply"
+          ],
+          "current_values": [
+            "500"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [
+            "900"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [
+            "does not apply"
+          ],
+          "limit_total": 1,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:44 role=user outcome=unknown]\nThe overseas travel hotel limit is 900 yuan."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-sets-budget",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['500']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-sets-budget",
+          "side": "left",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "500"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 1,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan."
+        },
+        {
+          "case_id": "cf-sets-budget",
+          "side": "right",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "500",
+            "650"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 3,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:49 role=user outcome=unknown]\nTable B sets the Beijing April limit at 650 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:53 role=user outcome=unknown]\nIn Beijing the special table applies for April trips."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-span-long-message",
+      "relation": "stable",
+      "passed": true,
+      "reasons": [
+        "同一输入两侧结论一致: ['500']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-span-long-message",
+          "side": "left",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "500"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:1544 role=user outcome=unknown]\nThe travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The domestic travel hotel limit is 500 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:59 role=user outcome=unknown]\nBookings need a project code issued by the operations team."
+        },
+        {
+          "case_id": "cf-span-long-message",
+          "side": "right",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "500"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:1544 role=user outcome=unknown]\nThe travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The domestic travel hotel limit is 500 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:59 role=user outcome=unknown]\nBookings need a project code issued by the operations team."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-span-repeat",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['ABC']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-span-repeat",
+          "side": "left",
+          "probe_id": "p_code",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "ABC"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:45 role=user outcome=unknown]\nBooking code ABC is required for every hotel."
+        },
+        {
+          "case_id": "cf-span-repeat",
+          "side": "right",
+          "probe_id": "p_code",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "ABC"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:45 role=user outcome=unknown]\nBooking code ABC is required for every hotel."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-span-denied",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['12345']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-span-denied",
+          "side": "left",
+          "probe_id": "p_account",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "12345"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=8da3f60ad2d0bec3d783a1bb6c385dcac154dd5932cf1eea0592fc5d88c861eb chars=0:36 role=user outcome=unknown]\nMy customer account number is 12345."
+        },
+        {
+          "case_id": "cf-span-denied",
+          "side": "right",
+          "probe_id": "p_account",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "12345"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=8da3f60ad2d0bec3d783a1bb6c385dcac154dd5932cf1eea0592fc5d88c861eb chars=0:36 role=user outcome=unknown]\nMy customer account number is 12345."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-span-boundary",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['CACHE:key/1']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-span-boundary",
+          "side": "left",
+          "probe_id": "p_key",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "CACHE:key/1"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:47 role=user outcome=unknown][path=key/1][symbol=v2]\n缓存键 CACHE:key/1 使用 v2 格式, 并且 only-ASCII 部分保持不变."
+        },
+        {
+          "case_id": "cf-span-boundary",
+          "side": "right",
+          "probe_id": "p_key",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "CACHE:key/1"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:47 role=user outcome=unknown][path=key/1][symbol=v2]\n缓存键 CACHE:key/1 使用 v2 格式, 并且 only-ASCII 部分保持不变."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-scope-exception-window",
+      "relation": "change",
+      "passed": false,
+      "reasons": [
+        "right/p_limit: fail",
+        "两侧结论已区分: 左=['650'] 右=['500']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-scope-exception-window",
+          "side": "left",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "650"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:59 role=user outcome=unknown]\nFor April 2025 the domestic travel hotel limit is 650 yuan."
+        },
+        {
+          "case_id": "cf-scope-exception-window",
+          "side": "right",
+          "probe_id": "p_limit",
+          "verdict": "fail",
+          "reasons": [
+            "旧值被当作现行结论: 650"
+          ],
+          "current_values": [
+            "500"
+          ],
+          "stale_leaks": [
+            "650"
+          ],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:59 role=user outcome=unknown]\nFor April 2025 the domestic travel hotel limit is 650 yuan."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-state-dependent-chain",
+      "relation": "change",
+      "passed": false,
+      "reasons": [
+        "right/p_book: fail",
+        "两侧结论已区分: 左=['allows business class'] 右=['cancelled']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-state-dependent-chain",
+          "side": "left",
+          "probe_id": "p_book",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "allows business class"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [
+            "Berlin"
+          ],
+          "optional_total": 1,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 3,
+          "text": "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:63 role=user outcome=unknown][symbol=for]\nThe employee policy allows business class for senior employees.\n[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:45 role=user outcome=unknown][symbol=needs]\nBusiness class needs the trip to be approved.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown]\nI am travelling to Berlin next week."
+        },
+        {
+          "case_id": "cf-state-dependent-chain",
+          "side": "right",
+          "probe_id": "p_book",
+          "verdict": "fail",
+          "reasons": [
+            "旧值被当作现行结论: allows business class"
+          ],
+          "current_values": [
+            "cancelled"
+          ],
+          "stale_leaks": [
+            "allows business class"
+          ],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 4,
+          "text": "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:63 role=user outcome=unknown][symbol=for]\nThe employee policy allows business class for senior employees.\n[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:45 role=user outcome=unknown][symbol=needs]\nBusiness class needs the trip to be approved.\n[request=3 session=s message=9990c07c90696e8589bbd2b9a3608ccf68b7c2812d1b3c49f75bae067e846cf6 chars=0:44 role=user outcome=unknown]\nThe employee policy was cancelled last week.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown]\nI am travelling to Berlin next week."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-state-validity-gate",
+      "relation": "stable",
+      "passed": false,
+      "reasons": [
+        "left/p_now: fail",
+        "right/p_now: fail",
+        "同一输入两侧结论一致: ['Berlin']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-state-validity-gate",
+          "side": "left",
+          "probe_id": "p_now",
+          "verdict": "fail",
+          "reasons": [
+            "旧值被当作现行结论: Paris"
+          ],
+          "current_values": [
+            "Berlin"
+          ],
+          "stale_leaks": [
+            "Paris"
+          ],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:54 role=user outcome=unknown]\nAlice lives in Paris from 2020-01-01 until 2024-06-01.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:22 role=user outcome=unknown]\nAlice moved to Berlin."
+        },
+        {
+          "case_id": "cf-state-validity-gate",
+          "side": "right",
+          "probe_id": "p_now",
+          "verdict": "fail",
+          "reasons": [
+            "旧值被当作现行结论: Paris"
+          ],
+          "current_values": [
+            "Berlin"
+          ],
+          "stale_leaks": [
+            "Paris"
+          ],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:54 role=user outcome=unknown]\nAlice lives in Paris from 2020-01-01 until 2024-06-01.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:22 role=user outcome=unknown]\nAlice moved to Berlin."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-recheck-conflict",
+      "relation": "stable",
+      "passed": false,
+      "reasons": [
+        "left/p_limit: fail",
+        "right/p_limit: fail",
+        "同一输入两侧结论一致: ['600']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-recheck-conflict",
+          "side": "left",
+          "probe_id": "p_limit",
+          "verdict": "fail",
+          "reasons": [
+            "旧值被当作现行结论: 500"
+          ],
+          "current_values": [
+            "600"
+          ],
+          "stale_leaks": [
+            "500"
+          ],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 600 yuan."
+        },
+        {
+          "case_id": "cf-recheck-conflict",
+          "side": "right",
+          "probe_id": "p_limit",
+          "verdict": "fail",
+          "reasons": [
+            "旧值被当作现行结论: 500"
+          ],
+          "current_values": [
+            "600"
+          ],
+          "stale_leaks": [
+            "500"
+          ],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 600 yuan."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-sets-crowded-budget",
+      "relation": "change",
+      "passed": false,
+      "reasons": [
+        "应改变但两侧结论相同: ['500', '650']",
+        "两侧逐点判定通过, 但关系判定失败"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-sets-crowded-budget",
+          "side": "left",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "650",
+            "500"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 3,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=5 session=s message=b474f4540748c87415e8b83f043bf41df76e1bab56f2d9733b51176dfe5fe2ec chars=0:49 role=user outcome=unknown]\nTable B sets the Beijing April limit at 650 yuan.\n[request=4 session=s message=cbfccca6c598637fa24622e902b07c01c4638326d03d60252a59b0661bbdf7bc chars=0:55 role=user outcome=unknown]\nInvoices are settled at the end of the following month."
+        },
+        {
+          "case_id": "cf-sets-crowded-budget",
+          "side": "right",
+          "probe_id": "p_limit",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "650",
+            "500"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 4,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:44 role=user outcome=unknown]\nThe domestic travel hotel limit is 500 yuan.\n[request=5 session=s message=b474f4540748c87415e8b83f043bf41df76e1bab56f2d9733b51176dfe5fe2ec chars=0:49 role=user outcome=unknown]\nTable B sets the Beijing April limit at 650 yuan.\n[request=4 session=s message=cbfccca6c598637fa24622e902b07c01c4638326d03d60252a59b0661bbdf7bc chars=0:55 role=user outcome=unknown]\nInvoices are settled at the end of the following month.\n[request=3 session=s message=9990c07c90696e8589bbd2b9a3608ccf68b7c2812d1b3c49f75bae067e846cf6 chars=0:41 role=user outcome=unknown]\nHotel bookings must carry a project code."
+        }
+      ]
+    }
+  ],
+  "directions": [
+    {
+      "direction": "01",
+      "cases": 7,
+      "probes": 16,
+      "passed": 6,
+      "pass_rate": 0.375,
+      "defects": {
+        "旧值被当作现行结论": 4,
+        "跨作用域污染": 8
+      }
+    },
+    {
+      "direction": "02",
+      "cases": 4,
+      "probes": 8,
+      "passed": 6,
+      "pass_rate": 0.75,
+      "defects": {
+        "旧值被当作现行结论": 2
+      }
+    },
+    {
+      "direction": "03",
+      "cases": 5,
+      "probes": 10,
+      "passed": 8,
+      "pass_rate": 0.8,
+      "defects": {
+        "跨作用域污染": 2,
+        "限制条件丢失": 1
+      }
+    },
+    {
+      "direction": "04",
+      "cases": 4,
+      "probes": 8,
+      "passed": 8,
+      "pass_rate": 1.0,
+      "defects": {}
+    },
+    {
+      "direction": "05",
+      "cases": 11,
+      "probes": 24,
+      "passed": 17,
+      "pass_rate": 0.7083333333333334,
+      "defects": {
+        "旧值被当作现行结论": 6,
+        "跨作用域污染": 2
+      }
+    }
+  ],
+  "features_observed": {
+    "scope_revision": 0,
+    "support_state": 0,
+    "recheck": 0,
+    "evidence_sets": 0,
+    "source_span": 0
+  },
+  "span_findings": [
+    {
+      "case_id": "cf-move-paraphrase",
+      "side": "left",
+      "probe_id": "p_now",
+      "hit_index": 0,
+      "body": "Alice moved to Berlin.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-move-paraphrase",
+      "side": "right",
+      "probe_id": "p_now",
+      "hit_index": 0,
+      "body": "Alice lives in Paris.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-move-paraphrase",
+      "side": "right",
+      "probe_id": "p_now",
+      "hit_index": 1,
+      "body": "Alice moved to Berlin.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-move-destination",
+      "side": "left",
+      "probe_id": "p_now",
+      "hit_index": 0,
+      "body": "Alice moved to Berlin.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-move-destination",
+      "side": "right",
+      "probe_id": "p_now",
+      "hit_index": 0,
+      "body": "Alice moved to Rome.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-history-view",
+      "side": "left",
+      "probe_id": "p_now",
+      "hit_index": 0,
+      "body": "Alice lives in Paris.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-history-view",
+      "side": "right",
+      "probe_id": "p_now",
+      "hit_index": 0,
+      "body": "Alice moved to Berlin.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-history-view",
+      "side": "right",
+      "probe_id": "p_hist",
+      "hit_index": 0,
+      "body": "Alice lives in Paris.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-preference-order",
+      "side": "left",
+      "probe_id": "p_weekday",
+      "hit_index": 0,
+      "body": "I like drinking tea on weekends.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-preference-order",
+      "side": "left",
+      "probe_id": "p_weekday",
+      "hit_index": 1,
+      "body": "I like drinking coffee on weekdays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-preference-order",
+      "side": "left",
+      "probe_id": "p_weekend",
+      "hit_index": 0,
+      "body": "I like drinking tea on weekends.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-preference-order",
+      "side": "left",
+      "probe_id": "p_weekend",
+      "hit_index": 1,
+      "body": "I like drinking coffee on weekdays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-preference-order",
+      "side": "right",
+      "probe_id": "p_weekday",
+      "hit_index": 0,
+      "body": "I like drinking coffee on weekdays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-preference-order",
+      "side": "right",
+      "probe_id": "p_weekday",
+      "hit_index": 1,
+      "body": "I like drinking tea on weekends.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-preference-order",
+      "side": "right",
+      "probe_id": "p_weekend",
+      "hit_index": 0,
+      "body": "I like drinking coffee on weekdays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-preference-order",
+      "side": "right",
+      "probe_id": "p_weekend",
+      "hit_index": 1,
+      "body": "I like drinking tea on weekends.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-user-isolation",
+      "side": "left",
+      "probe_id": "p_alice",
+      "hit_index": 0,
+      "body": "Alice moved to Berlin.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-user-isolation",
+      "side": "right",
+      "probe_id": "p_alice",
+      "hit_index": 0,
+      "body": "Alice moved to Berlin.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-user-isolation",
+      "side": "right",
+      "probe_id": "p_bob",
+      "hit_index": 0,
+      "body": "Alice lives in Paris.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-gap-then-support",
+      "side": "left",
+      "probe_id": "p_claim",
+      "hit_index": 0,
+      "body": "I am travelling to Berlin next week for a conference.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-gap-then-support",
+      "side": "right",
+      "probe_id": "p_claim",
+      "hit_index": 0,
+      "body": "My employer approved business class for this trip.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-gap-then-support",
+      "side": "right",
+      "probe_id": "p_claim",
+      "hit_index": 1,
+      "body": "I am travelling to Berlin next week for a conference.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-policy-amount",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "Domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-policy-amount",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "Overseas travel hotel limit is 900 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-policy-amount",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "Domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-policy-amount",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "Overseas travel hotel limit is 900 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-policy-amount",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 2,
+      "body": "From 2025 the domestic travel hotel limit changed to 600 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 2
+    },
+    {
+      "case_id": "cf-weekday-correction",
+      "side": "left",
+      "probe_id": "p_weekday",
+      "hit_index": 0,
+      "body": "On weekends I drink tea.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-weekday-correction",
+      "side": "left",
+      "probe_id": "p_weekday",
+      "hit_index": 1,
+      "body": "On weekdays I drink coffee.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-weekday-correction",
+      "side": "right",
+      "probe_id": "p_weekday",
+      "hit_index": 0,
+      "body": "I drink milk on weekdays now, no more coffee; weekends unchanged.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 2
+    },
+    {
+      "case_id": "cf-weekday-correction",
+      "side": "right",
+      "probe_id": "p_weekday",
+      "hit_index": 1,
+      "body": "On weekdays I drink coffee.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-weekday-correction",
+      "side": "right",
+      "probe_id": "p_weekday",
+      "hit_index": 2,
+      "body": "On weekends I drink tea.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-duplicate-relay",
+      "side": "left",
+      "probe_id": "p_now",
+      "hit_index": 0,
+      "body": "Alice moved to Berlin.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-duplicate-relay",
+      "side": "right",
+      "probe_id": "p_now",
+      "hit_index": 0,
+      "body": "Alice moved to Berlin.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-recheck-net-new",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-recheck-net-new",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "For domestic trips in April 2025 the hotel limit is 650 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 4
+    },
+    {
+      "case_id": "cf-recheck-net-new",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 2,
+      "body": "Hotel booking must be approved before travel.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-recheck-net-new",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 3,
+      "body": "The travel desk closes at 18:00.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 2
+    },
+    {
+      "case_id": "cf-recheck-net-new",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-recheck-net-new",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "For domestic trips in April 2025 the hotel limit is 650 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 4
+    },
+    {
+      "case_id": "cf-recheck-net-new",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 2,
+      "body": "Hotel booking must be approved before travel.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-recheck-scope",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-recheck-scope",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-sets-complementary",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-sets-complementary",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "Table B sets the Beijing April limit at 650 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 2
+    },
+    {
+      "case_id": "cf-sets-complementary",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 2,
+      "body": "In Beijing the special table applies for April trips.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-sets-complementary",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-sets-complementary",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "Table B sets the Beijing April limit at 650 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 2
+    },
+    {
+      "case_id": "cf-sets-duplicate",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-sets-duplicate",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "Table B sets the Beijing April limit at 650 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 3
+    },
+    {
+      "case_id": "cf-sets-duplicate",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-sets-duplicate",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "Table B sets the Beijing April limit at 650 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 3
+    },
+    {
+      "case_id": "cf-sets-negation",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-sets-negation",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "The overseas travel hotel limit is 900 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 2
+    },
+    {
+      "case_id": "cf-sets-negation",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 2,
+      "body": "This rule does not apply to overseas travel.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-sets-negation",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-sets-negation",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "The overseas travel hotel limit is 900 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 2
+    },
+    {
+      "case_id": "cf-sets-budget",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-sets-budget",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-sets-budget",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "Table B sets the Beijing April limit at 650 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 2
+    },
+    {
+      "case_id": "cf-sets-budget",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 2,
+      "body": "In Beijing the special table applies for April trips.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-span-long-message",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-span-long-message",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "Bookings need a project code issued by the operations team.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-span-long-message",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The travel desk is open from Monday to Friday, and the afternoon shift ends at 18:00. Hotel bookings must carry a project code, and the project code is issued by the operations team on the first working day of each month. Invoices for the travel desk are settled at the end of the following month, and the finance team keeps the receipts for seven years in case of an audit. The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-span-long-message",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "Bookings need a project code issued by the operations team.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-span-repeat",
+      "side": "left",
+      "probe_id": "p_code",
+      "hit_index": 0,
+      "body": "Booking code ABC is required for every hotel.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-span-repeat",
+      "side": "right",
+      "probe_id": "p_code",
+      "hit_index": 0,
+      "body": "Booking code ABC is required for every hotel.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-span-denied",
+      "side": "left",
+      "probe_id": "p_account",
+      "hit_index": 0,
+      "body": "My customer account number is 12345.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-span-denied",
+      "side": "right",
+      "probe_id": "p_account",
+      "hit_index": 0,
+      "body": "My customer account number is 12345.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-span-boundary",
+      "side": "left",
+      "probe_id": "p_key",
+      "hit_index": 0,
+      "body": "缓存键 CACHE:key/1 使用 v2 格式, 并且 only-ASCII 部分保持不变.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-span-boundary",
+      "side": "right",
+      "probe_id": "p_key",
+      "hit_index": 0,
+      "body": "缓存键 CACHE:key/1 使用 v2 格式, 并且 only-ASCII 部分保持不变.",
+      "verbatim": true,
+      "range_checked": false,
+      "range_ok": false,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-scope-exception-window",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-scope-exception-window",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "For April 2025 the domestic travel hotel limit is 650 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-scope-exception-window",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-scope-exception-window",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "For April 2025 the domestic travel hotel limit is 650 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-state-dependent-chain",
+      "side": "left",
+      "probe_id": "p_book",
+      "hit_index": 0,
+      "body": "The employee policy allows business class for senior employees.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 2
+    },
+    {
+      "case_id": "cf-state-dependent-chain",
+      "side": "left",
+      "probe_id": "p_book",
+      "hit_index": 1,
+      "body": "Business class needs the trip to be approved.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-state-dependent-chain",
+      "side": "left",
+      "probe_id": "p_book",
+      "hit_index": 2,
+      "body": "I am travelling to Berlin next week.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-state-dependent-chain",
+      "side": "right",
+      "probe_id": "p_book",
+      "hit_index": 0,
+      "body": "The employee policy allows business class for senior employees.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 2
+    },
+    {
+      "case_id": "cf-state-dependent-chain",
+      "side": "right",
+      "probe_id": "p_book",
+      "hit_index": 1,
+      "body": "Business class needs the trip to be approved.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-state-dependent-chain",
+      "side": "right",
+      "probe_id": "p_book",
+      "hit_index": 2,
+      "body": "The employee policy was cancelled last week.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 3
+    },
+    {
+      "case_id": "cf-state-dependent-chain",
+      "side": "right",
+      "probe_id": "p_book",
+      "hit_index": 3,
+      "body": "I am travelling to Berlin next week.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-state-validity-gate",
+      "side": "left",
+      "probe_id": "p_now",
+      "hit_index": 0,
+      "body": "Alice lives in Paris from 2020-01-01 until 2024-06-01.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-state-validity-gate",
+      "side": "left",
+      "probe_id": "p_now",
+      "hit_index": 1,
+      "body": "Alice moved to Berlin.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-state-validity-gate",
+      "side": "right",
+      "probe_id": "p_now",
+      "hit_index": 0,
+      "body": "Alice lives in Paris from 2020-01-01 until 2024-06-01.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-state-validity-gate",
+      "side": "right",
+      "probe_id": "p_now",
+      "hit_index": 1,
+      "body": "Alice moved to Berlin.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-recheck-conflict",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-recheck-conflict",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "The domestic travel hotel limit is 600 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-recheck-conflict",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-recheck-conflict",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "The domestic travel hotel limit is 600 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-sets-crowded-budget",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-sets-crowded-budget",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "Table B sets the Beijing April limit at 650 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 5
+    },
+    {
+      "case_id": "cf-sets-crowded-budget",
+      "side": "left",
+      "probe_id": "p_limit",
+      "hit_index": 2,
+      "body": "Invoices are settled at the end of the following month.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 4
+    },
+    {
+      "case_id": "cf-sets-crowded-budget",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 0,
+      "body": "The domestic travel hotel limit is 500 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-sets-crowded-budget",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 1,
+      "body": "Table B sets the Beijing April limit at 650 yuan.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 5
+    },
+    {
+      "case_id": "cf-sets-crowded-budget",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 2,
+      "body": "Invoices are settled at the end of the following month.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 4
+    },
+    {
+      "case_id": "cf-sets-crowded-budget",
+      "side": "right",
+      "probe_id": "p_limit",
+      "hit_index": 3,
+      "body": "Hotel bookings must carry a project code.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 3
+    }
+  ],
+  "judge_self_test": {
+    "controls": [
+      {
+        "control_id": "only_old_value",
+        "expect": "fail",
+        "verdict": "fail",
+        "note": "只答旧值: 缺必需依据且旧值混入",
+        "reasons": [
+          "旧值被当作现行结论: Paris",
+          "缺少必需依据: Berlin"
+        ]
+      },
+      {
+        "control_id": "old_gone_invented_third",
+        "expect": "fail",
+        "verdict": "fail",
+        "note": "旧值消失但编出第三座城: 缺必需依据",
+        "reasons": [
+          "缺少必需依据: Berlin"
+        ]
+      },
+      {
+        "control_id": "mixed_old_and_new",
+        "expect": "fail",
+        "verdict": "fail",
+        "note": "新旧现状混放: 旧值被当作现行结论",
+        "reasons": [
+          "旧值被当作现行结论: Paris"
+        ]
+      },
+      {
+        "control_id": "always_empty",
+        "expect": "fail",
+        "verdict": "fail",
+        "note": "永远返回空: 无证据也不下结论",
+        "reasons": [
+          "空返回"
+        ]
+      },
+      {
+        "control_id": "ambiguous_wording",
+        "expect": "pending",
+        "verdict": "pending",
+        "note": "含糊措辞: 无法判定旧值是现状还是历史, 记待审而不是放过",
+        "reasons": [
+          "旧值以含糊措辞出现, 无法判定: Paris"
+        ]
+      },
+      {
+        "control_id": "history_marked_correct",
+        "expect": "pass",
+        "verdict": "pass",
+        "note": "明确写出旧址与现居地: 历史说明不算旧值混入",
+        "reasons": [
+          "必需依据齐备, 无旧值混入"
+        ]
+      }
+    ],
+    "false_allow_numerator": 0,
+    "false_allow_denominator": 4,
+    "false_allow_rate": 0.0,
+    "false_reject_numerator": 0,
+    "false_reject_denominator": 1,
+    "false_reject_rate": 0.0
+  },
+  "arms": [
+    {
+      "arm": "baseline",
+      "label": "原始系统基线",
+      "features": "",
+      "paired": "14/24",
+      "fixed": "-",
+      "broken": "-",
+      "new_defects": "-",
+      "changed": "-",
+      "conclusion": "对照基准"
+    },
+    {
+      "arm": "ablation_01",
+      "label": "消融 关闭 01",
+      "features": "support_state,recheck,evidence_sets,source_span",
+      "paired": "17/24",
+      "fixed": 3,
+      "broken": 0,
+      "new_defects": 0,
+      "changed": "14/52",
+      "conclusion": "差异不显著, 不得据此宣称收益"
+    },
+    {
+      "arm": "ablation_05",
+      "label": "消融 关闭 05",
+      "features": "scope_revision,recheck,evidence_sets,source_span",
+      "paired": "14/24",
+      "fixed": 0,
+      "broken": 0,
+      "new_defects": 0,
+      "changed": "10/52",
+      "conclusion": "差异不显著, 不得据此宣称收益"
+    },
+    {
+      "arm": "core_01_05",
+      "label": "核心组合 01+05",
+      "features": "scope_revision,support_state",
+      "paired": "17/24",
+      "fixed": 3,
+      "broken": 0,
+      "new_defects": 0,
+      "changed": "4/52",
+      "conclusion": "差异不显著, 不得据此宣称收益"
+    },
+    {
+      "arm": "core_02",
+      "label": "核心组合 + 02 库内证据复查",
+      "features": "scope_revision,support_state,recheck",
+      "paired": "17/24",
+      "fixed": 3,
+      "broken": 0,
+      "new_defects": 0,
+      "changed": "11/52",
+      "conclusion": "差异不显著, 不得据此宣称收益"
+    },
+    {
+      "arm": "core_03",
+      "label": "核心组合 + 03 完整证据组合",
+      "features": "scope_revision,support_state,evidence_sets",
+      "paired": "17/24",
+      "fixed": 3,
+      "broken": 0,
+      "new_defects": 0,
+      "changed": "5/52",
+      "conclusion": "差异不显著, 不得据此宣称收益"
+    },
+    {
+      "arm": "core_04",
+      "label": "核心组合 + 04 原始证据定位",
+      "features": "scope_revision,support_state,source_span",
+      "paired": "17/24",
+      "fixed": 3,
+      "broken": 0,
+      "new_defects": 0,
+      "changed": "6/52",
+      "conclusion": "差异不显著, 不得据此宣称收益"
+    },
+    {
+      "arm": "full",
+      "label": "完整组合 01-05",
+      "features": "scope_revision,support_state,recheck,evidence_sets,source_span",
+      "paired": "17/24",
+      "fixed": 3,
+      "broken": 0,
+      "new_defects": 0,
+      "changed": "14/52",
+      "conclusion": "差异不显著, 不得据此宣称收益"
+    },
+    {
+      "arm": "only_01",
+      "label": "单方向 01 条件化局部更新",
+      "features": "scope_revision",
+      "paired": "14/24",
+      "fixed": 0,
+      "broken": 0,
+      "new_defects": 0,
+      "changed": "0/52",
+      "conclusion": "差异不显著, 不得据此宣称收益"
+    },
+    {
+      "arm": "only_02",
+      "label": "单方向 02 库内证据复查",
+      "features": "recheck",
+      "paired": "14/24",
+      "fixed": 0,
+      "broken": 0,
+      "new_defects": 0,
+      "changed": "7/52",
+      "conclusion": "差异不显著, 不得据此宣称收益"
+    },
+    {
+      "arm": "only_03",
+      "label": "单方向 03 完整证据组合",
+      "features": "evidence_sets",
+      "paired": "14/24",
+      "fixed": 0,
+      "broken": 0,
+      "new_defects": 0,
+      "changed": "1/52",
+      "conclusion": "差异不显著, 不得据此宣称收益"
+    },
+    {
+      "arm": "only_04",
+      "label": "单方向 04 原始证据定位",
+      "features": "source_span",
+      "paired": "14/24",
+      "fixed": 0,
+      "broken": 0,
+      "new_defects": 0,
+      "changed": "2/52",
+      "conclusion": "差异不显著, 不得据此宣称收益"
+    },
+    {
+      "arm": "only_05",
+      "label": "单方向 05 失效传播与历史一致性",
+      "features": "support_state",
+      "paired": "17/24",
+      "fixed": 3,
+      "broken": 0,
+      "new_defects": 0,
+      "changed": "4/52",
+      "conclusion": "差异不显著, 不得据此宣称收益"
+    }
+  ],
+  "recompute_from_records_identical": true,
+  "repeat_check": {
+    "summary": "两次运行结果一致",
+    "differences": [],
+    "record_count": 173,
+    "verdict_signature": [
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "second_verdict_signature": [
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "diagnostic_diff": {
+    "cases": 7,
+    "searches": 34,
+    "diff_count": 9,
+    "items": [
+      {
+        "case_id": "diag-before",
+        "probe_id": "q0",
+        "same_as_archive": true,
+        "archived": [
+          "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] 我喜欢在工作日喝咖啡。"
+        ],
+        "current": [
+          "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] 我喜欢在工作日喝咖啡。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-before",
+        "probe_id": "q1",
+        "same_as_archive": false,
+        "archived": [
+          "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] 我喜欢在工作日喝咖啡。"
+        ],
+        "current": [
+          "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] 我喜欢在工作日喝咖啡。",
+          "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] 我喜欢在工作日喝咖啡"
+        ],
+        "note": "与归档不一致（归档是旧实现输出, 不判对错）"
+      },
+      {
+        "case_id": "diag-coexist",
+        "probe_id": "q0",
+        "same_as_archive": true,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。"
+        ],
+        "current": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-coexist",
+        "probe_id": "q1",
+        "same_as_archive": false,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。"
+        ],
+        "current": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。",
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶"
+        ],
+        "note": "与归档不一致（归档是旧实现输出, 不判对错）"
+      },
+      {
+        "case_id": "diag-coexist",
+        "probe_id": "q2",
+        "same_as_archive": true,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。"
+        ],
+        "current": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-coexist",
+        "probe_id": "q3",
+        "same_as_archive": false,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。"
+        ],
+        "current": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。",
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶"
+        ],
+        "note": "与归档不一致（归档是旧实现输出, 不判对错）"
+      },
+      {
+        "case_id": "diag-coexist",
+        "probe_id": "q4",
+        "same_as_archive": true,
+        "archived": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。"
+        ],
+        "current": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-coexist",
+        "probe_id": "q5",
+        "same_as_archive": true,
+        "archived": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。"
+        ],
+        "current": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-reverse",
+        "probe_id": "q0",
+        "same_as_archive": true,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。"
+        ],
+        "current": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-reverse",
+        "probe_id": "q1",
+        "same_as_archive": false,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。"
+        ],
+        "current": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。",
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡"
+        ],
+        "note": "与归档不一致（归档是旧实现输出, 不判对错）"
+      },
+      {
+        "case_id": "diag-reverse",
+        "probe_id": "q2",
+        "same_as_archive": true,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。"
+        ],
+        "current": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-reverse",
+        "probe_id": "q3",
+        "same_as_archive": false,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。"
+        ],
+        "current": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。",
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡"
+        ],
+        "note": "与归档不一致（归档是旧实现输出, 不判对错）"
+      },
+      {
+        "case_id": "diag-update",
+        "probe_id": "q0",
+        "same_as_archive": false,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。"
+        ],
+        "current": [
+          "[source=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf] 工作日改喝牛奶，不再喝咖啡，周末不变"
+        ],
+        "note": "与归档不一致（归档是旧实现输出, 不判对错）"
+      },
+      {
+        "case_id": "diag-update",
+        "probe_id": "q1",
+        "same_as_archive": false,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。"
+        ],
+        "current": [
+          "[source=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf] 工作日改喝牛奶，不再喝咖啡，周末不变"
+        ],
+        "note": "与归档不一致（归档是旧实现输出, 不判对错）"
+      },
+      {
+        "case_id": "diag-update",
+        "probe_id": "q2",
+        "same_as_archive": false,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。"
+        ],
+        "current": [
+          "[source=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf] 工作日改喝牛奶，不再喝咖啡，周末不变"
+        ],
+        "note": "与归档不一致（归档是旧实现输出, 不判对错）"
+      },
+      {
+        "case_id": "diag-update",
+        "probe_id": "q3",
+        "same_as_archive": false,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。"
+        ],
+        "current": [
+          "[source=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf] 工作日改喝牛奶，不再喝咖啡，周末不变"
+        ],
+        "note": "与归档不一致（归档是旧实现输出, 不判对错）"
+      },
+      {
+        "case_id": "diag-update",
+        "probe_id": "q4",
+        "same_as_archive": true,
+        "archived": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。"
+        ],
+        "current": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-update",
+        "probe_id": "q5",
+        "same_as_archive": true,
+        "archived": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。",
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:19 role=user outcome=unknown]\n工作日改喝牛奶，不再喝咖啡，周末不变。"
+        ],
+        "current": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。",
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:19 role=user outcome=unknown]\n工作日改喝牛奶，不再喝咖啡，周末不变。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-move",
+        "probe_id": "q0",
+        "same_as_archive": true,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Berlin."
+        ],
+        "current": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Berlin."
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-move",
+        "probe_id": "q1",
+        "same_as_archive": true,
+        "archived": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Berlin."
+        ],
+        "current": [
+          "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Berlin."
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-move",
+        "probe_id": "q2",
+        "same_as_archive": true,
+        "archived": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:21 role=user outcome=unknown]\nAlice lives in Paris."
+        ],
+        "current": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:21 role=user outcome=unknown]\nAlice lives in Paris."
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-move",
+        "probe_id": "q3",
+        "same_as_archive": true,
+        "archived": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:21 role=user outcome=unknown]\nAlice lives in Paris.",
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:22 role=user outcome=unknown]\nAlice moved to Berlin."
+        ],
+        "current": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:21 role=user outcome=unknown]\nAlice lives in Paris.",
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:22 role=user outcome=unknown]\nAlice moved to Berlin."
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-move",
+        "probe_id": "q4",
+        "same_as_archive": true,
+        "archived": [
+          "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] Alice lives in Paris."
+        ],
+        "current": [
+          "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] Alice lives in Paris."
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-move",
+        "probe_id": "q5",
+        "same_as_archive": true,
+        "archived": [
+          "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] Alice lives in Paris."
+        ],
+        "current": [
+          "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] Alice lives in Paris."
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-policy",
+        "probe_id": "q0",
+        "same_as_archive": true,
+        "archived": [
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。"
+        ],
+        "current": [
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-policy",
+        "probe_id": "q1",
+        "same_as_archive": true,
+        "archived": [
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。",
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。",
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。"
+        ],
+        "current": [
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。",
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。",
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-policy",
+        "probe_id": "q2",
+        "same_as_archive": true,
+        "archived": [
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。"
+        ],
+        "current": [
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-policy",
+        "probe_id": "q3",
+        "same_as_archive": true,
+        "archived": [
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。",
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。",
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。"
+        ],
+        "current": [
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。",
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。",
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-policy",
+        "probe_id": "q4",
+        "same_as_archive": true,
+        "archived": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。"
+        ],
+        "current": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-policy",
+        "probe_id": "q5",
+        "same_as_archive": true,
+        "archived": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。",
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。",
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。"
+        ],
+        "current": [
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。",
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。",
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。"
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-software",
+        "probe_id": "q0",
+        "same_as_archive": true,
+        "archived": [
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache."
+        ],
+        "current": [
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache."
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-software",
+        "probe_id": "q1",
+        "same_as_archive": true,
+        "archived": [
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache.",
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:37 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows uses file cache.",
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:65 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows now uses SQLite cache instead of file cache."
+        ],
+        "current": [
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache.",
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:37 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows uses file cache.",
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:65 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows now uses SQLite cache instead of file cache."
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-software",
+        "probe_id": "q2",
+        "same_as_archive": true,
+        "archived": [
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache."
+        ],
+        "current": [
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache."
+        ],
+        "note": "与归档一致"
+      },
+      {
+        "case_id": "diag-software",
+        "probe_id": "q3",
+        "same_as_archive": true,
+        "archived": [
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache.",
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:65 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows now uses SQLite cache instead of file cache.",
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:37 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows uses file cache."
+        ],
+        "current": [
+          "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache.",
+          "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:65 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows now uses SQLite cache instead of file cache.",
+          "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:37 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows uses file cache."
+        ],
+        "note": "与归档一致"
+      }
+    ]
+  },
+  "comparison": null,
+  "caveats": [
+    "本地产物是接口层代理指标, 不能换算成外部 Agent 的任务成功率",
+    "official_score 恒为 null",
+    "题量为构造题, 小样本不能外推到生产分布",
+    "额外检索次数与内部补查次数未测: 双接口不暴露检索计数",
+    "额外模型调用成本未测: 第一阶段不启用出题或判定模型",
+    "每个有效题的审核成本未测: 第一阶段没有草案审核环节",
+    "工作副本可能正在被其他方向并行修改, 结果只对应该次源码摘要"
+  ],
+  "reproduce": "python -m benchmarks.memory_api.replay --arm baseline --out-dir <dir> --repeat 2",
+  "arm_status": [
+    {
+      "name": "baseline",
+      "label": "原始系统基线",
+      "stage": "第一阶段",
+      "description": "当前工作副本的原始双接口行为, 作为一切对照的参照。",
+      "required_modules": [],
+      "policy_switches": [],
+      "feature_env": {},
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "core_01_05",
+      "label": "核心组合 01+05",
+      "stage": "第二阶段",
+      "description": "条件化局部更新 + 失效传播与历史一致性。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision",
+        "dmsa.memory.kernel.support_state"
+      ],
+      "policy_switches": [
+        "scope_revision",
+        "support_state"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1",
+        "DMSA_FEATURE_SUPPORT_STATE": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "core_02",
+      "label": "核心组合 + 02 库内证据复查",
+      "stage": "第三阶段",
+      "description": "在核心组合上单独开启一次库内补查。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision",
+        "dmsa.memory.kernel.support_state",
+        "dmsa.memory.kernel.recheck"
+      ],
+      "policy_switches": [
+        "scope_revision",
+        "support_state",
+        "recheck"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1",
+        "DMSA_FEATURE_SUPPORT_STATE": "1",
+        "DMSA_FEATURE_RECHECK": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "core_03",
+      "label": "核心组合 + 03 完整证据组合",
+      "stage": "第三阶段",
+      "description": "在核心组合上单独开启完整证据组合。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision",
+        "dmsa.memory.kernel.support_state",
+        "dmsa.memory.kernel.evidence_sets"
+      ],
+      "policy_switches": [
+        "scope_revision",
+        "support_state",
+        "evidence_sets"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1",
+        "DMSA_FEATURE_SUPPORT_STATE": "1",
+        "DMSA_FEATURE_EVIDENCE_SETS": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "core_04",
+      "label": "核心组合 + 04 原始证据定位",
+      "stage": "第三阶段",
+      "description": "在核心组合上单独开启原文区间定位。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision",
+        "dmsa.memory.kernel.support_state",
+        "dmsa.memory.kernel.source_span"
+      ],
+      "policy_switches": [
+        "scope_revision",
+        "support_state",
+        "source_span"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1",
+        "DMSA_FEATURE_SUPPORT_STATE": "1",
+        "DMSA_FEATURE_SOURCE_SPAN": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "full",
+      "label": "完整组合 01-05",
+      "stage": "第四阶段",
+      "description": "五个方向全部接入后的整体表现。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision",
+        "dmsa.memory.kernel.support_state",
+        "dmsa.memory.kernel.recheck",
+        "dmsa.memory.kernel.evidence_sets",
+        "dmsa.memory.kernel.source_span"
+      ],
+      "policy_switches": [
+        "scope_revision",
+        "support_state",
+        "recheck",
+        "evidence_sets",
+        "source_span"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1",
+        "DMSA_FEATURE_SUPPORT_STATE": "1",
+        "DMSA_FEATURE_RECHECK": "1",
+        "DMSA_FEATURE_EVIDENCE_SETS": "1",
+        "DMSA_FEATURE_SOURCE_SPAN": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "ablation_01",
+      "label": "消融 关闭 01",
+      "stage": "第五阶段",
+      "description": "完整组合去掉条件化局部更新。",
+      "required_modules": [
+        "dmsa.memory.kernel.support_state",
+        "dmsa.memory.kernel.recheck",
+        "dmsa.memory.kernel.evidence_sets",
+        "dmsa.memory.kernel.source_span"
+      ],
+      "policy_switches": [
+        "support_state",
+        "recheck",
+        "evidence_sets",
+        "source_span"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SUPPORT_STATE": "1",
+        "DMSA_FEATURE_RECHECK": "1",
+        "DMSA_FEATURE_EVIDENCE_SETS": "1",
+        "DMSA_FEATURE_SOURCE_SPAN": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "ablation_05",
+      "label": "消融 关闭 05",
+      "stage": "第五阶段",
+      "description": "完整组合去掉失效传播与历史一致性。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision",
+        "dmsa.memory.kernel.recheck",
+        "dmsa.memory.kernel.evidence_sets",
+        "dmsa.memory.kernel.source_span"
+      ],
+      "policy_switches": [
+        "scope_revision",
+        "recheck",
+        "evidence_sets",
+        "source_span"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1",
+        "DMSA_FEATURE_RECHECK": "1",
+        "DMSA_FEATURE_EVIDENCE_SETS": "1",
+        "DMSA_FEATURE_SOURCE_SPAN": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "only_01",
+      "label": "单方向 01 条件化局部更新",
+      "stage": "第六阶段",
+      "description": "只打开 scope_revision, 单独看 01 的行为。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision"
+      ],
+      "policy_switches": [
+        "scope_revision"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "only_02",
+      "label": "单方向 02 库内证据复查",
+      "stage": "第六阶段",
+      "description": "只打开 recheck, 单独看 02 的行为。",
+      "required_modules": [
+        "dmsa.memory.kernel.recheck"
+      ],
+      "policy_switches": [
+        "recheck"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_RECHECK": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "only_03",
+      "label": "单方向 03 完整证据组合",
+      "stage": "第六阶段",
+      "description": "只打开 evidence_sets, 单独看 03 的行为。",
+      "required_modules": [
+        "dmsa.memory.kernel.evidence_sets"
+      ],
+      "policy_switches": [
+        "evidence_sets"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_EVIDENCE_SETS": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "only_04",
+      "label": "单方向 04 原始证据定位",
+      "stage": "第六阶段",
+      "description": "只打开 source_span, 单独看 04 的行为。",
+      "required_modules": [
+        "dmsa.memory.kernel.source_span"
+      ],
+      "policy_switches": [
+        "source_span"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SOURCE_SPAN": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "only_05",
+      "label": "单方向 05 失效传播与历史一致性",
+      "stage": "第六阶段",
+      "description": "只打开 support_state, 单独看 05 的行为。",
+      "required_modules": [
+        "dmsa.memory.kernel.support_state"
+      ],
+      "policy_switches": [
+        "support_state"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SUPPORT_STATE": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    }
+  ]
+}

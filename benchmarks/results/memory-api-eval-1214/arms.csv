@@ -1,0 +1,14 @@
+arm,label,features,paired,fixed,broken,new_defects,changed
+baseline,原始系统基线,,14/24,-,-,-,-
+ablation_01,消融 关闭 01,"support_state,recheck,evidence_sets,source_span",17/24,3,0,0,14/52
+ablation_05,消融 关闭 05,"scope_revision,recheck,evidence_sets,source_span",14/24,0,0,0,10/52
+core_01_05,核心组合 01+05,"scope_revision,support_state",17/24,3,0,0,4/52
+core_02,核心组合 + 02 库内证据复查,"scope_revision,support_state,recheck",17/24,3,0,0,11/52
+core_03,核心组合 + 03 完整证据组合,"scope_revision,support_state,evidence_sets",17/24,3,0,0,5/52
+core_04,核心组合 + 04 原始证据定位,"scope_revision,support_state,source_span",17/24,3,0,0,6/52
+full,完整组合 01-05,"scope_revision,support_state,recheck,evidence_sets,source_span",17/24,3,0,0,14/52
+only_01,单方向 01 条件化局部更新,scope_revision,14/24,0,0,0,0/52
+only_02,单方向 02 库内证据复查,recheck,14/24,0,0,0,7/52
+only_03,单方向 03 完整证据组合,evidence_sets,14/24,0,0,0,1/52
+only_04,单方向 04 原始证据定位,source_span,14/24,0,0,0,2/52
+only_05,单方向 05 失效传播与历史一致性,support_state,17/24,3,0,0,4/52

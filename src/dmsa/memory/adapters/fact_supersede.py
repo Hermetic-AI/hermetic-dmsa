@@ -44,6 +44,7 @@ from dmsa.memory.adapters.fact_support import (
 )
 from dmsa.memory.coding.models import CodingMemoryValidationError
 from dmsa.memory.coding.schema import FACT_STATUS_SCHEMA
+from dmsa.memory.kernel.scope_guards import guard_conflicts, guard_from_json
 
 
 def ensure_status_table(db: sqlite3.Connection) -> None:
@@ -83,11 +84,15 @@ def reconcile_on_insert(
     relation: str,
     value: str,
     valid_from: str,
+    guard: str = "",
 ) -> int:
     """一条无界新状态入库后归位同键: 撤销冲突旧状态, 或被更新状态撤销自己.
 
-    冲突判定（两条都是无界断言、value 不同、写入序号严格先后）:
+    冲突判定（两条都是无界断言、value 不同、写入序号严格先后、适用范围
+    相交）:
 
+    - 适用范围不相交（如同一条键下的工作日与周末偏好）→ 并存, 不互相撤销;
+      只有范围可证相斥时才跳过, 范围未知仍按相交处理（保守）;
     - 新断言不带起始日期 → 按「最新表述」撤销全部冲突旧断言（含未来计划态,
       这是有意简化: 未来计划只在新断言自带更晚起始日期时保留）;
     - 新断言带起始日期 → 只撤销不早于它的旧断言; 旧断言起始更早的是时间串行
@@ -100,8 +105,8 @@ def reconcile_on_insert(
     ensure_status_table(db)
     count = 0
     older = db.execute(
-        "SELECT f.mid, f.body FROM temporal_facts f WHERE f.user_id=? AND f.subject=? "
-        "AND f.relation=? AND f.value<>? AND f.revision<? AND f.valid_until='' "
+        "SELECT f.mid, f.body, f.guard AS guard FROM temporal_facts f WHERE f.user_id=? "
+        "AND f.subject=? AND f.relation=? AND f.value<>? AND f.revision<? AND f.valid_until='' "
         "AND (?='' OR (f.valid_from<>'' AND f.valid_from>=?)) AND NOT EXISTS "
         "(SELECT 1 FROM fact_status s WHERE s.user_id=f.user_id AND s.mid=f.mid "
         "AND s.body=f.body AND s.state=?)",
@@ -117,12 +122,14 @@ def reconcile_on_insert(
         ),
     ).fetchall()
     for row in older:
+        if guard_conflicts(guard_from_json(guard), guard_from_json(str(row["guard"]))):
+            continue
         set_state(db, scope, str(row["mid"]), str(row["body"]), STATE_REVOKED, revision, mid)
         propagate(db, scope, str(row["mid"]), str(row["body"]), revision)
         count += 1
     newer = db.execute(
-        "SELECT f.mid FROM temporal_facts f WHERE f.user_id=? AND f.subject=? "
-        "AND f.relation=? AND f.value<>? AND f.revision>? AND f.valid_until='' "
+        "SELECT f.mid, f.guard AS guard FROM temporal_facts f WHERE f.user_id=? "
+        "AND f.subject=? AND f.relation=? AND f.value<>? AND f.revision>? AND f.valid_until='' "
         "AND (f.valid_from='' OR (?<>'' AND ?>=f.valid_from)) AND NOT EXISTS "
         "(SELECT 1 FROM fact_status s WHERE s.user_id=f.user_id AND s.mid=f.mid "
         "AND s.body=f.body AND s.state=?)",
@@ -137,7 +144,8 @@ def reconcile_on_insert(
             STATE_REVOKED,
         ),
     ).fetchone()
-    if newer is not None:
+    newer_guard = guard_from_json(str(newer["guard"])) if newer is not None else ()
+    if newer is not None and not guard_conflicts(guard_from_json(guard), newer_guard):
         set_state(db, scope, mid, body, STATE_REVOKED, revision, str(newer["mid"]))
         propagate(db, scope, mid, body, revision)
         count += 1

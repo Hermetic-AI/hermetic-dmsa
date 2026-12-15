@@ -31,6 +31,7 @@ from dmsa.memory import (
     CodingMemoryValidationError,
     ImagePart,
 )
+from dmsa.memory.kernel.features import feature_levels
 from dmsa.observability import get_logger, get_registry
 
 _logger = get_logger("dmsa.mcp_server.http.app")
@@ -116,6 +117,8 @@ def create_app(memory: CodingMemory, api_key: str, rsi: IntegratedRSI | None = N
             "fingerprint": memory.retriever.fingerprint,
         }
         payload["vector_index"] = "qdrant" if memory.vector_index is not None else "sqlite"
+        # 1214 各方向的分项开关实际生效的档位: 回放与联调据此核对开关确实打开。
+        payload["features"] = feature_levels(memory.policy)
         return payload
 
     @app.get("/metrics", dependencies=[Depends(authenticate)])
@@ -190,6 +193,7 @@ def create_app(memory: CodingMemory, api_key: str, rsi: IntegratedRSI | None = N
                 images,
                 request.valid_at,
                 request.known_at_revision,
+                memory.policy,
             )
             if views is not None:
                 results = views
@@ -201,6 +205,7 @@ def create_app(memory: CodingMemory, api_key: str, rsi: IntegratedRSI | None = N
                         request.top_k,
                         AsOf(revision=request.known_at_revision),
                         repo=request.repo,
+                        valid_at=request.valid_at,
                     ).hits
                 )
             elif rsi is not None:
@@ -216,7 +221,13 @@ def create_app(memory: CodingMemory, api_key: str, rsi: IntegratedRSI | None = N
                 )
                 return result
             else:
-                results = memory.search(query, request.user_id, request.top_k, repo=request.repo)
+                results = memory.search(
+                    query,
+                    request.user_id,
+                    request.top_k,
+                    repo=request.repo,
+                    valid_at=request.valid_at,
+                )
             response = [
                 {"id": hit.id, "content": hit.content, "score": hit.score} for hit in results
             ]

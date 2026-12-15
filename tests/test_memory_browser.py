@@ -10,7 +10,7 @@ from urllib.request import urlopen
 
 import pytest
 
-from dmsa.inspect.memory_browser import MemoryBrowserHandler
+from dmsa.inspect.memory_browser import MemoryBrowserHandler, build_parser
 from dmsa.inspect.memory_browser_data import read_metadata, read_records
 from dmsa.memory import CodingMemory, SourceMessage
 
@@ -44,6 +44,13 @@ def _store(path: Path) -> CodingMemory:
         ],
     )
     return memory
+
+
+def test_memory_browser_defaults_yield_port_8766_for_console() -> None:
+    """默认端口让位给 dmsa-console（8765），备胎错开为 8766。"""
+    args = build_parser().parse_args([])
+    assert args.host == "127.0.0.1"
+    assert args.port == 8766
 
 
 def test_memory_browser_returns_provenance_and_experience_fields(tmp_path: Path) -> None:

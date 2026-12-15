@@ -6,8 +6,10 @@ import re
 import sqlite3
 from datetime import date
 
+from dmsa.memory.adapters.claim_scope import refine_fact_value
 from dmsa.memory.adapters.fact_supersede import active_filter, reconcile_on_insert
 from dmsa.memory.coding.models import CodingMemoryValidationError, SearchHit, SourceMessage
+from dmsa.memory.kernel.scope_guards import guard_to_json
 
 NAME = r"(?:[A-Z][a-zA-Z'-]{0,39}|I|我|[\u4e00-\u9fff]{2,8})"
 RELATIONS = {
@@ -48,7 +50,9 @@ def index_fact(
         alias = ALIAS.fullmatch(normalized)
         if alias and alias["who"].casefold() != alias["alias"].casefold():
             db.execute(
-                "INSERT OR IGNORE INTO temporal_facts VALUES(?,?,?,?,?,?,?,?,?)",
+                "INSERT OR IGNORE INTO temporal_facts"
+                "(user_id, mid, subject, relation, value, valid_from, valid_until, "
+                "revision, body, guard) VALUES(?,?,?,?,?,?,?,?,?,?)",
                 (
                     scope,
                     mid,
@@ -59,6 +63,7 @@ def index_fact(
                     "",
                     revision,
                     normalized,
+                    "",
                 ),
             )
             reconcile_on_insert(
@@ -96,9 +101,18 @@ def index_fact(
             continue
         if end and start >= end:
             continue
+        # 从值文本里剥出范围词 (工作日/周末/月份等), 让并存条件不再互相覆盖.
+        bare_value, fact_guard = refine_fact_value(value)
+        if not bare_value:
+            bare_value, fact_guard = value, ()
         db.execute(
-            "INSERT OR IGNORE INTO temporal_facts VALUES(?,?,?,?,?,?,?,?,?)",
-            (scope, mid, who, key, value, start, end, revision, line.strip()),
+            "INSERT OR IGNORE INTO temporal_facts"
+            "(user_id, mid, subject, relation, value, valid_from, valid_until, "
+            "revision, body, guard) VALUES(?,?,?,?,?,?,?,?,?,?)",
+            (
+                scope, mid, who, key, bare_value, start, end,
+                revision, line.strip(), guard_to_json(fact_guard),
+            ),
         )
         if not end:
             reconcile_on_insert(
@@ -109,8 +123,9 @@ def index_fact(
                 revision=revision,
                 subject=who,
                 relation=key,
-                value=value,
+                value=bare_value,
                 valid_from=start,
+                guard=guard_to_json(fact_guard),
             )
 
 

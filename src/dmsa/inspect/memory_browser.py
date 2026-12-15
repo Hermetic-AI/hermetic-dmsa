@@ -1,4 +1,9 @@
-"""启动本地只读 CodingMemory 浏览页面。"""
+"""启动本地只读 CodingMemory 浏览页面（零依赖备胎）。
+
+正式的运维控制台是 ``dmsa-console``（FastAPI + 完整前端，默认 ``127.0.0.1:8765``）；
+本命令是它的零依赖只读备胎：仅用标准库 ``http.server`` 提供记忆与 RSI 的查看，
+适合 FastAPI 不可用的精简环境。默认端口让位为 8766，避免与新控制台冲突。
+"""
 
 from __future__ import annotations
 
@@ -66,7 +71,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="dmsa-memory-browser")
     parser.add_argument("--database", default="~/.dmsa/coding-memory.sqlite")
     parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8765)
+    # 8765 让位给正式控制台 dmsa-console，本备胎默认错开为 8766
+    parser.add_argument("--port", type=int, default=8766)
     add_logging_args(parser)
     return parser
 
@@ -91,7 +97,11 @@ def main(argv: Iterable[str] | None = None) -> int:
     )
     server = ThreadingHTTPServer((args.host, args.port), handler)
     try:
-        _logger.info("memory explorer listening", url=f"http://{args.host}:{args.port}")
+        _logger.info(
+            "memory explorer listening (dmsa-console 的零依赖只读备胎)",
+            url=f"http://{args.host}:{args.port}",
+            full_console_hint="正式控制台请使用 dmsa-console（默认 127.0.0.1:8765）",
+        )
         server.serve_forever()
     except KeyboardInterrupt:
         return 0

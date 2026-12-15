@@ -94,7 +94,11 @@
 
 ## 运维控制台（dmsa.console）
 
-`dmsa-console` 是本机运维入口，覆盖记忆管理、评测、数据集与策略训练四大板块。
+`dmsa-console` 是本机运维入口，覆盖记忆管理、评测、数据集与策略训练四大板块，
+也是项目唯一的前端控制台。`dmsa-memory-browser`（`dmsa.inspect.memory_browser`，
+单文件 `memory-explorer.html` + 标准库 `http.server`）只作为 **FastAPI 不可用环境的
+零依赖只读备胎**保留：CLI 默认端口让位为 8766，避免与本控制台默认 8765 冲突
+（容器部署在 compose 里显式固定 8765，不受 CLI 默认值影响）。
 
 ```
 dmsa-console (CLI)

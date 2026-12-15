@@ -349,7 +349,7 @@
       <h3 id="first-tour">0.2 第一次巡览：先看三个地方</h3>
       <ol class="steps">
         <li><strong>左下角：能力与连接状态</strong>确认"写操作已开启 / 任务已开启 / 模型关闭"等徽章，下面显示当前数据库文件名。若显示"未连接"或反复弹令牌框，先看 <a href="#faq">FAQ</a>。</li>
-        <li><strong>左侧导航：四组功能</strong>记忆（概览、浏览、检索、图谱、治理、审计）、评测（运行、对比、榜单、发起）、数据集（注册表、清单构建器）、训练（策略进化、标注、沙箱）。</li>
+        <li><strong>左侧导航：五组功能</strong>记忆（概览、浏览、检索、图谱、治理）、评测（运行、对比、榜单、发起）、数据集（注册表、清单构建器）、训练（策略进化、标注、沙箱）、运维（操作审计）。鼠标悬停任意导航项可看到一句话说明。</li>
         <li><strong>顶部：全局搜索与主题</strong>按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 打开命令面板，可以直接跳转到任意页面；右侧图标可刷新、切换明暗主题。</li>
       </ol>
 
@@ -414,10 +414,10 @@
         <li><strong>语料与冲突</strong>：跨作者的近似重复会进入写冲突，需要人工仲裁；冲突不会自动删除任何一方。</li>
       </ul>
 
-      <h3 id="browse">2.2 记忆浏览：筛选、看详情、导出、导入</h3>
+      <h3 id="browse">2.2 记忆浏览：筛选、看详情、导出、导入、新建</h3>
       <figure class="shot">
         <div class="shot-frame"><img src="assets/memories.png" alt="记忆浏览页的筛选区与切片表格" loading="lazy"></div>
-        <figcaption><b>图 2 · 记忆浏览。</b>上半部分是组合筛选（关键词、scope、请求/会话、路径、符号、类型、槽位、角色、结果、向量），下半部分是切片表；右侧提供 JSON / CSV 导出与批量导入。</figcaption>
+        <figcaption><b>图 2 · 记忆浏览。</b>上半部分是组合筛选（关键词、scope、请求/会话、路径、符号、类型、槽位、角色、结果、向量），下半部分是切片表；右侧提供 JSON / CSV 导出、批量导入与手工新建切片。</figcaption>
       </figure>
       <ol class="steps">
         <li><strong>设置筛选条件</strong>最常用的是 scope、全文关键词、路径片段和"记忆类型 / 经验槽位"。类型与槽位需要扫描全库，条件越宽越慢；先用 scope 缩小范围。</li>
@@ -425,6 +425,7 @@
         <li><strong>点任意一行打开切片详情</strong>可以看到切片 ID、scope、请求/会话、revision、字符区间、代码路径/符号、经验卡（症状/根因/验证）以及原始来源消息。</li>
         <li><strong>需要带走数据时导出</strong>"导出 JSON"保留完整结构，"导出 CSV"适合表格软件；导出内容是当前筛选结果，不是整个数据库。</li>
         <li><strong>需要写入时用"导入"</strong>支持逐条 JSON 或 JSONL 批量导入，单次最多 500 条；每条都要带 <code>request_id</code>、<code>session_id</code>、<code>content</code>、<code>scope</code>。重复 request_id 会幂等跳过，失败条目会逐条计数并给出原因（不回显正文）。</li>
+        <li><strong>手工录入用"新建切片"</strong>填写 scope、幂等键、会话与正文（建议含症状 / 根因 / 修法 / 验证），写入后立即回报写入门控判定：被拒时给出拒因（如重复、噪音），不会默默丢弃。</li>
       </ol>
       <figure class="shot">
         <div class="shot-frame"><img src="assets/memories-detail.png" alt="切片详情右侧抽屉" loading="lazy"></div>

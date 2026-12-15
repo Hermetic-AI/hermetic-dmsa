@@ -175,7 +175,11 @@ function errorPanel(def, error) {
     h(
       "div",
       { class: "panel-body" },
-      h("pre", { class: "code" }, String(error?.stack || error?.message || error)),
+      // 短句在面板头部；堆栈默认折叠，需要排查时再展开。
+      h("details", {},
+        h("summary", { class: "muted" }, "技术细节（堆栈）"),
+        h("pre", { class: "code" }, String(error?.stack || error?.message || error)),
+      ),
       h("button", { class: "btn", onclick: () => renderCurrent() }, "重试"),
     ),
   );

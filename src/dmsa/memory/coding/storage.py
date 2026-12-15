@@ -34,6 +34,7 @@ from dmsa.memory.coding.storage_write import delete_scope, publish_request
 from dmsa.memory.coding.temporal import AsOf, as_of_filter, visible_outcome
 from dmsa.memory.kernel.observations import backfill_observations
 from dmsa.memory.kernel.provenance_migrate import migrate
+from dmsa.memory.kernel.support_store import clear_support
 
 
 class CodingStore:
@@ -264,18 +265,15 @@ class CodingStore:
         """用一个只读事务读取指定 scope revisions 快照."""
         scopes = tuple(sorted(set(user_ids)))
         with self.lock:
+
+            def meta(name: str) -> str:
+                row = self.db.execute("SELECT value FROM metadata WHERE key=?", (name,)).fetchone()
+                return str(row[0])
+
             self.db.execute("BEGIN")
             try:
-                corpus_id = str(
-                    self.db.execute("SELECT value FROM metadata WHERE key='corpus_id'").fetchone()[
-                        0
-                    ]
-                )
-                generation = int(
-                    self.db.execute(
-                        "SELECT value FROM metadata WHERE key='corpus_generation'"
-                    ).fetchone()[0]
-                )
+                corpus_id = meta("corpus_id")
+                generation = int(meta("corpus_generation"))
                 values = []
                 for user_id in scopes:
                     row = self.db.execute(
@@ -291,9 +289,10 @@ class CodingStore:
         return CorpusState(sum(rev for _, rev in values), fingerprint)
 
     def delete_scope(self, user_id: str) -> None:
-        """事务性删除 scope 原文、向量、索引和 revision."""
+        """事务性删除 scope 原文、向量、索引、revision, 连同依赖与事实状态事件."""
         with self.lock, self.db:
             delete_scope(self.db, user_id)
+            clear_support(self.db, user_id)
 
     def close(self) -> None:
         """关闭连接."""

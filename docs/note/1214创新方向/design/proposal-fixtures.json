@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "purpose": "合成的模块校验样例。仅 model_input 可作为拟议输入。mock 和 expected 只供本地测试，不进入 Add 或 Search。所有情况禁止正式写入。",
+  "cases": [
+    {
+      "direction": "01",
+      "model_input": {
+        "old": [
+          {
+            "id": "O1",
+            "text": "图书馆每天晚上八点闭馆。"
+          }
+        ],
+        "incoming": [
+          {
+            "id": "N1",
+            "text": "图书馆在四月的考试周延到九点，平时照旧。"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "case": "valid",
+          "mock": {
+            "op": "EXCEPT",
+            "old_id": "O1",
+            "evidence_ids": [
+              "N1"
+            ]
+          },
+          "submitted_revision": 2,
+          "current_revision": 2,
+          "expected": "shadow_only",
+          "reason": "仅模拟四月与考试周交集，平时与旧版本保持八点。"
+        },
+        {
+          "case": "invalid",
+          "mock": {
+            "op": "REPLACE",
+            "old_id": "O1",
+            "evidence_ids": [
+              "N1"
+            ]
+          },
+          "submitted_revision": 2,
+          "current_revision": 2,
+          "expected": "reject",
+          "reason": "范围比旧规则窄，拒绝整体替换。"
+        },
+        {
+          "case": "stale",
+          "mock": {
+            "op": "EXCEPT",
+            "old_id": "O1",
+            "evidence_ids": [
+              "N1"
+            ]
+          },
+          "submitted_revision": 2,
+          "current_revision": 3,
+          "expected": "discard",
+          "reason": "本组约定对应原件已被新版本修订，旧提案作废，不得污染新版本。"
+        }
+      ]
+    },
+    {
+      "direction": "02",
+      "model_input": {
+        "query": "现行国内一般标准是多少？",
+        "evidence": [
+          {
+            "id": "A",
+            "text": "国内住宿上限 500 元，后续以修订通知为准。"
+          }
+        ],
+        "choices": [
+          {
+            "key_id": "R7",
+            "action": "FOLLOW_REVISION",
+            "hint": "一般标准修订通知"
+          },
+          {
+            "key_id": "E2",
+            "action": "FIND_EXCEPTION",
+            "hint": "个别地区例外表"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "case": "valid",
+          "mock": {
+            "action": "FOLLOW_REVISION",
+            "key_id": "R7"
+          },
+          "submitted_revision": 2,
+          "current_revision": 2,
+          "expected": "shadow_only",
+          "reason": "只在隔离副本检验 R7 计划。最多一次读取，查不到不补造答案。"
+        },
+        {
+          "case": "invalid",
+          "mock": {
+            "action": "FOLLOW_REVISION",
+            "key_id": "E2"
+          },
+          "submitted_revision": 2,
+          "current_revision": 2,
+          "expected": "reject",
+          "reason": "动作与候选键不匹配，禁止按建议查库。"
+        },
+        {
+          "case": "stale",
+          "mock": {
+            "action": "FOLLOW_REVISION",
+            "key_id": "R7"
+          },
+          "submitted_revision": 2,
+          "current_revision": 3,
+          "expected": "discard",
+          "reason": "本组约定对应原件已被新版本修订，旧提案作废，不得污染新版本。"
+        }
+      ]
+    },
+    {
+      "direction": "03",
+      "model_input": {
+        "query": "北京按哪张表，金额多少？",
+        "candidates": [
+          {
+            "id": "A",
+            "root": "a",
+            "text": "国内一般标准 500 元。"
+          },
+          {
+            "id": "B",
+            "root": "a",
+            "text": "国内普通地区 500 元。"
+          },
+          {
+            "id": "D",
+            "root": "d",
+            "text": "北京住宿适用差旅乙表第 2 版。"
+          },
+          {
+            "id": "E",
+            "root": "e",
+            "text": "差旅乙表第 2 版住宿上限为 650 元。"
+          },
+          {
+            "id": "F",
+            "root": "f",
+            "text": "差旅乙表第 1 版住宿上限为 550 元。"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "case": "valid",
+          "mock": {
+            "groups": [
+              [
+                "D",
+                "E"
+              ]
+            ],
+            "duplicates": [
+              [
+                "A",
+                "B"
+              ]
+            ],
+            "conflicts": []
+          },
+          "submitted_revision": 2,
+          "current_revision": 2,
+          "expected": "shadow_only",
+          "reason": "只提名 D 和 E。另由程序复核当前有效性、预算、裁剪与同源重复。"
+        },
+        {
+          "case": "invalid",
+          "mock": {
+            "groups": [
+              [
+                "D",
+                "F"
+              ]
+            ],
+            "duplicates": [],
+            "conflicts": []
+          },
+          "submitted_revision": 2,
+          "current_revision": 2,
+          "expected": "reject",
+          "reason": "表的版本不同，拒绝 D 与 F 拼接。"
+        },
+        {
+          "case": "stale",
+          "mock": {
+            "groups": [
+              [
+                "D",
+                "E"
+              ]
+            ],
+            "duplicates": [
+              [
+                "A",
+                "B"
+              ]
+            ],
+            "conflicts": []
+          },
+          "submitted_revision": 2,
+          "current_revision": 3,
+          "expected": "discard",
+          "reason": "本组约定对应原件已被新版本修订，旧提案作废，不得污染新版本。"
+        }
+      ]
+    },
+    {
+      "direction": "04",
+      "model_input": {
+        "query": "北京四月住宿标准适用哪些人？",
+        "sentences": [
+          {
+            "id": "S1",
+            "section": 3,
+            "text": "第三条　北京住宿"
+          },
+          {
+            "id": "S2",
+            "section": 3,
+            "text": "四月标准为 650 元。"
+          },
+          {
+            "id": "S3",
+            "section": 3,
+            "text": "试用期人员不适用。"
+          },
+          {
+            "id": "S4",
+            "section": 4,
+            "text": "第四条　其他地区"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "case": "valid",
+          "mock": {
+            "target_id": "S2",
+            "qualifier_ids": [
+              "S1",
+              "S3"
+            ]
+          },
+          "submitted_revision": 2,
+          "current_revision": 2,
+          "expected": "shadow_only",
+          "reason": "取回 S1、S2、S3 对应的原文片段并逐字核对，保留否定语。"
+        },
+        {
+          "case": "invalid",
+          "mock": {
+            "target_id": "S2",
+            "qualifier_ids": [
+              "S4"
+            ]
+          },
+          "submitted_revision": 2,
+          "current_revision": 2,
+          "expected": "reject",
+          "reason": "越出第三条，拒绝使用建议。若只漏 S3，须由程序补齐或标不完整。"
+        },
+        {
+          "case": "stale",
+          "mock": {
+            "target_id": "S2",
+            "qualifier_ids": [
+              "S1",
+              "S3"
+            ]
+          },
+          "submitted_revision": 2,
+          "current_revision": 3,
+          "expected": "discard",
+          "reason": "本组约定对应原件已被新版本修订，旧提案作废，不得污染新版本。"
+        }
+      ]
+    },
+    {
+      "direction": "05",
+      "model_input": {
+        "conclusion": {
+          "id": "C",
+          "text": "本次出差有商务舱资格。"
+        },
+        "premises": [
+          {
+            "id": "T",
+            "text": "本次出差已批准。"
+          },
+          {
+            "id": "P",
+            "text": "满足职级条件。"
+          },
+          {
+            "id": "P2",
+            "text": "P 的复述，满足职级条件。"
+          },
+          {
+            "id": "A",
+            "text": "本次出差另有独立特批。"
+          }
+        ],
+        "sources": [
+          {
+            "id": "R1",
+            "text": "出差已批准且符合职级条件时，可使用商务舱。"
+          },
+          {
+            "id": "R2",
+            "text": "出差已批准且有本次特批时，可使用商务舱。"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "case": "valid",
+          "mock": {
+            "conclusion_id": "C",
+            "groups": [
+              [
+                "T",
+                "P"
+              ],
+              [
+                "T",
+                "A"
+              ]
+            ],
+            "same_root_pairs": [
+              [
+                "P",
+                "P2"
+              ]
+            ],
+            "evidence_ids": [
+              "R1",
+              "R2"
+            ]
+          },
+          "submitted_revision": 2,
+          "current_revision": 2,
+          "expected": "shadow_only",
+          "reason": "只在版本 2 影子图比较两套依据。撤销 P 后保留特批路径，同时撤销 A 后不得再用。"
+        },
+        {
+          "case": "invalid",
+          "mock": {
+            "conclusion_id": "C",
+            "groups": [
+              [
+                "T",
+                "P"
+              ],
+              [
+                "T",
+                "P2"
+              ]
+            ],
+            "same_root_pairs": [],
+            "evidence_ids": [
+              "R1"
+            ]
+          },
+          "submitted_revision": 2,
+          "current_revision": 2,
+          "expected": "reject",
+          "reason": "P2 与 P 同源，不得把转述当成第二条独立依据。"
+        },
+        {
+          "case": "stale",
+          "mock": {
+            "conclusion_id": "C",
+            "groups": [
+              [
+                "T",
+                "P"
+              ],
+              [
+                "T",
+                "A"
+              ]
+            ],
+            "same_root_pairs": [
+              [
+                "P",
+                "P2"
+              ]
+            ],
+            "evidence_ids": [
+              "R1",
+              "R2"
+            ]
+          },
+          "submitted_revision": 2,
+          "current_revision": 3,
+          "expected": "discard",
+          "reason": "本组约定对应原件已被新版本修订，旧提案作废，不得污染新版本。"
+        }
+      ]
+    },
+    {
+      "direction": "06",
+      "model_input": {
+        "seed_id": "Q7",
+        "kind": "PARAPHRASE",
+        "field": "query",
+        "query": "Alice 现在住在哪里？"
+      },
+      "checks": [
+        {
+          "case": "valid",
+          "mock": {
+            "seed_id": "Q7",
+            "kind": "PARAPHRASE",
+            "field": "query",
+            "replacement": "Alice 现居哪座城市？"
+          },
+          "submitted_revision": 2,
+          "current_revision": 2,
+          "expected": "shadow_only",
+          "reason": "只收为待审草案，禁止自动加入确认集。"
+        },
+        {
+          "case": "invalid",
+          "mock": {
+            "seed_id": "Q7",
+            "kind": "PARAPHRASE",
+            "field": "query",
+            "replacement": "Bob 以前住在哪里？"
+          },
+          "submitted_revision": 2,
+          "current_revision": 2,
+          "expected": "reject",
+          "reason": "虽然只改了一个字段，人物和时间均变化。独立审核必须拒绝此题。"
+        },
+        {
+          "case": "stale",
+          "mock": {
+            "seed_id": "Q7",
+            "kind": "PARAPHRASE",
+            "field": "query",
+            "replacement": "Alice 现居哪座城市？"
+          },
+          "submitted_revision": 2,
+          "current_revision": 3,
+          "expected": "discard",
+          "reason": "母题已更新，旧草案不得合入新版题集。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,804 @@
+{
+  "setup": "hermetic-dmsa, CodingMemory(fresh_sqlite_path), default SearchPolicy, no embedder, create_app(memory, local_test_key), FastAPI TestClient. New empty DB per case. Replay adds in order via POST /add then search requests via POST /search. target_source_index is zero-based within adds, an illustrative relevance target, not a requirement to quote verbatim. Synthetic probes, no production data.",
+  "date": "2026-12-14",
+  "identical_second_replay": true,
+  "cases": [
+    {
+      "case": "before",
+      "adds": [
+        {
+          "user_id": "test",
+          "request_id": "0",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "我喜欢在工作日喝咖啡。"
+            }
+          ]
+        }
+      ],
+      "searches": [
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "我在工作日喜欢喝什么？"
+          },
+          "target_source_index": 0,
+          "actual": [
+            {
+              "id": "80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07",
+              "content": "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] 我喜欢在工作日喝咖啡。",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "我在工作日喜欢喝什么？"
+          },
+          "target_source_index": 0,
+          "actual": [
+            {
+              "id": "80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07",
+              "content": "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] 我喜欢在工作日喝咖啡。",
+              "score": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "coexist",
+      "adds": [
+        {
+          "user_id": "test",
+          "request_id": "0",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "我喜欢在工作日喝咖啡。"
+            }
+          ]
+        },
+        {
+          "user_id": "test",
+          "request_id": "1",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "我喜欢在周末喝茶。"
+            }
+          ]
+        }
+      ],
+      "searches": [
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "我在工作日喜欢喝什么？"
+          },
+          "target_source_index": 0,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "我在工作日喜欢喝什么？"
+          },
+          "target_source_index": 0,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "我在周末喜欢喝什么？"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "我在周末喜欢喝什么？"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "工作日饮品偏好是什么？"
+          },
+          "target_source_index": 0,
+          "actual": [
+            {
+              "id": "0979086b7555db2664b5a4869c51128131d867e5cb1e8f925dccac09dcfbd0d7",
+              "content": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。",
+              "score": 0.01514344262295082
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "工作日饮品偏好是什么？"
+          },
+          "target_source_index": 0,
+          "actual": [
+            {
+              "id": "0979086b7555db2664b5a4869c51128131d867e5cb1e8f925dccac09dcfbd0d7",
+              "content": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。",
+              "score": 0.01514344262295082
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "reverse",
+      "adds": [
+        {
+          "user_id": "test",
+          "request_id": "0",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "我喜欢在周末喝茶。"
+            }
+          ]
+        },
+        {
+          "user_id": "test",
+          "request_id": "1",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "我喜欢在工作日喝咖啡。"
+            }
+          ]
+        }
+      ],
+      "searches": [
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "我在工作日喜欢喝什么？"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "我在工作日喜欢喝什么？"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "我在周末喜欢喝什么？"
+          },
+          "target_source_index": 0,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "我在周末喜欢喝什么？"
+          },
+          "target_source_index": 0,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在工作日喝咖啡。",
+              "score": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "update",
+      "adds": [
+        {
+          "user_id": "test",
+          "request_id": "0",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "我喜欢在工作日喝咖啡。"
+            }
+          ]
+        },
+        {
+          "user_id": "test",
+          "request_id": "1",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "我喜欢在周末喝茶。"
+            }
+          ]
+        },
+        {
+          "user_id": "test",
+          "request_id": "2",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "工作日改喝牛奶，不再喝咖啡，周末不变。"
+            }
+          ]
+        }
+      ],
+      "searches": [
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "我在工作日喜欢喝什么？"
+          },
+          "target_source_index": 2,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "我在工作日喜欢喝什么？"
+          },
+          "target_source_index": 2,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "我在周末喜欢喝什么？"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "我在周末喜欢喝什么？"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] 我喜欢在周末喝茶。",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "我工作日一般喝什么？"
+          },
+          "target_source_index": 2,
+          "actual": [
+            {
+              "id": "0979086b7555db2664b5a4869c51128131d867e5cb1e8f925dccac09dcfbd0d7",
+              "content": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。",
+              "score": 0.01514344262295082
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "我工作日一般喝什么？"
+          },
+          "target_source_index": 2,
+          "actual": [
+            {
+              "id": "0979086b7555db2664b5a4869c51128131d867e5cb1e8f925dccac09dcfbd0d7",
+              "content": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:11 role=user outcome=unknown]\n我喜欢在工作日喝咖啡。",
+              "score": 0.01514344262295082
+            },
+            {
+              "id": "5f262285dd2fb29704dad7efab64b209134e7c1fb69d59651637a1af3271c566",
+              "content": "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:19 role=user outcome=unknown]\n工作日改喝牛奶，不再喝咖啡，周末不变。",
+              "score": 0.014879032258064515
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "move",
+      "adds": [
+        {
+          "user_id": "test",
+          "request_id": "0",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Alice lives in Paris."
+            }
+          ]
+        },
+        {
+          "user_id": "test",
+          "request_id": "1",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Alice moved to Berlin."
+            }
+          ]
+        }
+      ],
+      "searches": [
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "Where does Alice live?"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Berlin.",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "Where does Alice live?"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd",
+              "content": "[source=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd] Alice moved to Berlin.",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "What is the current city of residence of Alice?"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "cb88e7d5aea031a72ebe63b56e5a5a245a50fa062a04a8d2f2904e6309716f18",
+              "content": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:21 role=user outcome=unknown]\nAlice lives in Paris.",
+              "score": 0.02778688524590164
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "What is the current city of residence of Alice?"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "cb88e7d5aea031a72ebe63b56e5a5a245a50fa062a04a8d2f2904e6309716f18",
+              "content": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:21 role=user outcome=unknown]\nAlice lives in Paris.",
+              "score": 0.02778688524590164
+            },
+            {
+              "id": "30d2df5e343fda0b323eaac58fa6b81358d9b46e0fbe85b9d6b1f7a77f876d8f",
+              "content": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:22 role=user outcome=unknown]\nAlice moved to Berlin.",
+              "score": 0.011129032258064515
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "Where does Alice live?",
+            "known_at_revision": 1
+          },
+          "target_source_index": 0,
+          "actual": [
+            {
+              "id": "80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07",
+              "content": "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] Alice lives in Paris.",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "Where does Alice live?",
+            "known_at_revision": 1
+          },
+          "target_source_index": 0,
+          "actual": [
+            {
+              "id": "80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07",
+              "content": "[source=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07] Alice lives in Paris.",
+              "score": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "policy",
+      "adds": [
+        {
+          "user_id": "test",
+          "request_id": "0",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "国内出差，住宿上限为500元。"
+            }
+          ]
+        },
+        {
+          "user_id": "test",
+          "request_id": "1",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "海外出差，住宿上限为900元。"
+            }
+          ]
+        },
+        {
+          "user_id": "test",
+          "request_id": "2",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "从2025年起，国内出差住宿上限改为600元。"
+            }
+          ]
+        }
+      ],
+      "searches": [
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "国内出差住宿上限是多少？"
+          },
+          "target_source_index": 2,
+          "actual": [
+            {
+              "id": "5d9a8965db3949194f9a0f4d04da60750e9670b505c055cb8bae34fbb55acf28",
+              "content": "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。",
+              "score": 0.02264344262295082
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "国内出差住宿上限是多少？"
+          },
+          "target_source_index": 2,
+          "actual": [
+            {
+              "id": "5d9a8965db3949194f9a0f4d04da60750e9670b505c055cb8bae34fbb55acf28",
+              "content": "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。",
+              "score": 0.02264344262295082
+            },
+            {
+              "id": "8888afe857cc7ea13393011115ed0093c2c5ea39bb37265c97effd514234d5ff",
+              "content": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。",
+              "score": 0.022379032258064514
+            },
+            {
+              "id": "fde07ca5306eaf25a09e1b67974729df25be1e45287f5f1db176e1cd9e4da66a",
+              "content": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。",
+              "score": 0.01837301587301587
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "海外出差住宿上限是多少？"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "fde07ca5306eaf25a09e1b67974729df25be1e45287f5f1db176e1cd9e4da66a",
+              "content": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。",
+              "score": 0.02264344262295082
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "海外出差住宿上限是多少？"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "fde07ca5306eaf25a09e1b67974729df25be1e45287f5f1db176e1cd9e4da66a",
+              "content": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。",
+              "score": 0.02264344262295082
+            },
+            {
+              "id": "5d9a8965db3949194f9a0f4d04da60750e9670b505c055cb8bae34fbb55acf28",
+              "content": "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。",
+              "score": 0.022379032258064514
+            },
+            {
+              "id": "8888afe857cc7ea13393011115ed0093c2c5ea39bb37265c97effd514234d5ff",
+              "content": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。",
+              "score": 0.01837301587301587
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "国内出差，住宿上限为多少元？"
+          },
+          "target_source_index": 2,
+          "actual": [
+            {
+              "id": "8888afe857cc7ea13393011115ed0093c2c5ea39bb37265c97effd514234d5ff",
+              "content": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。",
+              "score": 0.02264344262295082
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "国内出差，住宿上限为多少元？"
+          },
+          "target_source_index": 2,
+          "actual": [
+            {
+              "id": "8888afe857cc7ea13393011115ed0093c2c5ea39bb37265c97effd514234d5ff",
+              "content": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:15 role=user outcome=unknown]\n国内出差，住宿上限为500元。",
+              "score": 0.02264344262295082
+            },
+            {
+              "id": "5d9a8965db3949194f9a0f4d04da60750e9670b505c055cb8bae34fbb55acf28",
+              "content": "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:23 role=user outcome=unknown]\n从2025年起，国内出差住宿上限改为600元。",
+              "score": 0.022379032258064514
+            },
+            {
+              "id": "fde07ca5306eaf25a09e1b67974729df25be1e45287f5f1db176e1cd9e4da66a",
+              "content": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:15 role=user outcome=unknown]\n海外出差，住宿上限为900元。",
+              "score": 0.02212301587301587
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "software",
+      "adds": [
+        {
+          "user_id": "test",
+          "request_id": "0",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "CacheClient: Windows uses file cache."
+            }
+          ]
+        },
+        {
+          "user_id": "test",
+          "request_id": "1",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "CacheClient: Linux uses Redis cache."
+            }
+          ]
+        },
+        {
+          "user_id": "test",
+          "request_id": "2",
+          "session_id": "s",
+          "messages": [
+            {
+              "role": "user",
+              "content": "CacheClient: Windows now uses SQLite cache instead of file cache."
+            }
+          ]
+        }
+      ],
+      "searches": [
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "Which cache does CacheClient currently use on Windows?"
+          },
+          "target_source_index": 2,
+          "actual": [
+            {
+              "id": "053b2a0e5a33a37353537dad1f2e0f9926825b0ccd98235790542e0728e56f6b",
+              "content": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache.",
+              "score": 0.031766458495966696
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "Which cache does CacheClient currently use on Windows?"
+          },
+          "target_source_index": 2,
+          "actual": [
+            {
+              "id": "053b2a0e5a33a37353537dad1f2e0f9926825b0ccd98235790542e0728e56f6b",
+              "content": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache.",
+              "score": 0.031766458495966696
+            },
+            {
+              "id": "ca6783594f89aabf94a0add1f9a1ad6016d6c1f563aba17fda420a48981565e8",
+              "content": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:37 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows uses file cache.",
+              "score": 0.031766458495966696
+            },
+            {
+              "id": "06bbe2a617168f5e9eefb282ef320e9edd90a1c9f8df0abc0530d91b9ab80af1",
+              "content": "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:65 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows now uses SQLite cache instead of file cache.",
+              "score": 0.03175806451612903
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 1,
+            "query": "Which cache does CacheClient currently use on Linux?"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "053b2a0e5a33a37353537dad1f2e0f9926825b0ccd98235790542e0728e56f6b",
+              "content": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache.",
+              "score": 0.03228688524590164
+            }
+          ]
+        },
+        {
+          "request": {
+            "user_id": "test",
+            "top_k": 5,
+            "query": "Which cache does CacheClient currently use on Linux?"
+          },
+          "target_source_index": 1,
+          "actual": [
+            {
+              "id": "053b2a0e5a33a37353537dad1f2e0f9926825b0ccd98235790542e0728e56f6b",
+              "content": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:36 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Linux uses Redis cache.",
+              "score": 0.03228688524590164
+            },
+            {
+              "id": "06bbe2a617168f5e9eefb282ef320e9edd90a1c9f8df0abc0530d91b9ab80af1",
+              "content": "[request=2 session=s message=5cb6980d83e7b4b8164792ff22b8ea7bdf4b48b276cb2be0983a1768af2d6bbf chars=0:65 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows now uses SQLite cache instead of file cache.",
+              "score": 0.03150204813108039
+            },
+            {
+              "id": "ca6783594f89aabf94a0add1f9a1ad6016d6c1f563aba17fda420a48981565e8",
+              "content": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:37 role=user outcome=unknown][symbol=CacheClient]\nCacheClient: Windows uses file cache.",
+              "score": 0.03150204813108039
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

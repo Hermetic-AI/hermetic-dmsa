@@ -199,7 +199,13 @@ export function actionsPanel(handlers) {
           h("label", { class: "field-label", for: "budget-replays" }, "回放预算"),
           h("input", { class: "input", id: "budget-replays", type: "number", min: 2, max: 20, value: 6 }),
         ),
-        h("label", { class: "check" }, h("input", { type: "checkbox", id: "compare-models", disabled: !canModel() }), "包含模型提案器"),
+        h(
+          "label",
+          { class: "check", title: canModel() ? "" : "模型提案器需要以 --allow-models 启动控制台后才能启用" },
+          h("input", { type: "checkbox", id: "compare-models", disabled: !canModel() }),
+          "包含模型提案器",
+          canModel() ? null : h("span", { class: "muted" }, "（需 --allow-models）"),
+        ),
       ),
     );
   } else {

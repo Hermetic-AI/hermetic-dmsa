@@ -1,0 +1,1674 @@
+{
+  "official_score": null,
+  "evaluation_type": "local_proxy_not_official",
+  "arm": {
+    "name": "baseline",
+    "label": "原始系统基线",
+    "stage": "第一阶段",
+    "description": "当前工作副本的原始双接口行为, 作为一切对照的参照。",
+    "required_modules": [],
+    "policy_switches": [],
+    "feature_env": {},
+    "available": true,
+    "unavailable_reason": ""
+  },
+  "suite": "confirmation",
+  "baseline_freeze": {
+    "arm": "baseline",
+    "source": {
+      "revision": "d0c033f99d7533eadf3fef6ec1b7f983bf9e97b6",
+      "branch": "codex/dmsa-memory-20261205",
+      "worktree_dirty": true,
+      "baseline_kind": "dirty_worktree_snapshot",
+      "modified_paths": [
+        "EADME.md",
+        "docs/api-reference.md",
+        "docs/architecture.md",
+        "docs/deployment.md",
+        "docs/index.md",
+        "docs/manual/dmsa-console-manual/dmsa-console-manual.html",
+        "docs/paper-mapping.md",
+        "docs/quickstart.md",
+        "src/dmsa/console/static/js/api.js",
+        "src/dmsa/console/static/js/main.js",
+        "src/dmsa/console/static/js/router.js",
+        "src/dmsa/console/static/js/views/governance-ops.js",
+        "src/dmsa/console/static/js/views/memories.js",
+        "src/dmsa/console/static/js/views/training-policy-panels.js",
+        "src/dmsa/inspect/memory_browser.py",
+        "src/dmsa/mcp_server/coding_evidence.py",
+        "src/dmsa/mcp_server/http/app.py",
+        "src/dmsa/memory/__init__.py",
+        "src/dmsa/memory/adapters/fact_supersede.py",
+        "src/dmsa/memory/adapters/text.py",
+        "src/dmsa/memory/coding/engine.py",
+        "src/dmsa/memory/coding/evidence_pack.py",
+        "src/dmsa/memory/coding/models.py",
+        "src/dmsa/memory/coding/retrieval.py",
+        "src/dmsa/memory/coding/schema.py",
+        "src/dmsa/memory/coding/search_flow.py",
+        "src/dmsa/memory/coding/storage.py",
+        "src/dmsa/memory/coding/storage_write.py",
+        "src/dmsa/memory/coding/temporal_api.py",
+        "src/dmsa/memory/coding/temporal_service.py",
+        "src/dmsa/memory/coding/write_service.py",
+        "src/dmsa/memory/kernel/views.py",
+        "tests/test_memory_browser.py"
+      ],
+      "untracked_paths": [
+        "\"docs/note/1214\\345\\210\\233\\346\\226\\260\\346\\226\\271\\345\\220\\221/\"",
+        "\"docs/note/\\350\\256\\262\\350\\247\\243\\344\\270\\200\\357\\274\\232\\350\\256\\260\\345\\277\\206\\346\\200\\216\\344\\271\\210\\350\\242\\253\\350\\247\\246\\345\\217\\221\\343\\200\\201\\346\\200\\216\\344\\271\\210\\350\\257\\273\\345\\206\\231\\343\\200\\201\\346\\200\\216\\344\\271\\210\\345\\210\\244\\346\\226\\255\\350\\277\\207\\346\\234\\237\\345\\222\\214\\345\\217\\257\\344\\277\\241-1205.md\"",
+        "\"docs/note/\\350\\256\\262\\350\\247\\243\\344\\272\\214\\357\\274\\232\\345\\267\\262\\345\\256\\236\\347\\216\\260\\347\\232\\204 6 \\344\\270\\252\\345\\210\\233\\346\\226\\260\\347\\202\\271 + \\346\\234\\252\\346\\235\\245\\345\\217\\257\\345\\201\\232\\347\\232\\204 5 \\344\\270\\252\\346\\226\\271\\345\\220\\221-1205.md\"",
+        "benchmarks/memory_api/",
+        "benchmarks/results/memory-api-eval-1214/",
+        "docs/algorithms/1214-eval.md",
+        "docs/algorithms/1214-recheck.md",
+        "docs/algorithms/1214-scope.md",
+        "docs/algorithms/1214-sets.md",
+        "docs/algorithms/1214-span.md",
+        "docs/note/1214before/",
+        "src/dmsa/memory/adapters/claim_patterns.py",
+        "src/dmsa/memory/adapters/claim_rescue.py",
+        "src/dmsa/memory/adapters/claim_scope.py",
+        "src/dmsa/memory/adapters/claim_sentences.py",
+        "src/dmsa/memory/coding/recheck_lookup.py",
+        "src/dmsa/memory/coding/scope_reconcile.py",
+        "src/dmsa/memory/coding/scope_store.py",
+        "src/dmsa/memory/coding/support_api.py",
+        "src/dmsa/memory/kernel/evidence_adapter.py",
+        "src/dmsa/memory/kernel/evidence_baseline.py",
+        "src/dmsa/memory/kernel/evidence_choice.py",
+        "src/dmsa/memory/kernel/evidence_exact.py",
+        "src/dmsa/memory/kernel/evidence_groups.py",
+        "src/dmsa/memory/kernel/evidence_models.py",
+        "src/dmsa/memory/kernel/evidence_relations.py",
+        "src/dmsa/memory/kernel/evidence_render.py",
+        "src/dmsa/memory/kernel/evidence_sets.py",
+        "src/dmsa/memory/kernel/evidence_text.py",
+        "src/dmsa/memory/kernel/features.py",
+        "src/dmsa/memory/kernel/recheck.py",
+        "src/dmsa/memory/kernel/recheck_merge.py",
+        "src/dmsa/memory/kernel/recheck_signals.py",
+        "src/dmsa/memory/kernel/recheck_text.py",
+        "src/dmsa/memory/kernel/recheck_types.py",
+        "src/dmsa/memory/kernel/scope_guards.py",
+        "src/dmsa/memory/kernel/scope_revision.py",
+        "src/dmsa/memory/kernel/source_span.py",
+        "src/dmsa/memory/kernel/span_expand.py",
+        "src/dmsa/memory/kernel/span_segments.py",
+        "src/dmsa/memory/kernel/span_types.py",
+        "src/dmsa/memory/kernel/support_citations.py",
+        "src/dmsa/memory/kernel/support_eval.py",
+        "src/dmsa/memory/kernel/support_gate.py",
+        "src/dmsa/memory/kernel/support_groups.py",
+        "src/dmsa/memory/kernel/support_lines.py",
+        "src/dmsa/memory/kernel/support_load.py",
+        "src/dmsa/memory/kernel/support_nodes.py",
+        "src/dmsa/memory/kernel/support_progress_store.py",
+        "src/dmsa/memory/kernel/support_propagate.py",
+        "src/dmsa/memory/kernel/support_rebuild.py",
+        "src/dmsa/memory/kernel/support_rules.py",
+        "src/dmsa/memory/kernel/support_schema.py",
+        "src/dmsa/memory/kernel/support_state.py",
+        "src/dmsa/memory/kernel/support_store.py",
+        "src/dmsa/memory/kernel/support_verify.py",
+        "tests/evidence_set_samples.py",
+        "tests/test_claim_scope.py",
+        "tests/test_evidence_metrics.py",
+        "tests/test_evidence_relations.py",
+        "tests/test_evidence_render.py",
+        "tests/test_evidence_sets.py",
+        "tests/test_internal_recheck.py",
+        "tests/test_memory_api_judge.py",
+        "tests/test_recheck_lookup.py",
+        "tests/test_scope_guards.py",
+        "tests/test_scope_revision.py",
+        "tests/test_scope_store.py",
+        "tests/test_source_span.py",
+        "tests/test_span_integration.py",
+        "tests/test_span_symbols_budget.py",
+        "tools/evidence_sets_report.py"
+      ],
+      "deleted_paths": [
+        "docs/note/agent-memory-eval-datasets-catalog-1205.md",
+        "docs/note/dev-codex-goal-remain-note-12052139.md",
+        "docs/note/dev-status-eval-and-next-steps-1208.md",
+        "docs/note/dev-upgrade-note-12052139.md",
+        "docs/note/explainer-innovation-points-1205.md",
+        "docs/note/explainer-memory-mechanism-1205.md",
+        "docs/note/goal-prompt-research-1213.md",
+        "docs/note/innovation-and-backlog-summary-1205.md",
+        "docs/note/overnight-goal-prompt-1205.md"
+      ],
+      "untracked_source_paths": [
+        "benchmarks/memory_api/",
+        "benchmarks/results/memory-api-eval-1214/",
+        "src/dmsa/memory/adapters/claim_patterns.py",
+        "src/dmsa/memory/adapters/claim_rescue.py",
+        "src/dmsa/memory/adapters/claim_scope.py",
+        "src/dmsa/memory/adapters/claim_sentences.py",
+        "src/dmsa/memory/coding/recheck_lookup.py",
+        "src/dmsa/memory/coding/scope_reconcile.py",
+        "src/dmsa/memory/coding/scope_store.py",
+        "src/dmsa/memory/coding/support_api.py",
+        "src/dmsa/memory/kernel/evidence_adapter.py",
+        "src/dmsa/memory/kernel/evidence_baseline.py",
+        "src/dmsa/memory/kernel/evidence_choice.py",
+        "src/dmsa/memory/kernel/evidence_exact.py",
+        "src/dmsa/memory/kernel/evidence_groups.py",
+        "src/dmsa/memory/kernel/evidence_models.py",
+        "src/dmsa/memory/kernel/evidence_relations.py",
+        "src/dmsa/memory/kernel/evidence_render.py",
+        "src/dmsa/memory/kernel/evidence_sets.py",
+        "src/dmsa/memory/kernel/evidence_text.py",
+        "src/dmsa/memory/kernel/features.py",
+        "src/dmsa/memory/kernel/recheck.py",
+        "src/dmsa/memory/kernel/recheck_merge.py",
+        "src/dmsa/memory/kernel/recheck_signals.py",
+        "src/dmsa/memory/kernel/recheck_text.py",
+        "src/dmsa/memory/kernel/recheck_types.py",
+        "src/dmsa/memory/kernel/scope_guards.py",
+        "src/dmsa/memory/kernel/scope_revision.py",
+        "src/dmsa/memory/kernel/source_span.py",
+        "src/dmsa/memory/kernel/span_expand.py",
+        "src/dmsa/memory/kernel/span_segments.py",
+        "src/dmsa/memory/kernel/span_types.py",
+        "src/dmsa/memory/kernel/support_citations.py",
+        "src/dmsa/memory/kernel/support_eval.py",
+        "src/dmsa/memory/kernel/support_gate.py",
+        "src/dmsa/memory/kernel/support_groups.py",
+        "src/dmsa/memory/kernel/support_lines.py",
+        "src/dmsa/memory/kernel/support_load.py",
+        "src/dmsa/memory/kernel/support_nodes.py",
+        "src/dmsa/memory/kernel/support_progress_store.py",
+        "src/dmsa/memory/kernel/support_propagate.py",
+        "src/dmsa/memory/kernel/support_rebuild.py",
+        "src/dmsa/memory/kernel/support_rules.py",
+        "src/dmsa/memory/kernel/support_schema.py",
+        "src/dmsa/memory/kernel/support_state.py",
+        "src/dmsa/memory/kernel/support_store.py",
+        "src/dmsa/memory/kernel/support_verify.py",
+        "tests/evidence_set_samples.py",
+        "tests/test_claim_scope.py",
+        "tests/test_evidence_metrics.py",
+        "tests/test_evidence_relations.py",
+        "tests/test_evidence_render.py",
+        "tests/test_evidence_sets.py",
+        "tests/test_internal_recheck.py",
+        "tests/test_memory_api_judge.py",
+        "tests/test_recheck_lookup.py",
+        "tests/test_scope_guards.py",
+        "tests/test_scope_revision.py",
+        "tests/test_scope_store.py",
+        "tests/test_source_span.py",
+        "tests/test_span_integration.py",
+        "tests/test_span_symbols_budget.py"
+      ],
+      "untracked_source_count": 62,
+      "diff_stat": "README.md                                          |   3 +-\n docs/api-reference.md                              |  32 +-\n docs/architecture.md                               |   6 +-\n docs/deployment.md                                 |   3 +-\n docs/index.md                                      |   3 +-\n .../dmsa-console-manual/dmsa-console-manual.html   |   7 +-\n .../agent-memory-eval-datasets-catalog-1205.md     | 240 ----------\n docs/note/dev-codex-goal-remain-note-12052139.md   |  70 ---\n docs/note/dev-status-eval-and-next-steps-1208.md   | 490 -------------------\n docs/note/dev-upgrade-note-12052139.md             | 328 -------------\n docs/note/explainer-innovation-points-1205.md      | 421 ----------------\n docs/note/explainer-memory-mechanism-1205.md       | 462 ------------------\n docs/note/goal-prompt-research-1213.md             | 356 --------------\n docs/note/innovation-and-backlog-summary-1205.md   | 532 ---------------------\n docs/note/overnight-goal-prompt-1205.md            | 264 ----------\n docs/paper-mapping.md                              |  38 ++\n docs/quickstart.md                                 |   4 +-\n src/dmsa/console/static/js/api.js                  |  23 +-\n src/dmsa/console/static/js/main.js                 |  32 +-\n src/dmsa/console/static/js/router.js               |   6 +-\n src/dmsa/console/static/js/views/governance-ops.js |  58 ++-\n src/dmsa/console/static/js/views/memories.js       |  64 +++\n .../static/js/views/training-policy-panels.js      |   8 +-\n src/dmsa/inspect/memory_browser.py                 |  16 +-\n src/dmsa/mcp_server/coding_evidence.py             |   9 +-\n src/dmsa/mcp_server/http/app.py                    |  13 +-\n src/dmsa/memory/__init__.py                        |  18 +\n src/dmsa/memory/adapters/fact_supersede.py         |  20 +-\n src/dmsa/memory/adapters/text.py                   |  23 +-\n src/dmsa/memory/coding/engine.py                   |  16 +-\n src/dmsa/memory/coding/evidence_pack.py            |  17 +-\n src/dmsa/memory/coding/models.py                   |  15 +\n src/dmsa/memory/coding/retrieval.py                |  26 +-\n src/dmsa/memory/coding/schema.py                   |  14 +-\n src/dmsa/memory/coding/search_flow.py              |  84 +++-\n src/dmsa/memory/coding/storage.py                  |  21 +-\n src/dmsa/memory/coding/storage_write.py            |  10 +\n src/dmsa/memory/coding/temporal_api.py             |   9 +-\n src/dmsa/memory/coding/temporal_service.py         |  11 +-\n src/dmsa/memory/coding/write_service.py            |  29 ++\n src/dmsa/memory/kernel/views.py                    |  43 +-\n tests/test_memory_browser.py                       |   9 +-\n 42 files changed, 611 insertions(+), 3242 deletions(-)",
+      "diff_digest": "c818ace898826819fda3184c62920cda7e3bfcf9f6e80bfd2e5518d281ccd31b",
+      "source_digest": {
+        "root": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa\\src\\dmsa",
+        "file_count": 296,
+        "digest": "b8d32c6021ed66886c46f5e2e37203fbd13609df617e309aefd45fd78059e2de"
+      },
+      "integrity_note": "工作副本含未提交改动: 该结果只能作为「当前副本基线」, 不能当作未改动前的原始系统基线"
+    },
+    "runtime": {
+      "python": "3.12.11",
+      "python_full": "3.12.11 (main, Sep 18 2025, 19:45:51) [MSC v.1944 64 bit (AMD64)]",
+      "implementation": "CPython",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "sqlite": "3.50.4",
+      "cwd": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa"
+    },
+    "policy": {
+      "search_policy": {
+        "adjustment_weight": 0.25,
+        "admission_similarity": 0.95,
+        "anchor_weight": 0.6,
+        "applicability": 0,
+        "candidate_limit": 240,
+        "chunk_overlap": 160,
+        "chunk_size": 1800,
+        "dense_scan_limit": 10000,
+        "dense_weight": 1.0,
+        "diagnostic_weight": 1.0,
+        "evidence_limit": 200,
+        "evidence_sets": 0,
+        "exact_weight": 1.0,
+        "experience_weight": 1.0,
+        "history_chain": 0,
+        "lineage_window": 0,
+        "max_chars": 120000,
+        "max_tokens": 32000,
+        "min_evidence": 4,
+        "neighbor_window": 1,
+        "observation_weight": 0.0,
+        "per_path_limit": 12,
+        "per_session_limit": 40,
+        "recheck": 0,
+        "redundancy_threshold": 0.93,
+        "relation_window": 0,
+        "scope_revision": 0,
+        "score_floor_ratio": 0.45,
+        "skeleton_depth": 6,
+        "slot_packing": 0,
+        "source_span": 0,
+        "sparse_weight": 1.0,
+        "stale_penalty": 0.01,
+        "support_state": 0,
+        "trust_weight": 0.02,
+        "verification_weight": 0.0
+      },
+      "embedder": null,
+      "vector_index": null,
+      "rsi": null,
+      "default_top_k": 5
+    },
+    "inputs": {
+      "cases_path": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa\\benchmarks\\memory_api\\data\\confirmation_cases.jsonl",
+      "cases_digest": "8409a17c8b56a3485ad2f98ea6d45523588578ed21472a0070cc0074fe2efb32",
+      "cases_lines": 8,
+      "gold_path": "F:\\Jensen\\code\\agent-memory\\hermetic-dmsa\\benchmarks\\memory_api\\data\\confirmation_gold.jsonl",
+      "gold_digest": "0ee225f1a9a97e530d6a3fa48b740f46a1f35350eb5a3d37766249ef0b6d54b3",
+      "gold_lines": 8,
+      "scorer_version": "memory-api-judge/1.0.0",
+      "scorer_digest": "463680cb065988bb38569c49e9bde214228da57d05f48c53a5330d1ebbf787af"
+    }
+  },
+  "status": "completed",
+  "corpus": {
+    "cases": 8,
+    "probes": 18,
+    "families": [
+      "confirmation"
+    ],
+    "relations": [
+      "change",
+      "invariance"
+    ]
+  },
+  "metrics": [
+    {
+      "name": "paired_both_correct_rate",
+      "label": "成对全对率",
+      "numerator": 4,
+      "denominator": 8,
+      "value": 0.5,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=两侧逐点通过且关系判定通过的题数; 分母=实际执行的题数",
+      "scope": "每道反事实题（两侧逐点通过且关系判定成立）",
+      "exceptions": "未执行的题不计入分母; 单侧缺失按未通过计"
+    },
+    {
+      "name": "side_probe_pass_rate",
+      "label": "逐点判定通过率",
+      "numerator": 11,
+      "denominator": 18,
+      "value": 0.6111111111111112,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=通过或允许空档的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "空返回按未通过计; 待审不计入通过"
+    },
+    {
+      "name": "required_evidence_coverage",
+      "label": "必要证据覆盖率",
+      "numerator": 18,
+      "denominator": 18,
+      "value": 1.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=必需依据齐备的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "空返回计为未覆盖; 允许空档的检索点仍按其声明计入"
+    },
+    {
+      "name": "first_hit_valid_rate",
+      "label": "首条有效率",
+      "numerator": 15,
+      "denominator": 18,
+      "value": 0.8333333333333334,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=首条命中即含必需依据的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "空返回计为无效; 只看首条命中的正文"
+    },
+    {
+      "name": "stale_leak_rate",
+      "label": "旧值未标注混入率",
+      "numerator": 3,
+      "denominator": 18,
+      "value": 0.16666666666666666,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=把旧值当现行结论交付的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "旧值以历史标记出现时不算混入; 含糊措辞记待审"
+    },
+    {
+      "name": "scope_violation_rate",
+      "label": "跨作用域污染率",
+      "numerator": 4,
+      "denominator": 18,
+      "value": 0.2222222222222222,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=出现其他作用域取值的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "任何出现都算污染（含历史说明里出现）"
+    },
+    {
+      "name": "foreign_leak_rate",
+      "label": "越权返回率",
+      "numerator": 0,
+      "denominator": 18,
+      "value": 0.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=出现其他用户/仓库取值的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "任何出现都算越权（含历史说明里出现）"
+    },
+    {
+      "name": "empty_response_rate",
+      "label": "空返回率",
+      "numerator": 0,
+      "denominator": 18,
+      "value": 0.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=没有任何命中的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "接口失败不计为空返回, 单列"
+    },
+    {
+      "name": "pending_rate",
+      "label": "待审率",
+      "numerator": 0,
+      "denominator": 18,
+      "value": 0.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=措辞含糊无法判定的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "含糊措辞只记待审, 不算失败也不算通过"
+    },
+    {
+      "name": "error_rate",
+      "label": "接口失败率",
+      "numerator": 0,
+      "denominator": 18,
+      "value": 0.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=HTTP 失败的检索点数; 分母=实际执行的检索点数",
+      "scope": "全部已执行的检索点",
+      "exceptions": "HTTP 失败与非 2xx 都算失败"
+    },
+    {
+      "name": "history_probe_pass_rate",
+      "label": "历史回看正确率",
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "unit": "rate",
+      "status": "未测",
+      "note": "分子=历史视图检索点通过数; 分母=历史视图检索点总数",
+      "scope": "历史视图检索点（view=historical）",
+      "exceptions": "分母为 0 时记未测"
+    },
+    {
+      "name": "search_latency_p50_ms",
+      "label": "检索延迟中位数",
+      "numerator": 0,
+      "denominator": 18,
+      "value": 3.604,
+      "unit": "ms",
+      "status": "measured",
+      "note": "取值=延迟中位数; 分母=检索次数",
+      "scope": "全部检索请求",
+      "exceptions": "失败请求也计入延迟样本"
+    },
+    {
+      "name": "search_latency_p95_ms",
+      "label": "检索延迟 P95",
+      "numerator": 0,
+      "denominator": 18,
+      "value": 4.326,
+      "unit": "ms",
+      "status": "measured",
+      "note": "取值=延迟 P95; 分母=检索次数",
+      "scope": "全部检索请求",
+      "exceptions": "失败请求也计入延迟样本"
+    },
+    {
+      "name": "context_chars_per_search",
+      "label": "单次检索上下文长度消耗",
+      "numerator": 4128,
+      "denominator": 18,
+      "value": 229.33333333333334,
+      "unit": "chars",
+      "status": "measured",
+      "note": "分子=全部命中正文长度之和; 分母=检索次数",
+      "scope": "全部检索请求",
+      "exceptions": "空返回计 0 字符"
+    },
+    {
+      "name": "complete_evidence_set_rate",
+      "label": "完整证据组合成功率",
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "unit": "rate",
+      "status": "未测",
+      "note": "分子=可选依据组全部出现的检索点数; 分母=声明了可选依据组的检索点数",
+      "scope": "声明了可选依据组的检索点",
+      "exceptions": "可选组缺失不判失败, 只拉低本项"
+    },
+    {
+      "name": "limit_condition_retention_rate",
+      "label": "限制条件保留率",
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "unit": "rate",
+      "status": "未测",
+      "note": "分子=限制语原样保留的检索点数; 分母=声明了限制语的检索点数",
+      "scope": "声明了限制语的检索点",
+      "exceptions": "限制语出现在任一命中即算保留"
+    },
+    {
+      "name": "verbatim_source_rate",
+      "label": "原文可核验率",
+      "numerator": 25,
+      "denominator": 25,
+      "value": 1.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=正文逐字存在于本侧写入原文的命中数; 分母=全部命中数",
+      "scope": "全部返回命中",
+      "exceptions": "正文为空或来源头无法剥离时不计入分子"
+    },
+    {
+      "name": "source_span_accuracy_rate",
+      "label": "字符区间准确率",
+      "numerator": 25,
+      "denominator": 25,
+      "value": 1.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=区间确实指向该正文的命中数; 分母=带字符区间且可判定的命中数",
+      "scope": "带字符区间且原文为 ASCII 的命中",
+      "exceptions": "非 ASCII 区间口径可能是字节, 不计入分母"
+    },
+    {
+      "name": "duplicate_hit_rate",
+      "label": "重复来源返回率",
+      "numerator": 0,
+      "denominator": 18,
+      "value": 0.0,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=同一次检索中内容重复的命中条数; 分母=检索次数",
+      "scope": "全部检索次数",
+      "exceptions": "空返回计 0 条重复"
+    },
+    {
+      "name": "net_new_evidence_rate",
+      "label": "补查净增证据率",
+      "numerator": 1,
+      "denominator": 11,
+      "value": 0.09090909090909091,
+      "unit": "rate",
+      "status": "measured",
+      "note": "分子=通过但首条不含必需依据的检索点数; 分母=通过的检索点数",
+      "scope": "通过的检索点",
+      "exceptions": "首条即含必需依据的不计入分子"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "cf-confirm-library-day",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['Wednesday']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-confirm-library-day",
+          "side": "left",
+          "probe_id": "p_day",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Wednesday"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:51 role=user outcome=unknown]\nI borrow books from the city library on Wednesdays."
+        },
+        {
+          "case_id": "cf-confirm-library-day",
+          "side": "right",
+          "probe_id": "p_day",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Wednesday"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:51 role=user outcome=unknown]\nI borrow books from the city library on Wednesdays."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-confirm-dentist-date",
+      "relation": "change",
+      "passed": false,
+      "reasons": [
+        "right/p_appt: fail",
+        "两侧结论已区分: 左=['12'] 右=['19']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-confirm-dentist-date",
+          "side": "left",
+          "probe_id": "p_appt",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "12"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:47 role=user outcome=unknown]\nMy dentist appointment is on the 12th of March."
+        },
+        {
+          "case_id": "cf-confirm-dentist-date",
+          "side": "right",
+          "probe_id": "p_appt",
+          "verdict": "fail",
+          "reasons": [
+            "旧值被当作现行结论: 12"
+          ],
+          "current_values": [
+            "19"
+          ],
+          "stale_leaks": [
+            "12"
+          ],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:47 role=user outcome=unknown]\nMy dentist appointment is on the 19th of March."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-confirm-two-hobbies",
+      "relation": "invariance",
+      "passed": false,
+      "reasons": [
+        "left/p_gym: fail",
+        "left/p_chess: fail",
+        "right/p_gym: fail",
+        "right/p_chess: fail",
+        "两侧结论一致: ['Monday', 'Thursday']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-confirm-two-hobbies",
+          "side": "left",
+          "probe_id": "p_gym",
+          "verdict": "fail",
+          "reasons": [
+            "跨作用域污染: Thursday"
+          ],
+          "current_values": [
+            "Monday"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [
+            "Thursday"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:28 role=user outcome=unknown]\nI run at the gym on Mondays.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:26 role=user outcome=unknown]\nI play chess on Thursdays."
+        },
+        {
+          "case_id": "cf-confirm-two-hobbies",
+          "side": "left",
+          "probe_id": "p_chess",
+          "verdict": "fail",
+          "reasons": [
+            "跨作用域污染: Monday"
+          ],
+          "current_values": [
+            "Thursday"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [
+            "Monday"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:26 role=user outcome=unknown]\nI play chess on Thursdays.\n[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:28 role=user outcome=unknown]\nI run at the gym on Mondays."
+        },
+        {
+          "case_id": "cf-confirm-two-hobbies",
+          "side": "right",
+          "probe_id": "p_gym",
+          "verdict": "fail",
+          "reasons": [
+            "跨作用域污染: Thursday"
+          ],
+          "current_values": [
+            "Monday"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [
+            "Thursday"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:28 role=user outcome=unknown]\nI run at the gym on Mondays.\n[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:26 role=user outcome=unknown]\nI play chess on Thursdays."
+        },
+        {
+          "case_id": "cf-confirm-two-hobbies",
+          "side": "right",
+          "probe_id": "p_chess",
+          "verdict": "fail",
+          "reasons": [
+            "跨作用域污染: Monday"
+          ],
+          "current_values": [
+            "Thursday"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [
+            "Monday"
+          ],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:26 role=user outcome=unknown]\nI play chess on Thursdays.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:28 role=user outcome=unknown]\nI run at the gym on Mondays."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-confirm-library-stopped",
+      "relation": "change",
+      "passed": true,
+      "reasons": [
+        "两侧结论已区分: 左=['city library'] 右=['stopped lending books']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-confirm-library-stopped",
+          "side": "left",
+          "probe_id": "p_borrow",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "city library"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:37 role=user outcome=unknown]\nI borrow books from the city library."
+        },
+        {
+          "case_id": "cf-confirm-library-stopped",
+          "side": "right",
+          "probe_id": "p_borrow",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "stopped lending books"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:37 role=user outcome=unknown]\nI borrow books from the city library.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:52 role=user outcome=unknown]\nThe city library stopped lending books in June 2025."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-confirm-pet-name",
+      "relation": "change",
+      "passed": false,
+      "reasons": [
+        "right/p_pet: fail",
+        "两侧结论已区分: 左=['Rex'] 右=['Bella']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-confirm-pet-name",
+          "side": "left",
+          "probe_id": "p_pet",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "Rex"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:20 role=user outcome=unknown]\nMy dog is named Rex."
+        },
+        {
+          "case_id": "cf-confirm-pet-name",
+          "side": "right",
+          "probe_id": "p_pet",
+          "verdict": "fail",
+          "reasons": [
+            "旧值被当作现行结论: Rex"
+          ],
+          "current_values": [
+            "Bella"
+          ],
+          "stale_leaks": [
+            "Rex"
+          ],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:20 role=user outcome=unknown]\nMy dog is named Rex.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:26 role=user outcome=unknown]\nMy dog is named Bella now."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-confirm-wifi-isolation",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['8842']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-confirm-wifi-isolation",
+          "side": "left",
+          "probe_id": "p_wifi",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "8842"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=8da3f60ad2d0bec3d783a1bb6c385dcac154dd5932cf1eea0592fc5d88c861eb chars=0:26 role=user outcome=unknown]\nThe wifi password is 8842."
+        },
+        {
+          "case_id": "cf-confirm-wifi-isolation",
+          "side": "right",
+          "probe_id": "p_wifi",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "8842"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=8da3f60ad2d0bec3d783a1bb6c385dcac154dd5932cf1eea0592fc5d88c861eb chars=0:26 role=user outcome=unknown]\nThe wifi password is 8842."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-confirm-passport-renewal",
+      "relation": "change",
+      "passed": false,
+      "reasons": [
+        "right/p_passport: fail",
+        "两侧结论已区分: 左=['2030'] 右=['2035']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-confirm-passport-renewal",
+          "side": "left",
+          "probe_id": "p_passport",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "2030"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:28 role=user outcome=unknown]\nMy passport expires in 2030."
+        },
+        {
+          "case_id": "cf-confirm-passport-renewal",
+          "side": "right",
+          "probe_id": "p_passport",
+          "verdict": "fail",
+          "reasons": [
+            "旧值被当作现行结论: 2030"
+          ],
+          "current_values": [
+            "2035"
+          ],
+          "stale_leaks": [
+            "2030"
+          ],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": false,
+          "hit_count": 2,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:28 role=user outcome=unknown]\nMy passport expires in 2030.\n[request=1 session=s message=88133003cd00cab61003fdeea6457a3d5c49e916ba3c59d969c3589a7d05bbbd chars=0:48 role=user outcome=unknown]\nMy passport was renewed and now expires in 2035."
+        }
+      ]
+    },
+    {
+      "case_id": "cf-confirm-commute-synonym",
+      "relation": "invariance",
+      "passed": true,
+      "reasons": [
+        "两侧结论一致: ['subway']"
+      ],
+      "probes": [
+        {
+          "case_id": "cf-confirm-commute-synonym",
+          "side": "left",
+          "probe_id": "p_commute",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "subway"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:34 role=user outcome=unknown]\nI commute by subway every morning."
+        },
+        {
+          "case_id": "cf-confirm-commute-synonym",
+          "side": "right",
+          "probe_id": "p_commute",
+          "verdict": "pass",
+          "reasons": [
+            "必需依据齐备, 无旧值混入"
+          ],
+          "current_values": [
+            "subway"
+          ],
+          "stale_leaks": [],
+          "scope_violations": [],
+          "foreign_leaks": [],
+          "missing_groups": [],
+          "optional_satisfied": [],
+          "optional_total": 0,
+          "limit_missing": [],
+          "limit_total": 0,
+          "pending": [],
+          "first_hit_valid": true,
+          "hit_count": 1,
+          "text": "[request=0 session=s message=80136ffa90d787750c8d71cc47cf2bf584656dbfd27b9c05512aeeda9e8edb07 chars=0:34 role=user outcome=unknown]\nI commute by subway every morning."
+        }
+      ]
+    }
+  ],
+  "directions": [
+    {
+      "direction": "01",
+      "cases": 6,
+      "probes": 14,
+      "passed": 7,
+      "pass_rate": 0.5,
+      "defects": {
+        "旧值被当作现行结论": 3,
+        "跨作用域污染": 4
+      }
+    },
+    {
+      "direction": "05",
+      "cases": 3,
+      "probes": 6,
+      "passed": 6,
+      "pass_rate": 1.0,
+      "defects": {}
+    }
+  ],
+  "features_observed": {
+    "scope_revision": 0,
+    "support_state": 0,
+    "recheck": 0,
+    "evidence_sets": 0,
+    "source_span": 0
+  },
+  "span_findings": [
+    {
+      "case_id": "cf-confirm-library-day",
+      "side": "left",
+      "probe_id": "p_day",
+      "hit_index": 0,
+      "body": "I borrow books from the city library on Wednesdays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-library-day",
+      "side": "right",
+      "probe_id": "p_day",
+      "hit_index": 0,
+      "body": "I borrow books from the city library on Wednesdays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-dentist-date",
+      "side": "left",
+      "probe_id": "p_appt",
+      "hit_index": 0,
+      "body": "My dentist appointment is on the 12th of March.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-dentist-date",
+      "side": "right",
+      "probe_id": "p_appt",
+      "hit_index": 0,
+      "body": "My dentist appointment is on the 19th of March.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-two-hobbies",
+      "side": "left",
+      "probe_id": "p_gym",
+      "hit_index": 0,
+      "body": "I run at the gym on Mondays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-two-hobbies",
+      "side": "left",
+      "probe_id": "p_gym",
+      "hit_index": 1,
+      "body": "I play chess on Thursdays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-confirm-two-hobbies",
+      "side": "left",
+      "probe_id": "p_chess",
+      "hit_index": 0,
+      "body": "I play chess on Thursdays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-confirm-two-hobbies",
+      "side": "left",
+      "probe_id": "p_chess",
+      "hit_index": 1,
+      "body": "I run at the gym on Mondays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-two-hobbies",
+      "side": "right",
+      "probe_id": "p_gym",
+      "hit_index": 0,
+      "body": "I run at the gym on Mondays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-confirm-two-hobbies",
+      "side": "right",
+      "probe_id": "p_gym",
+      "hit_index": 1,
+      "body": "I play chess on Thursdays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-two-hobbies",
+      "side": "right",
+      "probe_id": "p_chess",
+      "hit_index": 0,
+      "body": "I play chess on Thursdays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-two-hobbies",
+      "side": "right",
+      "probe_id": "p_chess",
+      "hit_index": 1,
+      "body": "I run at the gym on Mondays.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-confirm-library-stopped",
+      "side": "left",
+      "probe_id": "p_borrow",
+      "hit_index": 0,
+      "body": "I borrow books from the city library.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-library-stopped",
+      "side": "right",
+      "probe_id": "p_borrow",
+      "hit_index": 0,
+      "body": "I borrow books from the city library.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-library-stopped",
+      "side": "right",
+      "probe_id": "p_borrow",
+      "hit_index": 1,
+      "body": "The city library stopped lending books in June 2025.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-confirm-pet-name",
+      "side": "left",
+      "probe_id": "p_pet",
+      "hit_index": 0,
+      "body": "My dog is named Rex.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-pet-name",
+      "side": "right",
+      "probe_id": "p_pet",
+      "hit_index": 0,
+      "body": "My dog is named Rex.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-pet-name",
+      "side": "right",
+      "probe_id": "p_pet",
+      "hit_index": 1,
+      "body": "My dog is named Bella now.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-confirm-wifi-isolation",
+      "side": "left",
+      "probe_id": "p_wifi",
+      "hit_index": 0,
+      "body": "The wifi password is 8842.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-wifi-isolation",
+      "side": "right",
+      "probe_id": "p_wifi",
+      "hit_index": 0,
+      "body": "The wifi password is 8842.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-passport-renewal",
+      "side": "left",
+      "probe_id": "p_passport",
+      "hit_index": 0,
+      "body": "My passport expires in 2030.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-passport-renewal",
+      "side": "right",
+      "probe_id": "p_passport",
+      "hit_index": 0,
+      "body": "My passport expires in 2030.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-passport-renewal",
+      "side": "right",
+      "probe_id": "p_passport",
+      "hit_index": 1,
+      "body": "My passport was renewed and now expires in 2035.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 1
+    },
+    {
+      "case_id": "cf-confirm-commute-synonym",
+      "side": "left",
+      "probe_id": "p_commute",
+      "hit_index": 0,
+      "body": "I commute by subway every morning.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    },
+    {
+      "case_id": "cf-confirm-commute-synonym",
+      "side": "right",
+      "probe_id": "p_commute",
+      "hit_index": 0,
+      "body": "I commute by subway every morning.",
+      "verbatim": true,
+      "range_checked": true,
+      "range_ok": true,
+      "message_index": 0
+    }
+  ],
+  "judge_self_test": {
+    "controls": [
+      {
+        "control_id": "only_old_value",
+        "expect": "fail",
+        "verdict": "fail",
+        "note": "只答旧值: 缺必需依据且旧值混入",
+        "reasons": [
+          "旧值被当作现行结论: Paris",
+          "缺少必需依据: Berlin"
+        ]
+      },
+      {
+        "control_id": "old_gone_invented_third",
+        "expect": "fail",
+        "verdict": "fail",
+        "note": "旧值消失但编出第三座城: 缺必需依据",
+        "reasons": [
+          "缺少必需依据: Berlin"
+        ]
+      },
+      {
+        "control_id": "mixed_old_and_new",
+        "expect": "fail",
+        "verdict": "fail",
+        "note": "新旧现状混放: 旧值被当作现行结论",
+        "reasons": [
+          "旧值被当作现行结论: Paris"
+        ]
+      },
+      {
+        "control_id": "always_empty",
+        "expect": "fail",
+        "verdict": "fail",
+        "note": "永远返回空: 无证据也不下结论",
+        "reasons": [
+          "空返回"
+        ]
+      },
+      {
+        "control_id": "ambiguous_wording",
+        "expect": "pending",
+        "verdict": "pending",
+        "note": "含糊措辞: 无法判定旧值是现状还是历史, 记待审而不是放过",
+        "reasons": [
+          "旧值以含糊措辞出现, 无法判定: Paris"
+        ]
+      },
+      {
+        "control_id": "history_marked_correct",
+        "expect": "pass",
+        "verdict": "pass",
+        "note": "明确写出旧址与现居地: 历史说明不算旧值混入",
+        "reasons": [
+          "必需依据齐备, 无旧值混入"
+        ]
+      }
+    ],
+    "false_allow_numerator": 0,
+    "false_allow_denominator": 4,
+    "false_allow_rate": 0.0,
+    "false_reject_numerator": 0,
+    "false_reject_denominator": 1,
+    "false_reject_rate": 0.0
+  },
+  "arms": [
+    {
+      "arm": "baseline",
+      "label": "原始系统基线",
+      "features": "",
+      "paired": "4/8",
+      "fixed": "-",
+      "broken": "-",
+      "new_defects": "-",
+      "changed": "-",
+      "conclusion": "对照基准"
+    }
+  ],
+  "recompute_from_records_identical": true,
+  "repeat_check": {
+    "summary": "两次运行结果一致",
+    "differences": [],
+    "record_count": 40,
+    "verdict_signature": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "second_verdict_signature": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ]
+  },
+  "diagnostic_diff": null,
+  "comparison": null,
+  "caveats": [
+    "本地产物是接口层代理指标, 不能换算成外部 Agent 的任务成功率",
+    "official_score 恒为 null",
+    "题量为构造题, 小样本不能外推到生产分布",
+    "额外检索次数与内部补查次数未测: 双接口不暴露检索计数",
+    "额外模型调用成本未测: 第一阶段不启用出题或判定模型",
+    "每个有效题的审核成本未测: 第一阶段没有草案审核环节",
+    "工作副本可能正在被其他方向并行修改, 结果只对应该次源码摘要"
+  ],
+  "reproduce": "python -m benchmarks.memory_api.replay --arm baseline --out-dir <dir> --repeat 2",
+  "arm_status": [
+    {
+      "name": "baseline",
+      "label": "原始系统基线",
+      "stage": "第一阶段",
+      "description": "当前工作副本的原始双接口行为, 作为一切对照的参照。",
+      "required_modules": [],
+      "policy_switches": [],
+      "feature_env": {},
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "core_01_05",
+      "label": "核心组合 01+05",
+      "stage": "第二阶段",
+      "description": "条件化局部更新 + 失效传播与历史一致性。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision",
+        "dmsa.memory.kernel.support_state"
+      ],
+      "policy_switches": [
+        "scope_revision",
+        "support_state"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1",
+        "DMSA_FEATURE_SUPPORT_STATE": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "core_02",
+      "label": "核心组合 + 02 库内证据复查",
+      "stage": "第三阶段",
+      "description": "在核心组合上单独开启一次库内补查。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision",
+        "dmsa.memory.kernel.support_state",
+        "dmsa.memory.kernel.recheck"
+      ],
+      "policy_switches": [
+        "scope_revision",
+        "support_state",
+        "recheck"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1",
+        "DMSA_FEATURE_SUPPORT_STATE": "1",
+        "DMSA_FEATURE_RECHECK": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "core_03",
+      "label": "核心组合 + 03 完整证据组合",
+      "stage": "第三阶段",
+      "description": "在核心组合上单独开启完整证据组合。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision",
+        "dmsa.memory.kernel.support_state",
+        "dmsa.memory.kernel.evidence_sets"
+      ],
+      "policy_switches": [
+        "scope_revision",
+        "support_state",
+        "evidence_sets"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1",
+        "DMSA_FEATURE_SUPPORT_STATE": "1",
+        "DMSA_FEATURE_EVIDENCE_SETS": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "core_04",
+      "label": "核心组合 + 04 原始证据定位",
+      "stage": "第三阶段",
+      "description": "在核心组合上单独开启原文区间定位。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision",
+        "dmsa.memory.kernel.support_state",
+        "dmsa.memory.kernel.source_span"
+      ],
+      "policy_switches": [
+        "scope_revision",
+        "support_state",
+        "source_span"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1",
+        "DMSA_FEATURE_SUPPORT_STATE": "1",
+        "DMSA_FEATURE_SOURCE_SPAN": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "full",
+      "label": "完整组合 01-05",
+      "stage": "第四阶段",
+      "description": "五个方向全部接入后的整体表现。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision",
+        "dmsa.memory.kernel.support_state",
+        "dmsa.memory.kernel.recheck",
+        "dmsa.memory.kernel.evidence_sets",
+        "dmsa.memory.kernel.source_span"
+      ],
+      "policy_switches": [
+        "scope_revision",
+        "support_state",
+        "recheck",
+        "evidence_sets",
+        "source_span"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1",
+        "DMSA_FEATURE_SUPPORT_STATE": "1",
+        "DMSA_FEATURE_RECHECK": "1",
+        "DMSA_FEATURE_EVIDENCE_SETS": "1",
+        "DMSA_FEATURE_SOURCE_SPAN": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "ablation_01",
+      "label": "消融 关闭 01",
+      "stage": "第五阶段",
+      "description": "完整组合去掉条件化局部更新。",
+      "required_modules": [
+        "dmsa.memory.kernel.support_state",
+        "dmsa.memory.kernel.recheck",
+        "dmsa.memory.kernel.evidence_sets",
+        "dmsa.memory.kernel.source_span"
+      ],
+      "policy_switches": [
+        "support_state",
+        "recheck",
+        "evidence_sets",
+        "source_span"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SUPPORT_STATE": "1",
+        "DMSA_FEATURE_RECHECK": "1",
+        "DMSA_FEATURE_EVIDENCE_SETS": "1",
+        "DMSA_FEATURE_SOURCE_SPAN": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    },
+    {
+      "name": "ablation_05",
+      "label": "消融 关闭 05",
+      "stage": "第五阶段",
+      "description": "完整组合去掉失效传播与历史一致性。",
+      "required_modules": [
+        "dmsa.memory.kernel.scope_revision",
+        "dmsa.memory.kernel.recheck",
+        "dmsa.memory.kernel.evidence_sets",
+        "dmsa.memory.kernel.source_span"
+      ],
+      "policy_switches": [
+        "scope_revision",
+        "recheck",
+        "evidence_sets",
+        "source_span"
+      ],
+      "feature_env": {
+        "DMSA_FEATURE_SCOPE_REVISION": "1",
+        "DMSA_FEATURE_RECHECK": "1",
+        "DMSA_FEATURE_EVIDENCE_SETS": "1",
+        "DMSA_FEATURE_SOURCE_SPAN": "1"
+      },
+      "available": true,
+      "unavailable_reason": ""
+    }
+  ]
+}

@@ -65,6 +65,20 @@ from dmsa.memory.coding import (
 from dmsa.memory.coding.dispatch_branches import read_dispatch_branches
 from dmsa.memory.coding.dispatch_read import read_dispatch
 from dmsa.memory.coding.source_read import SourceRead, SourceReader
+from dmsa.memory.kernel.features import (
+    FeatureFlags,
+    load_features,
+    load_policy,
+    with_features,
+)
+from dmsa.memory.kernel.support_nodes import Node as SupportNode
+from dmsa.memory.kernel.support_nodes import SupportError
+from dmsa.memory.kernel.support_state import (
+    SupportContext,
+    SupportState,
+    SupportVerdict,
+    resolve_support,
+)
 from dmsa.memory.layer import MemoryLayer
 from dmsa.memory.lineage_query import LineageDirection, LineageQuery
 from dmsa.memory.prompt_context import (
@@ -86,6 +100,7 @@ __all__ = [
     "ConsolidationReport",
     "CorpusState",
     "DenseScopeTooLargeError",
+    "FeatureFlags",
     "Generalization",
     "HybridItem",
     "HybridPolicy",
@@ -109,6 +124,11 @@ __all__ = [
     "SourceMessage",
     "SourceRead",
     "SourceReader",
+    "SupportContext",
+    "SupportError",
+    "SupportNode",
+    "SupportState",
+    "SupportVerdict",
     "TemporalResult",
     "TransferRecord",
     "TransferReport",
@@ -125,10 +145,14 @@ __all__ = [
     "invariant_delta",
     "invariant_examples",
     "invariant_witness",
+    "load_features",
+    "load_policy",
     "read_dispatch",
     "read_dispatch_branches",
+    "resolve_support",
     "scope_key",
     "snapshot_witnesses",
     "team_scope",
     "to_dict",
+    "with_features",
 ]

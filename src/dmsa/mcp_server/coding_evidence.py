@@ -6,7 +6,7 @@ from typing import Any
 
 from dmsa.gradient.integrated import IntegratedRSI
 from dmsa.mcp_server.coding_tools import ProcedureArgs, RecordArgs, SearchArgs
-from dmsa.memory import CodingMemory, SearchPolicy, SourceMessage
+from dmsa.memory import CodingMemory, SearchPolicy, SourceMessage, with_features
 
 
 def expose(memory: CodingMemory, scope: str, hits: list[Any], repo: str) -> None:
@@ -40,8 +40,14 @@ def search_payload(
             "trace_id": payload["trace_id"],
             "hits": hits,
         }
+    # 无 RSI 时沿用一份固定的稀疏策略, 但带上记忆实例的分项开关:
+    # stdio 入口与 HTTP 入口对同一事实的状态判断必须一致。
     found = memory.search(
-        args.query, scope, args.top_k, SearchPolicy(dense_weight=0.0), repo=args.repo
+        args.query,
+        scope,
+        args.top_k,
+        with_features(SearchPolicy(dense_weight=0.0), memory.policy),
+        repo=args.repo,
     )
     hits = [{"id": hit.id, "content": hit.content, "score": hit.score} for hit in found]
     expose(memory, scope, hits, args.repo)

@@ -161,9 +161,58 @@ export async function historySection({ state, signal, writeSignal, body, reload 
   });
 }
 
-/** 运维面板：向量重建、仓库快照与作用域删除。 */
+/** 运维面板：遗忘恢复、向量重建、仓库快照与作用域删除。 */
 export async function opsSection({ state, writeSignal, body, reload }) {
   const guard = writeGuard();
+  const forget = () =>
+    confirmAction({
+      title: "遗忘淘汰",
+      description: "淘汰长期未使用且信任度低于阈值的条目：被淘汰条目退出证据交付，但记录保留，可随时在下方恢复。",
+      fields: [
+        field("f-floor", "信任度阈值 floor（0..1）", numberInput("f-floor", 0.1, { min: 0, max: 1 })),
+        field("f-age", "最短闲置天数", numberInput("f-age", 30, { min: 0, max: 3650 })),
+      ],
+      confirmLabel: "执行遗忘",
+      path: "/api/governance/forget",
+      validate: () => {
+        const floor = Number(qs("#f-floor")?.value);
+        if (!Number.isFinite(floor) || floor < 0 || floor > 1) return "floor 必须在 0..1 之间";
+        return "";
+      },
+      payload: () => ({
+        scope: state.scope,
+        repo: state.repo,
+        floor: Number(qs("#f-floor")?.value || 0.1),
+        min_age_days: Number(qs("#f-age")?.value || 30),
+      }),
+      signal: writeSignal,
+      success: (result) => `遗忘完成：${num(result.count)} 条候选，淘汰 ${num(result.evicted)} 条`,
+      done: reload,
+    });
+  const restoreIds = () =>
+    (qs("#f-restore")?.value || "")
+      .split(/[\n,，;；\s]+/)
+      .map((item) => item.trim())
+      .filter(Boolean);
+  const restore = () =>
+    confirmAction({
+      title: "恢复被淘汰条目",
+      description: "取消淘汰标记，让条目重新参与检索。切片 ID 可在「记忆浏览 → 详情」里复制。",
+      fields: [
+        field(
+          "f-restore",
+          "切片 ID（每行一个，至少一个）",
+          h("textarea", { class: "textarea", id: "f-restore", placeholder: "chunk-id-1\nchunk-id-2" }),
+        ),
+      ],
+      confirmLabel: "恢复",
+      path: "/api/governance/restore",
+      validate: () => (restoreIds().length ? "" : "至少填写一个切片 ID"),
+      payload: () => ({ scope: state.scope, repo: state.repo, chunk_ids: restoreIds() }),
+      signal: writeSignal,
+      success: (result) => `已恢复 ${num(result.restored)} 条`,
+      done: reload,
+    });
   const reindex = () =>
     confirmAction({
       title: "重建向量索引",
@@ -249,6 +298,13 @@ export async function opsSection({ state, writeSignal, body, reload }) {
         : h(
             "div",
             { class: "stack" },
+            sectionTitle("遗忘与恢复", { hint: "信任度淘汰条目并支持随时恢复" }),
+            h(
+              "div",
+              { class: "row" },
+              h("button", { class: "btn", onclick: forget }, icon("trash", { size: 15 }), "遗忘淘汰"),
+              h("button", { class: "btn", onclick: restore }, icon("eye", { size: 15 }), "恢复条目"),
+            ),
             sectionTitle("向量重建", { hint: "补齐缺失向量并重发布" }),
             h("div", { class: "row" }, h("button", { class: "btn", onclick: reindex }, icon("refresh", { size: 15 }), "重建索引")),
             sectionTitle("仓库快照", { hint: "保存符号快照供锚点定位" }),
