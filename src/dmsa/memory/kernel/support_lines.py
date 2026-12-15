@@ -7,7 +7,8 @@
 - 状态行: 自己仍是该主体的最新状态才有效, 否则已被更新的状态行取代;
 - 条款行: 主体已被取消即撤销, 取代它的是那条状态行; 主体恢复或从未被取消则有效;
 - 自述有效期的行: 写明的窗口已过 (或尚未开始) 即不作现状;
-- 单值属性的陈述行: 同一 (主体, 属性) 已有更新的不同取值即被取代, 取代它的是那条陈述;
+- 单值属性的陈述行: 同一 (主体, 属性) 已有更新的不同取值即被取代, 取代它的是那一档
+  陈述; 同一版本里并列的不同取值分不出先后, 判为争议 (与事实层同键并列同一口径);
 - 其他原文行 (只作为因果引用的结论或前提出现): 可见且未被淘汰即有效。
 
 01 登记过断言的行 (条件化更新开关打开时才进入核对) 先看 01 的可见性: 被取代、被撤回、
@@ -25,7 +26,8 @@ from dmsa.memory.coding.trust_store import states_map
 from dmsa.memory.kernel.support_eval import MAX_REV, NOT_KNOWN, UNKNOWN, Intrinsic, SupportState
 from dmsa.memory.kernel.support_nodes import ClaimRules, Node, slots
 from dmsa.memory.kernel.support_progress_store import ACTION_WITHDRAW
-from dmsa.memory.kernel.support_properties import latest_property, property_statement
+from dmsa.memory.kernel.support_properties import current_properties
+from dmsa.memory.kernel.support_property_grammar import Property, property_statement
 from dmsa.memory.kernel.support_rules import (
     STATUS_REVOKED,
     latest_status,
@@ -36,7 +38,7 @@ from dmsa.memory.kernel.support_rules import (
 from dmsa.memory.kernel.support_validity import in_window, validity_window
 
 
-def _carriers(
+def carriers(
     db: sqlite3.Connection, scope: str, mids: Sequence[str]
 ) -> dict[str, list[tuple[str, int, int]]]:
     """返回每条消息里各切片在消息正文中的 (切片 ID, 起始, 结束), 用来定位某一行."""
@@ -52,6 +54,33 @@ def _carriers(
             (str(row["id"]), int(row["start"]), int(row["end"]))
         )
     return found
+
+
+def _property(
+    db: sqlite3.Connection,
+    scope: str,
+    node: Node,
+    stated: Property,
+    own_rev: int,
+    day: str,
+    limit: int,
+) -> Intrinsic | None:
+    """按同一 (主体, 属性) 的最新一档取值判定一行; 没有更新的陈述时返回 None.
+
+    更新版本里的取值与本行不同即被取代; 与最新取值相同的复述仍是现状。本行就在最新
+    一档里、而同一版本还有别的取值时, 分不出先后, 判为争议并把并列的陈述一并给出。
+    """
+    top = current_properties(db, scope, stated.subject, stated.relation, day, limit)
+    if not top or top[0].revision < own_rev:
+        return None
+    if top[0].revision > own_rev:
+        if stated.value in {row.value for row in top}:
+            return None
+        return Intrinsic(SupportState.WITHDRAWN, True, "superseded", tuple(row.node for row in top))
+    rivals = tuple(row.node for row in top if row.value != stated.value)
+    if rivals and node.id in {row.node for row in top}:
+        return Intrinsic(SupportState.DISPUTED, True, "conflict", rivals)
+    return None
 
 
 def _by_status(
@@ -83,13 +112,9 @@ def _by_status(
             return Intrinsic(withdrawn, True, "revoked", (latest.node,))
     stated = property_statement(node.body)
     if stated is not None:
-        newest = latest_property(db, scope, stated.subject, stated.relation, limit)
-        if (
-            newest is not None
-            and newest.value != stated.value
-            and (newest.revision, newest.node) > (own_rev, item)
-        ):
-            return Intrinsic(withdrawn, True, "superseded", (newest.node,))
+        judged = _property(db, scope, node, stated, own_rev, day, limit)
+        if judged is not None:
+            return judged
     window = validity_window(node.body)
     if window is not None and not in_window(window, day):
         return Intrinsic(withdrawn, True, "outside_validity")
@@ -154,8 +179,8 @@ def line_intrinsics(
         ).fetchall()
         written = {str(row["id"]): int(row["revision"]) for row in rows}
         content = {str(row["id"]): str(row["content"]) for row in rows}
-        carriers = _carriers(db, scope, mids)
-        chunk_ids = sorted({chunk_id for items in carriers.values() for chunk_id, _, _ in items})
+        carrying = carriers(db, scope, mids)
+        chunk_ids = sorted({chunk_id for items in carrying.values() for chunk_id, _, _ in items})
         trust = states_map(db, scope, chunk_ids)
         spans = _line_spans(content)
         for item, node in members:
@@ -169,7 +194,7 @@ def line_intrinsics(
             if decisions.get(item) == ACTION_WITHDRAW:
                 found[item] = Intrinsic(withdrawn, True, ACTION_WITHDRAW)
                 continue
-            carrier = _chunk_of(spans, carriers, node.key, node.body)
+            carrier = _chunk_of(spans, carrying, node.key, node.body)
             if not carrier:
                 # 正文里没有这一整行: 只是一行中间的片段, 不予采信。
                 found[item] = Intrinsic(withdrawn, False, UNKNOWN)
@@ -184,4 +209,4 @@ def line_intrinsics(
     return found
 
 
-__all__ = ["line_intrinsics"]
+__all__ = ["carriers", "line_intrinsics"]

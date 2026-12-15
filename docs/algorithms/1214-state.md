@@ -131,7 +131,9 @@
 无结束日的例外一律当在窗口内、藏掉一般规则），日期逻辑在这里前向补齐：REPLACE/RETRACT
 的后继在有效日生效才算被取代；带真实起止日的例外落入窗口才算 `excepted`；可见但不在生效
 区间 → `outside_validity`；不带语境可见而带语境不可见 → `context`。查询的条件维度
-（「工作日」）由 01 的 `extract_guards(query)` 取得，有效日的月份并入语境。
+（「工作日」）由 01 的 `extract_guards(query)` 取得，有效日的月份并入语境；英文查询走英文
+词表（`adapters/claim_english.extract_guards`，`On weekends …` → `day_class=weekend`），
+两个模块都延迟导入，缺失时语境为空。
 
 01 的断言正文无句末标点，事实行与切片整行带标点，`claim_key` 统一定位键。`fact_hits` 对每个
 (主语, 关系) 只取最新一档，所以被误排除的有效内容靠 `claim_candidates` 重新补入候选。
@@ -159,11 +161,24 @@
 （03 的贪心在覆盖增益相同时先取更短的证据，直接当优先序会让首条变成更短但不对口的证据）；
 已登记组由接线层保证成套（结论后紧跟缺的依据，取成员最少的一组）；03 自己的渲染格式不替换。
 
+子问题规格的第二条确定性来源是**领域词典**（`kernel/support_spec_lexicon.py`，05 代为接线）：
+查询问到数额、期限或例外时（「上限是多少」/「limit」/「expire」），把答案成分补成子问题面
+——候选正文里出现任一同义说法（`500 yuan`、`上限`、`does not apply`）才算覆盖。问数额或期限时
+把「例外与限制」一并算作子问题。词典只收通用成分词，不含地名、表名与金额；只收不会被常见词
+吃掉的说法（不收单独的「元」、`cap`、`fee`、`due`、`special`）。没有查询词能对上时（中文问英文
+记）它是唯一的规格；有查询词时它把「同词却没数额」与「带数额」的句子分开。词典随 `evidence_sets`
+生效，没有单独的开关；`query_specs(query, dictionary=False)` 或传入自己的词表即关闭或替换。
+它在 06 的三套题上不改变成对指标（开发集 full 23/24 · 52/52、确认集 6/8、续期 2/2 前后一致），
+收益在单元层面：只放得下一条时选出带数额的那条、只放得下两条时例外的数额排在一般规则之后。
+模型提名规格是另一条路，按共用的模型实验协议另行联调，词典不替代它。
+
 ## 7. 持久化、重启与三实现互证
 
 表（`kernel/support_schema.py`，随建库脚本创建，旧库打开时懒建）：`support_groups`、
-`support_members`、`support_decisions`（只追加）、`support_status`、`support_current`、
-`support_progress`。
+`support_members`、`support_decisions`（只追加）、`support_status`（条款行与状态行）、
+`support_provisions`（自述有效期）、`support_properties`（单值属性陈述，§17）、
+`support_current`、`support_progress`、`support_edits`（依赖结构变更日志，触发器维护）、
+`support_roots`（来源根反查表，同步时刷新）、`support_shadow`（05E 影子记录，§18）。
 
 - **读取不依赖任何缓存**：每次从事件账本与依赖登记重放，所以多条读取路径、多个进程、重启
   前后对同一事实得到同一结论；显式引用按 scope 惰性物化（幂等、可重放），只读连接物化
@@ -172,9 +187,17 @@
   `forward_chain`，与前者不共用加载与推导代码）、增量累加器（`sync_support`）。
   `tests/test_support_propagation.py` 在多级链的每一步要求三者逐节点一致；
   `CodingMemory.verify_support_index(user_id)` 比对累加器与全量重算；
-- **增量累加器**（`sync_support`）：种子来自账本而不是写入钩子（事实看自身判定变化的指纹，
-  依赖结构看整图指纹），沿反向索引取下游闭包，工作列表重算，只写变化的节点；状态与水位
-  在同一事务内提交，中断后重跑得到同一结果。
+- **增量累加器**（`sync_support`，`kernel/support_propagate.py`）：不设写入钩子，种子来自各本账
+  （`kernel/support_seeds.py`）——显式决定看 `support_decisions.revision`，事实看
+  `temporal_facts.revision` 与 `fact_status_events.decided_revision`，原文行看新写入的状态行与
+  属性陈述（同一主体 / 同一 (主体, 属性) 的行重判），切片信任以 `memory_stats.updated_at` 为水位，
+  依赖结构看 `support_edits`（六只触发器在依赖组与成员表的增、改、删时记账）。从种子出发沿反查
+  取下游闭包（前提方向查 `support_members` 的索引；来源根方向查按组维护的反查表
+  `support_roots`，`kernel/support_reverse.py`），只在受影响集合内重算到不动点
+  （`kernel/support_settle.py`，集合外的前提与来源根沿用已存结果，判定规则与读取路径、独立全量
+  重算共用 `support_eval.derive`），只写变化的节点；状态与水位在同一事务内提交，中断后重跑得到
+  同一结果。账本不足以判断时（整组被删而不知道少了哪些节点、没有水位、跨天、给了显式版本或
+  `force=True`）退回整体重算，结果一致、只是省不下计算。
 
 ## 8. 公共接口
 
@@ -192,8 +215,24 @@ verdict.current    # 能否作现状交付 (有效, 或带说明的争议)
 
 mem.register_support("u", conclusion, [premise_a, premise_b], origin="explicit")  # 返回组号
 mem.decide_support("u", node, "withdraw", decided_by="auditor")                    # 返回事件序号
-report = mem.sync_support("u")          # {rebuilt, seeds, touched, changed, graph_nodes, overflow, elapsed_ms}
+report = mem.sync_support("u")          # {rebuilt, seeds, touched, changed, fresh, gone, graph_nodes, overflow, elapsed_ms}
+mem.sync_support("u", force=True)       # 不走账本, 直接整体重算 (结果一致)
 check = mem.verify_support_index("u")   # {consistent, mismatched, missing, extra}
+```
+
+05E 影子实验没有门面方法，入口在内核模块（默认关闭，未注册供给器时是空操作；触发点没有接进
+写入路径，§18）：
+
+```python
+from dmsa.memory.kernel.support_shadow import (
+    clear_proposal_provider, make_task, register_proposal_provider, replay, shadow_records,
+)
+
+register_proposal_provider(adapter, model="qwen3:4b", prompt_version="shadow-prompt/1+…")
+task = make_task("u", conclusion, premises, sources, script, revision, day)   # C / P1… / R1…
+report = replay(mem.store, task, timeout_s=5.0)        # shadow_only / reject / discard / off
+rows = shadow_records(mem.store.db, "u")               # 只读
+clear_proposal_provider()
 ```
 
 `register_support` 的节点必须真实存在于该作用域（事实查 `temporal_facts`，切片查 `chunks`，
@@ -219,12 +258,17 @@ check = mem.verify_support_index("u")   # {consistent, mismatched, missing, extr
 | | `support_revision.py` | 01 接线 |
 | | `support_recheck.py` | 02 接线 |
 | | `support_locate.py` | 04 接线 |
-| | `support_sets.py` | 03 接线 |
+| | `support_sets.py` / `support_spec_lexicon.py` | 03 接线；子问题规格的领域词典（§6.4） |
+| | `support_properties.py` / `support_property_grammar.py` / `support_property_rules.py` | 单值属性陈述的索引、识别与规则表（§17） |
+| | `support_seeds.py` / `support_reverse.py` / `support_settle.py` | 账本驱动的变更检测、下游反查、受影响集合内的重推导（§7） |
+| | `support_proposal.py` / `support_shadow.py` / `support_shadow_replay.py` | 05E：提案校验、影子回放与记录（§18） |
 | | `support_progress_store.py` / `support_propagate.py` / `support_rebuild.py` / `support_verify.py` | 累加器、增量同步、独立重算、互证 |
 | L1→L2 | `coding/support_api.py` | `CodingMemory` 上的五个公共方法 |
 | L2 接线 | `coding/search_flow.py`、`coding/evidence_pack.py`、`kernel/views.py`、`coding/truncate.py` | 检索、装包、事实视图 |
 | 清理 | `coding/storage_write.py` | `delete_scope` 主清单与懒建表探测组 |
 | 对照工具 | `tools/support_policy_report.py` | 停用策略 / 传播成本 / 读写开销的可复算报告 |
+| 影子实验工具 | `tools/support_shadow_cases.py` / `support_shadow_model.py` / `support_shadow_bench.py` / `support_shadow_report.py` | 合成任务与真值、本机模型适配器、运行器、报告（§18） |
+| 未见集工具 | `tools/confirmation_set_gen.py` / `confirmation_set_families.py` / `confirmation_set_lexicon.py` | 可复现的确认集生成器（§19） |
 
 每个源文件 ≤ 300 行。
 
@@ -243,37 +287,43 @@ check = mem.verify_support_index("u")   # {consistent, mismatched, missing, extr
 「全停」把所有仍有效的结论都停掉；「全部来源失效才停」几乎从不停止（漏掉 99% 以上应停的
 结论）；分组规则与独立全量重算逐节点一致，`verify_support_index` 在五个图上全部一致。
 
-**成本**（一次撤销后同步；触达数 = 进入重算的节点数）：
+**成本**（一次撤销后同步；触达数 = 进入重算的节点数；2026-12-15 空闲机器重跑）：
 
-| 图 | 节点 | 撤销位置 → 触达 | 增量同步（含落盘） | 整体重算 + 落盘 |
-|---|---:|---|---:|---:|
-| 局部 20×10 | 220 | 根 38 · 中 18 · 顶 1 | 6.3–6.9 ms | 5.2–5.3 ms |
-| 交叉 20×10 | 220 | 根 150 · 中 51 · 顶 1 | 7.2–7.7 ms | 5.7–5.8 ms |
-| 局部 40×20 | 840 | 根 78 · 中 38 · 顶 1 | 23.3–24.7 ms | 20.5–20.8 ms |
-| 交叉 40×20 | 840 | 根 528 · 中 147 · 顶 1 | 25.0–27.4 ms | 22.6–23.2 ms |
-| 局部 60×36 | 2220 | 根 142 · 中 70 · 顶 1 | 69–75 ms | 60–65 ms |
+| 图 | 节点 | 撤销位置 → 触达 | 增量同步（含落盘） | 整体重算 + 落盘 | 增量 / 整体 |
+|---|---:|---|---:|---:|---:|
+| 局部 20×10 | 220 | 根 38 · 中 18 · 顶 1 | 6.37 · 5.13 · 3.54 ms | 9.71 · 9.94 · 9.62 ms | 0.66× · 0.52× · 0.37× |
+| 交叉 20×10 | 220 | 根 220 · 中 51 · 顶 1 | 17.62 · 6.71 · 2.31 ms | 10.73 · 11.28 · 11.12 ms | 1.64× · 0.59× · 0.21× |
+| 局部 40×20 | 840 | 根 78 · 中 38 · 顶 1 | 8.90 · 5.40 · 2.48 ms | 41.49 · 39.81 · 38.51 ms | 0.21× · 0.14× · 0.06× |
+| 交叉 40×20 | 840 | 根 840 · 中 147 · 顶 1 | 62.93 · 14.01 · 2.90 ms | 42.84 · 42.70 · 42.41 ms | 1.47× · 0.33× · 0.07× |
+| 局部 60×36 | 2220 | 根 142 · 中 70 · 顶 1 | 19.09 · 10.89 · 3.86 ms | 113.86 · 108.28 · 114.28 ms | 0.17× · 0.10× · 0.03× |
 
-**结论（负面结果，如实报告）**：准确性相当，但局部更新**没有**成本优势——即使只触达 1 个
-节点，增量同步仍是「整体重算并落盘」的 1.1–1.4 倍。全部数字可用
-`tools/support_policy_report.py`（`--quick` 只跑最小规模）逐行复算。原因是本设计不设写入钩子：要找出哪些
-节点的自身判定变了，必须逐节点重算，这部分固定开销与触达数无关；提交只占 0.5–0.8 ms。
-按设计判据（「只在准确性相当且局部更新有成本优势时维护复杂索引」），**累加器不在写入
-路径上维护**：`sync_support` 是显式调用的可选能力，读取路径从不读它。累加器的实际用途是
-审计视图（`support_current` 一张表读完当前坐标）与互证，不是性能装置。
+**结论（2026-12-15 修订）**：种子改为从账本取之后，一次同步的成本只与触达规模有关：
+变更只波及图的一小部分时（中层、顶层、局部拓扑的根），`sync_support` 是单独跑一次整体
+重算的 1.5–30 倍快，图越大差得越多。变更波及大半个图时（交叉拓扑的根：220 个或 840 个节点
+全部触达），同步器自己就退回整体重算，这一行的「增量」实际是「变更检测 + 整体重算 + 来源根
+反查表整表重建 + 入口的固定开销（引用行扫描、建表检查、事务）」，比单独调用 `rebuild_support`
+慢 1.5–1.6 倍——两列量的不是同一件事，「整体重算」一列不含变更检测。择路阈值：
+下游闭包超过 `MAX_AFFECTED = 4096`、或图超过 64 个节点且受影响的超过五分之一
+（`WHOLE_ABOVE` / `WHOLE_SHARE`）时整体重算。上一版报告的「没有成本优势」是按节点逐个重算
+自身判定找种子的结果，那部分固定开销与触达数无关；现在种子来自各本账的版本范围与水位（§7），
+查询走索引。全部数字可用 `tools/support_policy_report.py`（`--quick` 只跑最小规模）逐行复算。
+`sync_support` 仍是显式调用的可选能力，读取路径不读它：累加器的用途是审计视图
+（`support_current` 一张表读完当前坐标）与互证。
 
-**读写开销**（同一脚本，30 条短消息的语料）：
+**读写开销**（同一脚本，30 条短消息的语料；2026-12-15 重跑）：
 
 | `support_state` | Add P50 / P95 | Search P50 / P95 | 写后首次检索 P50 / P95 | 首次检索结果 | support 表 | 库 |
 |---|---:|---:|---:|---|---:|---:|
-| 0 | 1.17 / 1.44 ms | 2.57 / 2.76 ms | 2.62 / 4.11 ms | 被取消的旧政策照旧交付 | 0 B | 623 KB |
-| 1 | 1.33 / 4.65 ms | 3.00 / 3.19 ms | 6.22 / 9.25 ms | 旧政策不再交付 | 3.8 KB | 631 KB |
+| 0 | 1.79 / 2.10 ms | 4.74 / 4.96 ms | 4.59 / 7.52 ms | 被取消的旧政策照旧交付 | 0 B | 688 KB |
+| 1 | 1.66 / 2.06 ms | 5.77 / 6.37 ms | 10.84 / 16.71 ms | 旧政策不再交付 | 7.1 KB | 696 KB |
 
-05 不在写入路径上做任何事，Add 延迟开关前后相当（开启后的 P95 是一次离群值）。**写后可见**是
-「下一次检索即可见」：取消写入后的第一次检索就不再交付旧政策，代价是这一次检索多付惰性物化
-（因果引用与状态行扫描）约 3.6 ms。额外存储是 support 各表的逻辑字节，全关时为 0。
+05 不在写入路径上做任何事，Add 延迟开关前后相当。**写后可见**是「下一次检索即可见」：取消
+写入后的第一次检索就不再交付旧政策，代价是这一次检索多付惰性物化（因果引用、状态行与
+属性陈述扫描）约 6 ms。额外存储是 support 各表的逻辑字节，全关时为 0。
 
-读取路径开销：开发集 46 个检索点的延迟中位数 3.35 ms（全关）→ 4.49 ms（01+05）→ 5.05 ms
-（全开）；上下文长度 295 → 279 字符/次。单节点回放与它的上游闭包成正比（局部图 2.9 ms，
+读取路径开销（06 回放器经 HTTP，52 个检索点，2026-12-15 空闲时）：延迟中位数
+baseline 3.4 ms → 只开 05 5.5 ms → 01+05 5.9 ms → 全开 6.4 ms。负载下测得的数字不可比
+（上一轮 baseline 7.5 ms），以空闲时为准。单节点回放与它的上游闭包成正比（局部图 2.9 ms，
 2220 节点交叉图 36 ms），只有登记过依赖的节点才走这一步，普通切片只做自身判定。
 
 对照中顺带修掉一个潜在缺陷：增量同步原先借用读取路径的邻域加载器，继承了 2048 节点的
@@ -293,12 +343,19 @@ $py = ".\.venv\Scripts\python.exe"
 ~~~
 
 - 05 专属：`test_support_state.py`、`test_support_groups.py`、`test_support_propagation.py`、
-  `test_support_rules.py`、`test_validity_window.py`、`test_derived_support.py`；
+  `test_support_rules.py`、`test_validity_window.py`、`test_derived_support.py`、
+  `test_support_properties.py`（单值属性取值更替，§17）、`test_support_ledger_sync.py`
+  （账本驱动的增量同步，§7）；
+- 05E 影子实验：`test_support_proposal.py`（固定夹具：时序、范围、并根、超时，18 项）、
+  `test_support_shadow_cases.py`（合成任务的真值，4 项）；
+- 代为接线的两处：`test_claim_english.py`（英文断言文法，26 项）、`test_support_spec_lexicon.py`
+  （领域词典，8 项）与 `test_sets_wiring.py`（03 接线，7 项）；
+- 未见集生成器：`test_confirmation_set_gen.py`（10 项）；
 - 来源根与索引：`test_support_roots.py`（3 项）、`test_support_index_lag.py`（1 项）、
   `test_support_stop_policies.py`（停用策略对照的回归，2 项）；
 - 接线：`test_scope_wiring.py` + `test_scope_wiring_rules.py`（01，14 项）、
   `test_recheck_wiring.py`（02，10 项）、`test_span_wiring.py`（04，7 项）、
-  `test_sets_wiring.py`（03，5 项）、`test_feature_switches.py`（开关独立、默认关闭、
+  `test_sets_wiring.py`（03，7 项）、`test_feature_switches.py`（开关独立、默认关闭、
   关闭恢复原行为、清理注册，10 项）；
 - 结果见交付汇报（本文件末尾「验证结果」）。
 
@@ -346,10 +403,28 @@ trip.`；C = `I can book business class for this trip.`（引用行 `This is bec
 `/status` 的 `features` 字段给出实例实测到的档位。
 
 回退：五个开关都是纯新增路径，关到 0 即回到原行为；`support_*` 表留在库里不影响旧行为。
-按作用域清理时一并删除：`support_*` 六张表、`fact_support`、`fact_status_events`、
-`scope_claims`、`scope_overrides`、`observation_status`、`observation_status_events`、
-`rule_verification`、`memory_consolidations`、`memory_transfers`（原先漏登记，同一请求 ID
-重新写入会继承旧状态）。
+按作用域清理时一并删除（`support_schema.SUPPORT_SCOPE_TABLES`，13 张）：`support_groups`、
+`support_members`、`support_decisions`、`support_current`、`support_progress`、`support_status`、
+`support_provisions`、`support_properties`、`support_roots`、`support_shadow`、`support_edits`、
+`fact_support`、`fact_status_events`；另有 `scope_claims`、`scope_overrides`、
+`observation_status_events`、`rule_verification`（`storage_write.delete_scope`）。结构变更日志
+`support_edits` 排在最后删——删依赖组时触发器还会往日志里记一笔。
+
+### 12.1 部署差异清单（影子实验与本轮新增能力相对现有开关，只列不改）
+
+现有开关原样保留，逐一核对它们与本轮新增能力的关系（2026-12-15 按代码核对）：
+
+| 面 | 现状 | 与本轮新增的关系 |
+|---|---|---|
+| 分项开关 | `DMSA_FEATURE_{SCOPE_REVISION,SUPPORT_STATE,RECHECK,EVIDENCE_SETS,SOURCE_SPAN}`，默认全 0，只在 `CodingMemory` 没收到显式策略时读取（`engine.py`：`policy or load_policy()`） | 05 的闸门与核验随 `SUPPORT_STATE=1`。**05E 影子回放不由任何开关触发**：内核的 `replay` 只看进程内有没有注册供给器，不读档位；档位 2 是留给它的约定（评测工具给策略设的就是 2） |
+| 入口（CLI） | `dmsa-memory-http`（`--profile` / `--storage` / `--candidate-chain` / `--api-key-env` / `--endpoint-env`）、`dmsa-coding-memory-mcp`、`dmsa-mcp-server`、`dmsa-console`、`dmsa-rsi-propose` 等，都没有档位或供给器的命令行参数 | **没有任何 CLI 入口会注册供给器，产品写入路径也不调用 05 的影子回放**。供给器只有 `tools/support_shadow_bench.py` 在自己的进程里注册（它直接构造 `CodingMemory(policy=SearchPolicy(support_state=2))` 并在每次写入后显式调用 `replay`），不经过任何服务入口。01 的影子钩子另算：`scope_revision >= 2` 时 `WriteService.add` 在提交后调用 01 的 `replay_after_commit` |
+| 显式策略 | HTTP 入口在三种情况下把检索策略显式传给 `CodingMemory`：`DMSA_FROZEN_POLICY`（`deploy/compose.frozen-policy.yaml`）、`--candidate-chain`、`--profile competition`；其余情况（默认的 `sparse-dev`）传 `None` | 显式策略不受环境变量影响：**这三种情况下 `DMSA_FEATURE_*` 不起作用**，档位以那份策略里的为准（冻结文件没写就是 0）。只有默认档位下环境变量才生效。冻结策略与 `--candidate-chain` 互斥（原有行为） |
+| Compose | `compose.yaml` 的 `environment:` 是显式白名单，没有任何 `DMSA_FEATURE_*`；`DMSA_PROFILE` 默认 `sparse-dev` | 容器内档位恒为 0；宿主机上设 `DMSA_FEATURE_*` 不会传进容器，要开需往服务的 `environment:` 里加。本清单不改 compose |
+| RSI | `DMSA_RSI_ENABLED`（代码默认 true）、`DMSA_RSI_MODELS`（代码默认 false，compose 默认 true）、`DMSA_RSI_SERVICE_URL`、`DMSA_DECISION_*` / `DMSA_TEXT_*`（梯度层的模型端点） | 相互独立：影子供给器不读这些变量、不建它们那些客户端；RSI 不注册供给器、不读 support 表。影子实测（§18）用的是适配器自带的 Ollama 地址，与 `DMSA_DECISION_*` 无关 |
+| 向量 / 嵌入 | `DMSA_EMBEDDING_BASE_URL` / `_API_KEY` / `_MODEL`、`DMSA_VECTOR_URL`（只在 competition 档） | 相互独立：影子与闸门不走向量通道；这些变量不触发任何模型派生投影 |
+| 通用 MCP | `dmsa-mcp-server`（L4 通用记忆 MCP）不构造编码记忆、不读 `DMSA_FEATURE_*` | 不受影响。编码记忆 MCP 有两种连法：设了远端地址时走 HTTP（随服务进程的档位），否则在自己的进程里直接打开库（随自己进程的环境变量） |
+| 控制台 | 不带策略构造 `CodingMemory`，评测经白名单子进程模板（`sys.executable -m benchmarks.*`）按实验组自行设环境变量 | 与服务进程同一套档位；控制台自身不注册供给器 |
+| 无开关的两处（如实列出） | **英文断言文法**接在 01 的 `index_claims` 写入路径上，该路径无条件执行；**领域词典**随 `evidence_sets` 生效 | 英文断言对**所有配置**都会写入 `scope_claims`（中文断言本来就这样）。开关对照（06 回放器，52 个检索点）：五个开关全关时英文文法开与关逐点相同（14/24 · 35/52）；要回退只能回退代码，或按行路由处关掉（`claim_sentences.english`）。默认配置的检索结果不受影响，但库里的 `scope_claims` 会多出英文行 |
 
 ## 13. 给 06 的触发条件与复测命令
 
@@ -358,13 +433,14 @@ trip.`；C = `I can book business class for this trip.`（引用行 `This is bec
 | 开关 | 触发条件 | 本批开发题 |
 |---|---|---|
 | `support_state` | 候选里有：事实索引收录且过期/被取代/被撤销的事实；带显式因果引用的结论；条款行的主体被状态行取消；**自述有效期**的行（`is/was valid from … until …`、`valid until …`、`applies until …`、`is effective from … until …`、`takes effect from …`；`有效期自 … 至 …`、`有效期至 …`、`自 … 起至 … 止有效`） | 生效：改对 3 对 |
-| `scope_revision` | 01 的断言文法**只覆盖中文**（工作日/周末偏好、显式金额修订、带起止日的例外）；英文句子 01 不登记断言 | 英文题不触发 |
+| `scope_revision` | 01 的断言文法登记过的行：中文（工作日/周末偏好、显式金额修订、带起止日的例外）与**英文**（2026-12-15 起英文行按同一流程走英文词表：偏好与更正、金额修订、带日期窗口的例外、条件维度） | 英文题现已触发：只开 05 时英文文法多对 4 个检索点，01+05 时 41→52/52 |
 | `recheck` | 首轮候选露出「明确更正 / 跨范围更新 / 未决冲突」线索，且补查结果能通过闸门 | 首条有效 +1，成对不变 |
 | `evidence_sets` | 候选条数 > `top_k`，或正文字符总数 > `max_chars`（默认 120000，黑盒下几乎不触发）；或有带完整依据的结论 | 首条有效 +1 |
 | `source_span` | 单片长度 > 600 字符 | 成对不变 |
 
-要补的题：01 用中文题面；03 把 `top_k` 压到 2–3 或写入长切片；04 写入 > 600 字符的通知；
+要补的题：03 把 `top_k` 压到 2–3 或写入长切片；04 写入 > 600 字符的通知；
 05 的显式撤销与依赖登记没有黑盒接口，只能经因果引用行（独占一行 `This is because …`）构造。
+旧确认集已被看过，新的未见集用生成器按种子出题（§19）。
 
 交给下一位 Agent 的样本路径：`tests/support_state_support.py`（订票场景：出差、政策、特批、带两行
 引用的结论）、`tests/test_support_roots.py`（同源转述）、`tests/test_validity_window.py`（续期）、
@@ -386,8 +462,9 @@ $py = ".\.venv\Scripts\python.exe"; $env:PYTHONPATH = (Resolve-Path .\src).Path
 
 ## 14. 与原设计方案的差异
 
-1. **不设写入钩子**：失效检测来自账本（事件账本、依赖边版本、状态行版本），任何写入路径
-   （含别的进程、直接改库）之后下一次读取都能追上。代价是累加器没有成本优势（§10）；
+1. **不设写入钩子**：失效检测来自账本（事件账本、依赖边版本、状态行版本、结构变更日志），
+   任何写入路径（含别的进程、直接改库）之后下一次读取都能追上。代价是累加器要靠账本找
+   种子，大半个图被波及时退回整体重算（§10）；
 2. **累加器只覆盖正式登记图**：合并/迁移的账本隐式组只在读取路径解析；累加器与全量重算
    不含它们；
 3. **读取路径不消费累加器**：回放保证多路径、多进程、重启一致，也保证 `valid_at` /
@@ -396,67 +473,203 @@ $py = ".\.venv\Scripts\python.exe"; $env:PYTHONPATH = (Resolve-Path .\src).Path
 5. **交付方式是收窄与就地占位**，不删除原话也不在正文区插标注——来源头 `chars=S:E` 必须精确
    指向交付的正文；
 6. **01 按不带日期调用**，日期逻辑前向补齐；查询月份并入语境；
-7. **03 只在装不下时采用方案**；子问题规格由查询词派生；渲染格式不替换；
+7. **03 只在装不下时采用方案**；子问题规格由查询词加领域词典的答案成分派生；渲染格式不替换；
 8. **04 只认 `ok`**，单片预算 600；
 9. **自述有效期只认明确谓词**：`runs / lasts until` 兼有「生效至」与「举行」两种读法，
    一律不认，避免把带区间的过去事件当成过期规则；
 10. **同源只认登记时的声明**（`root`），不从文字相似推断；没有声明的两行按各自的来源处理；
 11. **清理注册补了十张表**（§12）。
 
-## 15. 待联调、风险与建议
+## 15. 待联调、风险与建议（2026-12-15 修订）
 
-- **抽取覆盖度是主要缺口**。未见确认集上三组同为 4/8：`My dog is named Rex` → `… Bella now`、
-  `My passport expires in 2030` → `… now expires in 2035`、牙医预约改期——主语相同的取值
-  更替，谓语（is named / expires in / is on）不在事实抽取器的句式里，事实、条款、状态、
-  自述有效期四条规则都碰不到；`costs 20 per month from … until …` 这类带窗口的状态陈述同理。
-  扩抽取器等于改默认路径上所有人的行为，需要单独立项决定，不在 05 的开关范围内；
-- **01 文法仅中文**，英文语料上 `scope_revision` 无效；只开 05 时带条件的断言仍会被同键
-  最新取值取代（周末喝茶 → 空），接上 01 才恢复；
-- **03 的完整子问题规格**需要模型或领域词典，检索管线里只能得到查询词；
-- **累加器**不是性能装置（§10）；
-- 02/03 开启时补查净增证据率略降（0.20 → 0.14–0.17）；02 的 P95 尾延迟在小样本上不稳定
-  （上一轮 10.4 ms，本轮 7.5 ms，与核心组合的 7.7 ms 相当），需在真实语料上复测；
-- **未见确认集已被看过**：为汇报失败原因读了明细，之后未改任何规则；06 应把它视为已见；
-- 真实模型效果、延迟与费用未测。编码记忆流程（AGENTS.md）在复核阶段经 stdio 协议补做：
-  检索 0 条相关并如实反馈，写入 2 条经验并确认可检回；**开工前的那次检索没有做**（当时工具未
-  注册到会话），这一点属于流程瑕疵；
+- **抽取覆盖度**：主语相同的单值属性取值更替（`is named` / `expires in` / 改价 / 改期）已由
+  属性层接住（§17），未见确认集 4/8 → 6/8。仍碰不到的是带窗口的状态陈述
+  （`costs 20 per month from … until …`）与谓语不在四类单值属性里的句子（爱好、并列的偏好）；
+- **中文的几种更正写法属性层不认**（冒烟集上发现，未改，留给 01 决定）：
+  「我的狗现在改名叫球球了。」里更新位 `_ZH_UPDATE` 只收一个词，「现在改」连写时主语被吞成
+  「我的狗现在改名」，与旧句「我的狗叫多多。」不同键，句末的「了」也留在取值里；
+  「我的护照换发了，现在2032年到期。」带逗号分成两句，而到期规则要求主语与时间连写；
+  「现在2032年到期」这种写法到期规则没有更新位，主语被吞成「我的护照现在」。三种写法下旧值
+  都仍作现状交付。没有顺手改的原因：冒烟集与交接种子共用同一套题面模板，按它调规则等于把
+  交接种子的「改名」「换发」两个题型变成已见；
+- **01 的 reconcile 不看新断言的生效日**：同范围不同值一律立即 REPLACE 并撤销旧事实，
+  写着未来日期的更正会提前让旧值消失（中文同样如此，属 01 既有语义，未改）；
+- **英文文法与中文的三处口径差异**（按句子结构定，未强行对齐）：条件维度按维度覆盖
+  （「工作日喝咖啡，但周末喝茶」第二条只带周末），中文解析器是多子句累加；英文问句整句降级
+  不造断言；带日期窗口且被事实抽取器认领的句子（`Noah lives in Berlin from 2030-01-01`）
+  不造断言，留给事实层，免得写入时提前撤销旧值。中文解析器另有三处既有怪癖未改（问句
+  检测失效、多子句的条件维度同维度累加、范围词不在句首时丢地区），见
+  `docs/algorithms/1214-scope.md` 补记；
+- **英文断言没有开关**（§12.1）：写入路径无条件执行，全关时检索结果逐点不变，但库里会多出
+  英文的 `scope_claims` 行；
+- **03 的完整子问题规格**有了确定性的一条路（领域词典，§6.4）；模型提名规格按共用协议另行
+  联调；
+- **累加器**在小范围变更时有成本优势、大范围时退回整体重算（§10），读取路径不消费它；
+- **影子实验**（§18）：内核（校验、临时副本回放、对照、打分、记录）已验证，但**触发点没有接进
+  写入路径**——任务由评测工具显式构造，产品内没有选题逻辑，内核也不读档位；校验器「两个支持组
+  并根后相同即拒绝」对 8B 模型是硬约束——它老实地把转述与原件并根后又把转述单列一组，被整体
+  拒绝（19/42）；这是校验器的设计信号，没有为它放宽规则。真实模型只在本地 Ollama 上测过两个
+  尺寸，14B/32B 显存放不下未测；
+- 02/03 开启时补查净增证据率略降（0.20 → 0.14–0.17）；02 的 P95 尾延迟在小样本上不稳定，
+  需在真实语料上复测；
+- **未见确认集已被看过**：为汇报失败原因读了明细；旧确认集 8 题在生成器的 manifest 里标注为
+  已见，新的未见集用种子出题（§19）。交接种子 `20261215` 只生成并核对过格式，没有评测、
+  没有逐条看；冒烟种子 `7` 看过，不能再当未见集；
+- `cf-sets-crowded-budget` 是开发集里唯一未过的题：两侧的 gold 都要求 `650` 与 `500` 同时
+  交付，系统两侧也都交付了（逐点通过），但题目把关系标成 `change`（只改 `top_k` 3→6），
+  「应改变而两侧结论相同」判失败——gold 自相矛盾，属 06 的 gold，未改；
 - `cf-confirm-two-hobbies`（问跑步时间把下棋日期一起返回）是选取/判分口径问题，不属于
-  有效性，未处理。
+  有效性，未处理；冒烟集上的中文「同义改写」有零字面重叠的问法（「我怎么去上班？」对
+  「坐地铁通勤」），词法检索召回为空，是真实的能力边界，未处理；
+- 01 的影子表 `scope_shadow` 不在任何按作用域清理的清单里（05 的 `support_shadow` 在），
+  留给 01 补登记；
+- 编码记忆流程（AGENTS.md）：这个 MCP 工具在本会话里没有注册，沿用经 stdio 协议调用本项目
+  `dmsa-coding-memory` 的办法。**开工前的检索没有做**，收尾时补做（四个检索点：一个命中了
+  上一轮自己写的经验并据此更正，三个没有可用来源，反馈如实提交）；验证后写入 5 条（含两条
+  更正），确认可检回，反馈只标了确认相关的来源 ID；
+- 旧确认集的两道未过题都不在 05：`cf-confirm-dentist-date` 系统只交付了新值（19th），判
+  「旧值被当作现行结论: 12」是因为 gold 的禁止值是裸数字 `12`，恰好撞上来源头里消息哈希的
+  一段（`…b9c05512aeeda…`），是 06 的 gold 的假阳性；`cf-confirm-two-hobbies` 是判分口径。
 
 ## 16. 验证结果（2026-12-15）
 
 | 检查 | 结果 |
 |---|---|
-| 全量 `pytest tests`（含覆盖率门禁 80%） | **2964 passed**，覆盖率 90.18%，退出码 0 |
-| `ruff check src/dmsa/` | All checks passed |
-| `mypy src` | no issues found in 305 source files |
-| 对照工具与新测试 | `tools/support_policy_report.py` 与新增的四个测试文件全部通过 |
-| 源文件行数 | 无文件超过 300 行 |
-| 定向回归（05 内核 + 四个方向的接线 + 时序/条件/补查/定位/组合） | 262 passed |
+| 全量 `pytest tests -q -p no:cacheprovider`（含覆盖率门禁 80%） | **3148 passed**，0 failed，覆盖率 90.44%，退出码 0 |
+| `ruff check src/dmsa tests tools` | All checks passed |
+| `mypy src/dmsa/memory` | no issues found in 181 source files |
+| `mypy --explicit-package-bases tools/…`（本轮用到的 8 个工具脚本） | no issues found in 8 source files |
+| 源文件行数 | `src/dmsa` 与 `tools` 下没有文件超过 300 行；本轮的测试文件也都在 300 行内（`test_claim_english.py` 274 行，按行路由、查询语境与端到端在 `test_claim_english_wiring.py`） |
 
 三个阶段分开说：
 
-1. **模块测试通过**：上表；
-2. **公共接口接通**：06 回放器的八个实验组都能经 `POST /add` / `POST /search` 跑通，接口
-   失败 0、空返回 0、越权 0、重复来源 0；`/status` 报出各开关的实测档位；
-3. **联合评测的收益**（本地代理指标，小样本，不做显著性结论）：
+1. **模块测试通过**：上表。本轮新增或改动的测试：`test_support_properties.py` 53 项、
+   `test_support_ledger_sync.py` 11 项、`test_support_proposal.py` 18 项、
+   `test_support_shadow_cases.py` 4 项、`test_claim_english.py` + `test_claim_english_wiring.py`
+   26 项、`test_support_spec_lexicon.py` 8 项、`test_sets_wiring.py` 7 项、
+   `test_confirmation_set_gen.py` 10 项；
+2. **公共接口接通**：06 回放器的各实验组都能经 `POST /add` / `POST /search` 跑通，本轮的回放
+   没有接口失败；`/status` 报出各开关的实测档位；没有新增 HTTP 参数、MCP 工具或评分口径；
+3. **联合评测**（06 回放器经 HTTP；本地代理指标，小样本，不做显著性结论）。下表是同一棵
+   工作树、同一天的结果（英文文法开）：
 
-| 套件 | 基线 | 01+05 | 全开 | 说明 |
+| 套件 | 基线 | 只开 05 | 01+05 | 全开 |
 |---|---|---|---|---|
-| 开发集 22 题 / 48 点（含 04 新增的长文本题） | 14/22 · 逐点 33/48 · 旧值 7/48 | 17/22 · 37/48 · 旧值 3/48 | 17/22 · 37/48 · 首条 39/48 | 改对 3、改错 0；收益全部来自 `support_state` |
-| 续期确认集 2 题 | 0/2 | 2/2 | 2/2 | 关掉 05 的消融组 0/2 |
-| 未见确认集 8 题 | 4/8 | 4/8 | 4/8 | **无差异**，见 §15 |
-| 归档中文诊断样例 7 组 / 34 次检索（按含义核对目标来源） | 20/34 | 33/34 | — | 只开 05 仍是 20/34，见下 |
+| 开发集 24 题 / 52 检索点 | 14/24 · 35/52 · 旧值 9 | 18/24 · 45/52 · 旧值 1 | 23/24 · 52/52 · 旧值 0 | 23/24 · 52/52 · 首条 47/52 |
+| 旧确认集 8 题 / 18 点（已见） | 4/8 · 11/18 · 旧值 3 | 6/8 · 13/18 · 旧值 1 | 6/8 · 13/18 | 6/8 · 13/18 · 首条 17/18 |
+| 续期确认集 2 题 / 4 点 | 0/2 · 旧值 4/4 | 2/2 · 4/4 | 2/2 · 4/4 | 2/2 · 4/4 |
+| 未见集冒烟（生成器，种子 7，32 题 / 72 点，已见） | — | — | — | 23/32 · 56/72 · 首条 62/72 |
 
-开发集在复核期间被 04 扩充了一道长文本题（三组都通过），分母从 21/46 变成 22/48。
+**英文文法的开关对照**（把英文行的断言解析与英文查询语境在本进程内关掉，其余不变）：
 
-**归档中文诊断样例**（`docs/note/1214创新方向/probes.json`，只走 `POST /add` 与 `POST /search`）：
-这是唯一能端到端看出 01 与 05 协作的回放——01 的断言文法只认中文，开发集偏英文所以看不出。
-01+05 改对了：工作日 / 周末偏好不再串（工作日 → 咖啡、周末 → 茶）；牛奶更正不再误伤周末；
-现行城市问法从巴黎变成柏林；2025 年起的国内住宿上限给 600 元且不混入海外金额。
-唯一未命中的是 software 组的 top-1 把 Linux 行排在 Windows 查询之前（三组相同，属排序而非有效性）。
-归档里 move 组最后两次检索的参考编号仍是旧实现的错误结果（迁居后仍指向巴黎），所以按字面核对
-是 22/34 → 31/34，按含义是 20/34 → 33/34。06 的 `--diagnostic` 命令读不了这份归档（它要列表、
-归档是带 `cases` 的对象），以上是按公共验证协议自行重放的结果。
+| 实验组 | 英文文法关 | 英文文法开 |
+|---|---|---|
+| 基线（五开关全关） | 14/24 · 35/52 · 旧值 9 | 14/24 · 35/52 · 旧值 9（逐点相同） |
+| 只开 05 | 18/24 · 41/52 · 旧值 2 | 18/24 · 45/52 · 旧值 1 |
+| 01+05 | 18/24 · 41/52 · 旧值 2 | 23/24 · 52/52 · 旧值 0 |
+| 全开 | 18/24 · 42/52 · 首条 43 | 23/24 · 52/52 · 首条 47 |
 
-逐字率 100%、字符区间准确率 100%、历史回看 1/1、完整证据组合 3/4（以 06 的 `report.md` 为准）。
+默认配置的检索结果不受英文文法影响（§12.1 列了它无开关这一事实）。未过的题与归因：
+`cf-sets-crowded-budget`（gold 自相矛盾）、`cf-confirm-dentist-date`（gold 的裸数字撞哈希）、
+`cf-confirm-two-hobbies`（判分口径）。冒烟集未过 9 题：改序 3（英文两题把另一条爱好的日期
+一起返回，按 06 的口径算跨作用域污染；中文一题两字查询空返回）、改名 2 与换发 2（中文更正
+写法属性层不认）、同义改写 2（中文零字面重叠的问法）。延迟中位数（空闲时）：baseline 3.4 ms →
+只开 05 5.5 ms → 01+05 5.9 ms → 全开 6.4 ms；冒烟集全开 4.9 ms。
+
+逐字率、字符区间准确率、历史回看与完整证据组合的数字以 06 的 `report.md` 为准；归档中文诊断
+样例（`docs/note/1214创新方向/probes.json`，7 组 34 次检索）在英文路由开与关两次重放里逐检索
+完全一致，按字面子串计数三组分别是 22/34、22/34、31/34（按含义核对是 20/34 → 33/34，两种口径
+的差别在文档旧版里已有说明）。
+
+## 17. 单值属性取值更替（2026-12-15）
+
+事实索引只收几种固定句式，`My passport expires in 2035.` / `My dog is named Bella now.` /
+`月费涨到 40 元` 这类**单值属性**陈述进不了 `temporal_facts`，原先事实、条款、状态、自述有效期
+四条规则都碰不到——未见确认集上改名与换发两题因此未过。
+
+- **文法**（`support_property_grammar.property_statement`）：四类天然单值的属性——名字、到期、
+  时间、数额（含上限 / 预算这类额度）。主语 1–8 个词，首词不能是疑问、条件连词或代词
+  （`If the pass expires …` 是假设）；取值必须像对应的类型（时间、数额或名字），免得把互不相干
+  的陈述当成同一属性的两个取值；「喜欢 / 爱好」这类可以并列的偏好不收；主语与属性之间可带
+  更新说法（`was renewed and (now)` / `现在` / `改`）。规则表与取值规范化在 `support_property_rules`
+  （金额不分币种符号与千分位、时刻写成 24 小时、日期并成 ISO、大小写折叠），与事实层同键；
+- **生效日**：句首的 `From 2025 …` / `自 2026 年 3 月起 …` 是取值的生效时间，在此之前的回看
+  仍按当时的取值；写了生效时间却认不出是哪一天的不登记，免得提前取代旧取值；
+- **索引**（`support_properties`）：陈述行在扫描显式引用的同一趟里按写入版本与生效日登记
+  （只有证据状态层的读取、同步才触发扫描，重复扫描幂等）。`current_properties` 给出某
+  (主体, 属性) 在该有效日、该版本下的全部现行取值；
+- **判定**（`support_lines`）：有了这一整档，才能区分「取值被后来的陈述换掉」（旧句不作现状，
+  原因码 `superseded`）与「同一版本里并列的不同取值」（争议）。随 `support_state` 生效，
+  关掉开关后这些行不参与判定。
+
+效果：旧确认集 4/8 → 6/8（改名、换发两题改对，只开 05 即生效）；开发集与续期确认集不变。
+不认的写法见 §15（带窗口的状态陈述、中文的几种更正句式）。
+
+## 18. 05E 影子实验：内核、固定夹具与真实模型实测
+
+**边界**：模型只提名依赖组，程序决定可用性；通过的提案只在**临时副本**里生效，正式库不新增
+依赖边，只多一行影子记录（`support_shadow` 表，随作用域清理删除）。**触发点没有接进写入路径**：
+任务由调用方显式构造（`make_task`），目前只有评测工具在写入之后调用；产品内没有「哪条结论
+值得问、给哪些候选前提」的选题逻辑，内核也不读 `support_state` 档位（档位 2 是留给它的约定）。
+默认关闭：未注册供给器时没有客户端、没有任务、没有派生投影。
+
+**校验**（`support_proposal.validate`，纯函数）：输入只有一个结论、若干候选前提与若干原件，
+临时编号（`C` / `P1…` / `R1…`），编号到正式节点的映射留在程序里；输出只允许四个字段。按次序：
+时序（`submitted_revision != current_revision` 的迟到回包丢弃）→ 编号越界 → 并根（声明了同根
+的对并成一个根；两个支持组并根后相同、或只差一个前提而这两条文字相互包含，都不算两条独立
+依据）→ 明确依赖（每个支持组要有自己的原件）。`valid` 只进影子记录，`invalid` 拒绝，`stale`
+丢弃。固定夹具 18 项（`test_support_proposal.py`）逐条验证时序、范围、并根、超时、撤权与
+作用域已清；合成任务的真值由句子结构给出、只在评测端（`test_support_shadow_cases.py` 4 项）。
+
+**真实模型实测**（本机 Ollama 0.11.6，`http://127.0.0.1:11434`，零费用；用户明确指定前不装
+权重、不调付费接口）。42 个合成任务 / 模型：六个题族（差旅、报销、权限、截止日、中文差旅、
+中文报销）轮流出现，按任务序号的固定周期决定单组 / 双组、有无转述、有无噪音，干扰前提 0–2 条，
+每五个任务有一个不受撤销影响的旁观任务；其中 6 个注入迟到回包、3 个注入超时探测；真值只在
+评测端。
+提示版本 `shadow-prompt/1+e8a9dbb193d1fd36`（哈希覆盖 system 与 user 两段），`temperature 0`、
+`num_ctx 4096`、`seed 1214`、`think false`、`format json`。
+
+| 指标（分子 / 分母） | qwen3:4b（Q4_K_M，`359d7dd4bcda…`） | qwen3:8b（Q4_K_M，`500a1f067a9f…`） |
+|---|---|---|
+| 合法（仅影子）/ 拒绝 / 丢弃 | 28 / 5 / 9（共 42；丢弃 = 6 迟到 + 3 超时） | 14 / 19 / 9 |
+| 拒绝原因 | 并根后相同 2、缺自己的原件 1、转述冒充依据 1、多余字段 1 | 并根后相同 16、缺自己的原件 2、转述冒充依据 1 |
+| 误停 + 漏停（应停 52 步）：基线 → 影子 | 0 + 31 → 5 + 10 | 0 + 31 → 3 + 20 |
+| 净纠错（变好 / 变差） | +16（13 / 0） | +8（7 / 0） |
+| 波及精确率 / 召回（对照 34 步 / 20 步） | 1.0 / 0.65 | 1.0 / 0.38 |
+| 偏移（影子 vs 基线）/ 回看历史差异 / 正式表改动 | 0 / 0 / 0 | 0 / 0 / 0 |
+| 触发率（决策行 → 调用） | 42/42 = 1.0 | 42/42 = 1.0 |
+| 输入 / 输出 token | 21007 / 2643 | 21217 / 2287 |
+| 热调用 P50 / P95 / 最大 | 0.77 s / 1.44 s / 2.84 s | 1.89 s / 3.39 s / 4.71 s |
+| 落在默认 5 s 超时内的比例 | 100% | 100% |
+| 冷启动重载 P50 / 最大（3 次） | 2.48 s / 2.51 s | 5.14 s / 7.21 s |
+| 吞吐（token/s） | 86.3 | 32.1 |
+| 模型墙钟合计 | 41.5 s | 95.9 s |
+| 每净纠错成本 | 2.59 s · 1478 token · 0 元 | 12.0 s · 2938 token · 0 元 |
+| 传输错误 | 0 | 0 |
+
+读法与限制：两个模型都没有把任何一步变差（变差 0），误停来自把干扰前提当成缺一不可的成员；
+**更大的 8B 反而更差**——它老实地把转述与原件并根之后，又把转述单列成一组，被校验器整体拒绝
+（16/42），没有为它放宽规则。任务、提示与 06 的题库无关，这里的效果不能换算成 06 套件上的
+收益；样本是合成的，不估计真实分布；14B / 32B 在 8 GB 显存上放不下，未测；除这两个尺寸外
+没有测过任何模型。首次磁盘加载 16–18 s 只出现一次，不计入冷启动重载。
+
+## 19. 未见集生成器（`tools/confirmation_set_gen.py`）
+
+旧确认集已被看过。生成器按种子可复现地出一批与它同族、不同实体的新题（06 的题库格式），
+标准答案在生成时与题目一起写好，真值只取决于句子结构，不跑系统、不接模型。
+
+- 八个题型与旧确认集一一对应（同义问法 / 改一个日期 / 两条爱好换序 / 增一条失效来源 / 改名 /
+  另一用户的同名信息 / 换发 / 同义改写），中英文各半，实体、星期、日期、编号由种子决定；
+- 标准答案里的数字都带单位或日期后缀（`12日` / `12th of March` / `2035年`），编号用六位数字，
+  避开旧确认集里出过的那种假阳性（裸数字撞来源头的哈希，§15）；
+- 每次生成先做**静态自检**（每侧的必需依据在该侧来源里；禁止出现的值能在同一题某一侧的来源里
+  找到；两侧题号一致），`--check` 再用 06 的加载器读一遍；manifest 把旧确认集的题号标注为已见；
+- 用法：`python tools/confirmation_set_gen.py --seed <种子> --count 32 --out <目录> --check`，
+  再把 `cases.jsonl` 与 `gold.jsonl` 交给 06 的评测入口（`--suite confirmation --cases … --gold …`）。
+
+状态：冒烟种子 `7`（32 题）已评测、已逐条看过，**不能再当未见集**；交接种子 `20261215`
+（32 题，中英文各半）只生成并核对过格式，**没有评测、没有逐条看**，文件在仓库外的
+`%TEMP%\dmsa05\holdout-20261215\`，可随时用同一条命令重新生成。题型模板与冒烟集相同，所以它
+检验的是「同一题型换实体」的泛化，不是新题型；冒烟集上暴露的中文缺口没有去修（§15），交接
+集上对应的题型预期会同样未过。题目一旦被逐条看过或用来调过参，请换一个种子。
+

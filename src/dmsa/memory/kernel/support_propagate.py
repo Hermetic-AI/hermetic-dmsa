@@ -1,13 +1,15 @@
-"""增量失效传播: 只重算输入发生变化的节点的下游闭包.
+"""增量失效传播: 账本驱动的种子 → 下游闭包 → 只重算这一部分节点.
 
-变更检测来自账本而不是写入钩子 —— 事实看事件账本带来的自身判定变化, 依赖结构看
-整图指纹, 显式引用看扫描水位 —— 所以任何写入路径 (包括别的进程和直接改库) 之后,
-下一次同步都能追上; 重启后从已保存的进度继续, 没有进度就整体重建。
+变更检测不靠写入钩子, 也不重算整图的自身判定: 自上次同步以来新增的账行 (显式决定、
+事实与事实事件、状态行、属性陈述)、统计有更新的切片、结构变更日志里的依赖组, 各自指明
+哪些节点的自身判定可能变了 (:mod:`support_seeds`)。任何写入路径 —— 别的进程、直接改库
+—— 之后, 下一次同步都能追上; 重启后从已保存的水位继续, 没有水位、跨天 (有效期随日历
+变化)、给了显式版本或账本不足以判断时整体重建。
 
-传播沿反向索引走: 种子是自身判定变了的节点, 受影响集合是它们的下游闭包 (前提 →
-依赖它的结论)。集合内的结论先一律按「待补」重置, 再用工作列表重新推导: 状态或依据
-集合发生变化的节点才继续向下唤醒。循环引用在重置后不能自证; 重复入队由队列去重
-吸收; 下游闭包超过上限时退回整图, 保证结果与全量重算一致。
+传播沿反查表走: 种子是自身判定变了 (或依赖组变了) 的节点, 受影响集合是它们的下游闭包
+(前提 / 来源根 → 依赖它的结论), 每一步都走索引。集合内的结论重新推导到不动点
+(:mod:`support_settle`, 集合外的前提沿用已存结果); 下游闭包超过上限时退回整图, 保证结果
+与全量重算一致。同步的成本因此只与变更量及其下游有关, 与图的大小无关。
 
 累加器只是「当前坐标」下可随时重建的缓存: 读取路径的重放不依赖它。
 """
@@ -16,37 +18,37 @@ from __future__ import annotations
 
 import sqlite3
 import time
-from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from typing import Any
 
+from dmsa.memory.coding.trust_store import now_seconds
 from dmsa.memory.kernel.support_citations import NOT_SCANNED, index_citations
-from dmsa.memory.kernel.support_eval import Graph, Intrinsic, SupportState, derive
-from dmsa.memory.kernel.support_load import load_graph
-from dmsa.memory.kernel.support_nodes import require_scope
+from dmsa.memory.kernel.support_eval import Graph, Intrinsic
+from dmsa.memory.kernel.support_load import intrinsics_of
+from dmsa.memory.kernel.support_nodes import as_node, require_scope, slots
 from dmsa.memory.kernel.support_progress_store import (
     CurrentState,
     Progress,
+    clear_edits,
     current_states,
     read_progress,
     write_current,
     write_progress,
 )
-from dmsa.memory.kernel.support_rebuild import graph_nodes, rebuild_support
-from dmsa.memory.kernel.support_store import (
-    Group,
-    all_groups,
-    ensure_support_tables,
-    graph_digest,
-    scope_revision,
-)
+from dmsa.memory.kernel.support_rebuild import rebuild_support
+from dmsa.memory.kernel.support_reverse import dependents, link_roots
+from dmsa.memory.kernel.support_seeds import Plan, plan_changes
+from dmsa.memory.kernel.support_settle import edges, settle
+from dmsa.memory.kernel.support_store import ensure_support_tables, groups_of, scope_revision
 from dmsa.observability import observe_count
 
 # 下游闭包超过这个规模就不再只算局部, 退回整图 (结果一致, 只是省不下计算)。
 MAX_AFFECTED = 4096
-# 自身判定允许被依赖组改写的两种状态 (撤销与争议不可改写)。
-_OPEN = (SupportState.SUPPORTED, SupportState.PENDING)
+# 图超过 WHOLE_ABOVE 个节点、且受影响的超过其 WHOLE_SHARE 分之一时, 也直接整体重算。
+WHOLE_ABOVE = 64
+WHOLE_SHARE = 5
+BATCH = 500
 
 
 @dataclass(frozen=True)
@@ -61,6 +63,8 @@ class SyncReport:
     seeds: int = 0
     touched: int = 0
     changed: int = 0
+    fresh: int = 0
+    gone: int = 0
     graph_nodes: int = 0
     overflow: bool = False
     elapsed_ms: float = 0.0
@@ -76,124 +80,141 @@ class _Outcome:
     seeds: int = 0
     touched: int = 0
     changed: int = 0
+    fresh: int = 0
+    gone: int = 0
     overflow: bool = False
 
 
+@dataclass(frozen=True)
+class _Caught:
+    """一次成功的增量同步: 新的水位与工作量."""
+
+    progress: Progress
+    outcome: _Outcome
+
+
 def _signature(intrinsic: Intrinsic) -> str:
-    """返回自身判定的指纹; 只有它变化时节点才成为传播的种子."""
+    """返回自身判定的指纹; 只有它变化时节点才需要重写索引行."""
     return f"{intrinsic.state.value}:{intrinsic.reason}"
 
 
-def _closure(
-    seeds: set[str], reverse: dict[str, list[str]], nodes: list[str]
-) -> tuple[set[str], bool]:
-    """沿反向索引取种子的下游闭包; 超过上限时返回整图并标记溢出."""
-    affected = set(seeds)
-    frontier = list(seeds)
+def _closure(db: sqlite3.Connection, scope: str, starts: set[str], rev: int) -> set[str] | None:
+    """沿反查表取种子的下游闭包; 超过上限时返回 None (调用方退回整图)."""
+    affected = set(starts)
+    frontier = sorted(starts)
     while frontier:
-        found: list[str] = []
-        for node in frontier:
-            for conclusion in reverse.get(node, ()):
-                if conclusion not in affected:
-                    affected.add(conclusion)
-                    found.append(conclusion)
-                    if len(affected) > MAX_AFFECTED:
-                        return set(nodes), True
-        frontier = found
-    return affected, False
+        found: set[str] = set()
+        for index in range(0, len(frontier), BATCH):
+            found |= dependents(db, scope, frontier[index : index + BATCH], rev)
+        found -= affected
+        affected |= found
+        if len(affected) > MAX_AFFECTED:
+            return None
+        frontier = sorted(found)
+    return affected
 
 
-def _evaluate(
-    graph: Graph,
-    nodes: list[str],
-    closure: set[str],
-    reverse: dict[str, list[str]],
-    stored: dict[str, CurrentState],
-) -> tuple[dict[str, SupportState], dict[str, tuple[str, ...]]]:
-    """闭包内的结论重置为待补后用工作列表重新推导; 闭包外沿用已存结果."""
-    states: dict[str, SupportState] = {}
-    complete: dict[str, tuple[str, ...]] = {}
-    for node in nodes:
-        intrinsic = graph.intrinsic[node]
-        record = stored.get(node)
-        if node not in closure and record is not None:
-            states[node] = SupportState(record.state)
-            complete[node] = record.groups
-        elif node in closure and graph.groups.get(node) and intrinsic.state in _OPEN:
-            states[node] = SupportState.PENDING
-        else:
-            states[node] = intrinsic.state
-    queue = deque(sorted(node for node in closure if graph.groups.get(node)))
-    queued = set(queue)
-    while queue:
-        node = queue.popleft()
-        queued.discard(node)
-        state, done = derive(node, graph, states)
-        if states[node] == state and complete.get(node, ()) == done:
-            continue
-        states[node], complete[node] = state, done
-        for conclusion in reverse.get(node, ()):
-            if conclusion in closure and conclusion not in queued:
-                queue.append(conclusion)
-                queued.add(conclusion)
-    return states, complete
+def _trusted_seeds(
+    db: sqlite3.Connection, scope: str, plan: Plan, day: str, rev: int
+) -> set[str]:
+    """信任状态真的变了的那几个节点 (切片统计有更新的切片与它所在消息的原文行).
 
-
-def _incremental(
-    db: sqlite3.Connection,
-    scope: str,
-    groups: list[Group],
-    rev: int,
-    day: str,
-    structural: bool,
-) -> _Outcome:
-    """种子检测 → 下游闭包 → 工作列表重算 → 只写发生变化的节点.
-
-    ``groups`` 是调用方按同一版本读好的整图依赖组: 自身判定必须逐节点重算 (没有
-    写入钩子, 变化只能从账本上看出来), 依赖组却不必再回读 —— 读取路径的邻域加载
-    按批回读依赖表, 整图同步照做会把全部依赖组解析三遍。邻域上限也不适用: 超限
-    节点按待补处理是读取路径的取舍, 带进索引就成了误停。
+    统计每次检索都会更新 (``retrieved`` 加一), 水位只圈得出候选; 候选的自身判定没变
+    就不进受影响集合 —— 没有变更的同步不该报告任何工作量。
     """
-    nodes = graph_nodes(groups)
-    by_conclusion: dict[str, list[Group]] = {}
-    reverse: dict[str, list[str]] = {}
-    for group in groups:
-        by_conclusion.setdefault(group.conclusion, []).append(group)
-        # 前提之外的来源根失效同样要传到结论 (同源的转述不算独立支持)。
-        for source in (*group.premises, *group.extra_roots):
-            reverse.setdefault(source, []).append(group.conclusion)
-    loaded = load_graph(
-        db, scope, nodes, day, rev, limit=len(nodes), known=by_conclusion
-    ).intrinsic
-    graph = Graph(intrinsic={node: loaded[node] for node in nodes}, groups=by_conclusion)
-    stored = current_states(db, scope, nodes)
-    seeds = {
+    candidates = sorted(plan.trusted)
+    if not candidates:
+        return set()
+    parsed = [(node, as_node(node)) for node in candidates]
+    fresh = intrinsics_of(db, scope, parsed, day, rev)
+    stored = current_states(db, scope, candidates)
+    return {
         node
-        for node in nodes
-        if node not in stored
-        or stored[node].intrinsic != _signature(loaded[node])
-        or (structural and graph.groups.get(node))
+        for node in candidates
+        if node not in stored or stored[node].intrinsic != _signature(fresh[node])
     }
-    closure, overflow = _closure(seeds, reverse, nodes)
-    states, complete = _evaluate(graph, nodes, closure, reverse, stored)
+
+
+def _catch_up(
+    db: sqlite3.Connection, scope: str, progress: Progress, rev: int, day: str, now: int
+) -> tuple[_Caught | None, bool]:
+    """按账本追到当前坐标.
+
+    返回 (结果, 是否溢出): 账本不够时结果为空, 调用方整体重算 (此时不做任何写入)。
+    """
+    plan = plan_changes(db, scope, progress.synced_rev, rev, progress.trust_at)
+    if plan.rebuild:
+        return None, False
+    if plan.edited:
+        link_roots(db, scope, plan.edited)
+    starts = plan.seeds | plan.fresh | plan.conclusions
+    starts |= _trusted_seeds(db, scope, plan, day, rev)
+    starts -= plan.gone
+    affected = _closure(db, scope, starts, rev)
+    if affected is None:
+        return None, True
+    if len(affected) > WHOLE_ABOVE and len(affected) * WHOLE_SHARE > progress.node_count:
+        # 波及大半个图时整体重算反而便宜: 它按批读整图, 每个节点的成本只有逐点反查的
+        # 几分之一。小图不设这条 —— 两种做法都只有几毫秒, 让增量路径保持可预期。
+        return None, False
+    parsed = [(node, as_node(node)) for node in sorted(affected)]
+    graph = Graph(intrinsic=intrinsics_of(db, scope, parsed, day, rev), groups={})
+    for index in range(0, len(parsed), BATCH):
+        window = [node for node, _ in parsed[index : index + BATCH]]
+        graph.groups.update(groups_of(db, scope, window, rev))
+    reverse, outside = edges(graph, affected)
+    stored = current_states(db, scope, sorted(outside | affected))
+    if any(node not in stored for node in outside):
+        return None, False  # 集合外的前提没有索引行: 索引不完整, 整体重算一次就追平了。
+    if plan.gone:
+        gone = sorted(plan.gone)
+        for index in range(0, len(gone), BATCH):
+            window = gone[index : index + BATCH]
+            db.execute(
+                f"DELETE FROM support_current WHERE user_id=? AND node IN ({slots(window)})",
+                (scope, *window),
+            )
+    states, complete = settle(graph, affected, stored, outside, reverse)
     updates: dict[str, CurrentState] = {}
-    for node in sorted(closure):
+    for node, _ in parsed:
         state, done = states[node].value, complete.get(node, ())
-        signature = _signature(loaded[node])
+        signature = _signature(graph.intrinsic[node])
         record = stored.get(node)
-        if (
-            record is None
-            or (record.state, record.groups) != (state, done)
-            or record.intrinsic != signature
+        if record is None or (record.state, record.groups, record.intrinsic) != (
+            state,
+            done,
+            signature,
         ):
             updates[node] = CurrentState(state, done, signature, rev)
     write_current(db, scope, rev, updates)
-    return _Outcome(
-        seeds=len(seeds),
-        touched=len(closure),
-        changed=len(updates),
-        overflow=overflow,
+    return (
+        _Caught(
+            replace(
+                progress,
+                synced_rev=rev,
+                trust_at=now,
+                node_count=progress.node_count + len(plan.fresh) - len(plan.gone),
+            ),
+            _Outcome(
+                seeds=len(starts),
+                touched=len(affected),
+                changed=len(updates) + len(plan.gone),
+                fresh=len(plan.fresh),
+                gone=len(plan.gone),
+            ),
+        ),
+        False,
     )
+
+
+def _rebuild(
+    db: sqlite3.Connection, scope: str, scanned: int, rev: int, day: str, now: int, overflow: bool
+) -> _Caught:
+    """独立全量重算并整体覆盖累加器 (与增量互为对照的那一套实现)."""
+    result = rebuild_support(db, scope, revision=rev, day=day, persist=True)
+    link_roots(db, scope)
+    outcome = _Outcome(rebuilt=True, touched=len(result), changed=len(result), overflow=overflow)
+    return _Caught(Progress(scanned, rev, day, "", now, len(result)), outcome)
 
 
 def sync_support(
@@ -206,10 +227,9 @@ def sync_support(
 ) -> SyncReport:
     """把累加器追到当前坐标 (或给定的版本与日期), 返回同步报告.
 
-    没有进度、跨天 (有效期随日历变化) 或 ``force`` 时交给独立全量重算; 否则只处理
-    自身判定变了的节点及其下游闭包。已是最新时不写库。状态与水位在同一事务内提交,
-    中断后重跑得到同一结果; 与全量重算的比对见
-    :mod:`dmsa.memory.kernel.support_verify`。
+    默认 (当前坐标) 走账本驱动的增量同步; 没有水位、跨天、``force`` 或给了显式版本时
+    交给独立全量重算。已是最新时不写节点。水位推进与结构变更日志的消费在同一事务内
+    提交, 中断后重跑得到同一结果; 与全量重算的比对见 :mod:`support_verify`。
     """
     require_scope(scope)
     started = time.perf_counter()
@@ -217,68 +237,45 @@ def sync_support(
     ensure_support_tables(db)
     rev = scope_revision(db, scope) if revision is None else revision
     effective = day if day is not None else date.today().isoformat()
-    groups = all_groups(db, scope, rev)
-    nodes = graph_nodes(groups)
-    fingerprint = graph_digest(groups)
-    progress = read_progress(db, scope)
-
-    def report(outcome: _Outcome) -> SyncReport:
-        return SyncReport(
-            scope,
-            rev,
-            effective,
-            **vars(outcome),
-            citations=citations,
-            graph_nodes=len(nodes),
-            elapsed_ms=round((time.perf_counter() - started) * 1000, 3),
-        )
-
-    fresh = (
-        not force
-        and progress is not None
-        and progress.synced_day == effective
-        and progress.synced_rev <= rev
-    )
-    upto_date = (
-        fresh
-        and progress is not None
-        and progress.synced_rev == rev
-        and progress.graph_hash == fingerprint
-    )
-    if upto_date:
-        return report(_Outcome())
     outer = db.in_transaction
     if not outer:
         db.execute("BEGIN IMMEDIATE")
     try:
-        if fresh and progress is not None:
-            outcome = _incremental(
-                db, scope, groups, rev, effective, progress.graph_hash != fingerprint
-            )
-        else:
-            rebuild_support(db, scope, revision=rev, day=effective, persist=True)
-            outcome = _Outcome(rebuilt=True, touched=len(nodes), changed=len(nodes))
-        write_progress(
-            db,
-            scope,
-            Progress(
-                progress.scanned_rev if progress is not None else NOT_SCANNED,
-                rev,
-                effective,
-                fingerprint,
-            ),
-        )
+        progress = read_progress(db, scope)
+        now = now_seconds()
+        caught: _Caught | None = None
+        overflow = False
+        if (
+            not force
+            and revision is None
+            and progress is not None
+            and progress.synced_day == effective
+            and progress.synced_rev <= rev
+        ):
+            caught, overflow = _catch_up(db, scope, progress, rev, effective, now)
+        scanned = progress.scanned_rev if progress is not None else NOT_SCANNED
+        final = caught or _rebuild(db, scope, scanned, rev, effective, now, overflow)
+        write_progress(db, scope, final.progress)
+        clear_edits(db, scope)
     except BaseException:
         if not outer:
             db.rollback()
         raise
     if not outer:
         db.commit()
-    result = report(outcome)
+    result = SyncReport(
+        scope,
+        rev,
+        effective,
+        **vars(final.outcome),
+        citations=citations,
+        graph_nodes=final.progress.node_count,
+        elapsed_ms=round((time.perf_counter() - started) * 1000, 3),
+    )
     observe_count("dmsa.support.sync", 1)
     observe_count("dmsa.support.sync_touched", result.touched)
     observe_count("dmsa.support.sync_changed", result.changed)
     return result
 
 
-__all__ = ["MAX_AFFECTED", "SyncReport", "sync_support"]
+__all__ = ["MAX_AFFECTED", "WHOLE_ABOVE", "WHOLE_SHARE", "SyncReport", "sync_support"]

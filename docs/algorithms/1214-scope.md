@@ -274,3 +274,93 @@ Search 与 06 复测，标记为**自然语言层尚未完成验收**。样本�
   `--arm ablation_01` 复核即可（评测框架不需要改动）。
 
 评测证据与最小复现见 `benchmarks/results/memory-api-eval-1214/defects.md` 的 D7。
+
+### 补记：英文断言文法已接上（2026-12-15，05 代为接线）
+
+上面列的后续项已做。`claim_sentences.parse_claims` 的签名不变，内部按行路由：纯英文的行
+（含拉丁字母且无汉字）走英文词表，其余走中文词表。新增三个模块（`dmsa/memory/adapters/`）：
+
+| 模块 | 职责 |
+| --- | --- |
+| `claim_english.py` | 与 `claim_patterns` 同名的英文对应物：关系词、更正 / 收窄 / 保留 / 不确定 / 撤回语气、否定指向、条件维度（工作日 / 周末 / 考试周 / 地区 / 城市限定）、金额与时刻的规范化（写成 `500元` / `40美元` / `22:00`） |
+| `claim_english_dates.py` | 起止日期：ISO 区间与单点、`from … to / until / through`、月名 + 日序（`May` 只在大写或介词后当月份）、`since …`、时刻；左闭右开，非法日期按「没写」处理 |
+| `claim_english_sentences.py` | 句级解析 `parse_english_claims`：子句切分（年份、千分位、时刻里的标点不断句）、主语继承、否定挂接、问句与不确定语气降级；复用 `claim_sentences` 的 `_attach_negation` / `_mark_preserved` / `_pick_modality` |
+
+查询语境（`kernel/support_revision.query_context`）同样按语言路由。主语、关系、取值都
+casefold（与事实层同键），断言正文带句末标点（与事实行一致；中文断言不带）。
+
+**与中文解析器的口径差异**（按英文句子结构定，没有强行对齐，01 可决定是否统一）：
+
+1. 条件维度按维度覆盖：`I like coffee on weekdays but on weekends I drink tea.` 第二条只带
+   周末；中文解析器对多子句是同维度累加；
+2. 问句与不确定句整句降级、不造断言；
+3. 代词 `I` / `we` 保留作主语（剥掉会让整句被当成没有主语而降级）；
+4. 带日期窗口且被事实抽取器认领的句子（`Noah lives in Berlin from 2030-01-01`）不造断言，
+   留给事实层——否则断言层会在写入时 REPLACE 并提前撤销旧值（`test_fact_freshness_bench`
+   的读数曾因此掉到 0.8）。
+
+**既有语义，未改**：`index_claims` 在写入时无条件执行（`scope_revision` 只管读取侧），所以
+英文断言对所有配置都会写进 `scope_claims`；`_decide_op` 的「同范围不同值 → REPLACE」不看
+新断言的 `valid_from`，写着未来日期的更正会提前撤销旧值（中文同样如此）。**中文解析器的
+三处既有怪癖也未改**（留给 01）：问句检测失效（「？」切分时被去掉）；多子句的条件维度同维度
+累加；范围词不在句首时丢地区（「2025年4月国内出差…」）。
+
+**效果**（06 回放器，同一棵工作树上的开关对照）：五个开关全关时逐点相同（14/24 · 35/52）；
+只开 05 时 41 → 45/52；01+05 时 18 → 23/24、41 → 52/52；全开 18 → 23/24、42 → 52/52。
+旧确认集 6/8 与续期确认集 2/2 不变。
+
+**旧测试的三处更新**（它们把「英文不解析」写进了断言）：`test_claim_scope.py` 的
+`test_month_boundary_and_english_lines`（`Alice moved to Berlin.` 现在产出一条 `home` 断言）、
+`test_scope_wiring.py` 的英文问句语境与英文搬迁两处。新增测试：`test_claim_english.py`
+（文法，21 项）与 `test_claim_english_wiring.py`（按行路由、查询语境与端到端，5 项）。
+
+## 10. 影子实验（第二阶段，固定提案，默认关闭）
+
+按共用模型实验协议实现：提案只提名，程序决定可用性；影子结果只进影子记录，
+不写正式覆盖事件；默认关闭。
+
+### 校验器（`adapters/scope_proposal.py`）
+
+```python
+validate_pair(db, scope, pair: MessagePair, proposal: Proposal) -> Verdict
+```
+
+- `MessagePair` 只含候选编号与已授权旧句/新句及测试控制的版本坐标；
+  `Proposal` 只有 `op/old_id/evidence_ids` 三个字段，多余字段由调用方拒绝；
+- 判定顺序：`submitted_revision != current_revision` 的迟到回包先 **discard**
+  （不得污染新版本）→ op 白名单（ADD/REPLACE/EXCEPT/RETRACT/UNCERTAIN）与
+  编号越界检查 → **独立规则档位**（旧句新句重新走 01 条件文法，不采信提案
+  词面）→ 提案与规则档位一致才 **shadow_only**，不一致按原因 **reject**；
+- 主体不一致（食堂 vs 图书馆、常设展 vs 特展）、提问/可能（疑问未确认）、
+  范围未知、范围比旧规则窄：一律不得整体替换；不同对象由正常写入路径独立
+  处理，坏对不构成任何合法的旧→新关系（含 ADD 一并拒绝）；
+- 相似句只差一个金额的同范围新表述按规则是替换，提案会被确认——更正不因
+  相似而被拒。
+
+### 影子回放（`adapters/scope_shadow.py` + 写入档位 2 钩子）
+
+- 开关契约：`DMSA_FEATURE_SCOPE_REVISION` 环境变量（或显式
+  `SearchPolicy(scope_revision=2)`）→ 档位 0 关闭 / 1 规则读路径 / 2 规则
+  读路径 + 影子回放；档位 2 且注册了固定提案供给器
+  （`register_proposal_provider`，内部配置，不改公共配置、不建模型客户端）
+  时，`WriteService.add` 在**事务提交后**回放，失败只计数不影响正式写入；
+- 四项检查（影子不写库，读的是正式路径已按规则落好的状态）：例外范围内新值
+  生效、旧值隐藏或带例外残余标注；平时（反转维度后的语境）保留旧值；无关
+  主体断言不受影响；新写入之前的版本回看仍是旧值；
+- 影子记录落在独立 `scope_shadow` 表（同对同版本幂等覆盖），`shadow_records`
+  是交给 05 的拟变更与拒绝原因只读入口；关闭（档位 0/1 或未注册供给器）时
+  零调用、零记录，正式证据与关闭状态逐字节一致（测试锁定）。
+
+### 规则 vs 提案对照（标注开发样例）
+
+对每个标注对尝试全部五类提名：影子接受集合与规则档位**完全一致、零漂移**
+（6 对 × 5 提名：正确提名 6/6 确认，30-6=24 个不一致提名全部按原因拒绝）；
+误覆盖、应改未改对、相邻分支误伤均为 0；固定提案的调用与等待记账为 0。
+
+### 真实模型效果 / 延迟 / 费用：未测，接入点如下
+
+本轮未指定真实模型，按协议不创建模型客户端、不访问推理端点。真实推理的
+唯一接入点是 `scope_shadow.register_proposal_provider`：把固定提案供给器换成
+调用指定模型的适配器（由 05 的上层工厂注入，memory 层不 import 供应商 SDK），
+`Verdict.call_ms` 字段已预留延迟记账，费用按协议在评测端折算。未测项如实
+记录：真实模型效果、延迟分布、触发率与每净纠错成本均为未测。

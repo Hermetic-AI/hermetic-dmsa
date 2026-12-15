@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import sqlite3
 from dataclasses import dataclass
+from typing import Any
 
 from dmsa.memory.adapters.claim_scope import (
     MODALITY_ASSERT,
@@ -89,7 +90,7 @@ class Verdict:
     call_ms: float = 0.0
 
 
-def parse_pair_input(model_input: dict) -> MessagePair:
+def parse_pair_input(model_input: dict[str, Any]) -> MessagePair:
     """把固定提案数据里的 model_input 解析成消息对; 编号原样保留, 不硬编码."""
     olds = model_input.get("old") or []
     incomings = model_input.get("incoming") or []
@@ -116,8 +117,8 @@ def _rule_claims(
             shaped.append(claim)
             continue
         rows = db.execute(
-            "SELECT subject, relation FROM scope_claims WHERE user_id=? AND role='user' "
-            "AND relation<>'belongs_to' ORDER BY revision DESC LIMIT 32",
+            "SELECT subject, relation, value FROM scope_claims WHERE user_id=? "
+            "AND role='user' AND relation<>'belongs_to' ORDER BY revision DESC LIMIT 32",
             (scope,),
         ).fetchall()
         subject = claim.subject
@@ -213,9 +214,8 @@ def _rule_op(db: sqlite3.Connection, scope: str, pair: MessagePair) -> tuple[str
     if old.modality == MODALITY_UNCERTAIN:
         return OP_ADD, "old_uncertain"
     if not _subjects_compatible(old.subject, new.subject):
-        if new.modality in (MODALITY_RETRACT, MODALITY_REPLACE, MODALITY_EXCEPT):
-            return OP_UNCERTAIN, "subject_mismatch"
-        return OP_ADD, "different_objects_coexist"
+        # 主体不一致的对不构成任何合法的旧→新关系; 新句由正常写入路径独立处理.
+        return OP_UNCERTAIN, "subject_mismatch"
     contains = _contains_map(db, scope, pair.current_revision)
     rel = guard_relation(new.guard, old.guard, contains)
     if rel == REL_DISJOINT:

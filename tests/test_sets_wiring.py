@@ -37,15 +37,29 @@ def order(
 
 
 def test_query_specs_come_from_the_query() -> None:
-    """正常路径 / 边界: 英文实词、数字与中文词段各成一个必需子问题; 虚词不成子问题."""
+    """正常路径 / 边界: 英文实词、数字与中文词段各成一个必需子问题; 虚词不成子问题.
+
+    问到数额与期限时, 领域词典再补上答案成分 (数额、期限、随之而来的例外); 关掉词典
+    回到只有查询词。
+    """
     english = query_specs("What is the current city of residence of Alice?")
     assert tuple(spec.facet for spec in english) == ("current", "city", "residence", "alice")
     assert english[-1].keywords == ("alice", "Alice", "ALICE")
     chinese = query_specs("500元的住宿上限还有效吗？")
     assert chinese[0].facet == "500"
     assert any("住宿" in spec.facet for spec in chinese)
+    assert [spec.facet for spec in chinese[-3:]] == ["amount", "validity", "exception"]
     assert all(spec.required for spec in chinese)
+    words_only = query_specs("500元的住宿上限还有效吗？", dictionary=False)
+    assert words_only == chinese[:-3]
     assert query_specs("的了吗") == ()
+    # 查询词与成分同名 (amount) 时只留成分那一条。
+    assert [spec.facet for spec in query_specs("amount due")] == [
+        "due",
+        "amount",
+        "validity",
+        "exception",
+    ]
 
 
 LONG_BERLIN = (
@@ -95,6 +109,35 @@ def test_selection_applies_when_not_everything_fits(tmp_path: Path) -> None:
 
     assert order(tmp_path / "off", texts, query, top_k=2) == [2, 0]
     assert order(tmp_path / "on", texts, query, evidence_sets=1, top_k=2) == [0, 2]
+
+
+REVISED = "The hotel limit was revised."
+LIMIT = "The hotel limit is 500 yuan."
+RULE = "The domestic travel hotel limit is 500 yuan."
+APPLIES = "In Beijing the special table applies for April trips."
+TABLE = "Table B sets the Beijing April limit at 650 yuan."
+
+
+def test_domain_dictionary_prefers_the_line_with_the_amount(tmp_path: Path) -> None:
+    """正常路径: 查询词相同的两条里, 只有领域词典的成分规格能分出「带数额」的那一条.
+
+    只按查询词 (hotel、limit) 两条打平, 03 取更短的那条 (没有数额); 补上「数额」这个
+    子问题之后, 带 500 元的那条先交付。
+    """
+    chosen = order(
+        tmp_path / "on", (REVISED, LIMIT), "What is the hotel limit?", 1, evidence_sets=1
+    )
+    assert chosen == [1]
+
+
+def test_exception_amount_keeps_its_slot_next_to_the_general_rule(tmp_path: Path) -> None:
+    """边界: 只放得下两条时交付一般规则与例外的数额, 「适用哪张表」的提示句不挤占名额."""
+    texts = (RULE, APPLIES, TABLE)
+    question = "What is the Beijing April domestic hotel limit?"
+
+    assert order(tmp_path / "pairs", texts, question, 2, evidence_sets=1) == [0, 2]
+    # 装得下时保持相关度顺序, 三条都在。
+    assert sorted(order(tmp_path / "wide", texts, question, 5, evidence_sets=1)) == [0, 1, 2]
 
 
 def test_registered_group_bring_the_premises_along(tmp_path: Path) -> None:

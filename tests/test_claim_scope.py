@@ -130,10 +130,13 @@ def test_exam_week_example_with_omitted_relation() -> None:
     assert claims[0].preserved is True
 
 
-def test_month_boundary_and_english_lines_untouched() -> None:
-    """边界条件: 中文月份解析成 05, 纯英文句不产生断言 (沿用 FACT 路径)."""
+def test_month_boundary_and_english_lines() -> None:
+    """边界条件: 中文月份解析成 05; 纯英文句走英文词表 (搬家登记成 home 断言), 技术说明不造断言."""
     assert parse("仅北京5月为650元。")[0].guard == (("city", "北京"), ("month", "05"))
-    assert parse("Alice moved to Berlin.") == []
+    moved = parse("Alice moved to Berlin.")
+    assert [(claim.subject, claim.relation, claim.value, claim.guard) for claim in moved] == [
+        ("alice", "home", "berlin", ())
+    ]
     assert parse("CacheClient: Windows now uses SQLite cache instead of file cache.") == []
 
 

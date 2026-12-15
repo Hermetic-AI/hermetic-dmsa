@@ -1,0 +1,789 @@
+{
+  "as_of": "2026-12-15",
+  "base_commit": "069a204b0d1c85b124a884e6fd238c581aa8bcf5",
+  "scope": "local working tree including untracked changes. No external LLM or embeddings used.",
+  "official_score": null,
+  "protocol": "dev/core_01_05 and dev/full repeat at PYTHONHASHSEED=0,1,42. Other runs PYTHONHASHSEED=0. Folder suffix -0/-1/-42 applies to dev. All arms explicitly reset before each process. chars includes provenance headers. Scores are from the original judge with known defects. Text digest hashes ordered probe strings (JSON UTF-8, ensure_ascii=False).",
+  "hashes": {
+    "src/dmsa/memory/kernel/support_shadow.py": "026d2abb4479b384b037d6be8f79c1cff49ca8ff37ad870864051765381f2286",
+    "src/dmsa/memory/kernel/support_spec_lexicon.py": "36452b631f2e9b418aae72679d340557baefa3bad62b910d3476cfe353315455",
+    "benchmarks/memory_api/arms.py": "3cdbcac86e6db953beb5a98add516722e08f8892e3d9115d07da414a94bdedb0",
+    "benchmarks/memory_api/cli_run.py": "0f4d73404cbdb68a6be6ff6829b5aaee3e9a8e66f629ac0dd4fdfe7d7553a2c7",
+    "benchmarks/memory_api/compare.py": "e912d62af9f539447d97ec26a5c1ad29a547e04f3dc0dba5f5f369d4c06626cc",
+    "benchmarks/memory_api/factors.py": "28385822e8b3c12d2d46b1a1c458c231d00048c8804d81c9b804432878c07a71",
+    "benchmarks/memory_api/judge.py": "4537f9860e4f76af6ba6471fa7201ab7478b4a9ac2a5454d1a54db2fedeebfed",
+    "benchmarks/memory_api/markers.py": "0fabda9c6718f861983e1c3b59936429b16dd5ff39a4761b14dd4d171b7e6a93",
+    "benchmarks/memory_api/metrics.py": "5095723af6fc6d2c38b549452a5840704dedcd5e0678e834541b812d3abca257",
+    "benchmarks/memory_api/metrics_extra.py": "9187cf952f14ac438478cc1c7a86ff2400cdc66a78cfaf8bfe8744a97f5b4106",
+    "benchmarks/memory_api/relation.py": "d3eed1fe191bdb7b8612bc4164e72251ddc92701dc8755b50c01a475480d079b",
+    "src/dmsa/memory/coding/evidence_pack.py": "3e508eeb8e38f4a3cb8a1f73ba67191cf264344225719fe3fe65b74706bf0a44",
+    "src/dmsa/memory/coding/recheck_lookup.py": "6be5c2f23f340826648b08f75b2bb327d5e3e8c71e2dbe176a8062c1d1cf7459",
+    "src/dmsa/memory/coding/scope_reconcile.py": "880c71550505e52f00ff3dff379c5103dabf62a680d093f3459d1e0cb31754ba",
+    "src/dmsa/memory/coding/scope_store.py": "7564c0d5b715acfb918bca1996eacc7073aa83907beb2de8c0a2ebe93bdb8e53",
+    "src/dmsa/memory/coding/search_flow.py": "a0d09cb73772caa38e93b6a681c960a7844c6e63144420394dba0b769daed89c",
+    "src/dmsa/memory/kernel/evidence_text.py": "0ca6c9ddb0a1c8b25c95b40e6c9efc1c4d0d903d2642273684b6acebaaaadae7",
+    "src/dmsa/memory/kernel/support_locate.py": "896de9d045a144b8abc43c34f63edabd49a5aeeec1404cb49d331d7bf7bd55a3",
+    "src/dmsa/memory/kernel/support_policy_gate.py": "e7de08f85525997543e905ff26c41324076f9ac39073449a5cd9123e59aa8b25",
+    "src/dmsa/memory/kernel/support_recheck.py": "1c6554e8b50ac179bdd020b354478d78796cb6d4a63cbf30fd61d988862a1087",
+    "src/dmsa/memory/kernel/support_sets.py": "f62b1839a7481a945fba0c0eea12064f8216758218b389085f9ee472122c2373",
+    "src/dmsa/memory/kernel/support_state.py": "478f790eb9dce770f778247e2dd0e4964cca6bdc7bdb74de8bbf7209c09b07a0",
+    "src/dmsa/memory/kernel/support_verify.py": "bb9dd44ea7b7be44cb6d6b583b3b4a9b5d7655c266507cda78f3a92ad63a6b99",
+    "benchmarks/memory_api/data/cases.jsonl": "90ef914cd2b6257817b3fbb6e329cfb583c245d0f24fc6a43d0a3ba88c79779f",
+    "benchmarks/memory_api/data/confirmation_cases.jsonl": "5a41b85db34424ce445ba8ea1c44a5aa5e0a64fdfe675c7eb4842298d664c9c8",
+    "benchmarks/memory_api/data/confirmation_extra_cases.jsonl": "671351bec6fbe07997eea23afff385d804aebaf66dc0a59dc7f52742327013d9",
+    "benchmarks/memory_api/data/confirmation_extra_gold.jsonl": "ea8470337d7e16effcadebc45238ace4a2e1fa88b7b3c6aae7f03b41b2cdf17c",
+    "benchmarks/memory_api/data/confirmation_gold.jsonl": "a6aa761bd390660b630dbb2c6c410842789636a231b243d4dd7bf5b7a6af83d7",
+    "benchmarks/memory_api/data/diagnostic.json": "9fb589cb33c47dad6716645efae87bf965dad2c414a5bd3788a7ce92c0e92e2a",
+    "benchmarks/memory_api/data/gold.jsonl": "0ef17eb9050cdf484a6e630f04829287d6898aa2d5dd1b0cfce9147ee78f88a5",
+    "benchmarks/memory_api/data/judge_controls.json": "fce0deacd167cb1888df690ad0c2c9a899a5acaca5e8188c5798f96524f2afe9"
+  },
+  "runs": [
+    {
+      "folder": "confirmation-baseline",
+      "suite": "confirmation",
+      "arm": "baseline",
+      "features": {
+        "scope_revision": 0,
+        "support_state": 0,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 4,
+      "total": 8,
+      "probes": 18,
+      "chars": 4135,
+      "failed": [
+        "cf-confirm-dentist-date",
+        "cf-confirm-two-hobbies",
+        "cf-confirm-pet-name",
+        "cf-confirm-passport-renewal"
+      ],
+      "texts_sha256": "fb0c60426f51f70ee62e109d3f2bc2466b36805f49ef2ba6cd9caa6c5f0ffd31",
+      "judged_points": 11
+    },
+    {
+      "folder": "confirmation-core_01_05",
+      "suite": "confirmation",
+      "arm": "core_01_05",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 6,
+      "total": 8,
+      "probes": 18,
+      "chars": 3821,
+      "failed": [
+        "cf-confirm-dentist-date",
+        "cf-confirm-two-hobbies"
+      ],
+      "texts_sha256": "9e33bbc8539fda29d0e9cb5e3e85040b493fab8de7806cc0c2fcb15c99c3f6c6",
+      "judged_points": 13
+    },
+    {
+      "folder": "confirmation-core_02",
+      "suite": "confirmation",
+      "arm": "core_02",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 1,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 6,
+      "total": 8,
+      "probes": 18,
+      "chars": 3821,
+      "failed": [
+        "cf-confirm-dentist-date",
+        "cf-confirm-two-hobbies"
+      ],
+      "texts_sha256": "9e33bbc8539fda29d0e9cb5e3e85040b493fab8de7806cc0c2fcb15c99c3f6c6",
+      "judged_points": 13
+    },
+    {
+      "folder": "confirmation-core_03",
+      "suite": "confirmation",
+      "arm": "core_03",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 1,
+        "source_span": 0
+      },
+      "passed": 6,
+      "total": 8,
+      "probes": 18,
+      "chars": 3821,
+      "failed": [
+        "cf-confirm-dentist-date",
+        "cf-confirm-two-hobbies"
+      ],
+      "texts_sha256": "9e33bbc8539fda29d0e9cb5e3e85040b493fab8de7806cc0c2fcb15c99c3f6c6",
+      "judged_points": 13
+    },
+    {
+      "folder": "confirmation-core_04",
+      "suite": "confirmation",
+      "arm": "core_04",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 1
+      },
+      "passed": 6,
+      "total": 8,
+      "probes": 18,
+      "chars": 3821,
+      "failed": [
+        "cf-confirm-dentist-date",
+        "cf-confirm-two-hobbies"
+      ],
+      "texts_sha256": "9e33bbc8539fda29d0e9cb5e3e85040b493fab8de7806cc0c2fcb15c99c3f6c6",
+      "judged_points": 13
+    },
+    {
+      "folder": "confirmation-extra-baseline",
+      "suite": "confirmation-extra",
+      "arm": "baseline",
+      "features": {
+        "scope_revision": 0,
+        "support_state": 0,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 0,
+      "total": 2,
+      "probes": 4,
+      "chars": 1556,
+      "failed": [
+        "cf-confirm-extra-expired-membership",
+        "cf-confirm-extra-expired-ticket"
+      ],
+      "texts_sha256": "de414b42ee586f04b614de27cfa75ded97c0650e78510042d0cf72c0798f7378",
+      "judged_points": 0
+    },
+    {
+      "folder": "confirmation-extra-core_01_05",
+      "suite": "confirmation-extra",
+      "arm": "core_01_05",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 2,
+      "total": 2,
+      "probes": 4,
+      "chars": 776,
+      "failed": [],
+      "texts_sha256": "35fafbc37ce4757a26154b8441892a8c492705916e5313b15f603550f2f3fad5",
+      "judged_points": 4
+    },
+    {
+      "folder": "confirmation-extra-core_02",
+      "suite": "confirmation-extra",
+      "arm": "core_02",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 1,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 2,
+      "total": 2,
+      "probes": 4,
+      "chars": 776,
+      "failed": [],
+      "texts_sha256": "35fafbc37ce4757a26154b8441892a8c492705916e5313b15f603550f2f3fad5",
+      "judged_points": 4
+    },
+    {
+      "folder": "confirmation-extra-core_03",
+      "suite": "confirmation-extra",
+      "arm": "core_03",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 1,
+        "source_span": 0
+      },
+      "passed": 2,
+      "total": 2,
+      "probes": 4,
+      "chars": 776,
+      "failed": [],
+      "texts_sha256": "35fafbc37ce4757a26154b8441892a8c492705916e5313b15f603550f2f3fad5",
+      "judged_points": 4
+    },
+    {
+      "folder": "confirmation-extra-core_04",
+      "suite": "confirmation-extra",
+      "arm": "core_04",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 1
+      },
+      "passed": 2,
+      "total": 2,
+      "probes": 4,
+      "chars": 776,
+      "failed": [],
+      "texts_sha256": "35fafbc37ce4757a26154b8441892a8c492705916e5313b15f603550f2f3fad5",
+      "judged_points": 4
+    },
+    {
+      "folder": "confirmation-extra-full",
+      "suite": "confirmation-extra",
+      "arm": "full",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 1,
+        "evidence_sets": 1,
+        "source_span": 1
+      },
+      "passed": 2,
+      "total": 2,
+      "probes": 4,
+      "chars": 776,
+      "failed": [],
+      "texts_sha256": "35fafbc37ce4757a26154b8441892a8c492705916e5313b15f603550f2f3fad5",
+      "judged_points": 4
+    },
+    {
+      "folder": "confirmation-extra-only_01",
+      "suite": "confirmation-extra",
+      "arm": "only_01",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 0,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 0,
+      "total": 2,
+      "probes": 4,
+      "chars": 1556,
+      "failed": [
+        "cf-confirm-extra-expired-membership",
+        "cf-confirm-extra-expired-ticket"
+      ],
+      "texts_sha256": "de414b42ee586f04b614de27cfa75ded97c0650e78510042d0cf72c0798f7378",
+      "judged_points": 0
+    },
+    {
+      "folder": "confirmation-extra-only_05",
+      "suite": "confirmation-extra",
+      "arm": "only_05",
+      "features": {
+        "scope_revision": 0,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 2,
+      "total": 2,
+      "probes": 4,
+      "chars": 776,
+      "failed": [],
+      "texts_sha256": "35fafbc37ce4757a26154b8441892a8c492705916e5313b15f603550f2f3fad5",
+      "judged_points": 4
+    },
+    {
+      "folder": "confirmation-full",
+      "suite": "confirmation",
+      "arm": "full",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 1,
+        "evidence_sets": 1,
+        "source_span": 1
+      },
+      "passed": 6,
+      "total": 8,
+      "probes": 18,
+      "chars": 3821,
+      "failed": [
+        "cf-confirm-dentist-date",
+        "cf-confirm-two-hobbies"
+      ],
+      "texts_sha256": "9e33bbc8539fda29d0e9cb5e3e85040b493fab8de7806cc0c2fcb15c99c3f6c6",
+      "judged_points": 13
+    },
+    {
+      "folder": "confirmation-only_01",
+      "suite": "confirmation",
+      "arm": "only_01",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 0,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 4,
+      "total": 8,
+      "probes": 18,
+      "chars": 4135,
+      "failed": [
+        "cf-confirm-dentist-date",
+        "cf-confirm-two-hobbies",
+        "cf-confirm-pet-name",
+        "cf-confirm-passport-renewal"
+      ],
+      "texts_sha256": "fb0c60426f51f70ee62e109d3f2bc2466b36805f49ef2ba6cd9caa6c5f0ffd31",
+      "judged_points": 11
+    },
+    {
+      "folder": "confirmation-only_05",
+      "suite": "confirmation",
+      "arm": "only_05",
+      "features": {
+        "scope_revision": 0,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 6,
+      "total": 8,
+      "probes": 18,
+      "chars": 3821,
+      "failed": [
+        "cf-confirm-dentist-date",
+        "cf-confirm-two-hobbies"
+      ],
+      "texts_sha256": "9e33bbc8539fda29d0e9cb5e3e85040b493fab8de7806cc0c2fcb15c99c3f6c6",
+      "judged_points": 13
+    },
+    {
+      "folder": "core_01_05-0",
+      "suite": "dev",
+      "arm": "core_01_05",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 23,
+      "total": 24,
+      "probes": 52,
+      "chars": 16317,
+      "failed": [
+        "cf-sets-crowded-budget"
+      ],
+      "texts_sha256": "885f570e05e7df5a6e8a5e63433eded74aff27f27e66e244d28c1ff590346ad6",
+      "judged_points": 52
+    },
+    {
+      "folder": "core_01_05-1",
+      "suite": "dev",
+      "arm": "core_01_05",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 23,
+      "total": 24,
+      "probes": 52,
+      "chars": 16317,
+      "failed": [
+        "cf-sets-crowded-budget"
+      ],
+      "texts_sha256": "885f570e05e7df5a6e8a5e63433eded74aff27f27e66e244d28c1ff590346ad6",
+      "judged_points": 52
+    },
+    {
+      "folder": "core_01_05-42",
+      "suite": "dev",
+      "arm": "core_01_05",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 23,
+      "total": 24,
+      "probes": 52,
+      "chars": 16317,
+      "failed": [
+        "cf-sets-crowded-budget"
+      ],
+      "texts_sha256": "885f570e05e7df5a6e8a5e63433eded74aff27f27e66e244d28c1ff590346ad6",
+      "judged_points": 52
+    },
+    {
+      "folder": "dev-baseline",
+      "suite": "dev",
+      "arm": "baseline",
+      "features": {
+        "scope_revision": 0,
+        "support_state": 0,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 14,
+      "total": 24,
+      "probes": 52,
+      "chars": 19338,
+      "failed": [
+        "cf-move-paraphrase",
+        "cf-preference-order",
+        "cf-policy-amount",
+        "cf-weekday-correction",
+        "cf-sets-negation",
+        "cf-scope-exception-window",
+        "cf-state-dependent-chain",
+        "cf-state-validity-gate",
+        "cf-recheck-conflict",
+        "cf-sets-crowded-budget"
+      ],
+      "texts_sha256": "4814f3d3f5c67825ef219f7397a9d56695f1740f4444feefc74ebb157a745a38",
+      "judged_points": 35
+    },
+    {
+      "folder": "dev-core_02",
+      "suite": "dev",
+      "arm": "core_02",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 1,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 23,
+      "total": 24,
+      "probes": 52,
+      "chars": 16317,
+      "failed": [
+        "cf-sets-crowded-budget"
+      ],
+      "texts_sha256": "3c2116d601ad3269dc1593cd450a645b1bf0b88f12e1dab2d7162e0ce1902061",
+      "judged_points": 52
+    },
+    {
+      "folder": "dev-core_03",
+      "suite": "dev",
+      "arm": "core_03",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 1,
+        "source_span": 0
+      },
+      "passed": 23,
+      "total": 24,
+      "probes": 52,
+      "chars": 16304,
+      "failed": [
+        "cf-sets-crowded-budget"
+      ],
+      "texts_sha256": "513f0d4014b939f556af257cd685010823193dcfacb69e24f49ea65a47470b83",
+      "judged_points": 52
+    },
+    {
+      "folder": "dev-core_04",
+      "suite": "dev",
+      "arm": "core_04",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 1
+      },
+      "passed": 23,
+      "total": 24,
+      "probes": 52,
+      "chars": 13323,
+      "failed": [
+        "cf-sets-crowded-budget"
+      ],
+      "texts_sha256": "bd4d0e3c3a92cb646545b23341ce7460955939835ad756f94994ef75a05d4bc2",
+      "judged_points": 52
+    },
+    {
+      "folder": "dev-only_01",
+      "suite": "dev",
+      "arm": "only_01",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 0,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 21,
+      "total": 24,
+      "probes": 52,
+      "chars": 16899,
+      "failed": [
+        "cf-state-dependent-chain",
+        "cf-state-validity-gate",
+        "cf-sets-crowded-budget"
+      ],
+      "texts_sha256": "12cb5397f33c69e8431cc797be5663a31fbeb5b20627032cf354f6885d200dd2",
+      "judged_points": 49
+    },
+    {
+      "folder": "dev-only_05",
+      "suite": "dev",
+      "arm": "only_05",
+      "features": {
+        "scope_revision": 0,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "passed": 18,
+      "total": 24,
+      "probes": 52,
+      "chars": 16028,
+      "failed": [
+        "cf-preference-order",
+        "cf-policy-amount",
+        "cf-weekday-correction",
+        "cf-sets-negation",
+        "cf-scope-exception-window",
+        "cf-sets-crowded-budget"
+      ],
+      "texts_sha256": "eebe0dae82852583e54751b29fe32466a62edea400ade97946fb75968fa5dc17",
+      "judged_points": 45
+    },
+    {
+      "folder": "full-0",
+      "suite": "dev",
+      "arm": "full",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 1,
+        "evidence_sets": 1,
+        "source_span": 1
+      },
+      "passed": 23,
+      "total": 24,
+      "probes": 52,
+      "chars": 13310,
+      "failed": [
+        "cf-sets-crowded-budget"
+      ],
+      "texts_sha256": "40833b0580f26342d0d430be7cd0cd3dede15b61e21060ae847415ed641935db",
+      "judged_points": 52
+    },
+    {
+      "folder": "full-1",
+      "suite": "dev",
+      "arm": "full",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 1,
+        "evidence_sets": 1,
+        "source_span": 1
+      },
+      "passed": 23,
+      "total": 24,
+      "probes": 52,
+      "chars": 13310,
+      "failed": [
+        "cf-sets-crowded-budget"
+      ],
+      "texts_sha256": "40833b0580f26342d0d430be7cd0cd3dede15b61e21060ae847415ed641935db",
+      "judged_points": 52
+    },
+    {
+      "folder": "full-42",
+      "suite": "dev",
+      "arm": "full",
+      "features": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 1,
+        "evidence_sets": 1,
+        "source_span": 1
+      },
+      "passed": 23,
+      "total": 24,
+      "probes": 52,
+      "chars": 13310,
+      "failed": [
+        "cf-sets-crowded-budget"
+      ],
+      "texts_sha256": "40833b0580f26342d0d430be7cd0cd3dede15b61e21060ae847415ed641935db",
+      "judged_points": 52
+    }
+  ],
+  "controls": {
+    "entity": {
+      "messages": [
+        "Ann lives in Paris.",
+        "Anna lives in Berlin."
+      ],
+      "query": "Where does Ann live?",
+      "body": [
+        "Anna lives in Berlin."
+      ],
+      "claim_rows": [
+        [
+          1,
+          "ann",
+          "paris",
+          "assert"
+        ],
+        [
+          2,
+          "anna",
+          "berlin",
+          "assert"
+        ]
+      ]
+    },
+    "reversion": {
+      "messages": [
+        "工作日我喝咖啡。",
+        "工作日改喝牛奶。",
+        "工作日改喝咖啡。"
+      ],
+      "query": "工作日我喝什么？",
+      "body": [
+        "工作日改喝牛奶。",
+        "工作日改喝咖啡。"
+      ],
+      "claim_rows": [
+        [
+          1,
+          "我",
+          "咖啡",
+          "assert"
+        ],
+        [
+          2,
+          "我",
+          "牛奶",
+          "replace"
+        ]
+      ]
+    },
+    "confirm": {
+      "messages": [
+        "华东地区出差住宿标准为450元。",
+        "华东地区出差住宿标准可能改为480元。",
+        "华东地区出差住宿标准改为480元。"
+      ],
+      "query": "华东地区出差住宿标准是多少？",
+      "body": [
+        "华东地区出差住宿标准改为480元。",
+        "华东地区出差住宿标准可能改为480元。",
+        "华东地区出差住宿标准为450元。"
+      ],
+      "claim_rows": [
+        [
+          1,
+          "出差住宿",
+          "450元",
+          "assert"
+        ],
+        [
+          2,
+          "出差住宿",
+          "480元",
+          "uncertain"
+        ]
+      ]
+    },
+    "lookup": {
+      "messages": [
+        "alpha reference note.",
+        "beta reference note."
+      ],
+      "query": "alpha beta",
+      "body": [
+        "beta reference note.",
+        "alpha reference note."
+      ],
+      "claim_rows": []
+    },
+    "lookup_module": {
+      "budget": 1,
+      "rows": 2,
+      "error": ""
+    },
+    "merge_module": {
+      "limit": 100,
+      "length": 140
+    },
+    "facets": {
+      "上限待定。": [
+        "amount"
+      ],
+      "650元": [],
+      "Our traffic is unlimited.": [
+        "amount"
+      ],
+      "A commonly preferred room.": [
+        "exception"
+      ]
+    },
+    "anchor": "2025年4月北京住宿上限为500元。",
+    "clear": {
+      "reason": "scope cleared",
+      "calls": 1,
+      "records": 1
+    },
+    "ghost": {
+      "nodes": 0,
+      "mismatched": [],
+      "missing": [],
+      "extra": [],
+      "consistent": true
+    },
+    "empty": {
+      "verdict": "fail",
+      "coverage": [
+        "1/1"
+      ]
+    },
+    "error": {
+      "verdict": "error",
+      "coverage": [
+        "1/1"
+      ]
+    },
+    "missing_side": {
+      "records": 1,
+      "passed": true
+    }
+  }
+}

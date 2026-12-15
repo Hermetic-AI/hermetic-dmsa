@@ -9,7 +9,7 @@
 from __future__ import annotations
 
 import sqlite3
-from collections.abc import Iterable, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
 from dmsa.memory.kernel.support_nodes import dumps_list, loads_list, slots
@@ -43,19 +43,49 @@ class Group:
 
 
 def ensure_support_tables(db: sqlite3.Connection) -> None:
-    """确保证据状态表存在; 已就绪时只做一次只读探测.
+    """确保证据状态表存在且是当前的形状; 已就绪时只做两条只读探测.
 
-    经 :class:`CodingStore` 打开的库在建库脚本里已经建好这些表, 所以这里只在
-    直接拿着裸连接调用、或库是按更早的表结构建的时候才会真正建表。建表脚本会隐式
-    提交, 不能在外层事务里跑, 因此先探测再决定。探测的是最后加入的属性陈述索引:
-    补建它之后把扫描水位退回起点, 让已扫过的消息重扫一遍以补齐状态行。
+    经 :class:`CodingStore` 打开的库在建库脚本里已经建好这些对象 (打开时脚本会补上缺的
+    表、触发器与索引), 所以这里只处理两件事: 拿裸连接新建的库, 以及按更早的表结构建的
+    旧库 —— 脚本补不了旧表缺的列, 要在这里补。建表脚本会隐式提交, 不能在外层事务里跑,
+    所以建对象与补列分开: 补列和水位的重置都是普通的事务性语句, 在写入路径的中途调用
+    也安全。升级之后让已扫过的消息重扫一遍 (补齐条款索引与属性陈述), 累加器整体重建一次。
     """
     present = db.execute(
-        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='support_properties'"
-    ).fetchone()
-    if present is None:
+        f"SELECT COUNT(*) FROM sqlite_master WHERE name IN ({slots(_NEWEST)})", _NEWEST
+    ).fetchone()[0]
+    if present < len(_NEWEST):
+        shape = {str(row[1]) for row in db.execute("PRAGMA table_info(support_properties)")}
+        if shape and "effective" not in shape:
+            # 旧形状的属性索引只是可重扫的派生数据: 丢掉重建。
+            db.execute("DROP TABLE support_properties")
         db.executescript(SUPPORT_SCHEMA)
-        db.execute("UPDATE support_progress SET scanned_rev=-1 WHERE scanned_rev>=0")
+        _upgrade(db)
+        return
+    try:
+        db.execute("SELECT trust_at,node_count FROM support_progress WHERE 0")
+    except sqlite3.OperationalError:
+        _upgrade(db)
+
+
+def _upgrade(db: sqlite3.Connection) -> None:
+    """为更早的表结构补水位表的列, 并把扫描水位与累加器退回需要重做的状态."""
+    columns = {str(row[1]) for row in db.execute("PRAGMA table_info(support_progress)")}
+    for name in ("trust_at", "node_count"):
+        if name not in columns:
+            db.execute(f"ALTER TABLE support_progress ADD COLUMN {name} INTEGER NOT NULL DEFAULT 0")
+    db.execute("UPDATE support_progress SET scanned_rev=-1 WHERE scanned_rev>=0")
+    db.execute("UPDATE support_progress SET synced_day='' WHERE synced_day<>''")
+
+
+# 最后一批加入的对象; 旧库打开时建库脚本补不上水位表的新列, 所以还要另查列。
+_NEWEST = (
+    "support_edits",
+    "support_members_removed",
+    "support_provisions",
+    "support_properties_revision",
+    "memory_stats_updated",
+)
 
 
 def scope_revision(db: sqlite3.Connection, scope: str) -> int:
@@ -76,7 +106,7 @@ def scope_revision(db: sqlite3.Connection, scope: str) -> int:
     return 0
 
 
-def _visible(known_rev: int) -> str:
+def visible_sql(known_rev: int) -> str:
     """返回「边在该版本可见」的 SQL 条件 (左闭右开)."""
     bound = int(known_rev)
     return f"g.known_rev<={bound} AND (g.revoked_rev<0 OR g.revoked_rev>{bound})"
@@ -134,8 +164,9 @@ def groups_of(
     rows = db.execute(
         "SELECT g.group_id,g.conclusion,g.origin,g.root,g.known_rev,g.revoked_rev,m.premise "
         "FROM support_groups g LEFT JOIN support_members m "
-        "ON m.user_id=g.user_id AND m.group_id=g.group_id "
-        f"WHERE g.user_id=? AND g.conclusion IN ({slots(conclusions)}) AND {_visible(known_rev)} "
+        "ON m.user_id=g.user_id AND g.group_id=m.group_id "
+        f"WHERE g.user_id=? AND g.conclusion IN ({slots(conclusions)}) "
+        f"AND {visible_sql(known_rev)} "
         "ORDER BY g.conclusion,g.group_id,m.ordinal",
         (scope, *conclusions),
     ).fetchall()
@@ -158,7 +189,7 @@ def all_groups(db: sqlite3.Connection, scope: str, known_rev: int) -> list[Group
     """返回 scope 内该版本可见的全部依赖组 (整图重算与累加器使用)."""
     rows = db.execute(
         "SELECT g.group_id,g.conclusion,g.origin,g.root,g.known_rev,g.revoked_rev "
-        f"FROM support_groups g WHERE g.user_id=? AND {_visible(known_rev)} "
+        f"FROM support_groups g WHERE g.user_id=? AND {visible_sql(known_rev)} "
         "ORDER BY g.conclusion,g.group_id",
         (scope,),
     ).fetchall()
@@ -173,14 +204,6 @@ def all_groups(db: sqlite3.Connection, scope: str, known_rev: int) -> list[Group
         ):
             premises.setdefault(str(member["group_id"]), []).append(str(member["premise"]))
     return [_row_group(row, premises.get(str(row["group_id"]), ())) for row in rows]
-
-
-def graph_digest(groups: Iterable[Group]) -> str:
-    """返回可见依赖图的结构摘要; 结构变化时累加器需要整体复核结论节点."""
-    return "|".join(
-        f"{g.group_id}>{','.join(g.premises)}@{g.known_rev}:{g.revoked_rev}"
-        for g in sorted(groups, key=lambda item: item.group_id)
-    )
 
 
 def clear_support(db: sqlite3.Connection, scope: str) -> None:
@@ -200,8 +223,8 @@ __all__ = [
     "all_groups",
     "clear_support",
     "ensure_support_tables",
-    "graph_digest",
     "groups_of",
     "insert_group",
     "scope_revision",
+    "visible_sql",
 ]

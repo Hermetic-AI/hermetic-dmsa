@@ -845,9 +845,10 @@ D,E)、invalid→reject(组的表版本不一致: D, F)、stale→discard(提案
 结果无影响，故不声称任何检索质量或成绩提升；`official_score` 恒为 null。测试见
 `tests/test_evidence_sets.py`（20 项）、`tests/test_evidence_render.py`（11 项）、
 `tests/test_evidence_relations.py`（12 项）、`tests/test_evidence_metrics.py`（3 项），
-合计 74 项（含第二阶段的 `tests/test_set_proposal.py` 22 项与真实检索路径的
-`tests/test_evidence_integration.py` 6 项）；对照指标与影子回放可用
-`tools/evidence_sets_report.py` 逐行复算。
+合计 78 项（含第二阶段的 `tests/test_set_proposal.py` 21 项、`tests/test_set_shadow.py`
+5 项与真实检索路径的 `tests/test_evidence_integration.py` 6 项）；对照指标与影子回放
+可用 `tools/evidence_sets_report.py` 逐行复算。05 的 `tests/test_sets_wiring.py`
+（5 项）亦通过，说明 05 调用本方向 `select_sets` 的路径未被第二阶段改动破坏。
 
 **接线更新（05，2026-12-15）**　03 现经 `SearchPolicy.evidence_sets`（默认 0，环境变量
 `DMSA_FEATURE_EVIDENCE_SETS`）进入证据装包：只在候选条数超过 `top_k` 或正文字符总数超过
@@ -954,6 +955,45 @@ D,E)、invalid→reject(组的表版本不一致: D, F)、stale→discard(提案
 本层规则内；真实模型效果、延迟与费用未测；`official_score` 恒为 null。测试见
 `tests/test_support_*.py`（含来源根、索引延迟与停用策略对照的回归）、
 `tests/test_validity_window.py` 与四份 `tests/test_*_wiring*.py`。
+
+### 失效传播（05）第二阶段：属性更替、账本驱动同步、影子实验与接线补齐（2026-12-15）
+
+承接上一节，四项改动都在 L1（`src/dmsa/memory/kernel/`、`adapters/`），仍不新增 HTTP 参数、
+不改写原文与既有 `score`。细节见 [algorithms/1214-state.md](algorithms/1214-state.md) §17–§19。
+
+- **单值属性取值更替**（`support_property_grammar` / `_rules` / `support_properties`）：上一节
+  「抽取覆盖度之外的取值更替不在本层规则内」这一条已补上一部分——名字、到期、时间、数额四类
+  天然单值的属性按 (主体, 属性) 只保留最新一档取值，句首的生效日决定何时取代；带窗口的状态
+  陈述与中文的几种更正句式仍不认。旧确认集 4/8 → 6/8（改名、换发两题，只开 05 即生效）。
+  登记（`support_properties`）只发生在证据状态层的读取、同步触发的扫描里，随 `support_state`
+  生效，不在默认写入路径上；
+- **账本驱动的增量同步**（`support_seeds` / `support_reverse` / `support_settle`，触发器维护的
+  `support_edits`、反查表 `support_roots`）：上一节「局部更新没有成本优势」的结论**已修订**。
+  种子从各本账取（决定、事实、事实事件、状态行与属性陈述、切片信任水位、结构变更日志），
+  再沿反查取下游闭包、只在受影响集合内重算。合成图上小范围变更比单独跑整体重算快 1.5–30 倍
+  （2220 节点图改顶层 3.9 ms 对 114 ms）；波及大半个图时同步器自己退回整体重算。两次运行的
+  绝对毫秒相差约 1.75 倍（机器状态），比值稳定。读取路径仍不消费累加器；
+- **05E 影子实验**：模型只提名依赖组，程序校验（时序 → 编号白名单 → 并根 → 每组要有自己的
+  原件），通过的提案只在临时副本里生效并与独立全量构图对照；未注册供给器即空操作。**触发点
+  没有接进写入路径**（任务由评测工具显式构造，内核不读档位），是尚未完成的联调。真实模型
+  实测（本机 Ollama，零费用，42 个合成任务 / 模型，真值只在评测端）：qwen3:4b 净纠错 +16
+  （13 变好 / 0 变差），热调用 P50 0.77 s、全部在 5 s 内；qwen3:8b 净纠错 +8，P50 1.89 s，
+  19/42 被校验器以「并根后相同」拒绝——更大的模型反而更差，未为它放宽规则。正式表改动 0，
+  偏移 0，回看历史差异 0；
+- **代为接线的两处**：01 的英文断言文法（`adapters/claim_english*`，`parse_claims` 按行路由；
+  写入侧无条件执行，全关时检索结果逐点相同）与 03 子问题规格的领域词典
+  （`support_spec_lexicon`，随 `evidence_sets` 生效）。06 回放器（24 题 / 52 检索点）同一棵树上
+  的开关对照：01+05 由 18/24 · 41/52 到 23/24 · 52/52，全开由 18/24 · 42/52 到 23/24 · 52/52；
+  只开 05 41 → 45/52。旧确认集 6/8（两道未过题都不在 05：一道是 gold 的裸数字撞上来源头的
+  消息哈希，一道是判分口径），续期确认集 2/2。延迟中位数（空闲时）baseline 3.4 ms → 全开
+  6.4 ms；
+- **未见集**：旧确认集按已见处理；新增按种子出题的生成器（`tools/confirmation_set_gen.py`，
+  06 的题库格式，静态自检 + 加载器核对）。冒烟种子 7（32 题 / 72 点，已见）全开 23/32 · 56/72，
+  未过项是中文更正句式与零字面重叠的问法；交接种子 20261215 只生成、未评测、未逐条看。
+
+**口径边界**：全部为自建合成题与本地回放，`official_score: null · 本地代理指标`，不估计真实
+分布；影子实验的效果不能换算成 06 套件上的收益；除 qwen3:4b / 8b 外没有测过任何模型。
+全量 `pytest tests` 3148 passed、覆盖率 90.44%；ruff 与 mypy 全绿。
 
 ### 反事实评测：成对题 + 独立判分器（2026-12-14，2026-12-15 更新）
 

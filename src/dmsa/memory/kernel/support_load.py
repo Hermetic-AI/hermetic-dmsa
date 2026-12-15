@@ -28,6 +28,7 @@ from dmsa.memory.kernel.support_nodes import (
     KIND_FACT,
     KIND_LINE,
     ClaimRules,
+    Node,
     as_node,
     slots,
 )
@@ -109,6 +110,52 @@ def _deferred(graph: Graph, seen: dict[str, None], items: list[str]) -> None:
         graph.intrinsic[item] = Intrinsic(SupportState.PENDING, True, LIMIT)
 
 
+def intrinsics_of(
+    db: sqlite3.Connection,
+    owner: str,
+    nodes: Sequence[tuple[str, Node]],
+    day: str,
+    rev: int,
+    rules: ClaimRules | None = None,
+) -> dict[str, Intrinsic]:
+    """计算给定节点各自的自身判定, 不沿依赖展开.
+
+    读取路径逐批调用它; 增量同步只重算受影响的节点时也用它 —— 那些节点的上游前提
+    判定没变, 不必跟着读出来。``owner`` 是调用方作用域, ``rules`` 为空时不读 01 的账本。
+    """
+    found: dict[str, Intrinsic] = {}
+    parsed = dict(nodes)
+    if not parsed:
+        return found
+    decided = decisions_at(db, list(parsed), rev)
+    facts = [
+        (item, node) for item, node in nodes if node.kind == KIND_FACT and node.scope == owner
+    ]
+    if facts:
+        mids = sorted({node.key for _, node in facts})
+        rows = fact_rows(db, owner, f"mid IN ({slots(mids)})", mids, rev)
+        keys = sorted({(row.subject, row.relation) for row in rows.values()})
+        found.update(
+            fact_intrinsics(
+                facts, rows, key_families(db, owner, keys, rev), day, rev, decided, rules
+            )
+        )
+    chunks = [(item, node) for item, node in nodes if node.kind == KIND_CHUNK]
+    if chunks:
+        found.update(chunk_intrinsics(db, chunks, owner, rev, decided))
+    lines = [
+        (item, node) for item, node in nodes if node.kind == KIND_LINE and node.scope == owner
+    ]
+    if lines:
+        found.update(line_intrinsics(db, lines, owner, day, rev, decided, rules))
+    for item, node in nodes:
+        if item not in found:
+            found[item] = Intrinsic(
+                SupportState.WITHDRAWN, False, CLAIM if node.scope == owner else SCOPE
+            )
+    return found
+
+
 def load_graph(
     db: sqlite3.Connection,
     scope: str,
@@ -148,40 +195,10 @@ def load_graph(
             continue
         for item in head:
             seen[item] = None
+        graph.intrinsic.update(
+            intrinsics_of(db, scope, [(item, as_node(item)) for item in head], day, rev, rules)
+        )
         parsed = {item: as_node(item) for item in head}
-        decisions = decisions_at(db, head, rev)
-        facts = [
-            (item, node)
-            for item, node in parsed.items()
-            if node.kind == KIND_FACT and node.scope == scope
-        ]
-        if facts:
-            mids = [node.key for _, node in facts]
-            rows = fact_rows(db, scope, f"mid IN ({slots(mids)})", mids, rev)
-            keys = sorted({(row.subject, row.relation) for row in rows.values()})
-            graph.intrinsic.update(
-                fact_intrinsics(
-                    facts, rows, key_families(db, scope, keys, rev), day, rev, decisions, rules
-                )
-            )
-        chunks = [(item, node) for item, node in parsed.items() if node.kind == KIND_CHUNK]
-        if chunks:
-            graph.intrinsic.update(chunk_intrinsics(db, chunks, scope, rev, decisions))
-        lines = [
-            (item, node)
-            for item, node in parsed.items()
-            if node.kind == KIND_LINE and node.scope == scope
-        ]
-        if lines:
-            graph.intrinsic.update(
-                line_intrinsics(db, lines, scope, day, rev, decisions, rules)
-            )
-        for item, node in parsed.items():
-            if item not in graph.intrinsic:
-                local = node.scope == scope
-                graph.intrinsic[item] = Intrinsic(
-                    SupportState.WITHDRAWN, False, CLAIM if local else SCOPE
-                )
         own = [item for item, node in parsed.items() if node.scope == scope]
         if known is None:
             graph.groups.update(visible_groups(db, scope, own, rev))
@@ -200,4 +217,4 @@ def load_graph(
     return graph
 
 
-__all__ = ["MAX_NODES", "fact_rows", "key_families", "load_graph"]
+__all__ = ["MAX_NODES", "fact_rows", "intrinsics_of", "key_families", "load_graph"]

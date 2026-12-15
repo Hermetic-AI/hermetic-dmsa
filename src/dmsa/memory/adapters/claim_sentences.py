@@ -8,13 +8,15 @@
 继承失败就保留为不确定证据, 不覆盖任何已确认的值.
 
 一条消息可含多条断言; 助手转述 (role != user) 由写入侧降级, 不推翻用户
-明确陈述. 规则版不解析纯英文句式 (沿用既有 FACT 路径).
+明确陈述。纯英文的行按同一条流程走英文词表 (:mod:`claim_english`); 没有关系词也没有
+更正气味的句子沿用既有 FACT 路径。
 """
 
 from __future__ import annotations
 
 import re
 
+from dmsa.memory.adapters.claim_english import english
 from dmsa.memory.adapters.claim_patterns import (
     extract_date_window,
     extract_guards,
@@ -43,10 +45,16 @@ __all__ = ["parse_claims"]
 def parse_claims(content: str, *, role: str, default_year: int) -> list[ScopedClaim]:
     """把一条消息拆成带范围与更正气味的断言列表.
 
-    一条消息可含多条断言 (按句号、逗号分句); 每条断言保留消息内字符区间.
+    一条消息可含多条断言 (按句号、逗号分句); 每条断言保留消息内字符区间。纯英文的行
+    交给英文词表 (同一流程); 含汉字的行走下面的中文规则。
     """
     claims: list[ScopedClaim] = []
     for line_start, line in _lines(content):
+        if english(line):
+            claims.extend(
+                _english_claims(line, role=role, default_year=default_year, offset=line_start)
+            )
+            continue
         for piece, start, end in _split_with_spans(line, SENTENCE_SPLIT):
             claims.extend(
                 _parse_sentence(
@@ -58,6 +66,13 @@ def parse_claims(content: str, *, role: str, default_year: int) -> list[ScopedCl
                 )
             )
     return claims
+
+
+def _english_claims(line: str, *, role: str, default_year: int, offset: int) -> list[ScopedClaim]:
+    """纯英文一行的断言; 延迟导入是因为英文解析复用本模块的保留 / 语气 / 否定挂接."""
+    from dmsa.memory.adapters.claim_english_sentences import parse_english_claims
+
+    return parse_english_claims(line, role=role, default_year=default_year, offset=offset)
 
 
 def _lines(content: str) -> list[tuple[int, str]]:

@@ -3,7 +3,10 @@
 03 负责建组、覆盖贪心与替换 (:func:`select_sets`); 本模块只做接线:
 
 - **子问题规格**从查询确定性地派生: 英文单词、数字、按虚词切开的中文词段各是一个必需
-  子问题。03 的贪心只认必需子问题的覆盖增益, 没有规格时它一条都不选;
+  子问题; 再按一张领域词典补上查询问到的答案成分 —— 数额、期限、例外与限制
+  (:mod:`support_spec_lexicon`)。只有查询词时, 一条同词却没有数额的句子与一条带数额的
+  句子得分相同, 中文问英文记时更是一条都对不上。03 的贪心只认必需子问题的覆盖增益,
+  没有规格时它一条都不选;
 - **已登记支持组**: 证据状态开关打开时, 候选里带完整依据的结论连同依据所在的切片登记为
   一组 (依据不在候选里时补进来, 补进来的照样过有效性闸门)。这是「必须成套出现」的组:
   结论被交付时, 接线层保证它缺的依据紧跟其后 —— 03 的覆盖贪心不会给依据加分, 整组又
@@ -14,8 +17,9 @@
   把它的方案直接当作优先序会让首条变成更短但不对口的证据);
 - 装包、预算与交付格式仍由现有装包器负责 —— 03 自己的渲染格式与证据包不同, 不替换。
 
-与 03 文档的差异: 完整的子问题规格是答案成分 (如「金额 → 650」), 需要模型或领域词典
-才能从查询得到; 检索管线里只能得到查询词。这是第二阶段的待联调项。
+与 03 文档的差异: 完整的子问题规格是答案成分 (如「金额 → 650」)。领域词典给出确定性
+的一条路 (通用成分词, 不含具体地名、表名与金额); 模型提名规格是另一条路, 按共用的模型
+实验协议另行联调, 词典不替代它。
 """
 
 from __future__ import annotations
@@ -33,6 +37,7 @@ from dmsa.memory.kernel.evidence_sets import select_sets
 from dmsa.memory.kernel.support_claims import claims_in, layout_of
 from dmsa.memory.kernel.support_nodes import as_node
 from dmsa.memory.kernel.support_policy_gate import policy_gate
+from dmsa.memory.kernel.support_spec_lexicon import components
 from dmsa.memory.kernel.support_state import SupportContext, resolve_support
 from dmsa.observability import observe_count
 
@@ -63,8 +68,12 @@ def _variants(term: str) -> tuple[str, ...]:
     return tuple(dict.fromkeys((term, term.capitalize(), term.upper())))
 
 
-def query_specs(query: str) -> tuple[FacetSpec, ...]:
-    """把查询切成子问题规格: 英文实词、数字与中文词段各是一个必需子问题."""
+def query_specs(query: str, *, dictionary: bool = True) -> tuple[FacetSpec, ...]:
+    """把查询切成子问题规格: 英文实词、数字与中文词段各是一个必需子问题.
+
+    ``dictionary`` 打开时再按领域词典补上查询问到的答案成分 (数额 / 期限 / 例外);
+    查询词与成分同名时只留成分那一条。关掉即回到只有查询词的规格。
+    """
     terms: list[str] = []
     for token in _TOKEN.findall(query):
         if token[0].isascii() and not token[0].isdigit():
@@ -75,9 +84,14 @@ def query_specs(query: str) -> tuple[FacetSpec, ...]:
             terms.append(token)
         else:
             terms.extend(piece for piece in _CJK_SPLIT.split(token) if len(piece) >= 2)
-    return tuple(
-        FacetSpec(term, keywords=_variants(term), label=term) for term in dict.fromkeys(terms)
+    extra = components(query) if dictionary else ()
+    named = {spec.facet for spec in extra}
+    words = tuple(
+        FacetSpec(term, keywords=_variants(term), label=term)
+        for term in dict.fromkeys(terms)
+        if term not in named
     )
+    return (*words, *extra)
 
 
 def _carrying_chunk(db: sqlite3.Connection, scope: str, node: str) -> str:

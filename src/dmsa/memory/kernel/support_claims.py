@@ -6,7 +6,7 @@
 - 01 登记过断言的行 (条件化更新开关打开时): 多数条件句进不了事实索引, 只在 01 的账本里;
 - 自述有效期的行: 正文自己写明「适用到哪一天为止」(:mod:`support_validity`);
 - 条款行与状态行: :mod:`support_rules` 的文法识别出来的行;
-- 单值属性的陈述行: 「某主体的某项属性是多少」(:mod:`support_properties`);
+- 单值属性的陈述行: 「某主体的某项属性是多少」(:mod:`support_property_grammar`);
 - 依赖图里的原文行: 登记过依赖的结论与前提 (因果引用), 以及被显式撤销或恢复过的行;
   引用行跟着它的结论行走。
 
@@ -23,7 +23,7 @@ from dataclasses import dataclass
 
 from dmsa.memory.kernel.support_citations import citation_clauses
 from dmsa.memory.kernel.support_nodes import Node, claim_key, slots
-from dmsa.memory.kernel.support_properties import property_statement
+from dmsa.memory.kernel.support_property_grammar import property_statement
 from dmsa.memory.kernel.support_revision import managed_bodies
 from dmsa.memory.kernel.support_rules import (
     is_prose,

@@ -204,11 +204,12 @@ def test_index_does_not_inherit_the_read_path_neighborhood_limit(
 
     读取路径超出上限的节点一律按待补处理 (宁可不交付); 累加器是可重建的索引, 整图
     同步必须覆盖每个节点 —— 否则大图里排在后面的节点会被写成待补 (误停), 2220 个
-    节点的图上有 2079 个。这里把上限调到图的一半以下来复现。
+    节点的图上有 2079 个。增量同步只给受影响的节点算自身判定, 根本不经过读取路径
+    的邻域加载: 这里让那个加载直接报错, 同步照样完成且与全量重算一致。
     """
     chain = Chain(tmp_path / "a")
     chain.mem.sync_support("u")
-    monkeypatch.setitem(support_load.load_graph.__kwdefaults__, "limit", 2)
+    monkeypatch.setattr(support_load, "load_graph", None)
     chain.mem.decide_support("u", chain.approval, "withdraw", decided_by="director")
 
     report: dict[str, Any] = chain.mem.sync_support("u")

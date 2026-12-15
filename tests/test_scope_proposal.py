@@ -28,10 +28,12 @@ from dmsa.memory.adapters.scope_shadow import (
     replay_after_commit,
     shadow_records,
 )
-from dmsa.memory.coding import CodingMemory, SearchPolicy, SourceMessage
+from dmsa.memory.coding import AsOf, CodingMemory, SearchPolicy, SourceMessage
 from dmsa.memory.kernel.support_revision import query_context
 
-FIXTURES = Path(__file__).resolve().parents[1] / "docs/note/1214创新方向/design/proposal-fixtures.json"
+FIXTURES = (
+    Path(__file__).resolve().parents[1] / "docs/note/1214创新方向/design/proposal-fixtures.json"
+)
 OLD_TEXT = "图书馆每天晚上八点闭馆。"
 NEW_TEXT = "图书馆在四月的考试周延到九点，平时照旧。"
 CANTEEN = "食堂晚上九点关门。"
@@ -125,8 +127,10 @@ def test_subject_mismatch_rejects_full_replace(tmp_path: Path) -> None:
     assert validate_pair(
         mem.store.db, "u", pair, Proposal("REPLACE", "O2", ("N1",))
     ).action == REJECT
+    # 主体不一致的对不构成合法的旧→新关系: 任何档位 (含 ADD) 都拒绝.
     add_verdict = validate_pair(mem.store.db, "u", pair, Proposal("ADD", "O2", ("N1",)))
-    assert add_verdict.action == SHADOW_ONLY
+    assert add_verdict.action == REJECT
+    assert add_verdict.reason == "subject_mismatch"
     mem.close()
 
 
@@ -201,42 +205,48 @@ def test_shadow_replay_records_four_checks(tmp_path: Path) -> None:
         "exception_scope_old_hidden",
         "ordinary_scope_keeps_old",
         "unrelated_subject_untouched",
+        "history_view_keeps_old",
     }
     assert all(ok for _name, ok in records[0]["checks"])
     stored = shadow_records(mem.store.db, "u")
-    assert stored and stored[0]["action"] == SHADOW_ONLY
+    assert stored
+    assert stored[0]["action"] == SHADOW_ONLY
     mem.close()
 
 
 def test_off_and_shadow_deliver_identical_evidence(tmp_path: Path) -> None:
-    """关闭不变性: 同一库上 off 与 shadow 档的正式可见证据完全一致."""
+    """关闭不变性: 同档位下有无影子回放, 正式可见证据 (含历史回看) 完全一致.
 
-    def snapshot(policy: SearchPolicy) -> list[str]:
-        mem = CodingMemory(tmp_path / f"{'on' if policy.scope_revision else 'off'}", policy=policy)
+    档位 1 起规则读路径本就会加 [exception] 等来源头标注, 那是设计行为;
+    影子只证明「回放本身不引入任何漂移」.
+    """
+
+    def snapshot(name: str) -> list[str]:
+        mem = CodingMemory(tmp_path / name, policy=SearchPolicy(scope_revision=2))
         mem.add("o1", "u", "s", [SourceMessage("user", OLD_TEXT)])
         mem.add("n1", "u", "s", [SourceMessage("user", NEW_TEXT)])
         mem.add("o2", "u", "s", [SourceMessage("user", CANTEEN)])
-        texts = [
+        texts = [hit.content for hit in mem.search("图书馆考试周几点闭馆", "u", 5)]
+        texts += [
             hit.content
-            for hit in mem.search("图书馆考试周几点闭馆", "u", 5)
+            for hit in mem.search_as_of("图书馆几点闭馆", "u", 5, AsOf(revision=1)).hits
         ]
-        history = [
-            hit.content
-            for hit in mem.search_as_of("图书馆几点闭馆", "u", 5)
-        ] if hasattr(mem, "search_as_of") else []
         mem.close()
-        return texts + history
+        return texts
 
-    register_proposal_provider(
-        lambda scope, rev: [(MessagePair("O1", OLD_TEXT, "N1", NEW_TEXT, rev, rev),
-                             Proposal("EXCEPT", "O1", ("N1",))))]
-    )
+    def provider(scope: str, rev: int) -> list[tuple[MessagePair, Proposal]]:
+        return [
+            (MessagePair("O1", OLD_TEXT, "N1", NEW_TEXT, rev, rev),
+             Proposal("EXCEPT", "O1", ("N1",)))
+        ]
+
+    register_proposal_provider(provider)
     try:
-        shadow_texts = snapshot(SearchPolicy(scope_revision=2))
+        with_shadow = snapshot("with_shadow")
     finally:
         clear_proposal_provider()
-    off_texts = snapshot(SearchPolicy(scope_revision=0))
-    assert shadow_texts == off_texts
+    without_shadow = snapshot("plain")
+    assert with_shadow == without_shadow
 
 
 def test_no_provider_means_zero_calls(tmp_path: Path) -> None:

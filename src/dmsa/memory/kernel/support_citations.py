@@ -17,8 +17,8 @@
 
 登记结果与扫描时机无关: 组号由 (作用域, 结论, 前提, 引用消息的写入版本) 决定, 重复
 扫描得到同一批组; 边从引用消息的写入版本起可见, 所以事后才物化的依赖不会倒流进更早
-的历史回看。同一趟扫描顺带把「某主体已被取消 / 恢复」的状态行登记进索引
-(:mod:`support_rules`), 同样按写入版本。
+的历史回看。同一趟扫描顺带把「某主体已被取消 / 恢复」的状态行、条款行登记进索引
+(:mod:`support_rules`), 把单值属性的陈述行登记进 :mod:`support_properties`, 同样按写入版本。
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ from __future__ import annotations
 import itertools
 import re
 import sqlite3
+from dataclasses import replace
 
 from dmsa.memory.adapters.text import FACT, RELATIONS
 from dmsa.memory.kernel.support_groups import ORIGIN_EXPLICIT, register_group
@@ -36,7 +37,7 @@ from dmsa.memory.kernel.support_progress_store import (
     write_progress,
 )
 from dmsa.memory.kernel.support_properties import index_properties
-from dmsa.memory.kernel.support_rules import index_status
+from dmsa.memory.kernel.support_rules import index_provisions, index_status
 from dmsa.memory.kernel.support_store import ensure_support_tables, scope_revision
 
 CITATION_EN = re.compile(r"^(?:this is because|because)\s+(.+)$", re.I)
@@ -101,7 +102,7 @@ def _matching_facts(
     who, relation, value = parsed
     accepted = _stored_values(value)
     rows = db.execute(
-        "SELECT mid,body FROM temporal_facts WHERE user_id=? AND subject=? "
+        "SELECT mid,body,value FROM temporal_facts WHERE user_id=? AND subject=? "
         "AND relation=? AND revision<=? ORDER BY revision,mid,body",
         (scope, who, relation, revision),
     ).fetchall()
@@ -237,17 +238,14 @@ def index_citations(db: sqlite3.Connection, scope: str) -> int:
                 mid, content, revision = str(row["id"]), str(row["content"]), int(row["revision"])
                 added += _index_message(db, scope, mid, content, revision)
                 index_status(db, scope, mid, content, revision)
+                index_provisions(db, scope, mid, content, revision)
                 index_properties(db, scope, mid, content, revision)
-            write_progress(
-                db,
-                scope,
-                Progress(
-                    current,
-                    progress.synced_rev if progress else NOT_SCANNED,
-                    progress.synced_day if progress else "",
-                    progress.graph_hash if progress else "",
-                ),
+            watermarks = (
+                replace(progress, scanned_rev=current)
+                if progress
+                else Progress(current, NOT_SCANNED, "")
             )
+            write_progress(db, scope, watermarks)
     except BaseException:
         if not outer:
             db.rollback()

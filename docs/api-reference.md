@@ -376,7 +376,7 @@ conflict_detected=False)` 是 §4.2 的可关闭规则版：纯规则引擎，�
 | `resolve_support(user_id, nodes, *, repo="", valid_at=None, known_rev=None, query="")` | `dict[str, SupportVerdict]` | 统一核验 |
 | `register_support(user_id, conclusion, premises, *, origin, repo="", root=None, evidence=(), known_rev=None)` | 组号 `str` | 登记一条完整理由（组内全必需）；同一结论登记多组即组间任选；`origin` 取 `"system"` 或 `"explicit"`；`root` 声明这条依赖的来源根（缺省取前提本身，须真实存在于该作用域），与原件同源的转述在原件撤销后不能再单独支撑结论 |
 | `decide_support(user_id, node, action, *, repo="", decided_by)` | 事件序号 `int` | `action` 取 `"withdraw"` / `"restore"`；决定占用作用域的一个新版本号（口径与 Add 相同），自该版本起生效，更早的回看不受影响 |
-| `sync_support(user_id, repo="", *, force=False)` | `dict` | 把增量索引追到当前坐标：`rebuilt` / `seeds` / `touched` / `changed` / `graph_nodes` / `overflow` / `elapsed_ms`；可选能力，读取路径不依赖它 |
+| `sync_support(user_id, repo="", *, force=False)` | `dict` | 把增量索引追到当前坐标：`rebuilt` / `seeds` / `touched` / `changed` / `fresh` / `gone` / `graph_nodes` / `overflow` / `elapsed_ms`（外加 `scope` / `revision` / `day` / `citations`）。默认走账本驱动的增量同步：只重算自身判定可能变了的节点与它的下游（显式决定、事实与事实事件、状态行与属性陈述、切片信任水位、依赖结构变更日志）；没有水位、跨天、`force=True`、账本不足以判断或波及大半个图时整体重算，结果一致。可选能力，读取路径不依赖它 |
 | `verify_support_index(user_id, repo="")` | `dict` | 比对增量索引与独立全量重算：`consistent` / `mismatched` / `missing` / `extra` |
 
 入参不合法（跨作用域、节点不存在于该作用域、版本超前、`origin` 取值不对、结论把自己
@@ -395,8 +395,8 @@ conflict_detected=False)` 是 §4.2 的可关闭规则版：纯规则引擎，�
 
 | 字段 | 环境变量 | 作用 |
 | --- | --- | --- |
-| `support_state` | `DMSA_FEATURE_SUPPORT_STATE` | 05：证据状态闸门与统一核验进入检索路径 |
-| `scope_revision` | `DMSA_FEATURE_SCOPE_REVISION` | 01：可见断言进入闸门、事实判定与事实视图（断言文法首版只覆盖中文） |
+| `scope_revision` | `DMSA_FEATURE_SCOPE_REVISION` | 01：可见断言进入闸门、事实判定与事实视图（中文断言文法首版；2026-12-15 起英文行经 `dmsa.memory.adapters.claim_english*` 按同一流程解析，写入侧无条件执行，见下文「英文断言文法」）。档位 2 = 规则读路径 + 01 自己的影子回放（需在进程内注册 01 的提案供给器） |
+| `support_state` | `DMSA_FEATURE_SUPPORT_STATE` | 05：证据状态闸门与统一核验进入检索路径（档位 1）。档位 2 是留给 05E 影子回放的约定：影子回放不由档位触发，产品写入路径目前也不调用它（见下文「05E 影子实验」） |
 | `recheck` | `DMSA_FEATURE_RECHECK` | 02：首轮证据露出线索时做一次只读补查 |
 | `evidence_sets` | `DMSA_FEATURE_EVIDENCE_SETS` | 03：候选装不下时按完整证据组合选取 |
 | `source_span` | `DMSA_FEATURE_SOURCE_SPAN` | 04：长切片（> 600 字符）定位到与查询相关的区间 |
@@ -408,12 +408,91 @@ conflict_detected=False)` 是 §4.2 的可关闭规则版：纯规则引擎，�
 `features` 字段给出实例实测到的档位。关闭任一开关即恢复原路径；没有新增 HTTP 参数或
 MCP 工具，既有 `score` 不变。
 
-按作用域清理（`CodingMemory.delete_scope`）时一并删除证据状态层的六张表
-（`support_groups` / `support_members` / `support_decisions` / `support_status` /
-`support_current` / `support_progress`）以及此前漏登记的 `fact_support`、`fact_status_events`、
+按作用域清理（`CodingMemory.delete_scope`）时一并删除证据状态层的表
+（`dmsa.memory.kernel.support_schema.SUPPORT_SCOPE_TABLES`，13 张：`support_groups` /
+`support_members` / `support_decisions` / `support_current` / `support_progress` / `support_status` /
+`support_provisions` / `support_properties` / `support_roots` / `support_shadow` / `support_edits` /
+`fact_support` / `fact_status_events`）以及此前漏登记的
 `scope_claims`、`scope_overrides`、`observation_status`、`observation_status_events`、
 `rule_verification`、`memory_consolidations`、`memory_transfers`。设计、对照与回放数字见
 `docs/algorithms/1214-state.md`。
+
+**部署差异**（只列不改，2026-12-15 按代码核对）：`DMSA_FEATURE_*` 只在 `CodingMemory` 没收到
+显式策略时读取；HTTP 入口在三种情况下显式传入检索策略（`DMSA_FROZEN_POLICY`、
+`--candidate-chain`、`--profile competition`），此时 `DMSA_FEATURE_*` 不起作用；
+`compose.yaml` 的 `environment:` 里没有任何 `DMSA_FEATURE_*`（宿主机的设置不会传进容器）；
+没有任何 CLI / HTTP / MCP 入口会注册影子供给器——注册只发生在调用方自己的进程里
+（目前只有 `tools/support_shadow_bench.py`）；产品写入路径也不调用 05 的影子回放（01 的影子
+钩子另算：`scope_revision >= 2` 时 `WriteService.add` 在提交后调用 01 的 `replay_after_commit`）；
+影子与 `DMSA_RSI_*`、`DMSA_DECISION_*` / `DMSA_TEXT_*`、`DMSA_EMBEDDING_*` / `DMSA_VECTOR_URL`
+互不读取。
+
+#### 单值属性陈述（`dmsa.memory.kernel.support_property_*`）
+
+事实索引只收几种固定句式；`My passport expires in 2035.` / `My dog is named Bella now.` /
+`月费涨到 40 元` 这类**单值属性**陈述进不了 `temporal_facts`。属性层用一张小词表认出它们
+（名字、到期、时间、数额四类；可以并列的偏好不收），同一 (主体, 属性) 只保留最新一档取值。
+
+| 函数 | 返回 | 说明 |
+| --- | --- | --- |
+| `support_property_grammar.property_statement(text)` | `Property \| None` | 一行是单值属性陈述时返回 `Property(subject, relation, value, effective)`：`relation` 取 `name` / `expiry` / `time` / `price`；`effective` 是句首写明的生效日（`From 2025 …` / `自 2026 年 3 月起 …`，没写为空串；写了却认不出是哪一天则整行不认）。主语、取值都已规范化（小写、日期并成 ISO），与事实层同键 |
+| `support_properties.index_properties(db, scope, mid, content, revision)` | `int` | 把一条消息里的属性陈述按写入版本与生效日登记进 `support_properties`（扫描显式引用的同一趟里调用，重复扫描幂等），返回登记行数 |
+| `support_properties.current_properties(db, scope, subject, relation, day, rev)` | `tuple[CurrentProperty, ...]` | 某 (主体, 属性) 在该有效日、该版本下的全部现行取值（`CurrentProperty(node, value, revision)`）；判定据此区分「取值被后来的陈述换掉」与「同一版本里并列的不同取值」 |
+
+随 `support_state` 生效（只有读取、同步触发扫描时才登记）；关掉开关后这些行不参与判定。
+
+#### 05E 影子实验（`dmsa.memory.kernel.support_proposal` / `support_shadow` / `support_shadow_replay`）
+
+模型只提名依赖组，程序决定可用性；通过的提案只在**临时副本**里生效，正式库不新增依赖边。
+**触发点没有接进写入路径**：任务由调用方显式构造（目前只有评测工具），没有任何入口替调用方
+选题（哪条结论、给哪些候选前提），内核也不读 `support_state` 档位。
+
+| 函数 | 返回 | 说明 |
+| --- | --- | --- |
+| `support_shadow.register_proposal_provider(adapter, *, model, prompt_version)` | `None` | 注册提案供给器（进程内、全局一个）。`adapter(task) -> Reply \| None`：收到 `Task`，返回 `Reply(payload, submitted_revision, call_ms=0.0)`；`None` 表示没有回包。`model` / `prompt_version` 记进每条影子记录。memory 层不建客户端、不 import HTTP 或供应商 SDK |
+| `support_shadow.clear_proposal_provider()` / `proposal_provider()` | `None` / `Provider \| None` | 撤销注册（撤权、关闭）与查询；撤销后到达的回包一律丢弃 |
+| `support_shadow.make_task(scope, conclusion, premises, sources, script, revision, day, watch=())` | `Task` | 由调用方构造一份任务：一个结论、若干候选前提、若干原件、一份回放脚本（每一步撤销哪些前提）。`watch` 是只观察、不交给模型的节点（报告里的波及范围）。传给供给器的 `Task.source` 只有临时编号（`C` / `P1…` / `R1…`）与文字；编号到正式节点的映射（`Task.mapping`）留在程序里 |
+| `support_shadow.replay(store, task, *, timeout_s=5.0)` | `dict` | 在写锁之外把任务交给供给器并逐份核对回包，返回一份影子报告（调用方自行决定在什么时机调用，应在提交之后）。`submitted_revision != current_revision` 的迟到回包、作用域已清、供给器已撤、超时，一律丢弃 |
+| `support_shadow.shadow_records(db, scope)` | `list[dict]` | 只读：按版本返回 `support_shadow` 表里的记录（`action` 取 `shadow_only` / `reject` / `discard`，`reason`、`call_ms`、`model`、`prompt_version`、`report`） |
+| `support_proposal.parse_input(model_input)` / `parse_proposal(payload)` / `validate(source, payload, *, submitted_revision, current_revision)` | `ProposalInput` / `Proposal` / `Verdict` | 纯函数：提案只允许 `conclusion_id` / `groups` / `same_root_pairs` / `evidence_ids` 四个字段；编号必须出自输入白名单；并根后相同的两个支持组、没声明却相互包含的转述、没有自己原件的支持组，一律 `reject` |
+| `support_proposal.task_key(scope, revision, source, *, model, prompt_version, day)` | `str` | 任务的身份（同任务同版本同模型幂等） |
+| `support_shadow_replay.replay_copy(store, task, proposal)` / `compare(store, task, proposal)` / `score(report, truth)` | `dict` | 在线备份到临时文件后只在副本上登记与回放；`compare` 给出提案波及的节点、多算的节点与回看历史的差异；`score` 的真值由测试端给出，不进入供给器、校验与回放 |
+
+默认关闭：未注册供给器时以上入口是空操作——没有客户端、没有任务、没有派生投影。
+`make_task` 在未注册供给器时抛 `SupportError`。
+
+#### 账本驱动的增量同步（`support_seeds` / `support_reverse` / `support_settle`）
+
+| 函数 | 返回 | 说明 |
+| --- | --- | --- |
+| `support_seeds.plan_changes(db, scope, since, rev, trust_at)` | `Plan` | 从各本账找出自身判定可能变了的节点：`seeds`（图内节点）、`fresh`（新进图、还没有索引行）、`conclusions`（依赖组变了的结论）、`gone`（已不在任何可见组里）、`trusted`（统计有更新的图内切片）、`edited`（结构变过的组号）、`rebuild`（账本不足以判断，需整体重算）。全部按版本范围或水位走索引 |
+| `support_reverse.dependents(db, scope, nodes, known_rev)` / `referenced(db, scope, node, known_rev)` / `link_roots(db, scope, group_ids=())` | `set[str]` / `str` / `None` | 下游反查：谁把某个节点当作前提或来源根。`link_roots` 刷新来源根反查表 `support_roots`（不给组号即整表重建），其余只读 |
+| `support_settle.settle(graph, affected, stored, outside, reverse)` | `tuple[dict[str, SupportState], dict[str, tuple[str, ...]]]` | 受影响集合内重算到不动点（集合外沿用已存结果），返回每个节点的状态与当前完整的依据组 |
+
+#### 英文断言文法（`dmsa.memory.adapters.claim_english` / `claim_english_dates` / `claim_english_sentences`）
+
+01 的断言抽取按行路由：纯英文的行（含拉丁字母且无汉字）走英文词表，其余走中文词表。
+入口 `claim_sentences.parse_claims` 的签名不变。
+
+| 函数 | 返回 | 说明 |
+| --- | --- | --- |
+| `claim_english.english(text)` | `bool` | 这一行是否按英文解析 |
+| `claim_english_sentences.parse_english_claims(content, *, role, default_year, offset=0)` | `list[ScopedClaim]` | 与中文同一套 `ScopedClaim`（主语 / 关系 / 取值 casefold，与事实层同键；`span_start` / `span_end` 是字符区间；`body` 带句末标点）。按子句解析，条件维度按维度覆盖；问句与不确定句降级、不造断言；带日期窗口且被事实抽取器认领的句子留给事实层 |
+| `claim_english.extract_guards(text, *, month_from_date)` | `tuple[Guard, bool]` | 英文查询的条件维度（`On weekends …` → `day_class=weekend`）与是否收窄（`narrowing`）；`month_from_date` 为真时不从月份词取月份 |
+| `claim_english_dates.extract_date_window(text, default_year)` | `tuple[str, str, bool]` | `(valid_from, valid_to, found)`，左闭右开；认 ISO 区间与单点、`from … to / until / through`、月名 + 日序（含 `May`）、`since …`、时刻；非法日期返回 `("", "", False)` |
+| `claim_english.extract_subject(text)` / `extract_relation(text)` / `extract_value(text, relation)` / `signals(text)` / `negated_value(text)` | `str` / `str` / `str` / `dict[str, bool]` / `str` | 与 `claim_patterns` 同名的英文对应物 |
+
+写入侧无条件执行（01 的 `index_claims` 本来就不看开关）：所有配置下英文断言都会写进
+`scope_claims`。五个开关全关时检索结果逐点不变；读取侧仍由 `scope_revision` 决定是否使用。
+
+#### 子问题规格的领域词典（`dmsa.memory.kernel.support_spec_lexicon`）
+
+`components(query, dictionary=COMPONENTS) -> tuple[FacetSpec, ...]`：查询问到数额、期限或例外时
+把答案成分补成 03 的子问题面；`Component(name, label, cues, marks)` 是一个成分（`cues` 是查询里
+的问法，`marks` 是证据正文里的说法），`AMOUNT` / `VALIDITY` / `EXCEPTION` / `COMPONENTS` /
+`BRINGS_EXCEPTIONS` 是内置词表。`dmsa.memory.kernel.support_sets.query_specs(query, *, dictionary=True)`
+在查询词之后追加这些成分（查询词与成分同名时只留成分）；`dictionary=False` 或传入空序列即关闭，
+传入自己的词表即替换。随 `evidence_sets` 生效。
 
 ### PMD 式 DAG 视图（经验卡节点化）
 

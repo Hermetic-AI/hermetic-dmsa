@@ -20,6 +20,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from typing import TypedDict
 
 ROOT = Path(__file__).resolve().parent.parent
 for path in (ROOT, ROOT / "src"):
@@ -30,6 +31,17 @@ from dmsa.memory import CodingMemory, SourceMessage  # noqa: E402
 from dmsa.memory.coding.models import SearchPolicy  # noqa: E402
 from dmsa.memory.kernel.support_nodes import Node  # noqa: E402
 from dmsa.memory.kernel.support_rebuild import rebuild_support  # noqa: E402
+
+
+class Overhead(TypedDict):
+    """读写开销的一行: 三组 (中位数, P95)、写后可见是否成立、support 表与库的字节."""
+
+    add: tuple[float, float]
+    search: tuple[float, float]
+    first: tuple[float, float]
+    holds: bool
+    support: int
+    db: int
 
 CURRENT = "supported"
 BLOCK = 4
@@ -177,7 +189,7 @@ def support_bytes(mem: CodingMemory) -> int:
     return used
 
 
-def overhead(path: Path, switch: int) -> dict[str, object]:
+def overhead(path: Path, switch: int) -> Overhead:
     """读写开销: Add 与 Search 延迟、写后首次检索时延 (含惰性物化) 与额外存储."""
     mem = CodingMemory(path, policy=SearchPolicy(support_state=switch))
     adds: list[float] = []
@@ -259,10 +271,10 @@ def main() -> None:
     )
     print("| --- | ---: | ---: | ---: | --- | ---: | ---: |")
     for switch in (0, 1):
-        item = overhead(scratch / f"io-{switch}", switch)
+        io = overhead(scratch / f"io-{switch}", switch)
         print(
-            f"| {switch} | {pair(item['add'])} | {pair(item['search'])} | {pair(item['first'])} "
-            f"| {item['holds']} | {item['support']} | {item['db']} |"
+            f"| {switch} | {pair(io['add'])} | {pair(io['search'])} | {pair(io['first'])} "
+            f"| {io['holds']} | {io['support']} | {io['db']} |"
         )
     print("\nofficial_score: null · 本地代理指标; 合成依赖图, 不估计真实分布。")
     shutil.rmtree(scratch, ignore_errors=True)

@@ -13,8 +13,9 @@
 - **状态行**: ``<主体> <已被取消 / 已恢复 …>``。同一主体只保留最新一条, 更早的状态行
   被取代 (与同键事实的「现行断言」同一口径)。
 
-状态行在扫描显式引用的同一趟里按写入版本物化进 ``support_status``, 所以回看更早的
-版本时, 后来才写入的取消不会倒流。没写日期的状态行与无日期事实同口径: 在所有有效日
+状态行与条款行在扫描显式引用的同一趟里按写入版本物化进 ``support_status`` 与
+``support_provisions``, 所以回看更早的版本时, 后来才写入的取消不会倒流; 增量同步也靠条款索引找出
+「某主体新出了一条状态」时该重判哪些条款行。没写日期的状态行与无日期事实同口径: 在所有有效日
 都成立; 写了日期 (``on 2025-05-01`` / ``自 2025-05-01 起``) 的从该日起生效。既不是条款
 也不是状态的原文行不受本规则影响; 两段文字只是相似不构成依赖。
 """
@@ -223,6 +224,24 @@ def index_status(
     return added
 
 
+def index_provisions(
+    db: sqlite3.Connection, scope: str, mid: str, content: str, revision: int
+) -> int:
+    """把一条使用者消息里的条款行登记进索引 (主体 → 条款行), 返回新增行数 (重复扫描幂等)."""
+    added = 0
+    for line in content.splitlines():
+        text = line.strip()
+        subject = provision(text)
+        if subject is None:
+            continue
+        cursor = db.execute(
+            "INSERT OR IGNORE INTO support_provisions VALUES(?,?,?,?)",
+            (scope, Node.line(scope, mid, text).id, subject, revision),
+        )
+        added += cursor.rowcount > 0
+    return added
+
+
 @dataclass(frozen=True)
 class Latest:
     """主体在一个版本与有效日下的最新状态."""
@@ -250,6 +269,7 @@ __all__ = [
     "STATUS_REVOKED",
     "Latest",
     "Status",
+    "index_provisions",
     "index_status",
     "is_prose",
     "latest_status",

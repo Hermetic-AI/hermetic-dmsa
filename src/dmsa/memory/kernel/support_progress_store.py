@@ -1,8 +1,8 @@
 """显式决定账本、增量累加器结果与同步水位的存储读写.
 
 与 :mod:`support_store` (依赖组) 分开: 那边是事实来源 (谁依赖谁), 这边是「结论本身
-被显式撤销 / 恢复」的记录, 以及可以随时重建的缓存和水位。所有函数都在调用方给定的
-连接上执行, 不自行提交。
+被显式撤销 / 恢复」的记录, 依赖组的结构变更日志, 以及可以随时重建的缓存和水位。所有
+函数都在调用方给定的连接上执行, 不自行提交。
 """
 
 from __future__ import annotations
@@ -38,16 +38,20 @@ class CurrentState:
 
 @dataclass(frozen=True)
 class Progress:
-    """一个 scope 的水位: 显式引用扫到哪, 累加器同步到哪个版本与哪一天, 当时的图结构.
+    """一个 scope 的水位: 显式引用扫到哪, 累加器同步到哪个版本与哪一天.
 
-    ``graph_hash`` 是上次同步时可见依赖图的结构指纹; 指纹变了说明有依赖边被登记、
-    撤销或物化, 累加器需要把全部结论节点重新纳入计算。
+    ``synced_rev`` 是增量同步的起点: 版本高于它的账行 (决定、事实、状态、属性、条款)
+    都是这次要看的变更。``trust_at`` 是上次同步的时刻 (秒), 切片统计此后有更新的,
+    它自己和它承载的原文行都要重判。``node_count`` 是上次同步后图里的节点数。
+    ``graph_hash`` 是旧版的结构指纹, 已由结构变更日志取代, 保留只为兼容既有库。
     """
 
     scanned_rev: int
     synced_rev: int
     synced_day: str
     graph_hash: str = ""
+    trust_at: int = 0
+    node_count: int = 0
 
 
 def allocate_revision(db: sqlite3.Connection, scope: str) -> int:
@@ -174,12 +178,16 @@ def write_current(
 def read_progress(db: sqlite3.Connection, scope: str) -> Progress | None:
     """读取 scope 的水位; 从未同步过时返回 None."""
     row = db.execute(
-        "SELECT scanned_rev,synced_rev,synced_day,graph_hash FROM support_progress "
-        "WHERE user_id=?",
+        "SELECT scanned_rev,synced_rev,synced_day,graph_hash,trust_at,node_count "
+        "FROM support_progress WHERE user_id=?",
         (scope,),
     ).fetchone()
     return (
-        Progress(int(row[0]), int(row[1]), str(row[2]), str(row[3] or "")) if row else None
+        Progress(
+            int(row[0]), int(row[1]), str(row[2]), str(row[3] or ""), int(row[4]), int(row[5])
+        )
+        if row
+        else None
     )
 
 
@@ -187,17 +195,35 @@ def write_progress(db: sqlite3.Connection, scope: str, progress: Progress) -> No
     """写入 scope 的水位行."""
     ensure_support_tables(db)
     db.execute(
-        "INSERT INTO support_progress VALUES(?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET "
+        "INSERT INTO support_progress"
+        "(user_id,scanned_rev,synced_rev,synced_day,graph_hash,trust_at,node_count) "
+        "VALUES(?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET "
         "scanned_rev=excluded.scanned_rev,synced_rev=excluded.synced_rev,"
-        "synced_day=excluded.synced_day,graph_hash=excluded.graph_hash",
+        "synced_day=excluded.synced_day,graph_hash=excluded.graph_hash,"
+        "trust_at=excluded.trust_at,node_count=excluded.node_count",
         (
             scope,
             progress.scanned_rev,
             progress.synced_rev,
             progress.synced_day,
             progress.graph_hash,
+            progress.trust_at,
+            progress.node_count,
         ),
     )
+
+
+def pending_edits(db: sqlite3.Connection, scope: str) -> tuple[str, ...]:
+    """返回结构变更日志里尚未被同步消费的组号."""
+    return tuple(
+        str(row[0])
+        for row in db.execute("SELECT group_id FROM support_edits WHERE user_id=?", (scope,))
+    )
+
+
+def clear_edits(db: sqlite3.Connection, scope: str) -> None:
+    """清掉该 scope 已消费的结构变更日志 (与同步结果同一事务)."""
+    db.execute("DELETE FROM support_edits WHERE user_id=?", (scope,))
 
 
 __all__ = [
@@ -207,9 +233,11 @@ __all__ = [
     "CurrentState",
     "Progress",
     "allocate_revision",
+    "clear_edits",
     "current_states",
     "decide",
     "decisions_at",
+    "pending_edits",
     "read_progress",
     "write_current",
     "write_progress",

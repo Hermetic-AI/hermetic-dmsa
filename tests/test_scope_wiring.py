@@ -73,9 +73,11 @@ def chunk_of(mem: CodingMemory, request: str) -> str:
 
 
 def test_query_context_comes_from_the_claim_grammar() -> None:
-    """正常路径 / 边界: 查询里的条件被解析成语境; 01 不认识的句子与空查询是空语境."""
+    """正常路径 / 边界: 查询里的条件被解析成语境 (英文问句走英文词表); 不认识的句子与空查询
+    是空语境."""
     assert query_context(WEEKEND) == (("day_class", "weekend"),)
-    assert query_context("What do I like to drink on weekends?") == ()
+    assert query_context("What do I like to drink on weekends?") == (("day_class", "weekend"),)
+    assert query_context("Where does Alice live?") == ()
     assert query_context("") == ()
 
 
@@ -97,7 +99,7 @@ def test_conditional_claim_returns_to_candidates_when_both_are_on(tmp_path: Path
 
 def test_scope_revision_alone_applies_only_the_claim_visibility(tmp_path: Path) -> None:
     """边界: 只开 01 时只按 01 的可见性核对 —— 不带条件维度的问法保留各个条件取值;
-    01 没登记的句子 (英文搬迁) 不受影响, 仍是原来的交付."""
+    英文搬迁由英文词表登记成 home 断言, 旧住址不再作为现状交付."""
     mem = drinks(tmp_path / "a", scope_revision=1)
     chunks = [chunk_of(mem, name) for name in ("coffee", "tea", "milk")]
 
@@ -109,11 +111,9 @@ def test_scope_revision_alone_applies_only_the_claim_visibility(tmp_path: Path) 
 
     plain = CodingMemory(tmp_path / "b", policy=SearchPolicy(scope_revision=1))
     moved(plain)
-    delivered = [hit.content for hit in plain.search(GENERAL_QUESTION, "u", 5)]
+    delivered = [body(hit) for hit in plain.search(GENERAL_QUESTION, "u", 5)]
 
-    assert len(delivered) == 2
-    assert any("Paris" in text for text in delivered)
-    assert any("Berlin" in text for text in delivered)
+    assert delivered == ["Alice moved to Berlin."]
     plain.close()
 
 

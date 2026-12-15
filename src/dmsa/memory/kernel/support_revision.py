@@ -41,13 +41,17 @@ _REPLACE, _RETRACT, _EXCEPT = "REPLACE", "RETRACT", "EXCEPT"
 
 
 def query_context(query: str) -> Guard:
-    """把查询原文解析成 01 的语境 guard; 01 的文法不认识这句话时返回空语境."""
+    """把查询原文解析成 01 的语境 guard; 英文查询走英文词表, 文法不认识这句话时返回空语境."""
     if not query:
         return ()
     try:
+        from dmsa.memory.adapters.claim_english import english
+        from dmsa.memory.adapters.claim_english import extract_guards as english_guards
         from dmsa.memory.adapters.claim_patterns import extract_guards
     except ImportError:  # 01 未交付的副本里没有条件文法。
         return ()
+    if english(query):
+        return english_guards(query, month_from_date=False)[0]
     return extract_guards(query, month_from_date=False)[0]
 
 
