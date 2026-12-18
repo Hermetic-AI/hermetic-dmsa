@@ -7,7 +7,7 @@ import { registerRoute, allRoutes, navigate, onRoute, start } from "./router.js"
 import { icon, hydrateIcons } from "./icons.js";
 import { toast } from "./components/toast.js";
 import { initPalette, registerCommands, openPalette } from "./components/palette.js";
-import { openDialog, closeDialog } from "./components/drawer.js";
+import { openDialog, closeDialog, closeDrawer } from "./components/drawer.js";
 import { badge } from "./components/badge.js";
 
 const THEME_KEY = "dmsa.console.theme";
@@ -21,13 +21,19 @@ const ROUTES = [
   { path: "/graph", title: "记忆图谱", group: "记忆", icon: "graph", description: "查看记忆条目之间的调用、支持与派生关系子图", load: () => import("./views/graph.js") },
   { path: "/governance", title: "治理与运维", group: "记忆", icon: "governance", description: "信任报告、冲突仲裁、遗忘恢复、合并迁移与索引维护", load: () => import("./views/governance.js") },
   { path: "/audit", title: "操作审计", group: "运维", icon: "activity", description: "控制台全部变更操作的只追加审计流水", load: () => import("./views/audit.js") },
-  { path: "/eval/runs", title: "评测运行", group: "评测", icon: "runs", description: "浏览本地评测产物与逐题明细（official_score 恒为 null）", load: () => import("./views/eval-runs.js") },
+  { path: "/eval/runs", hidden: true, title: "评测运行", group: "评测", icon: "runs", description: "浏览本地评测产物与逐题明细（official_score 恒为 null）", load: () => import("./views/eval-runs.js") },
   { path: "/eval/runs/:runId", title: "运行详情", group: "评测", icon: "eval", hidden: true, load: () => import("./views/eval-detail.js") },
-  { path: "/eval/compare", title: "运行对比", group: "评测", icon: "compare", description: "并排比较多次评测运行的关键指标与差异行", load: () => import("./views/eval-compare.js") },
-  { path: "/eval/leaderboard", title: "指标榜单", group: "评测", icon: "chart", description: "跨运行汇聚的本地代理指标榜单，非官方成绩", load: () => import("./views/eval-leaderboard.js") },
-  { path: "/eval/launch", title: "发起评测", group: "评测", icon: "launch", description: "通过白名单子进程模板发起本地评测任务（需 --allow-jobs）", load: () => import("./views/eval-launch.js") },
-  { path: "/datasets", title: "数据集注册表", group: "数据集", icon: "datasets", description: "管理本地评测数据集、清单与干扰项", load: () => import("./views/datasets.js") },
-  { path: "/datasets/builder", title: "清单构建器", group: "数据集", icon: "builder", description: "确定性构建可复现的评测清单与干扰项", load: () => import("./views/dataset-builder.js") },
+  { path: "/eval/compare", hidden: true, title: "运行对比", group: "评测", icon: "compare", description: "并排比较多次评测运行的关键指标与差异行", load: () => import("./views/eval-compare.js") },
+  { path: "/eval/leaderboard", hidden: true, title: "指标榜单", group: "评测", icon: "chart", description: "跨运行汇聚的本地代理指标榜单，非官方成绩", load: () => import("./views/eval-leaderboard.js") },
+  { path: "/eval/launch", title: "模板评测", group: "评测", hidden: true, load: () => import("./views/eval-launch.js") },
+  { path: "/datasets", title: "数据集中心", group: "评测", icon: "datasets", load: () => import("./views/datasets.js") },
+  { path: "/datasets/builder", title: "清单构建器", group: "数据集", icon: "builder", load: () => import("./views/dataset-builder.js") },
+  { path: "/datasets/:datasetId", title: "数据集详情", group: "评测", hidden: true, load: () => import("./views/dataset-detail.js") },
+  { path: "/systems", title: "记忆项目", group: "评测", icon: "memories", load: () => import("./views/systems.js") },
+  { path: "/runs", title: "评测与观测", group: "评测", icon: "runs", load: () => import("./views/runs.js") },
+  { path: "/runs/:experimentId", title: "观测详情", group: "评测", hidden: true, load: () => import("./views/run-detail.js") },
+  { path: "/runs/:experimentId/compare", title: "对比报告", group: "评测", hidden: true, load: () => import("./views/run-compare.js") },
+  { path: "/leaderboards", title: "指标榜单", group: "评测", icon: "chart", load: () => import("./views/leaderboards.js") },
   { path: "/training", title: "策略进化", group: "训练", icon: "policy", description: "查看 RSI 策略版本、事件流水与回放门禁证据", load: () => import("./views/training-policy.js") },
   { path: "/training/labeling", title: "标注工作台", group: "训练", icon: "labeling", description: "人工逐条确认相关证据并写入显式标签（回放门禁唯一信任来源）", load: () => import("./views/training-labeling.js") },
   { path: "/training/sandbox", title: "策略沙箱", group: "训练", icon: "sandbox", description: "以只读沙箱试算策略变体，不影响线上策略", load: () => import("./views/training-sandbox.js") },
@@ -93,9 +99,16 @@ function buildNav() {
 }
 
 function markActive(route) {
+  const evaluation = route.group === "评测" && !route.path.startsWith("/eval/");
+  document.body.classList.toggle("evaluation", evaluation);
+  if (evaluation) qs("#sidebar")?.classList.remove("is-open");
+  const currentPath = route.path.startsWith("/eval/") ? (route.path === "/eval/leaderboard" ? "/leaderboards" : "/runs") : route.path;
   document.querySelectorAll(".nav-item").forEach((node) => {
     const path = node.dataset.route || "";
-    node.classList.toggle("is-active", path === route.path || route.path.startsWith(`${path}/`));
+    if (["/datasets", "/systems", "/runs", "/leaderboards"].includes(path)) {
+      node.href = "#" + path + (evaluation && route.query.preview === "1" ? "?preview=1" : "");
+    }
+    node.classList.toggle("is-active", path === currentPath || (currentPath !== "/datasets/builder" && currentPath.startsWith(`${path}/`)));
   });
   const title = qs("#view-title");
   const crumb = qs("#view-crumb");
@@ -250,7 +263,10 @@ async function main() {
   buildCommands();
   initPalette({ getCommands: () => [] });
   wireTopbar();
-  onRoute((route) => markActive(route));
+  onRoute((route) => {
+    if (document.body.classList.contains("evaluation")) { closeDialog(); closeDrawer(); }
+    markActive(route);
+  });
   window.addEventListener("unhandledrejection", (event) => reportUnexpected(event.reason));
   window.addEventListener("error", (event) => reportUnexpected(event.error));
   store.subscribe(() => renderFoot());

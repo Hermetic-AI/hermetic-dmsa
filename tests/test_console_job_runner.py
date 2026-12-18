@@ -37,14 +37,15 @@ def _settings(tmp_path: Path) -> ConsoleSettings:
     return make_settings(build_store(tmp_path / "memory.sqlite"), tmp_path)
 
 
-def test_templates_expose_three_allowlisted_runners() -> None:
-    """模板清单固定为三个，且不含可执行任意命令的参数。"""
+def test_templates_expose_allowlisted_runners() -> None:
+    """模板清单固定为白名单模板，且不含可执行任意命令的参数。"""
     keys = {template["key"] for template in describe_templates()}
 
     assert keys == {
         "coding-proxy",
         "vertical-longmemeval",
         "coding-selftest",
+        "vertical-travel",
     }
     serialized = json.dumps(describe_templates())
     assert "agent-argv" not in serialized

@@ -83,7 +83,7 @@ function renderLayer(kind, el, options, close) {
   const body = h("div", { class: `${kind}-body` }, resolve(options.body, close));
   const foot = options.footer ? h("div", { class: `${kind}-foot` }, resolve(options.footer, close)) : null;
   replace(el, head, body, foot);
-  if (options.width) el.style.width = typeof options.width === "number" ? `${options.width}px` : String(options.width);
+  el.style.width = !options.width ? '' : typeof options.width === "number" ? `${options.width}px` : String(options.width);
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-modal", "true");
   if (options.title) el.setAttribute("aria-label", String(options.title));

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="edition">
+  <div><span class="edition-label">HERMETIC-DMSA</span><span class="edition-version">v{{ config.extra.release }}</span></div>
+  <span>开发版 · 本地源码</span>
+</div>
+<div class="current-docs">{{ page.content }}</div>
+{% endblock %}

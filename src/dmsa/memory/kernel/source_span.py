@@ -23,9 +23,13 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from collections.abc import Callable
+from dataclasses import replace
 
-from dmsa.memory.kernel.span_expand import find_all, prose_location, symbol_location
+from dmsa.memory.coding.budget import estimate_tokens
+from dmsa.memory.kernel.span_boundaries import normalized_spans
+from dmsa.memory.kernel.span_expand import prose_location, symbol_location
 from dmsa.memory.kernel.span_segments import SpanSegmentError, segment_text
 from dmsa.memory.kernel.span_types import (
     REASON_AMBIGUOUS,
@@ -40,9 +44,14 @@ from dmsa.memory.kernel.span_types import (
     Budget,
     SourceSpanError,
     SpanAnchor,
+    SpanChoices,
     SpanLocation,
+    SpanOption,
+    SpanPart,
+    SpanSource,
     refuse,
 )
+from dmsa.memory.kernel.support_locate import _locate_verified
 
 __all__ = [
     "REASON_AMBIGUOUS",
@@ -57,8 +66,10 @@ __all__ = [
     "SourceSpanError",
     "SpanAnchor",
     "SpanLocation",
+    "bound_digest",
     "digest_text",
     "locate_span",
+    "span_choices",
 ]
 
 
@@ -178,12 +189,107 @@ def locate_span(
         return refuse(source_id, revision, REASON_MISSING)
     quote = anchor.quote.strip()
     if quote:
-        occurrences = find_all(text, quote)
+        occurrences = normalized_spans(text, quote)
         if occurrences:
             return prose_location(
-                text, segments, occurrences, anchor, budget,
-                source_id=source_id, revision=revision,
+                text,
+                segments,
+                occurrences,
+                anchor,
+                budget,
+                source_id=source_id,
+                revision=revision,
             )
     if anchor.symbol.strip():
         return symbol_location(text, anchor, budget, source_id=source_id, revision=revision)
     return refuse(source_id, revision, REASON_ANCHOR_MISSING)
+
+
+def bound_digest(scope: str, source_id: str, revision: int, text: str) -> str:
+    """05 写入时固定原件、权限域和版本的联合摘要；读取时不能从候选片生成期望值。"""
+    for name, value in (("scope", scope), ("source_id", source_id), ("text", text)):
+        _require_text(value, name)
+    if type(revision) is not int or revision < 0:
+        raise SourceSpanError("invalid source revision")
+    return digest_text(json.dumps([scope, source_id, revision, text], ensure_ascii=False))
+
+
+def span_choices(
+    source: SpanSource,
+    parts: tuple[SpanPart, ...],
+    query: str,
+    *,
+    scope: str,
+    epoch: int,
+    known_rev: int | None = None,
+    max_chars: int = 600,
+    prefix: Callable[[SpanLocation], str] | None = None,
+    token_count: Callable[[str], int] = estimate_tokens,
+) -> SpanChoices:
+    """仅合并同一授权快照的原件片段，按绝对坐标去重，缺口、过期和不一致均不交付。
+
+    max_chars 限短档正文。prefix 由 03/05 提供实际头、分隔符与说明；
+    两档成本均按整条渲染结果计算，调用方按剩余总预算整体选择或舍弃。
+    """
+    _budget(max_chars, None, None)
+    if not source.scope or source.scope != scope or not source.source_id:
+        return SpanChoices(REASON_UNAUTHORIZED)
+    if (
+        type(epoch) is not int
+        or type(source.epoch) is not int
+        or type(source.revision) is not int
+        or source.epoch != epoch
+        or not 0 <= source.revision <= epoch
+        or (known_rev is not None and (type(known_rev) is not int or source.revision > known_rev))
+    ):
+        return SpanChoices("stale_snapshot")
+    if not isinstance(source.digest, str) or not source.digest.strip():
+        return SpanChoices("digest_missing")
+    if not parts:
+        return SpanChoices(REASON_MISSING)
+    for part in parts:
+        if part.revoked is not False:
+            return SpanChoices(REASON_REVOKED)
+        if part.visible is not True or part.source.scope != scope:
+            return SpanChoices(REASON_UNAUTHORIZED)
+        # dataclass 的值相等会把 True、1.0 与版本 1 混同，逐片检查类型。
+        if (
+            type(part.source.revision) is not int
+            or type(part.source.epoch) is not int
+            or part.source != source
+        ):
+            return SpanChoices("source_mismatch")
+        if type(part.start) is not int or not isinstance(part.text, str) or not part.text:
+            return SpanChoices("context_missing")
+    pieces: list[str] = []
+    end = 0
+    for part in sorted(parts, key=lambda p: p.start):
+        if not 0 <= part.start <= end:
+            return SpanChoices("context_missing")
+        if part.start + len(part.text) > end:
+            pieces.append(part.text[end - part.start :])
+            end = part.start + len(part.text)
+    text = "".join(pieces)
+    if any(text[p.start : p.start + len(p.text)] != p.text for p in parts):
+        return SpanChoices("overlap_mismatch")
+    # 损坏的原件属于读失败。不能让编码异常击穿整次 Search 或回到单片路径。
+    try:
+        actual = bound_digest(scope, source.source_id, source.revision, text)
+    except SourceSpanError:
+        return SpanChoices(REASON_DIGEST_MISMATCH)
+    if actual != source.digest:
+        return SpanChoices(REASON_DIGEST_MISMATCH)
+    location = _locate_verified(text, query, source.source_id, source.revision, len(text))
+    if not location.complete:
+        return SpanChoices(location.reason)
+
+    def option(found: SpanLocation) -> SpanOption:
+        rendered = (prefix(found) if prefix else "") + found.excerpt
+        return SpanOption(found, rendered, len(rendered), token_count(rendered))
+
+    long = option(replace(location, start=0, end=len(text), excerpt=text))
+    if len(location.excerpt) == len(text):
+        return SpanChoices("no_safe_shortening", long=long)
+    if len(location.excerpt) > max_chars:
+        return SpanChoices(REASON_BUDGET_INCOMPLETE, long=long)
+    return SpanChoices(REASON_OK, option(location), long)

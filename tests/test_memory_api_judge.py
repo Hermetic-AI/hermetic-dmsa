@@ -77,8 +77,9 @@ def replayed(corpus: tuple[list[Any], dict[str, Any]], tmp_path_factory: Any) ->
     workdir = tmp_path_factory.mktemp("memory-api")
     records: list[dict[str, Any]] = []
     verdicts: list[CaseVerdict] = []
-    for case in cases:
-        left, right = replay_case(case, workdir)
+    from benchmarks.memory_api.replay import replay_all
+    lefts,rights=replay_all(cases,workdir)
+    for case,left,right in zip(cases,lefts,rights,strict=True):
         records.extend(left.records)
         records.extend(right.records)
         verdicts.append(_judge(case, gold[case.case_id], left, right))
@@ -708,7 +709,7 @@ def test_single_case_can_be_reproduced(tmp_path: Path) -> None:
     assert payload["cases"][0]["case_id"] == "cf-move-paraphrase"
 
 
-def test_frozen_run_reproduces_frozen_verdicts() -> None:
+def test_frozen_run_reproduces_frozen_verdicts(tmp_path: Path) -> None:
     """冻结的逐条记录必须能重算出冻结的判定与指标（评分器确定性）。
 
     这条用上次成功运行的落盘产物做金标准: 不依赖被测产品, 因此即使产品正在
@@ -721,33 +722,24 @@ def test_frozen_run_reproduces_frozen_verdicts() -> None:
     verdicts_path = results_dir / "verdicts.jsonl"
     if not records_path.exists() or not verdicts_path.exists():
         pytest.skip("尚无冻结运行的产物")
-    records = json.loads(records_path.read_text(encoding="utf8"))
-    frozen = [
-        CaseVerdict.from_dict(json.loads(line))
-        for line in verdicts_path.read_text(encoding="utf8").splitlines()
-        if line.strip()
-    ]
-    cases = load_cases(CASES_PATH)
-    gold = load_gold(GOLD_PATH)
-    recomputed = verdicts_from_records(cases, gold, records)
-    assert len(recomputed) == len(frozen)
-    for new, old in zip(recomputed, frozen, strict=True):
-        assert new.case_id == old.case_id
-        assert new.passed == old.passed
-        assert new.verdict if hasattr(new, "verdict") else new.passed == old.passed
-        for probe_new, probe_old in zip(new.probes, old.probes, strict=True):
-            assert probe_new.verdict == probe_old.verdict
-            assert probe_new.reasons == probe_old.reasons
-    frozen_metrics = {
-        metric["name"]: metric
-        for metric in json.loads((results_dir / "results.json").read_text(encoding="utf8"))[
-            "metrics"
-        ]
-    }
-    for metric in compute_metrics(recomputed, records):
-        stored = frozen_metrics[metric.name]
-        assert metric.numerator == stored["numerator"]
-        assert metric.denominator == stored["denominator"]
+    # 在隔离进程使用原版裁判重算 1214 和 28 份 1215 冻结产物。
+    import hashlib
+    import subprocess
+    import sys
+    import zipfile
+
+    bundle = CASES_PATH.parent.parent / "eval06_delivery"
+    checks = json.loads((bundle / "v1.sha256.json").read_text("utf8"))
+    with zipfile.ZipFile(bundle / "v1.zip") as archive:
+        for name, expected in checks.items():
+            assert hashlib.sha256(archive.read(name)).hexdigest() == expected
+            archive.extract(name, tmp_path)
+    (tmp_path / "benchmarks/__init__.py").touch()
+    script = Path(__file__).with_name("test_memory_api_eval06_v1.py")
+    subprocess.run(
+        [sys.executable, "-B", "-c", script.read_text("utf8"), str(results_dir)],
+        cwd=tmp_path, check=True,
+    )
 
 
 @requires_product

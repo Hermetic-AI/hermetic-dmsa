@@ -1,6 +1,6 @@
-# Offline retrieval self-improvement
+# 离线策略验证：回放与启用条件
 
-Integrated runtime: see [DMSA + RSI](../integrated-rsi.md). Explicit task feedback
+Integrated runtime: see [DMSA + RSI](../architecture/integrated-rsi.md). Explicit task feedback
 now creates scoped replay cases. The service executes bounded proposals and
 paired replay, then activates only passing candidates with a baseline/corpus
 check. Unknown failure causes do not generate diagnoses. Persisted scope policies
@@ -47,9 +47,7 @@ only traces that have both a terminal outcome and confirmed evidence become case
 "returned but never confirmed useful" is never treated as a positive label. A candidate
 that already passed the retrieval gate must additionally retain the confirmed evidence of
 every previously successful task (`run_task_gate`); losing any of them rejects the candidate
-and is audited as `task_gate_rejected`. When no task case exists yet the task gate is
-vacuously satisfied (`checked=0`), so the retrieval gate remains the only real constraint —
-this is recorded in the event payload rather than hidden.
+and is audited as `task_gate_rejected`. The task gate rejects an empty set (`checked=0`). A failure-only set can pass this check with `no_successful_tasks`. Explicit validity dates are retained in both replays.
 
 Diagnoses are slice-aware: `dmsa.gradient.diagnosis.diagnose` aggregates failure labels
 per failure kind but requires at least two failures across distinct slices

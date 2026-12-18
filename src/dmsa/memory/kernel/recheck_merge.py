@@ -1,18 +1,4 @@
-"""复查结果的去重、纠错优先与收益记账.
-
-首轮候选与补查来源在这里合并成一份有序候选, 供 05 再次做状态核验、03 做证据
-选择. 本模块只搬运原文与来源元数据, 不改写正文、不合成事实、不写回数据库.
-
-合并规则:
-
-- 按来源 ID 与规范化正文摘要双重去重, 补查重复读到的首轮证据只计入
-  ``duplicates``, 不重复进入结果;
-- 已撤销/已取代的补查来源不进入排序, 单列在 ``suppressed_ids`` 里供 05 复核;
-- 同一范围内取值不同、且补查来源写入版本严格更新的, 视为明确更正: 新来源
-  排在最前, 旧来源移出排序并单列在 ``superseded_ids``;
-- 版本无法排出先后、或跨范围(如国内与海外)的相反表述不算更正, 两者都保留,
-  冲突对写进 ``conflicts``, 由 05/03 决定限定语或拒答。
-"""
+"""候选合并与记账。预计交付顺序与最终可见来源分开统计。"""
 
 from __future__ import annotations
 
@@ -33,7 +19,14 @@ from dmsa.memory.kernel.recheck import (
     lookup_once,
     plan_recheck,
 )
-from dmsa.memory.kernel.recheck_text import numeric_values, same_clause
+from dmsa.memory.kernel.recheck_signals import is_pointer, same_scope
+from dmsa.memory.kernel.recheck_text import (
+    bare_ids,
+    evidence_body,
+    has_replacement_marker,
+    numeric_values,
+    same_clause,
+)
 
 _WHITESPACE = re.compile(r"\s+")
 
@@ -81,19 +74,8 @@ class MergeResult:
     changed: bool = False
 
     def to_dict(self) -> dict[str, object]:
-        """返回可序列化的合并摘要."""
-        return {
-            "ordered": [item.to_dict() for item in self.ordered],
-            "first_pass_ids": list(self.first_pass_ids),
-            "added_ids": list(self.added_ids),
-            "delivered_ids": list(self.delivered_ids),
-            "duplicates": self.duplicates,
-            "suppressed_ids": list(self.suppressed_ids),
-            "superseded_ids": list(self.superseded_ids),
-            "corrections": self.corrections,
-            "conflicts": [list(pair) for pair in self.conflicts],
-            "changed": self.changed,
-        }
+        """返回可序列化的合并摘要。"""
+        return {**vars(self), "ordered": [item.to_dict() for item in self.ordered]}
 
 
 @dataclass(frozen=True)
@@ -109,18 +91,34 @@ class RecheckReport:
         """返回停止原因: 未触发、额度耗尽、无新增或失败都单列."""
         if not self.decision.should_lookup:
             return self.decision.reason
+        if not self.outcome.attempted:
+            return self.outcome.reason
         if self.outcome.error:
             return f"lookup_failed:{self.outcome.error}"
-        if not self.outcome.rows:
-            return "no_new_evidence"
         if self.merge.added_ids:
             return "evidence_added"
         if self.merge.suppressed_ids:
             return "suppressed_only"
-        return "duplicate_only"
+        return "duplicate_only" if self.outcome.returned_rows else "no_new_evidence"
+
+    def diagnostic(self, final_ids: Sequence[str]) -> dict[str, object]:
+        """最终可见性必须来自实际响应，不能用候选的预计排序推算。"""
+        return {
+            "decision": self.decision.to_dict(),
+            "outcome": self.outcome.to_dict(),
+            "first_ids": self.merge.first_pass_ids,
+            "added_ids": self.merge.added_ids,
+            "suppressed_ids": self.merge.suppressed_ids,
+            "sources": [
+                r.to_dict() for r in self.outcome.rows if r.source_id in self.merge.added_ids
+            ],
+            "visible_added_ids": [i for i in final_ids if i in self.merge.added_ids],
+            "duplicates": self.merge.duplicates,
+            "stop_reason": self.stop_reason,
+        }
 
     def to_dict(self) -> dict[str, object]:
-        """返回可序列化、可重算的复查报告."""
+        """返回可序列化、可重算的复查报告。"""
         return {
             "decision": self.decision.to_dict(),
             "outcome": self.outcome.to_dict(),
@@ -143,9 +141,9 @@ def _row_candidate(row: RecheckRow) -> RecheckCandidate:
 
 def _supersedes(correction: RecheckCandidate, older: RecheckCandidate) -> bool:
     """补查来源是否在同一范围上以更晚版本给出不同取值."""
-    if correction.revision <= older.revision:
+    if older.disputed or older.superseded or correction.revision <= older.revision:
         return False
-    if not same_clause(correction.text, older.text, correction.clause, older.clause):
+    if not same_scope(correction, older) or not has_replacement_marker(correction.text):
         return False
     new_values = set(numeric_values(correction.text))
     old_values = set(numeric_values(older.text))
@@ -180,6 +178,13 @@ def merge_evidence(
     duplicates = 0
     suppressed: list[str] = []
     for row in rows:
+        if (
+            row.kind in ("pointer", "reference")
+            and row.key in bare_ids(row.key)
+            and (row.key not in bare_ids(row.text) or is_pointer(evidence_body(row.text), row.key))
+        ):
+            suppressed.append(row.source_id)
+            continue
         candidate = _row_candidate(row)
         if candidate.revoked or candidate.superseded:
             suppressed.append(candidate.source_id)
@@ -276,7 +281,7 @@ def recheck_candidates(
     limit: int = 0,
     already_rechecked: bool = False,
 ) -> RecheckReport:
-    """05 的唯一调用入口: 计划 → 最多一次只读取证 → 合并.
+    """独立复查入口: 计划 → 最多一次只读取证 → 候选合并.
 
     返回完整报告(决策、消耗、合并计数与停止原因)。未触发时不调用 ``lookup``,
     因此关闭开关等价于直接使用首轮候选。

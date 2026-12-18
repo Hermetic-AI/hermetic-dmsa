@@ -15,7 +15,7 @@ from dmsa.memory.coding.models import SearchHit, SearchPolicy
 from dmsa.memory.coding.ranking import QueryFeatures
 from dmsa.memory.kernel.support_gate import GateResult
 from dmsa.memory.kernel.support_policy_gate import policy_gate
-from dmsa.memory.kernel.support_recheck import merge_fact_hits, recheck_stage
+from dmsa.memory.kernel.support_recheck import DeliveryLimits, merge_fact_hits, recheck_stage
 from tests.support_state_support import add, bodies, client, http_find
 from tests.test_search_view_consistency import moved
 
@@ -81,9 +81,7 @@ def test_history_lookup_does_not_see_later_corrections(tmp_path: Path) -> None:
     assert http_find(http, OLD_FIRST, known_at_revision=2) == [NEW]
 
 
-def stage(
-    mem: CodingMemory, query: str, ranked: dict[str, float], policy: SearchPolicy
-) -> Any:
+def stage(mem: CodingMemory, query: str, ranked: dict[str, float], policy: SearchPolicy) -> Any:
     """按主流程的口径跑一次补查阶段: 闸门结果原样传给它."""
     gate = policy_gate(mem.store.db, "u", list(ranked), policy=policy)
     return recheck_stage(
@@ -100,12 +98,8 @@ def stage(
     )
 
 
-def test_stage_flags_a_trimmed_chunk_and_bring_back_the_current_value(tmp_path: Path) -> None:
-    """正常路径: 被收窄的切片带 superseded 标志触发补查; 补查带回的现行值照常交付.
-
-    首轮只有一条切片, 巴黎那行已被柏林取代。补查找回同一条键下的事实 (柏林) 作为
-    事实层证据; 单行的巴黎切片 02 自己按事实账本抑制。
-    """
+def test_trimmed_chunk_does_not_prompt_an_unrelated_read(tmp_path: Path) -> None:
+    """只剩日志行时，不能从隐藏的住址行触发对现住址的补查。"""
     mem = CodingMemory(tmp_path / "a", policy=SearchPolicy(support_state=1, recheck=1))
     add(mem, "paris-log", f"Alice lives in Paris.\n{LOG}")
     moved(mem)
@@ -115,22 +109,19 @@ def test_stage_flags_a_trimmed_chunk_and_bring_back_the_current_value(tmp_path: 
 
     assert outcome.report is not None
     assert outcome.report.decision.signals == ("obsolete_evidence",)
-    assert outcome.report.stop_reason == "evidence_added"
-    assert [hit.content for _, hit in outcome.extra_hits] == [
-        f"[source={mid_of(mem, 'move')}] Alice moved to Berlin."
-    ]
+    assert not outcome.report.outcome.attempted
+    assert chunk_of(mem, "move") not in outcome.ranks
     delivered = bodies(mem.search("team log", "u", 5))
     assert LOG in delivered[0]
     assert all("Paris" not in text for text in delivered)
-    assert any("Berlin" in text for text in delivered)
+    assert all("Berlin" not in text for text in delivered)
     mem.close()
 
 
-def test_extra_that_fails_the_validity_gate_stays_out(tmp_path: Path) -> None:
-    """正常路径: 补查来的证据再过一遍闸门 —— 02 放行、05 判为不作现状的切片不进入候选.
+def test_cancelled_policy_without_key_never_triggers(tmp_path: Path) -> None:
+    """主体失效但没有可查的修订键，无需补查。
 
-    政策已被取消, 它的商务舱条款不再作现状 (05 的主体状态规则); 02 的账本只看事实
-    状态, 会把这条条款作为补查结果带回。
+    政策已被取消, 它的商务舱条款不再作现状 (05 的主体状态规则); 不通过被收窄的原文猜测补查词。
     """
     mem = CodingMemory(tmp_path / "a", policy=SearchPolicy(support_state=1, recheck=1))
     add(mem, "economy", "The employee policy allows economy class.\nNotes are kept.")
@@ -142,23 +133,13 @@ def test_extra_that_fails_the_validity_gate_stays_out(tmp_path: Path) -> None:
 
     assert outcome.report is not None
     assert outcome.report.decision.signals == ("obsolete_evidence",)
-    assert business in outcome.report.merge.added_ids
+    assert not outcome.report.outcome.attempted
+    assert business not in outcome.report.merge.added_ids
     assert business not in outcome.ranks
-    assert outcome.extra_hits == ()
     delivered = [hit.content for hit in mem.search("economy class notes", "u", 5)]
     assert delivered
     assert all("business class" not in text for text in delivered)
     mem.close()
-
-
-def mid_of(mem: CodingMemory, request: str) -> str:
-    """返回某条请求对应消息的 ID."""
-    row = mem.store.db.execute(
-        "SELECT m.id FROM messages m JOIN requests r ON r.user_id=m.user_id "
-        "AND r.request_id=m.request_id WHERE m.user_id='u' AND r.request_id=?",
-        (request,),
-    ).fetchone()
-    return str(row[0])
 
 
 def test_stage_without_candidates_leaves_everything(tmp_path: Path) -> None:
@@ -177,7 +158,8 @@ def test_stage_without_candidates_leaves_everything(tmp_path: Path) -> None:
         top_k=5,
     )
 
-    assert (outcome.ranks, outcome.extra_hits, outcome.report) == ({}, (), None)
+    assert (outcome.ranks, outcome.report) == ({}, None)
+    assert outcome.extra_hits == DeliveryLimits(mem.policy.max_tokens)
     mem.close()
 
 
@@ -191,7 +173,8 @@ def test_merge_fact_hits_keeps_count_and_budget() -> None:
     assert [hit.id for hit in merged] == ["c", "0", "1"]
     used = len("".join(hit.content for hit in packed))
     tight = merge_fact_hits(list(packed), [correction, appended], 5, used + 5)
-    assert [hit.id for hit in tight] == ["c", "0", "1", "2"]
+    assert [hit.id for hit in tight] == ["c", "0"]
+    assert len("\n\n".join(hit.content for hit in tight)) <= used + 5
     assert merge_fact_hits(list(packed), [], 3, 0) == packed
 
 
@@ -213,8 +196,8 @@ def test_candidates_carry_revision_and_flags(tmp_path: Path) -> None:
     assert [item.source_id for item in candidates] == [first, second]
     assert [item.revision for item in candidates] == [1, 2]
     assert (candidates[0].superseded, candidates[1].superseded) == (True, False)
-    assert candidates[0].clause == "alice|home"
-    assert texts[first].startswith("Alice lives in Paris.")
+    assert candidates[0].clause == ""
+    assert texts[first] == LOG
     mem.close()
 
 

@@ -1,0 +1,1138 @@
+{
+  "width": 240,
+  "results": {
+    "pointer": {
+      "off": {
+        "width": 240,
+        "first": 33,
+        "rows": 33,
+        "search_sql": 16,
+        "diag": {},
+        "body": [
+          "北岸差旅额度详见修订 R7。"
+        ],
+        "chars": 157,
+        "tokens": 48,
+        "pass": false
+      },
+      "rule": {
+        "width": 240,
+        "first": 33,
+        "rows": 34,
+        "search_sql": 20,
+        "diag": {
+          "decision": {
+            "action": "lookup",
+            "reason": "unresolved_signal",
+            "signals": [
+              "known_revision_pointer"
+            ],
+            "targets": [
+              {
+                "kind": "pointer",
+                "key_digest": "e74859e65cd1ffc9",
+                "source_ids": [
+                  "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+                ]
+              }
+            ],
+            "limit": 8,
+            "known_rev": null,
+            "valid_at": "2026-12-15",
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            }
+          },
+          "outcome": {
+            "attempted": true,
+            "reason": "executed",
+            "error": "",
+            "rows": 1,
+            "sql_count": 1,
+            "returned_rows": 1,
+            "target_count": 1,
+            "elapsed_ms": 0.664,
+            "budget": {
+              "max_lookups": 0,
+              "max_candidates": 7,
+              "max_sql": 0,
+              "max_targets": 1
+            },
+            "targets": [
+              {
+                "kind": "pointer",
+                "key_digest": "e74859e65cd1ffc9",
+                "source_ids": [
+                  "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+                ]
+              }
+            ]
+          },
+          "first_ids": [
+            "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67",
+            "015529f722a26832121c6f87a246eb8a9e01a5b8bddee1c00c6662978185db89",
+            "3a831b92d15933084aaf57517e9fea25db0874bdffd57ecaa6331cb56ce68262",
+            "695932478fc3d0fc4b5e60baf7dc800f979258f4031f865545abd6c6bc4cde47",
+            "7ce9e495cfa2b56c716384d45dee0a310b404d6d17930a4dbb56b910a6401d65",
+            "8e2715c2c71a9171ec1c4f2fcadfb97aa6c7f635cd553d7e0c2b89713fc5670e",
+            "99b5c0c0dc6ba5857a8fba92f1fdda701bf60fb15439f6ce315cbfc082e8784e",
+            "9c9b17e027181131aa63cd38074201a76d15dc9e7a570a84184ed173147b6858",
+            "e1b252f128b50b9da416cd2c7ef7ecc0197485302e448194698016ae59ff44d0",
+            "f65e199d8b3d9437e78ab71fefc835c56b559ff75b90f0b2e5c98e2919bfa5af",
+            "f9a291356ab08da843938a4df5fabd803e41909ebe759c206cd39e1e350b0531",
+            "118cbb798425cdbf1fe9fd5393944688e4ae006c2b03848579d3a5128541b2db",
+            "1ab2d00d1a48e3fdf90b3a820c2389dff082df276d6ee72893d3a88468d0e39b",
+            "2d7ca78cbb24b4e0624ad6ea5e25ce80c97c38a77e9a2d3d9b9d968bc9490fd7",
+            "2d8f92f7215f0517f8d91e86a1230db4e63efd8b1dbe807b071375cf9b2ed530",
+            "37c45e6e2853d86519efe24b5d726b65ae902b113fb5306a9829a3cba95832d0",
+            "4720465b4cea549eaf9295cddacea26ef21360e4be85c4b6bca4fd2d2f0afd66",
+            "476098dd4167da99eea897a517e1550bbc57d5a8d7bcbcc9c6b4f29ce861c74b",
+            "56d600cedd53fa82f7bb967bb96af65d60c6e9f93e4ca879a0cb7b2702d358f5",
+            "67ee16ec319c2ee486196ab734aebe17dd26052fb444d07e6b82b2a624f28c92",
+            "682353c5dd56f6ba2f18b8ddea4d926be6b359cf14a12fa376acf838044a0cbf",
+            "76e103ac02806b3a53eec2816895d1468b48e6f884262697dd6e935542471b09",
+            "838c9fabc15ae0dfe44ce01a74bd22ed1762a769fd6f82cf6d09292dc870f022",
+            "935677ebb0d0eeeed9b6722fb92288a5ec1bd14a5936822bc0bbc6459e919fad",
+            "959966b8a845b888eaa352aefd7e00eaec23dd51802eb256d18afadff2bac0ea",
+            "9e9ed873481a8a92697aa45cf895b4f0d8c30aa462996495c1ee27c0d60f1ae1",
+            "9fc009293e1d4e0bb4549bd9d20d8d1d5fe4b70e41cd52a4b7b6762f66fb6d3e",
+            "a495eacfa8889308b4d8109797d1937f769008f36c0af6de0a41dff58e30fa99",
+            "ad78712110b5f432111d4992bfd82831aa3edfddc4a364599a92f09923f110ab",
+            "b3ba5e62109d2fc0d3241afc6b41426ad26399e0ff64804366dd35a2a505862a",
+            "bc85f0a9af488da42928c29abbb548acb9281f39ad6fdc354f34f9589deb548a",
+            "cc27768c48071d887863f5fa800b478af6c4035b625f0c63132e541a273e43b0",
+            "d37dbe27fb07dbb666d390cc2248e9eee065b05fcab7a2610c8ccc8a3d95eaa0"
+          ],
+          "added_ids": [
+            "95c2a9058e5a8ab91bab0e270869079707adfb6094102bc33a35cdb6e0b2db7d"
+          ],
+          "suppressed_ids": [],
+          "sources": [
+            {
+              "source_id": "95c2a9058e5a8ab91bab0e270869079707adfb6094102bc33a35cdb6e0b2db7d",
+              "revision": 2,
+              "kind": "pointer",
+              "valid_from": "",
+              "valid_until": "",
+              "superseded": false,
+              "revoked": false,
+              "message_id": "c81dee1c0347c77b737028b0041df4b11eb5c46a864de43610eee543f8cb29ff",
+              "start": 0,
+              "end": 15
+            }
+          ],
+          "visible_added_ids": [
+            "95c2a9058e5a8ab91bab0e270869079707adfb6094102bc33a35cdb6e0b2db7d"
+          ],
+          "duplicates": 0,
+          "stop_reason": "evidence_added"
+        },
+        "body": [
+          "修订 R7：上限改为650元。"
+        ],
+        "chars": 158,
+        "tokens": 46,
+        "pass": true
+      }
+    },
+    "correction": {
+      "off": {
+        "width": 240,
+        "first": 34,
+        "rows": 34,
+        "search_sql": 16,
+        "diag": {},
+        "body": [
+          "国内出差，住宿上限为500元，后续以修订通知 R7 为准。"
+        ],
+        "chars": 172,
+        "tokens": 59,
+        "pass": false
+      },
+      "rule": {
+        "width": 240,
+        "first": 34,
+        "rows": 34,
+        "search_sql": 18,
+        "diag": {
+          "decision": {
+            "action": "stop",
+            "reason": "conflict_ordered_by_revision",
+            "signals": [],
+            "targets": [],
+            "limit": 0,
+            "known_rev": null,
+            "valid_at": "2026-12-15",
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            }
+          },
+          "outcome": {
+            "attempted": false,
+            "reason": "conflict_ordered_by_revision",
+            "error": "",
+            "rows": 0,
+            "sql_count": 0,
+            "returned_rows": 0,
+            "target_count": 0,
+            "elapsed_ms": 0.0,
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            },
+            "targets": []
+          },
+          "first_ids": [
+            "01ec2242b3f726dc42919b96b30224043a2fce95e94ac78f87e6b8449e5b9796",
+            "28b694a33f076d4fb743852e2a01b6f8f9679ff41862bb85479af14b5c4fd90e",
+            "015529f722a26832121c6f87a246eb8a9e01a5b8bddee1c00c6662978185db89",
+            "3a831b92d15933084aaf57517e9fea25db0874bdffd57ecaa6331cb56ce68262",
+            "695932478fc3d0fc4b5e60baf7dc800f979258f4031f865545abd6c6bc4cde47",
+            "7ce9e495cfa2b56c716384d45dee0a310b404d6d17930a4dbb56b910a6401d65",
+            "8e2715c2c71a9171ec1c4f2fcadfb97aa6c7f635cd553d7e0c2b89713fc5670e",
+            "99b5c0c0dc6ba5857a8fba92f1fdda701bf60fb15439f6ce315cbfc082e8784e",
+            "9c9b17e027181131aa63cd38074201a76d15dc9e7a570a84184ed173147b6858",
+            "e1b252f128b50b9da416cd2c7ef7ecc0197485302e448194698016ae59ff44d0",
+            "f65e199d8b3d9437e78ab71fefc835c56b559ff75b90f0b2e5c98e2919bfa5af",
+            "f9a291356ab08da843938a4df5fabd803e41909ebe759c206cd39e1e350b0531",
+            "118cbb798425cdbf1fe9fd5393944688e4ae006c2b03848579d3a5128541b2db",
+            "1ab2d00d1a48e3fdf90b3a820c2389dff082df276d6ee72893d3a88468d0e39b",
+            "2d7ca78cbb24b4e0624ad6ea5e25ce80c97c38a77e9a2d3d9b9d968bc9490fd7",
+            "2d8f92f7215f0517f8d91e86a1230db4e63efd8b1dbe807b071375cf9b2ed530",
+            "37c45e6e2853d86519efe24b5d726b65ae902b113fb5306a9829a3cba95832d0",
+            "4720465b4cea549eaf9295cddacea26ef21360e4be85c4b6bca4fd2d2f0afd66",
+            "476098dd4167da99eea897a517e1550bbc57d5a8d7bcbcc9c6b4f29ce861c74b",
+            "56d600cedd53fa82f7bb967bb96af65d60c6e9f93e4ca879a0cb7b2702d358f5",
+            "67ee16ec319c2ee486196ab734aebe17dd26052fb444d07e6b82b2a624f28c92",
+            "682353c5dd56f6ba2f18b8ddea4d926be6b359cf14a12fa376acf838044a0cbf",
+            "76e103ac02806b3a53eec2816895d1468b48e6f884262697dd6e935542471b09",
+            "838c9fabc15ae0dfe44ce01a74bd22ed1762a769fd6f82cf6d09292dc870f022",
+            "935677ebb0d0eeeed9b6722fb92288a5ec1bd14a5936822bc0bbc6459e919fad",
+            "959966b8a845b888eaa352aefd7e00eaec23dd51802eb256d18afadff2bac0ea",
+            "9e9ed873481a8a92697aa45cf895b4f0d8c30aa462996495c1ee27c0d60f1ae1",
+            "9fc009293e1d4e0bb4549bd9d20d8d1d5fe4b70e41cd52a4b7b6762f66fb6d3e",
+            "a495eacfa8889308b4d8109797d1937f769008f36c0af6de0a41dff58e30fa99",
+            "ad78712110b5f432111d4992bfd82831aa3edfddc4a364599a92f09923f110ab",
+            "b3ba5e62109d2fc0d3241afc6b41426ad26399e0ff64804366dd35a2a505862a",
+            "bc85f0a9af488da42928c29abbb548acb9281f39ad6fdc354f34f9589deb548a",
+            "cc27768c48071d887863f5fa800b478af6c4035b625f0c63132e541a273e43b0",
+            "d37dbe27fb07dbb666d390cc2248e9eee065b05fcab7a2610c8ccc8a3d95eaa0"
+          ],
+          "added_ids": [],
+          "suppressed_ids": [],
+          "sources": [],
+          "visible_added_ids": [],
+          "duplicates": 0,
+          "stop_reason": "conflict_ordered_by_revision"
+        },
+        "body": [
+          "修订 R7：国内出差住宿上限改为650元。"
+        ],
+        "chars": 164,
+        "tokens": 52,
+        "pass": true
+      }
+    },
+    "condition": {
+      "off": {
+        "width": 240,
+        "first": 33,
+        "rows": 33,
+        "search_sql": 16,
+        "diag": {},
+        "body": [
+          "北岸差旅额度详见例外 E9。"
+        ],
+        "chars": 157,
+        "tokens": 48,
+        "pass": false
+      },
+      "rule": {
+        "width": 240,
+        "first": 33,
+        "rows": 34,
+        "search_sql": 20,
+        "diag": {
+          "decision": {
+            "action": "lookup",
+            "reason": "unresolved_signal",
+            "signals": [
+              "missing_reference"
+            ],
+            "targets": [
+              {
+                "kind": "reference",
+                "key_digest": "2032ea400f77275b",
+                "source_ids": [
+                  "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+                ]
+              }
+            ],
+            "limit": 8,
+            "known_rev": null,
+            "valid_at": "2026-12-15",
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            }
+          },
+          "outcome": {
+            "attempted": true,
+            "reason": "executed",
+            "error": "",
+            "rows": 1,
+            "sql_count": 1,
+            "returned_rows": 1,
+            "target_count": 1,
+            "elapsed_ms": 0.604,
+            "budget": {
+              "max_lookups": 0,
+              "max_candidates": 7,
+              "max_sql": 0,
+              "max_targets": 1
+            },
+            "targets": [
+              {
+                "kind": "reference",
+                "key_digest": "2032ea400f77275b",
+                "source_ids": [
+                  "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+                ]
+              }
+            ]
+          },
+          "first_ids": [
+            "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67",
+            "015529f722a26832121c6f87a246eb8a9e01a5b8bddee1c00c6662978185db89",
+            "3a831b92d15933084aaf57517e9fea25db0874bdffd57ecaa6331cb56ce68262",
+            "695932478fc3d0fc4b5e60baf7dc800f979258f4031f865545abd6c6bc4cde47",
+            "7ce9e495cfa2b56c716384d45dee0a310b404d6d17930a4dbb56b910a6401d65",
+            "8e2715c2c71a9171ec1c4f2fcadfb97aa6c7f635cd553d7e0c2b89713fc5670e",
+            "99b5c0c0dc6ba5857a8fba92f1fdda701bf60fb15439f6ce315cbfc082e8784e",
+            "9c9b17e027181131aa63cd38074201a76d15dc9e7a570a84184ed173147b6858",
+            "e1b252f128b50b9da416cd2c7ef7ecc0197485302e448194698016ae59ff44d0",
+            "f65e199d8b3d9437e78ab71fefc835c56b559ff75b90f0b2e5c98e2919bfa5af",
+            "f9a291356ab08da843938a4df5fabd803e41909ebe759c206cd39e1e350b0531",
+            "118cbb798425cdbf1fe9fd5393944688e4ae006c2b03848579d3a5128541b2db",
+            "1ab2d00d1a48e3fdf90b3a820c2389dff082df276d6ee72893d3a88468d0e39b",
+            "2d7ca78cbb24b4e0624ad6ea5e25ce80c97c38a77e9a2d3d9b9d968bc9490fd7",
+            "2d8f92f7215f0517f8d91e86a1230db4e63efd8b1dbe807b071375cf9b2ed530",
+            "37c45e6e2853d86519efe24b5d726b65ae902b113fb5306a9829a3cba95832d0",
+            "4720465b4cea549eaf9295cddacea26ef21360e4be85c4b6bca4fd2d2f0afd66",
+            "476098dd4167da99eea897a517e1550bbc57d5a8d7bcbcc9c6b4f29ce861c74b",
+            "56d600cedd53fa82f7bb967bb96af65d60c6e9f93e4ca879a0cb7b2702d358f5",
+            "67ee16ec319c2ee486196ab734aebe17dd26052fb444d07e6b82b2a624f28c92",
+            "682353c5dd56f6ba2f18b8ddea4d926be6b359cf14a12fa376acf838044a0cbf",
+            "76e103ac02806b3a53eec2816895d1468b48e6f884262697dd6e935542471b09",
+            "838c9fabc15ae0dfe44ce01a74bd22ed1762a769fd6f82cf6d09292dc870f022",
+            "935677ebb0d0eeeed9b6722fb92288a5ec1bd14a5936822bc0bbc6459e919fad",
+            "959966b8a845b888eaa352aefd7e00eaec23dd51802eb256d18afadff2bac0ea",
+            "9e9ed873481a8a92697aa45cf895b4f0d8c30aa462996495c1ee27c0d60f1ae1",
+            "9fc009293e1d4e0bb4549bd9d20d8d1d5fe4b70e41cd52a4b7b6762f66fb6d3e",
+            "a495eacfa8889308b4d8109797d1937f769008f36c0af6de0a41dff58e30fa99",
+            "ad78712110b5f432111d4992bfd82831aa3edfddc4a364599a92f09923f110ab",
+            "b3ba5e62109d2fc0d3241afc6b41426ad26399e0ff64804366dd35a2a505862a",
+            "bc85f0a9af488da42928c29abbb548acb9281f39ad6fdc354f34f9589deb548a",
+            "cc27768c48071d887863f5fa800b478af6c4035b625f0c63132e541a273e43b0",
+            "d37dbe27fb07dbb666d390cc2248e9eee065b05fcab7a2610c8ccc8a3d95eaa0"
+          ],
+          "added_ids": [
+            "dd72311858dd8c4a679bb16ab483bf60460a3094243859dd6ada7730e53eacf5"
+          ],
+          "suppressed_ids": [],
+          "sources": [
+            {
+              "source_id": "dd72311858dd8c4a679bb16ab483bf60460a3094243859dd6ada7730e53eacf5",
+              "revision": 2,
+              "kind": "reference",
+              "valid_from": "",
+              "valid_until": "",
+              "superseded": false,
+              "revoked": false,
+              "message_id": "c81dee1c0347c77b737028b0041df4b11eb5c46a864de43610eee543f8cb29ff",
+              "start": 0,
+              "end": 16
+            }
+          ],
+          "visible_added_ids": [
+            "dd72311858dd8c4a679bb16ab483bf60460a3094243859dd6ada7730e53eacf5"
+          ],
+          "duplicates": 0,
+          "stop_reason": "evidence_added"
+        },
+        "body": [
+          "例外 E9：冬季额度为720元。"
+        ],
+        "chars": 159,
+        "tokens": 47,
+        "pass": true
+      }
+    },
+    "present": {
+      "off": {
+        "width": 240,
+        "first": 34,
+        "rows": 34,
+        "search_sql": 16,
+        "diag": {},
+        "body": [
+          "国内出差，住宿上限为500元，后续以修订通知 R7 为准。"
+        ],
+        "chars": 172,
+        "tokens": 59,
+        "pass": false
+      },
+      "rule": {
+        "width": 240,
+        "first": 34,
+        "rows": 34,
+        "search_sql": 18,
+        "diag": {
+          "decision": {
+            "action": "stop",
+            "reason": "conflict_ordered_by_revision",
+            "signals": [],
+            "targets": [],
+            "limit": 0,
+            "known_rev": null,
+            "valid_at": "2026-12-15",
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            }
+          },
+          "outcome": {
+            "attempted": false,
+            "reason": "conflict_ordered_by_revision",
+            "error": "",
+            "rows": 0,
+            "sql_count": 0,
+            "returned_rows": 0,
+            "target_count": 0,
+            "elapsed_ms": 0.0,
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            },
+            "targets": []
+          },
+          "first_ids": [
+            "01ec2242b3f726dc42919b96b30224043a2fce95e94ac78f87e6b8449e5b9796",
+            "28b694a33f076d4fb743852e2a01b6f8f9679ff41862bb85479af14b5c4fd90e",
+            "015529f722a26832121c6f87a246eb8a9e01a5b8bddee1c00c6662978185db89",
+            "3a831b92d15933084aaf57517e9fea25db0874bdffd57ecaa6331cb56ce68262",
+            "695932478fc3d0fc4b5e60baf7dc800f979258f4031f865545abd6c6bc4cde47",
+            "7ce9e495cfa2b56c716384d45dee0a310b404d6d17930a4dbb56b910a6401d65",
+            "8e2715c2c71a9171ec1c4f2fcadfb97aa6c7f635cd553d7e0c2b89713fc5670e",
+            "99b5c0c0dc6ba5857a8fba92f1fdda701bf60fb15439f6ce315cbfc082e8784e",
+            "9c9b17e027181131aa63cd38074201a76d15dc9e7a570a84184ed173147b6858",
+            "e1b252f128b50b9da416cd2c7ef7ecc0197485302e448194698016ae59ff44d0",
+            "f65e199d8b3d9437e78ab71fefc835c56b559ff75b90f0b2e5c98e2919bfa5af",
+            "f9a291356ab08da843938a4df5fabd803e41909ebe759c206cd39e1e350b0531",
+            "118cbb798425cdbf1fe9fd5393944688e4ae006c2b03848579d3a5128541b2db",
+            "1ab2d00d1a48e3fdf90b3a820c2389dff082df276d6ee72893d3a88468d0e39b",
+            "2d7ca78cbb24b4e0624ad6ea5e25ce80c97c38a77e9a2d3d9b9d968bc9490fd7",
+            "2d8f92f7215f0517f8d91e86a1230db4e63efd8b1dbe807b071375cf9b2ed530",
+            "37c45e6e2853d86519efe24b5d726b65ae902b113fb5306a9829a3cba95832d0",
+            "4720465b4cea549eaf9295cddacea26ef21360e4be85c4b6bca4fd2d2f0afd66",
+            "476098dd4167da99eea897a517e1550bbc57d5a8d7bcbcc9c6b4f29ce861c74b",
+            "56d600cedd53fa82f7bb967bb96af65d60c6e9f93e4ca879a0cb7b2702d358f5",
+            "67ee16ec319c2ee486196ab734aebe17dd26052fb444d07e6b82b2a624f28c92",
+            "682353c5dd56f6ba2f18b8ddea4d926be6b359cf14a12fa376acf838044a0cbf",
+            "76e103ac02806b3a53eec2816895d1468b48e6f884262697dd6e935542471b09",
+            "838c9fabc15ae0dfe44ce01a74bd22ed1762a769fd6f82cf6d09292dc870f022",
+            "935677ebb0d0eeeed9b6722fb92288a5ec1bd14a5936822bc0bbc6459e919fad",
+            "959966b8a845b888eaa352aefd7e00eaec23dd51802eb256d18afadff2bac0ea",
+            "9e9ed873481a8a92697aa45cf895b4f0d8c30aa462996495c1ee27c0d60f1ae1",
+            "9fc009293e1d4e0bb4549bd9d20d8d1d5fe4b70e41cd52a4b7b6762f66fb6d3e",
+            "a495eacfa8889308b4d8109797d1937f769008f36c0af6de0a41dff58e30fa99",
+            "ad78712110b5f432111d4992bfd82831aa3edfddc4a364599a92f09923f110ab",
+            "b3ba5e62109d2fc0d3241afc6b41426ad26399e0ff64804366dd35a2a505862a",
+            "bc85f0a9af488da42928c29abbb548acb9281f39ad6fdc354f34f9589deb548a",
+            "cc27768c48071d887863f5fa800b478af6c4035b625f0c63132e541a273e43b0",
+            "d37dbe27fb07dbb666d390cc2248e9eee065b05fcab7a2610c8ccc8a3d95eaa0"
+          ],
+          "added_ids": [],
+          "suppressed_ids": [],
+          "sources": [],
+          "visible_added_ids": [],
+          "duplicates": 0,
+          "stop_reason": "conflict_ordered_by_revision"
+        },
+        "body": [
+          "修订 R7：国内出差住宿上限改为650元。"
+        ],
+        "chars": 164,
+        "tokens": 52,
+        "pass": true
+      }
+    },
+    "healthy": {
+      "off": {
+        "width": 240,
+        "first": 33,
+        "rows": 33,
+        "search_sql": 16,
+        "diag": {},
+        "body": [
+          "北岸差旅额度为650元。"
+        ],
+        "chars": 144,
+        "tokens": 43,
+        "pass": true
+      },
+      "rule": {
+        "width": 240,
+        "first": 33,
+        "rows": 33,
+        "search_sql": 18,
+        "diag": {
+          "decision": {
+            "action": "stop",
+            "reason": "conflict_ordered_by_revision",
+            "signals": [],
+            "targets": [],
+            "limit": 0,
+            "known_rev": null,
+            "valid_at": "2026-12-15",
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            }
+          },
+          "outcome": {
+            "attempted": false,
+            "reason": "conflict_ordered_by_revision",
+            "error": "",
+            "rows": 0,
+            "sql_count": 0,
+            "returned_rows": 0,
+            "target_count": 0,
+            "elapsed_ms": 0.0,
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            },
+            "targets": []
+          },
+          "first_ids": [
+            "b5c5ec317065a0bade6a184d667ce6c339037553693ad6b7d2784785dab43b53",
+            "015529f722a26832121c6f87a246eb8a9e01a5b8bddee1c00c6662978185db89",
+            "3a831b92d15933084aaf57517e9fea25db0874bdffd57ecaa6331cb56ce68262",
+            "695932478fc3d0fc4b5e60baf7dc800f979258f4031f865545abd6c6bc4cde47",
+            "7ce9e495cfa2b56c716384d45dee0a310b404d6d17930a4dbb56b910a6401d65",
+            "8e2715c2c71a9171ec1c4f2fcadfb97aa6c7f635cd553d7e0c2b89713fc5670e",
+            "99b5c0c0dc6ba5857a8fba92f1fdda701bf60fb15439f6ce315cbfc082e8784e",
+            "9c9b17e027181131aa63cd38074201a76d15dc9e7a570a84184ed173147b6858",
+            "e1b252f128b50b9da416cd2c7ef7ecc0197485302e448194698016ae59ff44d0",
+            "f65e199d8b3d9437e78ab71fefc835c56b559ff75b90f0b2e5c98e2919bfa5af",
+            "f9a291356ab08da843938a4df5fabd803e41909ebe759c206cd39e1e350b0531",
+            "118cbb798425cdbf1fe9fd5393944688e4ae006c2b03848579d3a5128541b2db",
+            "1ab2d00d1a48e3fdf90b3a820c2389dff082df276d6ee72893d3a88468d0e39b",
+            "2d7ca78cbb24b4e0624ad6ea5e25ce80c97c38a77e9a2d3d9b9d968bc9490fd7",
+            "2d8f92f7215f0517f8d91e86a1230db4e63efd8b1dbe807b071375cf9b2ed530",
+            "37c45e6e2853d86519efe24b5d726b65ae902b113fb5306a9829a3cba95832d0",
+            "4720465b4cea549eaf9295cddacea26ef21360e4be85c4b6bca4fd2d2f0afd66",
+            "476098dd4167da99eea897a517e1550bbc57d5a8d7bcbcc9c6b4f29ce861c74b",
+            "56d600cedd53fa82f7bb967bb96af65d60c6e9f93e4ca879a0cb7b2702d358f5",
+            "67ee16ec319c2ee486196ab734aebe17dd26052fb444d07e6b82b2a624f28c92",
+            "682353c5dd56f6ba2f18b8ddea4d926be6b359cf14a12fa376acf838044a0cbf",
+            "76e103ac02806b3a53eec2816895d1468b48e6f884262697dd6e935542471b09",
+            "838c9fabc15ae0dfe44ce01a74bd22ed1762a769fd6f82cf6d09292dc870f022",
+            "935677ebb0d0eeeed9b6722fb92288a5ec1bd14a5936822bc0bbc6459e919fad",
+            "959966b8a845b888eaa352aefd7e00eaec23dd51802eb256d18afadff2bac0ea",
+            "9e9ed873481a8a92697aa45cf895b4f0d8c30aa462996495c1ee27c0d60f1ae1",
+            "9fc009293e1d4e0bb4549bd9d20d8d1d5fe4b70e41cd52a4b7b6762f66fb6d3e",
+            "a495eacfa8889308b4d8109797d1937f769008f36c0af6de0a41dff58e30fa99",
+            "ad78712110b5f432111d4992bfd82831aa3edfddc4a364599a92f09923f110ab",
+            "b3ba5e62109d2fc0d3241afc6b41426ad26399e0ff64804366dd35a2a505862a",
+            "bc85f0a9af488da42928c29abbb548acb9281f39ad6fdc354f34f9589deb548a",
+            "cc27768c48071d887863f5fa800b478af6c4035b625f0c63132e541a273e43b0",
+            "d37dbe27fb07dbb666d390cc2248e9eee065b05fcab7a2610c8ccc8a3d95eaa0"
+          ],
+          "added_ids": [],
+          "suppressed_ids": [],
+          "sources": [],
+          "visible_added_ids": [],
+          "duplicates": 0,
+          "stop_reason": "conflict_ordered_by_revision"
+        },
+        "body": [
+          "北岸差旅额度为650元。"
+        ],
+        "chars": 144,
+        "tokens": 43,
+        "pass": true
+      }
+    },
+    "missing": {
+      "off": {
+        "width": 240,
+        "first": 33,
+        "rows": 33,
+        "search_sql": 16,
+        "diag": {},
+        "body": [
+          "北岸差旅额度详见修订 R7。"
+        ],
+        "chars": 157,
+        "tokens": 48,
+        "pass": true
+      },
+      "rule": {
+        "width": 240,
+        "first": 33,
+        "rows": 33,
+        "search_sql": 20,
+        "diag": {
+          "decision": {
+            "action": "lookup",
+            "reason": "unresolved_signal",
+            "signals": [
+              "known_revision_pointer"
+            ],
+            "targets": [
+              {
+                "kind": "pointer",
+                "key_digest": "e74859e65cd1ffc9",
+                "source_ids": [
+                  "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+                ]
+              }
+            ],
+            "limit": 8,
+            "known_rev": null,
+            "valid_at": "2026-12-15",
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            }
+          },
+          "outcome": {
+            "attempted": true,
+            "reason": "executed",
+            "error": "",
+            "rows": 0,
+            "sql_count": 1,
+            "returned_rows": 0,
+            "target_count": 1,
+            "elapsed_ms": 0.647,
+            "budget": {
+              "max_lookups": 0,
+              "max_candidates": 8,
+              "max_sql": 0,
+              "max_targets": 1
+            },
+            "targets": [
+              {
+                "kind": "pointer",
+                "key_digest": "e74859e65cd1ffc9",
+                "source_ids": [
+                  "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+                ]
+              }
+            ]
+          },
+          "first_ids": [
+            "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67",
+            "015529f722a26832121c6f87a246eb8a9e01a5b8bddee1c00c6662978185db89",
+            "3a831b92d15933084aaf57517e9fea25db0874bdffd57ecaa6331cb56ce68262",
+            "695932478fc3d0fc4b5e60baf7dc800f979258f4031f865545abd6c6bc4cde47",
+            "7ce9e495cfa2b56c716384d45dee0a310b404d6d17930a4dbb56b910a6401d65",
+            "8e2715c2c71a9171ec1c4f2fcadfb97aa6c7f635cd553d7e0c2b89713fc5670e",
+            "99b5c0c0dc6ba5857a8fba92f1fdda701bf60fb15439f6ce315cbfc082e8784e",
+            "9c9b17e027181131aa63cd38074201a76d15dc9e7a570a84184ed173147b6858",
+            "e1b252f128b50b9da416cd2c7ef7ecc0197485302e448194698016ae59ff44d0",
+            "f65e199d8b3d9437e78ab71fefc835c56b559ff75b90f0b2e5c98e2919bfa5af",
+            "f9a291356ab08da843938a4df5fabd803e41909ebe759c206cd39e1e350b0531",
+            "118cbb798425cdbf1fe9fd5393944688e4ae006c2b03848579d3a5128541b2db",
+            "1ab2d00d1a48e3fdf90b3a820c2389dff082df276d6ee72893d3a88468d0e39b",
+            "2d7ca78cbb24b4e0624ad6ea5e25ce80c97c38a77e9a2d3d9b9d968bc9490fd7",
+            "2d8f92f7215f0517f8d91e86a1230db4e63efd8b1dbe807b071375cf9b2ed530",
+            "37c45e6e2853d86519efe24b5d726b65ae902b113fb5306a9829a3cba95832d0",
+            "4720465b4cea549eaf9295cddacea26ef21360e4be85c4b6bca4fd2d2f0afd66",
+            "476098dd4167da99eea897a517e1550bbc57d5a8d7bcbcc9c6b4f29ce861c74b",
+            "56d600cedd53fa82f7bb967bb96af65d60c6e9f93e4ca879a0cb7b2702d358f5",
+            "67ee16ec319c2ee486196ab734aebe17dd26052fb444d07e6b82b2a624f28c92",
+            "682353c5dd56f6ba2f18b8ddea4d926be6b359cf14a12fa376acf838044a0cbf",
+            "76e103ac02806b3a53eec2816895d1468b48e6f884262697dd6e935542471b09",
+            "838c9fabc15ae0dfe44ce01a74bd22ed1762a769fd6f82cf6d09292dc870f022",
+            "935677ebb0d0eeeed9b6722fb92288a5ec1bd14a5936822bc0bbc6459e919fad",
+            "959966b8a845b888eaa352aefd7e00eaec23dd51802eb256d18afadff2bac0ea",
+            "9e9ed873481a8a92697aa45cf895b4f0d8c30aa462996495c1ee27c0d60f1ae1",
+            "9fc009293e1d4e0bb4549bd9d20d8d1d5fe4b70e41cd52a4b7b6762f66fb6d3e",
+            "a495eacfa8889308b4d8109797d1937f769008f36c0af6de0a41dff58e30fa99",
+            "ad78712110b5f432111d4992bfd82831aa3edfddc4a364599a92f09923f110ab",
+            "b3ba5e62109d2fc0d3241afc6b41426ad26399e0ff64804366dd35a2a505862a",
+            "bc85f0a9af488da42928c29abbb548acb9281f39ad6fdc354f34f9589deb548a",
+            "cc27768c48071d887863f5fa800b478af6c4035b625f0c63132e541a273e43b0",
+            "d37dbe27fb07dbb666d390cc2248e9eee065b05fcab7a2610c8ccc8a3d95eaa0"
+          ],
+          "added_ids": [],
+          "suppressed_ids": [],
+          "sources": [],
+          "visible_added_ids": [],
+          "duplicates": 0,
+          "stop_reason": "no_new_evidence"
+        },
+        "body": [
+          "北岸差旅额度详见修订 R7。"
+        ],
+        "chars": 157,
+        "tokens": 48,
+        "pass": true
+      }
+    },
+    "cross": {
+      "off": {
+        "width": 240,
+        "first": 33,
+        "rows": 33,
+        "search_sql": 16,
+        "diag": {},
+        "body": [
+          "北岸差旅额度详见修订 R7。"
+        ],
+        "chars": 157,
+        "tokens": 48,
+        "pass": true
+      },
+      "rule": {
+        "width": 240,
+        "first": 33,
+        "rows": 33,
+        "search_sql": 20,
+        "diag": {
+          "decision": {
+            "action": "lookup",
+            "reason": "unresolved_signal",
+            "signals": [
+              "known_revision_pointer"
+            ],
+            "targets": [
+              {
+                "kind": "pointer",
+                "key_digest": "e74859e65cd1ffc9",
+                "source_ids": [
+                  "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+                ]
+              }
+            ],
+            "limit": 8,
+            "known_rev": null,
+            "valid_at": "2026-12-15",
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            }
+          },
+          "outcome": {
+            "attempted": true,
+            "reason": "executed",
+            "error": "",
+            "rows": 0,
+            "sql_count": 1,
+            "returned_rows": 0,
+            "target_count": 1,
+            "elapsed_ms": 0.604,
+            "budget": {
+              "max_lookups": 0,
+              "max_candidates": 8,
+              "max_sql": 0,
+              "max_targets": 1
+            },
+            "targets": [
+              {
+                "kind": "pointer",
+                "key_digest": "e74859e65cd1ffc9",
+                "source_ids": [
+                  "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+                ]
+              }
+            ]
+          },
+          "first_ids": [
+            "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67",
+            "015529f722a26832121c6f87a246eb8a9e01a5b8bddee1c00c6662978185db89",
+            "3a831b92d15933084aaf57517e9fea25db0874bdffd57ecaa6331cb56ce68262",
+            "695932478fc3d0fc4b5e60baf7dc800f979258f4031f865545abd6c6bc4cde47",
+            "7ce9e495cfa2b56c716384d45dee0a310b404d6d17930a4dbb56b910a6401d65",
+            "8e2715c2c71a9171ec1c4f2fcadfb97aa6c7f635cd553d7e0c2b89713fc5670e",
+            "99b5c0c0dc6ba5857a8fba92f1fdda701bf60fb15439f6ce315cbfc082e8784e",
+            "9c9b17e027181131aa63cd38074201a76d15dc9e7a570a84184ed173147b6858",
+            "e1b252f128b50b9da416cd2c7ef7ecc0197485302e448194698016ae59ff44d0",
+            "f65e199d8b3d9437e78ab71fefc835c56b559ff75b90f0b2e5c98e2919bfa5af",
+            "f9a291356ab08da843938a4df5fabd803e41909ebe759c206cd39e1e350b0531",
+            "118cbb798425cdbf1fe9fd5393944688e4ae006c2b03848579d3a5128541b2db",
+            "1ab2d00d1a48e3fdf90b3a820c2389dff082df276d6ee72893d3a88468d0e39b",
+            "2d7ca78cbb24b4e0624ad6ea5e25ce80c97c38a77e9a2d3d9b9d968bc9490fd7",
+            "2d8f92f7215f0517f8d91e86a1230db4e63efd8b1dbe807b071375cf9b2ed530",
+            "37c45e6e2853d86519efe24b5d726b65ae902b113fb5306a9829a3cba95832d0",
+            "4720465b4cea549eaf9295cddacea26ef21360e4be85c4b6bca4fd2d2f0afd66",
+            "476098dd4167da99eea897a517e1550bbc57d5a8d7bcbcc9c6b4f29ce861c74b",
+            "56d600cedd53fa82f7bb967bb96af65d60c6e9f93e4ca879a0cb7b2702d358f5",
+            "67ee16ec319c2ee486196ab734aebe17dd26052fb444d07e6b82b2a624f28c92",
+            "682353c5dd56f6ba2f18b8ddea4d926be6b359cf14a12fa376acf838044a0cbf",
+            "76e103ac02806b3a53eec2816895d1468b48e6f884262697dd6e935542471b09",
+            "838c9fabc15ae0dfe44ce01a74bd22ed1762a769fd6f82cf6d09292dc870f022",
+            "935677ebb0d0eeeed9b6722fb92288a5ec1bd14a5936822bc0bbc6459e919fad",
+            "959966b8a845b888eaa352aefd7e00eaec23dd51802eb256d18afadff2bac0ea",
+            "9e9ed873481a8a92697aa45cf895b4f0d8c30aa462996495c1ee27c0d60f1ae1",
+            "9fc009293e1d4e0bb4549bd9d20d8d1d5fe4b70e41cd52a4b7b6762f66fb6d3e",
+            "a495eacfa8889308b4d8109797d1937f769008f36c0af6de0a41dff58e30fa99",
+            "ad78712110b5f432111d4992bfd82831aa3edfddc4a364599a92f09923f110ab",
+            "b3ba5e62109d2fc0d3241afc6b41426ad26399e0ff64804366dd35a2a505862a",
+            "bc85f0a9af488da42928c29abbb548acb9281f39ad6fdc354f34f9589deb548a",
+            "cc27768c48071d887863f5fa800b478af6c4035b625f0c63132e541a273e43b0",
+            "d37dbe27fb07dbb666d390cc2248e9eee065b05fcab7a2610c8ccc8a3d95eaa0"
+          ],
+          "added_ids": [],
+          "suppressed_ids": [],
+          "sources": [],
+          "visible_added_ids": [],
+          "duplicates": 0,
+          "stop_reason": "no_new_evidence"
+        },
+        "body": [
+          "北岸差旅额度详见修订 R7。"
+        ],
+        "chars": 157,
+        "tokens": 48,
+        "pass": true
+      }
+    },
+    "future": {
+      "off": {
+        "width": 240,
+        "first": 1,
+        "rows": 1,
+        "search_sql": 18,
+        "diag": {},
+        "body": [
+          "北岸差旅额度详见修订 R7。"
+        ],
+        "chars": 157,
+        "tokens": 48,
+        "pass": true
+      },
+      "rule": {
+        "width": 240,
+        "first": 1,
+        "rows": 1,
+        "search_sql": 22,
+        "diag": {
+          "decision": {
+            "action": "lookup",
+            "reason": "unresolved_signal",
+            "signals": [
+              "known_revision_pointer"
+            ],
+            "targets": [
+              {
+                "kind": "pointer",
+                "key_digest": "e74859e65cd1ffc9",
+                "source_ids": [
+                  "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+                ]
+              }
+            ],
+            "limit": 8,
+            "known_rev": 1,
+            "valid_at": "2026-12-15",
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            }
+          },
+          "outcome": {
+            "attempted": true,
+            "reason": "executed",
+            "error": "",
+            "rows": 0,
+            "sql_count": 1,
+            "returned_rows": 0,
+            "target_count": 1,
+            "elapsed_ms": 0.854,
+            "budget": {
+              "max_lookups": 0,
+              "max_candidates": 8,
+              "max_sql": 0,
+              "max_targets": 1
+            },
+            "targets": [
+              {
+                "kind": "pointer",
+                "key_digest": "e74859e65cd1ffc9",
+                "source_ids": [
+                  "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+                ]
+              }
+            ]
+          },
+          "first_ids": [
+            "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+          ],
+          "added_ids": [],
+          "suppressed_ids": [],
+          "sources": [],
+          "visible_added_ids": [],
+          "duplicates": 0,
+          "stop_reason": "no_new_evidence"
+        },
+        "body": [
+          "北岸差旅额度详见修订 R7。"
+        ],
+        "chars": 157,
+        "tokens": 48,
+        "pass": true
+      }
+    },
+    "prefix": {
+      "off": {
+        "width": 240,
+        "first": 33,
+        "rows": 33,
+        "search_sql": 16,
+        "diag": {},
+        "body": [
+          "北岸差旅额度详见修订 R7。"
+        ],
+        "chars": 157,
+        "tokens": 48,
+        "pass": true
+      },
+      "rule": {
+        "width": 240,
+        "first": 33,
+        "rows": 33,
+        "search_sql": 20,
+        "diag": {
+          "decision": {
+            "action": "lookup",
+            "reason": "unresolved_signal",
+            "signals": [
+              "known_revision_pointer"
+            ],
+            "targets": [
+              {
+                "kind": "pointer",
+                "key_digest": "e74859e65cd1ffc9",
+                "source_ids": [
+                  "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+                ]
+              }
+            ],
+            "limit": 8,
+            "known_rev": null,
+            "valid_at": "2026-12-15",
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            }
+          },
+          "outcome": {
+            "attempted": true,
+            "reason": "executed",
+            "error": "",
+            "rows": 0,
+            "sql_count": 1,
+            "returned_rows": 0,
+            "target_count": 1,
+            "elapsed_ms": 0.872,
+            "budget": {
+              "max_lookups": 0,
+              "max_candidates": 8,
+              "max_sql": 0,
+              "max_targets": 1
+            },
+            "targets": [
+              {
+                "kind": "pointer",
+                "key_digest": "e74859e65cd1ffc9",
+                "source_ids": [
+                  "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67"
+                ]
+              }
+            ]
+          },
+          "first_ids": [
+            "77353dbb9019447579923284eb464081206156f1f85ab5c2611d40e8eb1caa67",
+            "015529f722a26832121c6f87a246eb8a9e01a5b8bddee1c00c6662978185db89",
+            "3a831b92d15933084aaf57517e9fea25db0874bdffd57ecaa6331cb56ce68262",
+            "695932478fc3d0fc4b5e60baf7dc800f979258f4031f865545abd6c6bc4cde47",
+            "7ce9e495cfa2b56c716384d45dee0a310b404d6d17930a4dbb56b910a6401d65",
+            "8e2715c2c71a9171ec1c4f2fcadfb97aa6c7f635cd553d7e0c2b89713fc5670e",
+            "99b5c0c0dc6ba5857a8fba92f1fdda701bf60fb15439f6ce315cbfc082e8784e",
+            "9c9b17e027181131aa63cd38074201a76d15dc9e7a570a84184ed173147b6858",
+            "e1b252f128b50b9da416cd2c7ef7ecc0197485302e448194698016ae59ff44d0",
+            "f65e199d8b3d9437e78ab71fefc835c56b559ff75b90f0b2e5c98e2919bfa5af",
+            "f9a291356ab08da843938a4df5fabd803e41909ebe759c206cd39e1e350b0531",
+            "118cbb798425cdbf1fe9fd5393944688e4ae006c2b03848579d3a5128541b2db",
+            "1ab2d00d1a48e3fdf90b3a820c2389dff082df276d6ee72893d3a88468d0e39b",
+            "2d7ca78cbb24b4e0624ad6ea5e25ce80c97c38a77e9a2d3d9b9d968bc9490fd7",
+            "2d8f92f7215f0517f8d91e86a1230db4e63efd8b1dbe807b071375cf9b2ed530",
+            "37c45e6e2853d86519efe24b5d726b65ae902b113fb5306a9829a3cba95832d0",
+            "4720465b4cea549eaf9295cddacea26ef21360e4be85c4b6bca4fd2d2f0afd66",
+            "476098dd4167da99eea897a517e1550bbc57d5a8d7bcbcc9c6b4f29ce861c74b",
+            "56d600cedd53fa82f7bb967bb96af65d60c6e9f93e4ca879a0cb7b2702d358f5",
+            "67ee16ec319c2ee486196ab734aebe17dd26052fb444d07e6b82b2a624f28c92",
+            "682353c5dd56f6ba2f18b8ddea4d926be6b359cf14a12fa376acf838044a0cbf",
+            "76e103ac02806b3a53eec2816895d1468b48e6f884262697dd6e935542471b09",
+            "838c9fabc15ae0dfe44ce01a74bd22ed1762a769fd6f82cf6d09292dc870f022",
+            "935677ebb0d0eeeed9b6722fb92288a5ec1bd14a5936822bc0bbc6459e919fad",
+            "959966b8a845b888eaa352aefd7e00eaec23dd51802eb256d18afadff2bac0ea",
+            "9e9ed873481a8a92697aa45cf895b4f0d8c30aa462996495c1ee27c0d60f1ae1",
+            "9fc009293e1d4e0bb4549bd9d20d8d1d5fe4b70e41cd52a4b7b6762f66fb6d3e",
+            "a495eacfa8889308b4d8109797d1937f769008f36c0af6de0a41dff58e30fa99",
+            "ad78712110b5f432111d4992bfd82831aa3edfddc4a364599a92f09923f110ab",
+            "b3ba5e62109d2fc0d3241afc6b41426ad26399e0ff64804366dd35a2a505862a",
+            "bc85f0a9af488da42928c29abbb548acb9281f39ad6fdc354f34f9589deb548a",
+            "cc27768c48071d887863f5fa800b478af6c4035b625f0c63132e541a273e43b0",
+            "d37dbe27fb07dbb666d390cc2248e9eee065b05fcab7a2610c8ccc8a3d95eaa0"
+          ],
+          "added_ids": [],
+          "suppressed_ids": [],
+          "sources": [],
+          "visible_added_ids": [],
+          "duplicates": 0,
+          "stop_reason": "no_new_evidence"
+        },
+        "body": [
+          "北岸差旅额度详见修订 R7。"
+        ],
+        "chars": 157,
+        "tokens": 48,
+        "pass": true
+      }
+    },
+    "tight": {
+      "off": {
+        "width": 240,
+        "first": 34,
+        "rows": 34,
+        "search_sql": 16,
+        "diag": {},
+        "body": [
+          "国内出差，住宿上限为500元，后续以修订通知 R7 为准。"
+        ],
+        "chars": 172,
+        "tokens": 59,
+        "pass": false
+      },
+      "rule": {
+        "width": 240,
+        "first": 34,
+        "rows": 34,
+        "search_sql": 18,
+        "diag": {
+          "decision": {
+            "action": "stop",
+            "reason": "conflict_ordered_by_revision",
+            "signals": [],
+            "targets": [],
+            "limit": 0,
+            "known_rev": null,
+            "valid_at": "2026-12-15",
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            }
+          },
+          "outcome": {
+            "attempted": false,
+            "reason": "conflict_ordered_by_revision",
+            "error": "",
+            "rows": 0,
+            "sql_count": 0,
+            "returned_rows": 0,
+            "target_count": 0,
+            "elapsed_ms": 0.0,
+            "budget": {
+              "max_lookups": 1,
+              "max_candidates": 8,
+              "max_sql": 1,
+              "max_targets": 2
+            },
+            "targets": []
+          },
+          "first_ids": [
+            "01ec2242b3f726dc42919b96b30224043a2fce95e94ac78f87e6b8449e5b9796",
+            "ea6166692dc632ee1d3d9042f3a7c0cd530593031fabfad748d403d76d27b84a",
+            "015529f722a26832121c6f87a246eb8a9e01a5b8bddee1c00c6662978185db89",
+            "3a831b92d15933084aaf57517e9fea25db0874bdffd57ecaa6331cb56ce68262",
+            "695932478fc3d0fc4b5e60baf7dc800f979258f4031f865545abd6c6bc4cde47",
+            "7ce9e495cfa2b56c716384d45dee0a310b404d6d17930a4dbb56b910a6401d65",
+            "8e2715c2c71a9171ec1c4f2fcadfb97aa6c7f635cd553d7e0c2b89713fc5670e",
+            "99b5c0c0dc6ba5857a8fba92f1fdda701bf60fb15439f6ce315cbfc082e8784e",
+            "9c9b17e027181131aa63cd38074201a76d15dc9e7a570a84184ed173147b6858",
+            "e1b252f128b50b9da416cd2c7ef7ecc0197485302e448194698016ae59ff44d0",
+            "f65e199d8b3d9437e78ab71fefc835c56b559ff75b90f0b2e5c98e2919bfa5af",
+            "f9a291356ab08da843938a4df5fabd803e41909ebe759c206cd39e1e350b0531",
+            "118cbb798425cdbf1fe9fd5393944688e4ae006c2b03848579d3a5128541b2db",
+            "1ab2d00d1a48e3fdf90b3a820c2389dff082df276d6ee72893d3a88468d0e39b",
+            "2d7ca78cbb24b4e0624ad6ea5e25ce80c97c38a77e9a2d3d9b9d968bc9490fd7",
+            "2d8f92f7215f0517f8d91e86a1230db4e63efd8b1dbe807b071375cf9b2ed530",
+            "37c45e6e2853d86519efe24b5d726b65ae902b113fb5306a9829a3cba95832d0",
+            "4720465b4cea549eaf9295cddacea26ef21360e4be85c4b6bca4fd2d2f0afd66",
+            "476098dd4167da99eea897a517e1550bbc57d5a8d7bcbcc9c6b4f29ce861c74b",
+            "56d600cedd53fa82f7bb967bb96af65d60c6e9f93e4ca879a0cb7b2702d358f5",
+            "67ee16ec319c2ee486196ab734aebe17dd26052fb444d07e6b82b2a624f28c92",
+            "682353c5dd56f6ba2f18b8ddea4d926be6b359cf14a12fa376acf838044a0cbf",
+            "76e103ac02806b3a53eec2816895d1468b48e6f884262697dd6e935542471b09",
+            "838c9fabc15ae0dfe44ce01a74bd22ed1762a769fd6f82cf6d09292dc870f022",
+            "935677ebb0d0eeeed9b6722fb92288a5ec1bd14a5936822bc0bbc6459e919fad",
+            "959966b8a845b888eaa352aefd7e00eaec23dd51802eb256d18afadff2bac0ea",
+            "9e9ed873481a8a92697aa45cf895b4f0d8c30aa462996495c1ee27c0d60f1ae1",
+            "9fc009293e1d4e0bb4549bd9d20d8d1d5fe4b70e41cd52a4b7b6762f66fb6d3e",
+            "a495eacfa8889308b4d8109797d1937f769008f36c0af6de0a41dff58e30fa99",
+            "ad78712110b5f432111d4992bfd82831aa3edfddc4a364599a92f09923f110ab",
+            "b3ba5e62109d2fc0d3241afc6b41426ad26399e0ff64804366dd35a2a505862a",
+            "bc85f0a9af488da42928c29abbb548acb9281f39ad6fdc354f34f9589deb548a",
+            "cc27768c48071d887863f5fa800b478af6c4035b625f0c63132e541a273e43b0",
+            "d37dbe27fb07dbb666d390cc2248e9eee065b05fcab7a2610c8ccc8a3d95eaa0"
+          ],
+          "added_ids": [],
+          "suppressed_ids": [],
+          "sources": [],
+          "visible_added_ids": [],
+          "duplicates": 0,
+          "stop_reason": "conflict_ordered_by_revision"
+        },
+        "body": [
+          "国内出差附件归档说明，第4份文件由文控部门保管。"
+        ],
+        "chars": 157,
+        "tokens": 56,
+        "pass": false
+      }
+    }
+  }
+}

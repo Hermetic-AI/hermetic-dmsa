@@ -43,13 +43,14 @@ def running_job(clients: _Clients, monkeypatch: pytest.MonkeyPatch) -> _Job:
 
 
 def test_templates_expose_allowlisted_runners(tmp_path: Path) -> None:
-    """模板清单只需只读能力，固定为三个白名单模板且不含危险参数。"""
+    """模板清单只需只读能力，固定为白名单模板且不含危险参数。"""
     body = _jobs_client(tmp_path).get("/api/eval/templates").json()
     serialized = json.dumps(body)
     assert {item["key"] for item in body["templates"]} == {
         "coding-proxy",
         "vertical-longmemeval",
         "coding-selftest",
+        "vertical-travel",
     }
     assert "agent-argv" not in serialized
     assert "api-key" not in serialized

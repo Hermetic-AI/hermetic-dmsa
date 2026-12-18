@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-16T09:26:10.059066+08:00",
+  "official_score": null,
+  "version_check": true,
+  "state": "两层首次产品回放均已完成，全部已见，禁止重开",
+  "files": {
+    "claimed.json": "71b25b1e260e540c5162b908e06c4371586681f6c98535329d73638ba5621efb",
+    "history.json": "16f370aca36232260dfab1475fd20ae95f1590ccfdfcb4be3219dc10dc672b7f",
+    "loan-opened.json": "2ec6848865f7ddbe88cca082b3e59ea67c16e34e1c1c48d0d47c7d44a7290593",
+    "loan.json": "4c59259a0fc0ee75754fa288bfcef7ba35983e76a37f5d86e2c7a6e7ab43f8b2",
+    "preflight.json": "b683597c64b3daae7913aa31b2987fc23481b6119ede0332e43501c75866f787",
+    "resumed.json": "01f8be5e34c6281d12196d34b96b75268a26f667e4c5767dd440f96faf9de566",
+    "seed-opened.json": "7aa621db3e72e1d681c90b62e71b611f0c697f0de45f566d328c8c150f115969",
+    "seed-plan.json": "a10110dcb49508097677a3bf3a4b83a77954451d3dac2d8bef8a984abedb7788",
+    "seed.json": "d4343a99c0caf5b86ba6a1a16f60edee154a250272155172cdf5fe3d9de337d0"
+  }
+}

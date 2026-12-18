@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+from benchmarks.vertical.external_run import ExternalRunner
 from benchmarks.vertical.multi_report import aggregate
 from benchmarks.vertical.multi_run import evaluate_record
 from dmsa.observability import get_logger
@@ -66,6 +67,7 @@ def run_records(
     dump_path: Path | None,
     resume: bool,
     progress_every: int,
+    external: ExternalRunner | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, str]], float]:
     """执行所选记录，返回 (rows, errors, wall_seconds)."""
     path = checkpoint_path(output)
@@ -96,6 +98,7 @@ def run_records(
                 use_judge=use_judge,
                 use_cjk=use_cjk,
                 keep_evidence=dump_path is not None,
+                external=external,
             )
         except Exception as exc:  # 单题失败不终止整轮
             errors.append(

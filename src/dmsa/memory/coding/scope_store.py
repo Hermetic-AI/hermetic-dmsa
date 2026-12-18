@@ -7,26 +7,40 @@
 
 建表、升级与清理函数由本模块自含, 供 05 统一接公共注册点; 本模块不改
 公共检索入口. 助手或工具角色的断言只保留为不确定证据, 不能推翻用户
-明确陈述. 同内容重写幂等跳过, 同 request_id 异载荷由既有幂等预检报错.
+明确陈述. 同来源重投幂等跳过, 同 request_id 异载荷由既有幂等预检报错.
 """
 
 from __future__ import annotations
 
 import hashlib
+import re
 import sqlite3
+from dataclasses import replace
 from datetime import date
 from typing import Any
 
 from dmsa.memory.adapters.claim_rescue import has_substantive_correction
-from dmsa.memory.adapters.claim_scope import MODALITY_UNCERTAIN, ScopedClaim, value_shape
+from dmsa.memory.adapters.claim_scope import (
+    MODALITY_ASSERT,
+    MODALITY_REPLACE,
+    MODALITY_UNCERTAIN,
+    ScopedClaim,
+    value_shape,
+)
 from dmsa.memory.adapters.claim_sentences import parse_claims
 from dmsa.memory.coding.models import SourceMessage
-from dmsa.memory.coding.scope_reconcile import reconcile_claim, sync_temporal_facts
+from dmsa.memory.coding.scope_reconcile import (
+    current_candidates,
+    reconcile_claim,
+    sync_temporal_facts,
+)
 from dmsa.memory.kernel.scope_guards import (
     KEY_PARENTS,
+    calendar_window,
     guard_conflicts,
     guard_from_json,
     guard_to_json,
+    renamed_subjects,
 )
 
 SCOPE_CLAIMS_SCHEMA = """
@@ -108,25 +122,20 @@ def index_claims(
     revision: int,
     message: SourceMessage,
 ) -> list[dict[str, Any]]:
-    """提取消息中的断言并落库; 覆盖决定与原文同事务, 返回事件摘要.
-
-    非用户角色的断言一律降级为不确定证据; 同内容重写幂等跳过; belongs_to
-    只作包含声明, 不参与覆盖.
-    """
+    """同事务追加断言和覆盖事件，按来源幂等，非用户消息仅保留待决证据。"""
     ensure_scope_tables(db)
-    default_year = (
-        date.fromtimestamp(message.timestamp).year if message.timestamp else date.today().year
+    anchor = (
+        date.fromtimestamp(message.timestamp) if message.timestamp is not None else date.today()
     )
     events: list[dict[str, Any]] = []
     contains = _contains_map(db, scope, revision)
-    for claim in parse_claims(message.content, role=message.role, default_year=default_year):
+    for claim in _claims(message, anchor):
         if message.role != "user" and claim.modality != MODALITY_UNCERTAIN:
             claim = claim.with_modality(MODALITY_UNCERTAIN)
         claim = inherit_subject_relation(db, scope, claim, revision, contains)
         claim_id = claim_identity(scope, mid, claim)
-        if _claim_exists(db, scope, claim_id) or _duplicate_value(db, scope, claim, revision):
+        if not _insert_claim(db, scope, mid, request_id, revision, claim_id, claim):
             continue
-        _insert_claim(db, scope, mid, request_id, revision, claim_id, claim)
         sync_temporal_facts(db, scope, mid, revision, claim)
         events.extend(reconcile_claim(db, scope, claim, claim_id, mid, revision, contains))
     return events
@@ -140,8 +149,8 @@ def _insert_claim(
     revision: int,
     claim_id: str,
     claim: ScopedClaim,
-) -> None:
-    db.execute(
+) -> bool:
+    result = db.execute(
         "INSERT OR IGNORE INTO scope_claims VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (
             scope,
@@ -164,36 +173,58 @@ def _insert_claim(
             1 if claim.preserved else 0,
         ),
     )
+    return result.rowcount == 1
 
 
-def _claim_exists(db: sqlite3.Connection, scope: str, claim_id: str) -> bool:
-    return (
-        db.execute(
-            "SELECT 1 FROM scope_claims WHERE user_id=? AND claim_id=?", (scope, claim_id)
-        ).fetchone()
-        is not None
-    )
-
-
-def _duplicate_value(
-    db: sqlite3.Connection, scope: str, claim: ScopedClaim, revision: int
-) -> bool:
-    """同主语/关系/值/范围/有效期的断言已存在时视为重复写入, 幂等跳过."""
-    row = db.execute(
-        "SELECT 1 FROM scope_claims WHERE user_id=? AND subject=? AND relation=? "
-        "AND value=? AND guard=? AND valid_from=? AND valid_to=? AND revision<=? LIMIT 1",
-        (
-            scope,
-            claim.subject,
-            claim.relation,
-            claim.value,
-            guard_to_json(claim.guard),
-            claim.valid_from,
-            claim.valid_to,
-            revision,
-        ),
-    ).fetchone()
-    return row is not None
+def _claims(message: SourceMessage, anchor: date) -> list[ScopedClaim]:
+    """保留原文与偏移，只在解析时去掉时间修饰语。"""
+    text = message.content
+    rename = re.fullmatch(r"\s*(\w+?)\s*(?:更名为|改名为)\s*(\w+)[。.]?\s*", text)
+    if rename:
+        old, new = rename[1].casefold(), rename[2].casefold()
+        return [
+            ScopedClaim(old, "rename", new, (), body=text, role=message.role, span_end=len(text))
+        ]
+    result = []
+    for claim in parse_claims(text, role=message.role, default_year=anchor.year):
+        if len(dict(claim.guard)) != len(claim.guard):
+            part = text[claim.span_start : claim.span_end]
+            local = parse_claims(part, role=message.role, default_year=anchor.year)
+            if len(local) != 1 or len(dict(local[0].guard)) != len(local[0].guard):
+                result.append(claim.with_modality(MODALITY_UNCERTAIN))
+                continue
+            claim = replace(claim, guard=local[0].guard)
+        body, start, end = calendar_window(claim.body, anchor)
+        if start and not claim.valid_from and not claim.valid_to:
+            parsed = parse_claims(body.strip("， ,"), role=message.role, default_year=anchor.year)
+            matches = [item for item in parsed if item.value == claim.value]
+            if len(matches) != 1:
+                result.append(claim.with_modality(MODALITY_UNCERTAIN))
+                continue
+            claim = replace(
+                matches[0],
+                valid_from=start,
+                valid_to=end,
+                body=claim.body,
+                span_start=claim.span_start,
+                span_end=claim.span_end,
+            )
+        if (
+            claim.relation == "home"
+            and claim.modality == MODALITY_ASSERT
+            and re.match(r"^\s*\S+\s+(?:moved|relocated)\s+to\b", claim.body, re.I)
+        ):
+            claim = claim.with_modality(MODALITY_REPLACE)
+        if claim.subject in ("正式", "确认", "正式确认"):
+            claim = replace(claim, subject="")
+        if (
+            text[claim.span_end : claim.span_end + 1] in ("?", "？")
+            or claim.body.rstrip().endswith(("吗", "么", "是否", "?", "？"))
+            or claim.subject.casefold() in {"他", "她", "它", "他们", "he", "she", "they", "it"}
+        ):
+            claim = claim.with_modality(MODALITY_UNCERTAIN)
+        result.append(claim)
+    return result
 
 
 def _contains_map(
@@ -202,7 +233,7 @@ def _contains_map(
     """从库内 belongs_to 断言整理包含映射; 只消费显式声明, 不做地名推断."""
     rows = db.execute(
         "SELECT subject, value FROM scope_claims WHERE user_id=? AND relation='belongs_to' "
-        "AND revision<=? ORDER BY revision",
+        "AND modality='assert' AND role='user' AND revision<=? ORDER BY revision",
         (scope, revision),
     ).fetchall()
     contains: dict[tuple[str, str], list[tuple[str, str]]] = {}
@@ -221,63 +252,47 @@ def inherit_subject_relation(
     revision: int,
     contains: dict[tuple[str, str], tuple[tuple[str, str], ...]] | None = None,
 ) -> ScopedClaim:
-    """主语或关系省略时依据库内唯一候选做确定性继承; 不唯一则降级为不确定.
-
-    继承只来自写入之前的用户断言; 否定子句点名的旧值优先用于锁定候选;
-    候选的主语或关系仍不唯一时保留证据并降级, 不覆盖任何已确认的值.
-    """
-    del contains  # 预留: 包含消解暂不参与继承, 保留形参以稳定调用约定.
-    if claim.subject and claim.relation:
+    """只从唯一的已确认候选继承省略项，歧义保留待决。"""
+    if claim.relation == "belongs_to":
         return claim
-    rows = db.execute(
-        "SELECT * FROM scope_claims WHERE user_id=? AND revision<? AND role='user' "
-        "AND relation<>'belongs_to' ORDER BY revision DESC, rowid DESC LIMIT 64",
-        (scope, revision),
-    ).fetchall()
+    rows = current_candidates(db, scope, revision)
+    names = renamed_subjects(rows)
+    subject = names.get(claim.subject, claim.subject)
+    if claim.relation == "rename":
+        if (
+            subject in {"他", "她", "它", "他们", "he", "she", "they", "it"}
+            or subject == claim.value
+            or subject != claim.subject
+            or any(row["subject"] == claim.value for row in rows)
+            or claim.value in names
+        ):
+            return claim.with_modality(MODALITY_UNCERTAIN)
+        return claim
+    if subject and claim.relation:
+        return replace(claim, subject=subject)
     shape = value_shape(claim.value) if claim.value else ""
-    narrowed: list[sqlite3.Row] = []
+    candidates = set()
     for row in rows:
-        if not _subject_compatible(claim.subject, str(row["subject"])):
+        if row["modality"] == MODALITY_UNCERTAIN or row["relation"] == "rename":
             continue
-        if claim.relation and claim.relation != str(row["relation"]):
+        name = names.get(row["subject"], row["subject"])
+        if subject and subject != name:
             continue
-        if guard_conflicts(claim.guard, guard_from_json(str(row["guard"]))):
+        if claim.relation and claim.relation != row["relation"]:
             continue
-        if claim.old_value and str(row["value"]) == claim.old_value:
-            narrowed = [row]
-            break
-        if shape and shape != value_shape(str(row["value"])):
+        if claim.old_value and row["value"] != claim.old_value:
             continue
-        narrowed.append(row)
-    subjects = {str(row["subject"]) for row in narrowed if row["subject"]}
-    relations = {str(row["relation"]) for row in narrowed if row["relation"]}
-    subject = claim.subject or (sorted(subjects)[0] if len(subjects) == 1 else "")
-    relation = claim.relation or (sorted(relations)[0] if len(relations) == 1 else "")
-    if (not subject or not relation) and claim.modality != MODALITY_UNCERTAIN:
-        claim = claim.with_modality(MODALITY_UNCERTAIN)
-    return ScopedClaim(
-        subject=subject,
-        relation=relation,
-        value=claim.value,
-        guard=claim.guard,
-        valid_from=claim.valid_from,
-        valid_to=claim.valid_to,
-        modality=claim.modality,
-        span_start=claim.span_start,
-        span_end=claim.span_end,
-        body=claim.body,
-        role=claim.role,
-        old_value=claim.old_value,
-        preserved=claim.preserved,
-    )
-
-
-def _subject_compatible(left: str, right: str) -> bool:
-    """主语相容: 相等、一方省略, 或短主语被另一方包含 (「图书馆」⊂「原图书馆安排」)."""
-    if not left or not right:
-        return True
-    return (
-        left == right
-        or (len(right) >= 2 and right in left)
-        or (len(left) >= 2 and left in right)
-    )
+        if shape and shape != value_shape(row["value"]):
+            continue
+        guard = guard_from_json(row["guard"])
+        if guard_conflicts(claim.guard, guard):
+            continue
+        if claim.valid_from and row["valid_to"] and row["valid_to"] <= claim.valid_from:
+            continue
+        if claim.valid_to and row["valid_from"] and claim.valid_to <= row["valid_from"]:
+            continue
+        candidates.add((name, row["relation"], claim.guard or guard))
+    if len(candidates) != 1:
+        return claim.with_modality(MODALITY_UNCERTAIN)
+    subject, relation, guard = candidates.pop()
+    return replace(claim, subject=subject, relation=relation, guard=guard)

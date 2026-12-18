@@ -1,0 +1,165 @@
+diff --git a/src/dmsa/memory/coding/schema.py b/src/dmsa/memory/coding/schema.py
+--- a/src/dmsa/memory/coding/schema.py
++++ b/src/dmsa/memory/coding/schema.py
+@@ -3,6 +3,7 @@
+ import secrets
+ import sqlite3
+ 
++from dmsa.memory.coding.schema_binding_cleanup import CLEARED_BINDINGS_SQL
+ from dmsa.memory.coding.schema_events import (
+     FACT_STATUS_EVENTS_BACKFILL,
+     FACT_STATUS_EVENTS_SCHEMA,
+@@ -279,6 +280,7 @@
+     suffix += SCOPE_CLAIMS_SCHEMA + SCOPE_OVERRIDES_SCHEMA
+     suffix += FACT_STATUS_EVENTS_BACKFILL
+     suffix += OBSERVATION_STATUS_EVENTS_BACKFILL
++    suffix += CLEARED_BINDINGS_SQL
+     try:
+         db.executescript("BEGIN IMMEDIATE;" + prefix + SCHEMA + suffix + "COMMIT;")
+         db.execute(
+diff --git a/src/dmsa/memory/coding/schema_binding_cleanup.py b/src/dmsa/memory/coding/schema_binding_cleanup.py
+new file mode 100644
+--- /dev/null
++++ b/src/dmsa/memory/coding/schema_binding_cleanup.py
+@@ -0,0 +1,20 @@
++"""兼容旧版清除后遗留的来源绑定，仅在开库迁移事务中执行。"""
++
++# epoch 也会随正常写入递增，不能单靠版本差或原件缺失认定整个分区已清除。
++# 先按空分区筛选，再用绑定主键的分区前缀定位，保留已重新写入的分区。
++CLEARED_BINDINGS_SQL = """
++DELETE FROM source_bindings
++WHERE user_id IN (
++    SELECT e.user_id FROM scope_epochs AS e
++    WHERE typeof(e.epoch)='integer'
++      AND NOT EXISTS (SELECT 1 FROM corpus WHERE user_id=e.user_id)
++      AND NOT EXISTS (SELECT 1 FROM requests WHERE user_id=e.user_id)
++      AND NOT EXISTS (SELECT 1 FROM messages WHERE user_id=e.user_id)
++      AND NOT EXISTS (SELECT 1 FROM chunks WHERE user_id=e.user_id)
++      AND NOT EXISTS (SELECT 1 FROM scope_claims WHERE user_id=e.user_id)
++      AND NOT EXISTS (SELECT 1 FROM temporal_facts WHERE user_id=e.user_id)
++)
++AND typeof(revision)='integer' AND revision > 0
++AND revision < (SELECT epoch FROM scope_epochs WHERE user_id=source_bindings.user_id)
++AND NOT EXISTS (SELECT 1 FROM messages WHERE id=source_bindings.message_id);
++"""
+diff --git a/tests/test_binding_clear_upgrade.py b/tests/test_binding_clear_upgrade.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_binding_clear_upgrade.py
+@@ -0,0 +1,116 @@
++"""旧版清除后重新升级，只清理有清除证据的孤立来源绑定。"""
++
++import sqlite3
++from contextlib import closing
++from pathlib import Path
++
++import pytest
++
++from dmsa.memory import CodingMemory, SourceMessage
++from dmsa.memory.coding.models import CodingMemoryError
++from dmsa.memory.coding.temporal import AsOf
++
++
++def write(mem: CodingMemory, user: str, city: str, rid: str = "r") -> int:
++    """用相同请求号验证不同分区和不同时代的写入。"""
++    return mem.add(rid, user, "s", [SourceMessage("user", f"Nira lives in {city}.")])
++
++
++def legacy_clear(mem: CodingMemory, user: str) -> None:
++    """模拟旧程序执行清除、却不认识新增绑定表的最终状态。"""
++    db = mem.store.db
++    rows = db.execute("SELECT * FROM source_bindings WHERE user_id=?", (user,)).fetchall()
++    mem.delete_scope(user)
++    with db:
++        db.executemany("INSERT INTO source_bindings VALUES(?,?,?,?,?,?)", rows)
++
++
++def bindings(db: sqlite3.Connection) -> list[tuple[object, ...]]:
++    """按完整行比较，连同摘要和版本一起保护。"""
++    return [tuple(row) for row in db.execute("SELECT * FROM source_bindings ORDER BY 1,2")]
++
++
++def test_reuse_after_clear(tmp_path: Path) -> None:
++    """旧分区可复用请求号，其他用户历史、绑定与代次不变。"""
++    path = tmp_path / "db"
++    with closing(CodingMemory(path)) as m:
++        write(m, "b", "Lima")
++        write(m, "b", "Paris", "next")
++        keep = bindings(m.store.db)
++        write(m, "a", "Nice")
++        legacy_clear(m, "a")
++    with closing(CodingMemory(path)) as m:
++        assert write(m, "a", "Delft") == 3
++        assert write(m, "a", "Delft") == 3
++    with closing(CodingMemory(path)) as m:
++        db = m.store.db
++        assert [r for r in bindings(db) if r[0] == "b"] == keep
++        assert dict(db.execute("SELECT user_id,epoch FROM scope_epochs")) == {"a": 3, "b": 2}
++        q = "Where does Nira live?"
++        assert not m.temporal.search(q, "a", 5, as_of=AsOf(revision=1)).hits
++        assert [h.content.split()[-1] for h in m.search(q, "a", 5)] == ["Delft."]
++        old = m.temporal.search(q, "b", 5, as_of=AsOf(revision=1))
++        assert [h.content.split()[-1] for h in old.hits] == ["Lima."]
++
++
++@pytest.mark.parametrize(
++    "case",
++    ["missing", "equal", "future", "malformed", "corpus", "live", "partial", "message", "chunk"],
++)
++def test_unproven_clear(tmp_path: Path, case: str) -> None:
++    """缺少明确清除证据、局部损坏或已经重新写入的分区都不能删。"""
++    path = tmp_path / "db"
++    with closing(CodingMemory(path)) as m:
++        write(m, "a", "Nice")
++        db = m.store.db
++        message = db.execute("SELECT * FROM messages").fetchone()
++        chunk = db.execute("SELECT * FROM chunks").fetchone()
++        legacy_clear(m, "a")
++        if case == "live":
++            write(m, "a", "Paris", "next")
++        with db:
++            if case == "missing":
++                db.execute("DELETE FROM scope_epochs")
++            elif case == "equal":
++                db.execute("UPDATE scope_epochs SET epoch=1")
++            elif case == "future":
++                db.execute("UPDATE source_bindings SET revision=3")
++            elif case == "malformed":
++                db.execute("UPDATE scope_epochs SET epoch='unknown'")
++            elif case == "corpus":
++                db.execute("INSERT INTO corpus VALUES('a',2)")
++            elif case == "partial":
++                db.execute("INSERT INTO requests VALUES('a','r','s','hash',1)")
++            elif case == "message":
++                db.execute("INSERT INTO messages VALUES(?,?,?,?,?,?,?,?)", message)
++            elif case == "chunk":
++                marks = ",".join("?" for _ in chunk)
++                db.execute(f"INSERT INTO chunks VALUES({marks})", chunk)
++        before = bindings(db)
++    with closing(CodingMemory(path)) as m:
++        assert bindings(m.store.db) == before
++
++
++def test_cleanup_rollback(tmp_path: Path) -> None:
++    """在第二次删除前注入失败，确认整批回滚，解除后再次开库可修复。"""
++    path = tmp_path / "db"
++    with closing(CodingMemory(path)) as m:
++        for user in ("a", "b"):
++            write(m, user, "Nice")
++            legacy_clear(m, user)
++        before = bindings(m.store.db)
++        m.store.db.execute(
++            "CREATE TRIGGER stop_cleanup BEFORE DELETE ON source_bindings "
++            "WHEN (SELECT count(*) FROM source_bindings)=1 "
++            "BEGIN SELECT RAISE(FAIL,'stop cleanup'); END"
++        )
++        m.store.db.commit()
++    with pytest.raises(CodingMemoryError, match="initialize"), closing(CodingMemory(path)):
++        pass
++    with closing(sqlite3.connect(path)) as db:
++        assert bindings(db) == before
++        assert dict(db.execute("SELECT user_id,epoch FROM scope_epochs")) == {"a": 2, "b": 2}
++        db.execute("DROP TRIGGER stop_cleanup")
++    with closing(CodingMemory(path)) as m:
++        assert not bindings(m.store.db)
++        assert write(m, "a", "Delft") == 3

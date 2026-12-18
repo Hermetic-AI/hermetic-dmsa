@@ -1,4 +1,4 @@
-# Active memory retrieval
+# 主动检索：触发条件和证据选择
 
 MemoryLayer 在 PMD 原有检索评分之前建立 ACTIVE 且未过期的候选集，
 再选择 cosine 排名前 `2*k` 个种子。祖先扩展仍使用 PMD 的 lineage 遍历，

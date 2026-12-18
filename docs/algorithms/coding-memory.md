@@ -1,4 +1,4 @@
-# Coding Memory 证据检索
+# 证据检索：代码锚点与排序
 
 `CodingMemory` 在用户 scope 内保存原始有序消息，并按消息切成最多 1800 字符的重叠
 片段。每个片段保留原消息字符偏移、角色、请求、会话、路径、符号和保守 outcome。
@@ -63,8 +63,7 @@ LIKE 兜底通道，同 scope 内对 `text/paths/symbols` 做转义后的字面�
 包内且测试路径除通用测试目录外不带包信息时（`src/click/core.py` 之于
 `tests/test_arguments.py`），只能按包范围回退，且仅当该档只有一个候选补丁时才生效；扁平布局
 （`src/cache.py`）不做回退。回退提高了应绑未绑的覆盖率，也会在包内遇到无关测试时产生错绑，
-两项代价在 `benchmarks/coding/attribution_audit.py` 的反例集上分别计数（见
-[论文映射](../paper-mapping.md) 的「字段级归因的绑定强度与代价」）。
+两项代价在 `benchmarks/coding/attribution_audit.py` 的反例集上分别计数。
 
 回退档不只改变归因口径，它**改变了写入路径产出的证据本身**：`verdicts` 现在按最高档挑候选
 补丁，于是包范围回退会多绑出验证事件，`coding.episodes` 随之多生成经验卡、`[anchors]` 行随之
@@ -243,7 +242,7 @@ ABA 指纹。`save_repo_snapshot(user_id, root, repo=...)` 写入与检索相同
 
 固定门禁只认 recall / NDCG / token，要求至少一例严格改善；lineage 不制造新的相关命中，只是在已有候选上标注"这条已被取代"，因此两臂检索质量相同，门禁按设计拒绝自动激活。这是正确的行为，不是缺陷：**lineage 是透明度通道，不是排序优化通道**，它应由调用方按场景显式打开（例如需要审计"结论是否已被推翻"的调试会话），而不是靠只认排序指标的门禁自动上位。若将来要让它自动晋升，必须先扩展门禁维度（把"取代信息送达率"纳入接受条件），并重新标定。
 
-**更新（2026-12-08，待优化点 #7 已解决）：** 门禁已扩展为 `offline-rsi-gate-v3`，把「取代信息送达率 / provenance 正确性」作为全测或全不测的透明度维度纳入接受条件，并重标定成本规则（实测透明度收益可为标记文本付 token）。同语料重放下 lineage 以送达率 0.00→1.00 严格改善、无任何回退，`gate_passed: true`——lineage 现在可自动晋升。详见 `docs/algorithms/offline-rsi.md` 与 `docs/paper-mapping.md`。
+**更新（2026-12-08，待优化点 #7 已解决）：** 门禁已扩展为 `offline-rsi-gate-v3`，把「取代信息送达率 / provenance 正确性」作为全测或全不测的透明度维度纳入接受条件，并重标定成本规则（实测透明度收益可为标记文本付 token）。同语料重放下 lineage 以送达率 0.00→1.00 严格改善、无任何回退，`gate_passed: true`——lineage 现在可自动晋升。详见 `docs/algorithms/offline-rsi.md` 与 `docs/evaluation/paper-mapping.md`。
 
 复现：
 

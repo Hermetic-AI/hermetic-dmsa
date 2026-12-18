@@ -1,12 +1,10 @@
-"""库内证据复查的数据结构: 候选、预算、目标、决策、来源行与只读端口.
-
-只有不可变数据与参数校验, 不含触发规则与数据库访问; 规则在
-:mod:`dmsa.memory.kernel.recheck`, 合并与记账在
-:mod:`dmsa.memory.kernel.recheck_merge`.
-"""
+"""库内复查的预算、目标、诊断与只读端口。"""
 
 from __future__ import annotations
 
+import hashlib
+import math
+import threading
 from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from typing import Literal, Protocol
@@ -39,13 +37,7 @@ MAX_TARGETS = 2
 
 @dataclass(frozen=True)
 class RecheckCandidate:
-    """首轮候选的复查视图; 由 05 装配, 本模块只读不改.
-
-    ``clause`` 是可选的显式条款键(``subject|relation``); 失效与状态标志来自
-    05 的 ``support_state``: ``superseded``(被取代)、``revoked``(已撤销)、
-    ``unsupported``(待补, support_lost)、``disputed``(争议)。它们只影响触发
-    判断, 不改变候选正文。
-    """
+    """首轮候选与状态闸门提供的元数据。"""
 
     source_id: str
     text: str
@@ -63,20 +55,22 @@ class RecheckCandidate:
             raise CodingMemoryValidationError("source_id must be nonempty text")
         if not isinstance(self.text, str) or not self.text.strip():
             raise CodingMemoryValidationError("text must be nonempty text")
-        if isinstance(self.revision, bool) or type(self.revision) is not int or self.revision < 0:
+        if type(self.revision) is not int or self.revision < 0:
             raise CodingMemoryValidationError("revision must be a nonnegative integer")
 
     def to_dict(self) -> dict[str, object]:
-        """返回可序列化的候选摘要."""
-        return {
-            "source_id": self.source_id,
-            "revision": self.revision,
-            "clause": self.clause,
-            "superseded": self.superseded,
-            "revoked": self.revoked,
-            "unsupported": self.unsupported,
-            "disputed": self.disputed,
-        }
+        """隐藏用户正文和条款。"""
+        return {k: v for k, v in vars(self).items() if k not in ("text", "clause")}
+
+
+@dataclass
+class _Allowance:
+    """同一请求的不可变预算副本共享一次领取状态。"""
+
+    taken: bool = False
+
+
+_CLAIM = threading.Lock()
 
 
 @dataclass(frozen=True)
@@ -85,21 +79,54 @@ class RecheckBudget:
 
     max_lookups: int = 1
     max_candidates: int = 8
+    max_sql: int = 1
+    max_targets: int = MAX_TARGETS
+    deadline: float | None = None  # time.monotonic() 绝对秒数
+    _allowance: _Allowance = field(default_factory=_Allowance, compare=False, repr=False)
 
     def __post_init__(self) -> None:
-        """把额度限制在 0..1 与 1..50, 防止递归或扩大候选."""
-        if type(self.max_lookups) is not int or not 0 <= self.max_lookups <= 1:
-            raise CodingMemoryValidationError("max_lookups must be 0 or 1")
-        if type(self.max_candidates) is not int or not 1 <= self.max_candidates <= 50:
-            raise CodingMemoryValidationError("max_candidates must be in [1, 50]")
+        """所有开销维度均允许耗尽。"""
+        bounds = {"max_lookups": 1, "max_candidates": 50, "max_sql": 1, "max_targets": MAX_TARGETS}
+        for name, upper in bounds.items():
+            value = getattr(self, name)
+            if type(value) is not int or not 0 <= value <= upper:
+                raise CodingMemoryValidationError(f"{name} must be in [0, {upper}]")
+        if self.deadline is not None and (
+            type(self.deadline) not in (int, float) or not math.isfinite(self.deadline)
+        ):
+            raise CodingMemoryValidationError("deadline must be finite")
+
+    @property
+    def available(self) -> bool:
+        """任一额度归零即停止。"""
+        return not self._allowance.taken and all(
+            (self.max_lookups, self.max_candidates, self.max_sql, self.max_targets)
+        )
+
+    def claim(self, plan: RecheckBudget) -> bool:
+        """检查并占用计划与执行两端额度，锁只覆盖内存标记。"""
+        with _CLAIM:
+            if not self.available or not plan.available:
+                return False
+            self._allowance.taken = plan._allowance.taken = True
+            return True
 
     def consume(self) -> RecheckBudget:
-        """原子扣减一次额度; 调用方持有返回值后无法再借出第二次."""
-        return replace(self, max_lookups=self.max_lookups - 1)
+        """扣除唯一一次调用。"""
+        return replace(self, max_lookups=0)
 
     def to_dict(self) -> dict[str, int]:
-        """返回可序列化的剩余额度."""
-        return {"max_lookups": self.max_lookups, "max_candidates": self.max_candidates}
+        """汇总额度。"""
+        return {k: v for k, v in vars(self).items() if k.startswith("max_")}
+
+
+@dataclass
+class ReadMeter:
+    """仅一次端口调用共享的计数器，异常时保留已发生的开销。"""
+
+    deadline: float  # perf_counter 绝对秒数，仅在本次调用有效
+    sql: int = 0
+    returned: int = 0
 
 
 @dataclass(frozen=True)
@@ -146,8 +173,7 @@ class RecheckTarget:
         """返回可序列化的目标."""
         return {
             "kind": self.kind,
-            "key": self.key,
-            "terms": list(self.terms),
+            "key_digest": hashlib.sha256(self.key.encode()).hexdigest()[:16],
             "source_ids": list(self.source_ids),
         }
 
@@ -168,6 +194,8 @@ class RecheckDecision:
 
     def __post_init__(self) -> None:
         """动作与目标必须自洽: lookup 至少一个目标, stop 不得带目标."""
+        if type(self.limit) is not int or self.limit < 0:
+            raise CodingMemoryValidationError("invalid lookup limit")
         if self.action not in ("lookup", "stop"):
             raise CodingMemoryValidationError("unknown recheck action")
         if self.action == "lookup" and not self.targets:
@@ -181,27 +209,20 @@ class RecheckDecision:
         return self.action == "lookup"
 
     def to_dict(self) -> dict[str, object]:
-        """返回可序列化的决策与剩余预算."""
+        """决策摘要不包含查询和用户原文。"""
+        keys = ("action", "reason", "limit", "known_rev", "valid_at")
+        values = {key: getattr(self, key) for key in keys}
         return {
-            "action": self.action,
-            "reason": self.reason,
-            "query": self.query,
+            **values,
             "signals": list(self.signals),
-            "targets": [target.to_dict() for target in self.targets],
-            "limit": self.limit,
-            "known_rev": self.known_rev,
-            "valid_at": self.valid_at,
+            "targets": [t.to_dict() for t in self.targets],
             "budget": self.budget.to_dict(),
         }
 
 
 @dataclass(frozen=True)
 class RecheckRow:
-    """补查读到的一条来源; 只读快照, 不参与写回或事实合成.
-
-    ``source_id`` 是切片 ID, ``message_id`` 与 ``start/end`` 用于按「消息 ID +
-    版本 + 原文区间」追溯; 事实表没有字符偏移时两个端点保持 0。
-    """
+    """补查来源和原文半开区间。"""
 
     source_id: str
     text: str
@@ -221,28 +242,16 @@ class RecheckRow:
         """拒绝空来源与非法版本号."""
         if not isinstance(self.source_id, str) or not self.source_id.strip():
             raise CodingMemoryValidationError("recheck row source_id must be nonempty text")
-        if isinstance(self.revision, bool) or type(self.revision) is not int or self.revision < 0:
+        if type(self.revision) is not int or self.revision < 0:
             raise CodingMemoryValidationError("recheck row revision must be nonnegative")
-        if isinstance(self.start, bool) or type(self.start) is not int or self.start < 0:
+        if type(self.start) is not int or self.start < 0:
             raise CodingMemoryValidationError("recheck row start must be nonnegative")
-        if isinstance(self.end, bool) or type(self.end) is not int or self.end < self.start:
+        if type(self.end) is not int or self.end < self.start:
             raise CodingMemoryValidationError("recheck row end must not precede start")
 
     def to_dict(self) -> dict[str, object]:
-        """返回可序列化的来源行."""
-        return {
-            "source_id": self.source_id,
-            "message_id": self.message_id,
-            "revision": self.revision,
-            "kind": self.kind,
-            "key": self.key,
-            "start": self.start,
-            "end": self.end,
-            "valid_from": self.valid_from,
-            "valid_until": self.valid_until,
-            "superseded": self.superseded,
-            "revoked": self.revoked,
-        }
+        """仅输出来源和版本，隐藏原文。"""
+        return {k: v for k, v in vars(self).items() if k not in ("text", "key", "clause")}
 
 
 @dataclass(frozen=True)
@@ -257,6 +266,9 @@ class LookupOutcome:
     reason: str = ""
     budget: RecheckBudget = field(default_factory=RecheckBudget)
 
+    sql_count: int = 0
+    returned_rows: int = 0
+
     @property
     def consumed(self) -> bool:
         """额度是否已被本次调用占用."""
@@ -265,10 +277,9 @@ class LookupOutcome:
     def to_dict(self) -> dict[str, object]:
         """返回可序列化的取证摘要."""
         return {
-            "attempted": self.attempted,
-            "reason": self.reason,
-            "error": self.error,
+            **vars(self),
             "rows": len(self.rows),
+            "target_count": len(self.targets),
             "elapsed_ms": round(self.elapsed_ms, 3),
             "budget": self.budget.to_dict(),
             "targets": [target.to_dict() for target in self.targets],
@@ -276,7 +287,7 @@ class LookupOutcome:
 
 
 class RecheckLookup(Protocol):
-    """只读补查端口: 实现方负责 scope/版本/时间过滤, 本模块不触库."""
+    """只读补查端口。"""
 
     def __call__(
         self,
@@ -286,5 +297,4 @@ class RecheckLookup(Protocol):
         known_rev: int | None,
         valid_at: str | None,
     ) -> Sequence[RecheckRow]:
-        """按目标读取同 scope 的来源; 不得跨用户取回后再过滤."""
-        ...
+        """按目标读取已授权来源。"""

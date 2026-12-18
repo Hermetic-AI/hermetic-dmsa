@@ -11,6 +11,7 @@ from typing import Any
 from fastapi import APIRouter, Depends
 
 from dmsa.console.app_state import AppState
+from dmsa.console.comparison.datasets import preview
 from dmsa.console.serializers import jsonable
 from dmsa.console.services import dataset_files, dataset_registry
 
@@ -33,9 +34,11 @@ def build_router(state: AppState) -> APIRouter:
 
     @router.get("/datasets/{key:path}/preview")
     def get_preview(
-        key: str, path: str, limit: int = dataset_files.MAX_PREVIEW_RECORDS
+        key: str, path: str = "", limit: int = dataset_files.MAX_PREVIEW_RECORDS
     ) -> dict[str, Any]:
         """预览数据集文件；超过 32 MB 只回元数据与本地读取提示。"""
+        if key.startswith("ds_") and not path:
+            return preview(state.comparison.store, state.settings, key, limit)
         entry = dataset_registry.find(state.settings, key)
         return _json(dataset_files.preview(entry, path, limit))
 

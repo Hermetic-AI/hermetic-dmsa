@@ -117,6 +117,13 @@ class WriteService:
                 threshold=selected.admission_similarity,
                 author=author,
             )
+            if (
+                verdict.reason == "redundant"
+                and verdict.duplicate_of
+                and any(msg.role == "user" for msg in parsed)
+                and self._reasserts_superseded(scope, verdict.duplicate_of, parsed)
+            ):
+                verdict = AdmissionDecision(True, "novel", 1.0)
         if verdict.reason == "redundant" and any(
             msg.parts
             or (msg.role in ("user", "tool") and changes_observations(msg.content))
@@ -170,6 +177,27 @@ class WriteService:
             # 影子实验 (01 第二阶段): 事务提交后回放固定提案, 失败不影响正式写入.
             replay_after_commit(self.store, scope, revision)
         return AdmissionResult(revision, verdict, degraded)
+
+    def _reasserts_superseded(
+        self, scope: str, duplicate_id: str, messages: tuple[SourceMessage, ...]
+    ) -> bool:
+        """新请求逐字重申已被替换的来源时，不能按历史文本去重。"""
+        db = self.store.db
+        if not db.execute(
+            "SELECT 1 FROM sqlite_master WHERE name='scope_overrides'"
+        ).fetchone():
+            return False
+        row = db.execute(
+            "SELECT m.content FROM chunks c JOIN messages m ON m.id=c.message_id "
+            "AND m.user_id=c.user_id JOIN scope_claims s ON s.mid=m.id AND s.user_id=m.user_id "
+            "JOIN scope_overrides o ON o.user_id=s.user_id AND o.old_claim_id=s.claim_id "
+            "WHERE c.user_id=? AND c.id=? AND m.role='user' AND o.op IN ('REPLACE','RETRACT') "
+            "LIMIT 1",
+            (scope, duplicate_id),
+        ).fetchone()
+        return row is not None and any(
+            msg.role == "user" and msg.content == row[0] for msg in messages
+        )
 
     def _amount_differs_from_duplicate(
         self, messages: tuple[SourceMessage, ...], duplicate_id: str

@@ -137,7 +137,7 @@ async function renderCurrent() {
       refresh: () => renderCurrent(),
     };
     const view = await module.render(ctx);
-    if (token !== renderToken) return;
+    if (token !== renderToken) { view.destroy?.(); return; }
     clear(outlet);
     outlet.appendChild(view);
     activeView = view;

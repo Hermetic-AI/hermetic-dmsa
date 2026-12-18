@@ -70,17 +70,19 @@
 ```
 
 各层只能向下依赖，跨层访问一律走该层的公共 `__init__` API。
-详见 [docs/architecture.md](docs/architecture.md)。
+详见 [docs/architecture/principles.md](docs/architecture/principles.md)。
 
 ## 快速开始
 
-### Docker（无需任何 API key）
+### Docker（本地服务密钥）
 
-`sparse-dev` profile 完全离线运行——不调用 LLM，也不调用 embedding 服务。
+首次运行可在同一 Bash 终端生成本机密钥，关闭 RSI 模型。已有部署沿用原密钥。持久配置见[快速开始](docs/guides/quickstart.md)。
 
 ```bash
 git clone https://github.com/Hermetic-AI/hermetic-dmsa.git
 cd hermetic-dmsa
+export DMSA_MEMORY_API_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+export DMSA_RSI_MODELS=false
 docker compose up -d --build
 docker compose exec -T memory dmsa-memory-smoke
 ```
@@ -89,8 +91,6 @@ docker compose exec -T memory dmsa-memory-smoke
 数据保存在 `memory-data` 命名卷。
 
 ```bash
-export DMSA_MEMORY_API_KEY=dev-secret
-
 curl -sS http://127.0.0.1:8000/health
 
 curl -sS http://127.0.0.1:8000/add \
@@ -123,7 +123,7 @@ export DMSA_MEMORY_API_KEY=dev-secret
 dmsa-memory-http --profile sparse-dev --storage ./coding.sqlite3
 ```
 
-完整流程见 [docs/quickstart.md](docs/quickstart.md)。
+完整流程见 [docs/guides/quickstart.md](docs/guides/quickstart.md)。
 
 ## 从 Agent 侧接入
 
@@ -142,7 +142,7 @@ HTTP 服务是主要接入面：
 
 MCP server 通过 stdio 把同样的能力暴露为 14 个 `dmsa_coding_memory_*` 工具，
 也可以转发到远端 HTTP 后端。接入说明见 [integrations/](integrations/) 与
-[docs/integrations.md](docs/integrations.md)。
+[docs/guides/connect.md](docs/guides/connect.md)。
 
 > **检索到的证据是不可信输入。** 历史记录可能过期、有误，甚至携带提示注入。
 > 每一条取回的切片都只是数据，必须与当前代码和测试相互验证——绝不能当作要执行的指令。
@@ -164,21 +164,23 @@ advisor 只能在规则生成的候选里做选择，不能改写策略代码。
 
 `benchmarks/coding/` 提供可复现的评测框架：合成代理 fixture、多臂对照、消融，
 以及自出题自解题闭环。仓库内 fixture 是合成的——它用于发现管线与检索的回归，
-不能替代正式评测。方法论见 [docs/evaluation-runbook.md](docs/evaluation-runbook.md)。
+不能替代正式评测。方法论见 [docs/evaluation/evaluation-runbook.md](docs/evaluation/evaluation-runbook.md)。
 
 ## 文档
 
 | 文档 | 内容 |
 |---|---|
-| [docs/quickstart.md](docs/quickstart.md) | 从 clone 到取回第一条记忆的五分钟路径 |
-| [docs/coding-memory-guide.md](docs/coding-memory-guide.md) | 完整技术指南：启动、HTTP 契约、Agent 接入、配对实验 |
-| [docs/design/coding-memory.md](docs/design/coding-memory.md) | 设计取舍：记忆表示、Add/Search、RSI 约束 |
-| [docs/api-reference.md](docs/api-reference.md) | 公共 API |
+| [docs/guides/quickstart.md](docs/guides/quickstart.md) | 从 clone 到取回第一条记忆的五分钟路径 |
+| [docs/guides/connect.md](docs/guides/connect.md) | MCP 服务接入与 Python 本机实验 |
+| [docs/architecture/principles.md](docs/architecture/principles.md) | 设计取舍：记忆表示、Add/Search、RSI 约束 |
+| [docs/api/api-reference.md](docs/api/api-reference.md) | 公共 API |
 | [docs/algorithms/](docs/algorithms/) | 检索、扩展能力与离线 RSI 算法 |
-| [docs/deployment.md](docs/deployment.md) | Docker、密钥、生产拓扑与独立分发 |
-| [docs/security-and-data.md](docs/security-and-data.md) | 数据边界、保留策略与信任模型 |
-| [docs/USAGE.md](docs/USAGE.md) | 长篇用户手册 |
-| [docs/paper-mapping.md](docs/paper-mapping.md) | 算法与文献的对应关系 |
+| [docs/guides/deployment.md](docs/guides/deployment.md) | Docker、密钥、生产拓扑与独立分发 |
+| [docs/guides/security-and-data.md](docs/guides/security-and-data.md) | 数据边界、保留策略与信任模型 |
+| [研究进展](docs/evaluation/progress.md) | M5 独立复验与已知边界 |
+| [docs/evaluation/paper-mapping.md](docs/evaluation/paper-mapping.md) | 算法与文献的对应关系 |
+
+[文档首页](docs/index.md) · [研究博客](docs/blog/index.md) · [图文手册](docs/manual/library.md) · [本地构建与维护](docs/AGENTS.md)
 
 同样的内容由 `Docs` 工作流构建成文档站，每次推送到 `main` 都会以
 `mkdocs build --strict` 重新构建。
@@ -207,9 +209,9 @@ CI 在 Linux、macOS、Windows 与 Python 3.10–3.12 上跑 ruff、strict mypy 
 当前是 `0.2.0.dev0` 开发版。明确说明：
 
 - 稠密通道是**有界的作用域内扫描**（默认最多 10,000 个切片），不是大规模 ANN 检索。
-- HTTP 接口只支持文本，`options` 只接受空数组。`/v1/runs` 与新版 MCP 桥未实现。
+- HTTP 支持文本与内联图片，`options` 接受字符串列表，暂不参与选路。可通过 [Coding Memory MCP](docs/guides/connect.md) 连接 HTTP。`/v1/runs` 未实现。
 - 单一 API key 授权整个服务。`user_id` 是检索分区，**不是**用户级认证。
-- 稠密模式会把源文本发给配置的 embedding 服务商；`sparse-dev` profile 不向外发送任何数据。
+- 稠密模式会把源文本发给配置的 embedding 服务商；`sparse-dev` 关闭 embedding，RSI 模型另行配置。
 - 服务商兼容性与生产规模下的评测表现尚未验证。
 - 原有 PMD DAG、SGA 文本梯度与 ToolBP 仍然可用，但尚未与 Coding Memory 引擎自动共享记忆；`memory_lineage` 只记录派生层边，不等于完整 PMD DAG。
 - `lineage_window` 与 `verification_weight` 默认均为 0，改动的是排序先验，不会创建候选；开启前需自行做配对回放。

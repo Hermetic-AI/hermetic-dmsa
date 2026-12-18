@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-16T09:23:43.325726+08:00",
+  "actor": "M5 独立 06",
+  "official_score": null,
+  "code": {
+    "guard.py": "82ea5a2b8bdeb30e0d0b23dd5c39f90bb3dd0c6d0235e2252bf1dc5f63cd6039",
+    "audit.py": "c951c54faba9886c50a2764be99b39effb75e1a898d93b62618304b3d3075005",
+    "once.py": "ef25f89b48bd455adec93700ea6dbc44f5390b51eb74dacab045f4d1c262d8d0"
+  },
+  "groups": [
+    "seed=20261215",
+    "loan"
+  ],
+  "arms": [
+    "baseline",
+    "only_01",
+    "only_05",
+    "core_01_05",
+    "core_02",
+    "core_03",
+    "core_04",
+    "full"
+  ],
+  "repeat": 1,
+  "history_sha256": "16f370aca36232260dfab1475fd20ae95f1590ccfdfcb4be3219dc10dc672b7f",
+  "public_sha256": "b683597c64b3daae7913aa31b2987fc23481b6119ede0332e43501c75866f787",
+  "plan_sha256": "11ab85f4eb698a79b54c920afa82e87731bb3c171e5cb005ca236a7aa360c6e0",
+  "decision": "交接记录与本地清单支持首次产品回放。自登记起均视为已见，失败不重开。",
+  "notes": "种子按八题型，借阅单列。主比较核心加 02 对核心，次比较加 03 对核心。"
+}

@@ -1,0 +1,149 @@
+diff --git a/src/dmsa/memory/kernel/recheck_signals.py b/src/dmsa/memory/kernel/recheck_signals.py
+--- a/src/dmsa/memory/kernel/recheck_signals.py
++++ b/src/dmsa/memory/kernel/recheck_signals.py
+@@ -277,3 +277,24 @@
+         if not partial:
+             excluded.add(old.source_id)
+     return excluded, needed
++
++
++def fits_link(pointer: str, query: str, row: RecheckRow) -> bool:
++    """编号只负责定位。显式数值主体须与指针或问句相符，省略主体时沿用指针。"""
++    if row.revoked or row.superseded:
++        return False
++    if row.key not in bare_ids(row.key):
++        return row.key.casefold() in row.text.casefold()
++    if row.key not in bare_ids(row.text) or is_pointer(evidence_body(row.text), row.key):
++        return False
++    context = re.sub(r"[，,\s]|修订|是多少|多少", "", pointer + "。" + query)
++    if not re.search(r"[\u4e00-\u9fff]{2}", context) or not numeric_values(row.text):
++        return True
++    head = re.split(r"\d+(?![\d年月日])", row.text.replace(row.key, " "), maxsplit=1)[0]
++    head = re.sub(
++        r"修订通知|修订|例外表?|上限|限额|额度|金额|标准|调整为|改为|改成|每[人次月日天晚]|年起",
++        " ",
++        head,
++    )
++    topics = re.findall(r"[\u4e00-\u9fff]{2,}", head.strip("为是的 "))
++    return all(term in context for term in topics)
+diff --git a/src/dmsa/memory/kernel/support_recheck.py b/src/dmsa/memory/kernel/support_recheck.py
+--- a/src/dmsa/memory/kernel/support_recheck.py
++++ b/src/dmsa/memory/kernel/support_recheck.py
+@@ -15,8 +15,8 @@
+ from dmsa.memory.kernel.evidence_render import SEPARATOR
+ from dmsa.memory.kernel.recheck import finish_read, lookup_once, plan_recheck
+ from dmsa.memory.kernel.recheck_merge import RecheckReport, merge_evidence
+-from dmsa.memory.kernel.recheck_signals import revision_constraints, same_scope, scope_of
+-from dmsa.memory.kernel.recheck_text import has_replacement_marker, numeric_values
++from dmsa.memory.kernel.recheck_signals import fits_link, revision_constraints, same_scope, scope_of
++from dmsa.memory.kernel.recheck_text import bare_ids, has_replacement_marker, numeric_values
+ from dmsa.memory.kernel.recheck_types import RecheckBudget, RecheckCandidate
+ from dmsa.memory.kernel.scope_guards import guard_conflicts
+ from dmsa.memory.kernel.support_gate import DISPUTED, GateResult
+@@ -168,6 +168,7 @@
+             {}, features, DeliveryLimits(policy.max_tokens, allowed_ids=frozenset()), report
+         )
+     admitted = []
++    definitions: dict[str, set[str]] = {}
+     context = query_context(query)
+     links = {t.key: t.source_ids for t in decision.targets if t.kind != "clause"}
+     origins = {c.source_id: c for c in candidates}
+@@ -197,9 +198,14 @@
+             for i in links.get(row.key, ())
+         ):
+             continue
+-        if row.kind in ("pointer", "reference") and row.key.casefold() not in row.text.casefold():
+-            continue
++        if row.kind in ("pointer", "reference"):
++            if not all(fits_link(origins[i].text, query, row) for i in links[row.key]):
++                continue
++            if row.key in bare_ids(row.key):
++                definitions.setdefault(row.key, set()).add(row.text.strip())
+         admitted.append(row)
++    # 同号多解时不猜测，拒绝项仍交下游排除。
++    admitted = [r for r in admitted if len(definitions.get(r.key, ())) <= 1]
+     merge = merge_evidence(candidates, admitted, limit=top_k)
+     rejected = {r.source_id for r in extras} - {r.source_id for r in admitted}
+     if rejected:
+diff --git a/tests/test_recheck_link_subject.py b/tests/test_recheck_link_subject.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_recheck_link_subject.py
+@@ -0,0 +1,77 @@
++"""公开同号反例。逐字检查 HTTP 返回，不能仅验证补查找到过来源。"""
++
++from pathlib import Path
++
++import pytest
++
++from dmsa.memory import CodingMemory, SearchPolicy
++from tests.support_state_support import add, client, http_add, http_find
++from tests.test_recheck_02_replay import AMOUNT, NEW, OLD, POINTER, RULE, Q
++from tests.test_recheck_wiring import chunk_of, stage
++
++LINK = "南湾差旅额度详见修订 R8。"
++ASK = "南湾差旅额度是多少？"
++OTHER = "修订 R8：货场每月水费上限改为930元。"
++SHORT = "修订 R8：上限改为610元。"
++RIVAL = "修订 R8：上限改为620元。"
++
++
++@pytest.mark.parametrize(
++    ("pointer", "query", "docs", "expected"),
++    [
++        (POINTER, Q, ["修订 R7：仓库每月电费上限改为880元。"], POINTER),
++        (LINK, ASK, [OTHER], LINK),
++        (LINK, ASK, ["修订 R8：南湾货场水费额度为930元。"], LINK),
++        (LINK, ASK, [SHORT, RIVAL], LINK),
++        (LINK, ASK, [RIVAL, SHORT], LINK),
++        (LINK, ASK, [SHORT, OTHER], SHORT),
++        (LINK, ASK, [OTHER, SHORT], SHORT),
++        (LINK, ASK, [SHORT, SHORT], SHORT),
++        (POINTER, Q, [RULE], RULE),
++        (OLD, AMOUNT, [NEW], NEW),
++    ],
++)
++def test_linked_amount(
++    tmp_path: Path, pointer: str, query: str, docs: list[str], expected: str
++) -> None:
++    """无干扰、默认宽度。异主题与多解只留指针，保留唯一合法条款。"""
++    policy = SearchPolicy(scope_revision=1, support_state=1, recheck=1)
++    memory = CodingMemory(tmp_path / "db", policy=policy)
++    try:
++        with client(memory) as http:
++            http_add(http, "a", pointer)
++            for index, text in enumerate(docs):
++                http_add(http, f"b{index}", text)
++            assert http_find(http, query, top_k=1) == [expected]
++    finally:
++        memory.close()
++
++
++@pytest.mark.parametrize(
++    ("pointer", "query", "rule", "keep"),
++    [
++        (OLD, AMOUNT, "修订 R7：从2025年起，国内出差住宿上限改为600元。", True),
++        ("K23", "修订 K23 是多少？", "修订 K23：设备检修额度改为410元。", True),
++        ("K23", "K23", "修订 K23：设备检修额度改为410元。", True),
++        ("K23", "设备检修额度是多少？", "修订 K23：设备检修额度改为410元。", True),
++        ("K23", "设备检修额度是多少？", "修订 K23：商铺租金改为410元。", False),
++        ("设备检修额度详见例外 H3。", "设备检修额度是多少？", "例外 H3：商铺租金为410元。", False),
++        ("安全检查周期见修订 B5。", "安全检查周期？", "修订 B5：快递时效为3天。", False),
++        (LINK, ASK, "修订 R8：差旅上限改为610元。", True),
++    ],
++)
++def test_link_stage(tmp_path: Path, pointer: str, query: str, rule: str, keep: bool) -> None:
++    """强制首轮只见指针，验证原始消耗与候选拒绝，不受排序影响。"""
++    memory = CodingMemory(tmp_path / "db", policy=SearchPolicy(recheck=1))
++    try:
++        add(memory, "a", pointer)
++        add(memory, "b", rule)
++        source = chunk_of(memory, "b")
++        result = stage(memory, query, {chunk_of(memory, "a"): 1.0}, memory.policy)
++        assert result.report.outcome.sql_count == 1
++        assert result.report.outcome.returned_rows == 1
++        assert result.report.merge.added_ids == ((source,) if keep else ())
++        assert (source in result.ranks) == keep
++        assert (source in result.extra_hits.excluded) != keep
++    finally:
++        memory.close()

@@ -1,52 +1,60 @@
 site_name: hermetic-dmsa
-site_description: >-
-  A provenance-aware memory layer for coding agents — store what happened,
-  retrieve what applies, and improve the retrieval policy offline.
+site_description: Agent 记忆系统的接入指南、接口参考、算法、研究博客与图文手册。
 site_url: https://hermetic-ai.github.io/hermetic-dmsa/
 site_author: Hermetic AI Contributors
 repo_url: https://github.com/Hermetic-AI/hermetic-dmsa
 repo_name: Hermetic-AI/hermetic-dmsa
 edit_uri: edit/main/docs/
-copyright: Copyright &copy; 2026 Hermetic AI Contributors
+copyright: Copyright &copy; 2026 Hermetic AI Contributors · Apache 2.0
 
 docs_dir: docs
 site_dir: site
 exclude_docs: |
-  papers/
+  /note/
+  AGENTS.md
+  **/AGENTS.md
+watch:
+  - src/dmsa
+  - pyproject.toml
+  - docs-evidence.json
 
 theme:
   name: material
+  language: zh
+  custom_dir: overrides
+  font: false
+  logo: assets/mark.svg
+  favicon: assets/mark.svg
   features:
-    - navigation.sections
     - navigation.top
     - navigation.tracking
+    - navigation.sections
     - content.code.copy
     - content.action.edit
     - toc.follow
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: indigo
-      accent: indigo
+    - scheme: default
+      primary: white
       toggle:
         icon: material/weather-night
-        name: Switch to dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: indigo
-      accent: indigo
+        name: 切换到深色
+    - scheme: slate
+      primary: black
       toggle:
         icon: material/weather-sunny
-        name: Switch to light mode
-  icon:
-    repo: fontawesome/brands/github
+        name: 切换到浅色
 
-plugins:
-  - search
-
+plugins: []
 hooks:
+  - principles_docs.py
   - mkdocs_hooks.py
-
+  - workspace_docs.py
+  - ./current_docs.py
+extra_css:
+  - assets/docs.css
+  - assets/current.css
+extra_javascript:
+  - assets/find.js
 markdown_extensions:
   - admonition
   - attr_list
@@ -66,26 +74,41 @@ validation:
     unrecognized_links: warn
 
 nav:
-  - Home: index.md
-  - Getting started:
-      - Quick start: quickstart.md
-      - Architecture: architecture.md
-      - User manual: USAGE.md
-  - Coding Memory:
-      - Technical guide: coding-memory-guide.md
-      - Design: design/coding-memory.md
-      - HTTP API reference: api-reference.md
-      - Integrations: integrations.md
-      - Integrated RSI: integrated-rsi.md
-  - Algorithms:
-      - Coding Memory retrieval: algorithms/coding-memory.md
-      - Extension capabilities: algorithms/coding-memory-extensions.md
-      - Active memory retrieval: algorithms/active-memory-retrieval.md
-      - Offline RSI: algorithms/offline-rsi.md
-  - Operations:
-      - Deployment: deployment.md
-      - Security and data: security-and-data.md
-      - Evaluation runbook: evaluation-runbook.md
-      - Method card: method-card.md
-      - Paper mapping: paper-mapping.md
-      - Release checklist: release-checklist.md
+  - 当前版本: index.md
+  - 技术博客: blog/index.md
+  - 研究进展: evaluation/progress.md
+  - 技术原理:
+      - 00.1 记忆读写流程: architecture/principles.md
+      - 00.2 六个研究方向: algorithms/research.md
+      - 01 条件化局部更新: algorithms/1214-scope.md
+      - 01.1 当前任务状态: algorithms/task-state.md
+      - 02 库内证据复查: algorithms/1214-recheck.md
+      - 03 完整证据组合: algorithms/1214-sets.md
+      - 03.1 多条记忆的协同贡献: algorithms/pair-utility.md
+      - 04 原始证据定位: algorithms/1214-span.md
+      - 05 失效传播与历史一致性: algorithms/1214-state.md
+      - 06 反事实评测: algorithms/1214-eval.md
+      - 07 冲突中的确定答案: algorithms/certain-fields.md
+      - 08 来源独立性与转发追踪: algorithms/source-lineage.md
+      - 09 增量重算与按需重读: algorithms/incremental-state.md
+  - 使用指南:
+      - 快速开始: guides/quickstart.md
+      - 接入 Agent: guides/connect.md
+      - 部署与配置: guides/deployment.md
+      - 数据与安全: guides/security-and-data.md
+      - 控制台手册: manual/library.md
+  - 开发参考:
+      - 接口与默认值: api/reference.md
+      - HTTP 与 Python SDK: api/api-reference.md
+      - 反馈与策略演进: architecture/integrated-rsi.md
+      - 检索与排序: algorithms/coding-memory.md
+      - 检索扩展: algorithms/coding-memory-extensions.md
+      - 主动检索: algorithms/active-memory-retrieval.md
+      - 诊断证据: algorithms/diagnostic-evidence.md
+      - 离线策略验证: algorithms/offline-rsi.md
+  - 评测与论文:
+      - 运行评测: evaluation/evaluation-runbook.md
+      - 方法卡: evaluation/method-card.md
+      - 论文映射: evaluation/paper-mapping.md
+not_in_nav: |
+  /blog/

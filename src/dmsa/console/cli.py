@@ -3,7 +3,7 @@
 默认只读、只监听本机；写操作、后台任务与模型调用需要显式开关。
 令牌优先从环境变量读取（避免出现在进程列表里）；环境变量为空且没有显式
 ``--no-auth`` 时，生成一个随机令牌并持久化到数据库同目录的 ``console-token``，
-再把可直接打开的 URL 打进日志。
+日志只提示令牌文件位置。
 """
 
 from __future__ import annotations
@@ -33,6 +33,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--database", default="~/.dmsa/coding-memory.sqlite")
     parser.add_argument("--repo-root", default=".", help="repository root for benchmarks/datasets")
+    parser.add_argument(
+        "--dataset-root",
+        action="append",
+        default=[],
+        help="extra directory allowed as evaluation dataset input (repeatable)",
+    )
     parser.add_argument("--host", default=DEFAULT_HOST)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
     parser.add_argument(
@@ -48,7 +54,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--allow-writes", action="store_true", help="enable write endpoints")
     parser.add_argument("--allow-jobs", action="store_true", help="enable background job launching")
     parser.add_argument(
-        "--allow-models", action="store_true", help="enable model-assisted policy proposals"
+        "--allow-models", action="store_true", help="enable model-assisted policies and evaluation"
     )
     add_logging_args(parser)
     return parser
@@ -67,8 +73,7 @@ def ready_url(settings: ConsoleSettings, token: str) -> str:
 def with_default_token(settings: ConsoleSettings) -> ConsoleSettings:
     """返回带默认访问令牌的设置：优先复用已落盘的令牌，缺失时才生成新的。
 
-    复用是为了让浏览器里已保存的令牌在控制台重启后继续有效；落盘只是
-    best-effort：读写或改权限失败都只记 warning，令牌仍然生效并出现在 ready URL 里。
+    复用已有令牌。生成的令牌无法保存时提示改用环境变量。
     """
     path = token_path(settings.database)
     try:
@@ -82,14 +87,10 @@ def with_default_token(settings: ConsoleSettings) -> ConsoleSettings:
         path.write_text(token, encoding="utf-8")
         os.chmod(path, 0o600)
     except OSError as exc:
-        _logger.warning(
-            "console token file not persisted",
-            token_file=str(path),
-            error_type=type(exc).__name__,
-        )
+        raise ConsoleError("cannot persist console token, set DMSA_CONSOLE_TOKEN") from exc
     _logger.warning(
-        "console token ready; open the ready URL to authenticate",
-        url=ready_url(settings, token),
+        "console token ready in token file",
+        url=f"http://{settings.host}:{settings.port}/",
         token_file=str(path),
         reused=reused,
     )
@@ -107,6 +108,7 @@ def settings_from_args(args: argparse.Namespace) -> ConsoleSettings:
         allow_jobs=args.allow_jobs,
         allow_models=args.allow_models,
         repo_root=args.repo_root,
+        dataset_roots=tuple(args.dataset_root),
     )
     if not settings.token and not args.no_auth:
         return with_default_token(settings)
@@ -139,7 +141,7 @@ def main(argv: Iterable[str] | None = None) -> int:
         host=settings.host,
         port=settings.port,
         log_config=None,
-        access_log=True,
+        access_log=False,  # 查询串可能含旧版登录令牌，写请求仍由 AuditMiddleware 记录。
     )
     return 0
 

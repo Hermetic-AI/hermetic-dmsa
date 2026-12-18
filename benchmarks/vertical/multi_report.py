@@ -20,16 +20,50 @@ def _ratio(numerator: int, denominator: int) -> float | None:
     return round(numerator / denominator, 4) if denominator else None
 
 
+# 差旅域槽位级指标：只在带 travel 金标的题上统计，不可用题记 None。
+TRAVEL_METRICS = (
+    "travel_slot_hit_rate",
+    "travel_svr_rate",
+    "travel_delete_not_applied_rate",
+    "travel_adoption_rate",
+    "travel_ignored_rate",
+    "travel_per_proxy_rate",
+    "travel_exclusion_positive_mention_rate",
+)
+
+
+def _travel_summary(items: list[dict[str, Any]]) -> dict[str, Any]:
+    """汇总差旅域槽位级指标；没有这类指标的臂返回空字典."""
+    if not any(key in item for item in items for key in TRAVEL_METRICS):
+        return {}
+    summary: dict[str, Any] = {}
+    for key in TRAVEL_METRICS:
+        values = [
+            float(item[key])
+            for item in items
+            if isinstance(item.get(key), (int, float)) and not isinstance(item.get(key), bool)
+        ]
+        summary[key] = round(sum(values) / len(values), 4) if values else None
+        summary[f"{key}_tasks"] = len(values)
+    summary["travel_forbidden_leak_count"] = sum(
+        int(item.get("travel_forbidden_leak_count") or 0) for item in items
+    )
+    return summary
+
+
 def summarize(rows: list[dict[str, Any]], arm: str) -> dict[str, Any]:
     """汇总一个子集在单个臂上的指标."""
-    items = [row["arms"][arm] for row in rows if arm in row.get("arms", {})]
+    raw = [row["arms"][arm] for row in rows if arm in row.get("arms", {})]
+    skipped = [item for item in raw if item.get("skipped")]
+    items = [item for item in raw if not item.get("skipped")]
     count = len(items)
     if not count:
-        return {"task_count": 0}
+        return {"task_count": 0, "skipped_count": len(skipped)}
     answered = [item for item in items if not item["abstained"]]
     recall_items = [item for item in items if item["evidence_recall"] is not None]
     summary: dict[str, Any] = {
         "task_count": count,
+        "skipped_count": len(skipped),
         "answered_rate": _ratio(len(answered), count),
         "abstain_rate": _ratio(count - len(answered), count),
         "answer_accuracy": _ratio(
@@ -58,6 +92,11 @@ def summarize(rows: list[dict[str, Any]], arm: str) -> dict[str, Any]:
         summary["mcq_accuracy"] = _ratio(sum(1 for item in mcq if item["correct"]), len(mcq))
         summary["mcq_parsed_rate"] = _ratio(
             sum(1 for item in mcq if item["predicted"]), len(mcq)
+        )
+    summary.update(_travel_summary(items))
+    if skipped:
+        summary["skipped_reasons"] = sorted(
+            {str(item.get("reason", ""))[:200] for item in skipped if item.get("reason")}
         )
     return summary
 
@@ -109,6 +148,16 @@ def markdown(report: dict[str, Any]) -> str:
             f"{_cell(values.get('judge_accuracy_unverified'))} | "
             f"{_cell(values.get('mcq_accuracy'))} | {_cell(values.get('mean_seconds'))} |"
         )
+    skipped_arms = [
+        (arm, values)
+        for arm, values in report["metrics"]["overall"].items()
+        if values.get("skipped_count")
+    ]
+    if skipped_arms:
+        lines.extend(["", "## Skipped arms", "", "> 后端不可用，按纪律记 skipped，不写 0。", ""])
+        for arm, values in skipped_arms:
+            reasons = "；".join(values.get("skipped_reasons") or []) or "未记录原因"
+            lines.append(f"- `{arm}`：{values['skipped_count']} 题跳过 —— {reasons}")
     lines.extend(
         [
             "",
@@ -127,5 +176,36 @@ def markdown(report: dict[str, Any]) -> str:
                 f"{_cell(values.get('evidence_recall'))} | "
                 f"{_cell(values.get('judge_accuracy_unverified'))} | "
                 f"{_cell(values.get('mcq_accuracy'))} |"
+            )
+    travel_arms = [
+        (arm, values)
+        for arm, values in report["metrics"]["overall"].items()
+        if values.get("travel_slot_hit_rate") is not None
+    ]
+    if travel_arms:
+        lines.extend(
+            [
+                "",
+                "## Travel slot metrics",
+                "",
+                "> 差旅域槽位级指标：判定对象是槽位的**当前有效值**；"
+                "`SVR` 是命中里出现应失效值（已被取代/已过期/已删除）的比例；"
+                "`PER proxy` 是词面代理口径，不等于已验证的记反率。",
+                "",
+                "| Arm | slot hit | SVR | delete not applied | adoption | ignored | "
+                "PER proxy | exclusion mention | forbidden leaks |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for arm, values in travel_arms:
+            lines.append(
+                f"| {arm} | {_cell(values.get('travel_slot_hit_rate'))} | "
+                f"{_cell(values.get('travel_svr_rate'))} | "
+                f"{_cell(values.get('travel_delete_not_applied_rate'))} | "
+                f"{_cell(values.get('travel_adoption_rate'))} | "
+                f"{_cell(values.get('travel_ignored_rate'))} | "
+                f"{_cell(values.get('travel_per_proxy_rate'))} | "
+                f"{_cell(values.get('travel_exclusion_positive_mention_rate'))} | "
+                f"{values.get('travel_forbidden_leak_count', 0)} |"
             )
     return "\n".join(lines) + "\n"

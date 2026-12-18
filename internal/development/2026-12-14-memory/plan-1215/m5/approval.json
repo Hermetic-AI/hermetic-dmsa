@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-16T09:28:01.092697+08:00",
+  "approved": true,
+  "inputs": [
+    "dce2a4d09e544a62e1a9ff352cdae3a367c57c69262dd937e007241b2a377c6c",
+    "b58afc91fdbcaa51e7883fdf7a423572613d19dc5e4d7f525fea660640e52039"
+  ],
+  "runner": "0753b6e01c00779dde797b78502b97b85616789530b9506d74b7df453f76c5e4",
+  "analysis": "3fe02cb7bf75b006f0b39bf7966144539ec2f8a96bffd9c96d83b43b20d931fa",
+  "plan": "11ab85f4eb698a79b54c920afa82e87731bb3c171e5cb005ca236a7aa360c6e0",
+  "stage": "M5",
+  "scope": "12 families x 20 matched case pairs",
+  "review": "Independent blind audit passed before replay. 600 positive and 2641 negative synthetic checks.",
+  "official_score": null
+}

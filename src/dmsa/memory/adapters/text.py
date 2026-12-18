@@ -129,6 +129,24 @@ def index_fact(
             )
 
 
+def _mentions(query: str, names: set[str]) -> set[str]:
+    """中文按每处出现的最长已知姓名消歧，保留另一次独立提及的短名。"""
+    chinese = {name for name in names if re.fullmatch(r"[一-鿿]+", name)}
+    if not chinese:
+        return names
+    found = names - chinese
+    pattern = "|".join(map(re.escape, sorted(chinese, key=lambda n: (-len(n), n))))
+    for match in re.finditer(pattern, query):
+        # 短名后仍紧接姓名字符时，不能把陌生长名当成本人。
+        tail = query[match.end():]
+        if re.match(
+            r"^(?!和|与|及|或|跟|现在|目前|最近|到底|分别|还|家|的|都)[一-鿿]{1,6}住[在哪]", tail
+        ):
+            continue
+        found.add(match[0])
+    return found
+
+
 def fact_hits(
     db: sqlite3.Connection, scope: str, query: str, k: int, day: str, revision: int | None
 ) -> list[SearchHit] | None:
@@ -209,16 +227,18 @@ def fact_hits(
     aliases_by_name: dict[str, list[tuple[str, str, str]]] = {}
     for alias, target, mid, body in aliases:
         aliases_by_name.setdefault(alias, []).append((target, mid, body))
+    recognized = bool(subjects or aliases)
+    mentioned = _mentions(q, {row[0] for row in subjects} | set(aliases_by_name))
+    subjects = [row for row in subjects if row[0] in mentioned]
     direct = {row[0] for row in subjects}
     for alias, records in aliases_by_name.items():
-        if alias in direct or len({row[0] for row in records}) != 1:
+        if alias not in mentioned or alias in direct or len({row[0] for row in records}) != 1:
             continue
         target, mid, body = records[0]
         for fact_mid, _, fact_body in lookup(target, relation):
             hits.append(
                 SearchHit(fact_mid, f"[source={mid}] {body}\n[source={fact_mid}] {fact_body}", 1.0)
             )
-    recognized = bool(subjects)
     for (name,) in subjects:
         for mid, value, body in lookup(name, relation):
             if home and manager:
@@ -228,4 +248,4 @@ def fact_hits(
                     )
             else:
                 hits.append(SearchHit(mid, f"[source={mid}] {body}", 1.0))
-    return hits[:k] if recognized or aliases else None
+    return hits[:k] if recognized else None

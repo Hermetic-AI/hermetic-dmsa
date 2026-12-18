@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 
 from dmsa.memory.adapters.claim_english import english
 from dmsa.memory.adapters.claim_patterns import (
@@ -35,6 +36,7 @@ from dmsa.memory.adapters.claim_scope import (
     ScopedClaim,
 )
 from dmsa.memory.kernel.scope_guards import normalize_guard
+from dmsa.memory.kernel.support_validity import trailing_validity
 
 CLAUSE_SPLIT = ",，;；"
 SENTENCE_SPLIT = "。！？!?\n"
@@ -186,6 +188,11 @@ def _parse_sentence(
         )
         carry_subject = subject
         carry_relation = relation
+    # 仅回挂相邻的完整期限，避免将同句中另一个事项的日期附到此前的断言。
+    if claims and not claims[-1].valid_from and not claims[-1].valid_to:
+        last = claims[-1]
+        if window := trailing_validity(sentence[last.span_end - start :]):
+            claims[-1] = replace(last, valid_from=window.start, valid_to=window.until)
     if uncertain_sentence:
         # 句中出现不确定或疑问语气时, 整句更新降级为不确定证据, 不覆盖已确认值.
         claims = [claim.with_modality(MODALITY_UNCERTAIN) for claim in claims]

@@ -14,6 +14,10 @@ belongs_to 断言显式声明, 由调用方整理成 ``contains`` 映射后传�
 
 from __future__ import annotations
 
+import re
+import sqlite3
+from datetime import date
+
 # guard 的规范类型: 排序去重的 (维度, 取值) 元组.
 Guard = tuple[tuple[str, str], ...]
 
@@ -71,7 +75,10 @@ def guard_conflicts(a: Guard, b: Guard) -> bool:
 
 
 def guard_covers(
-    key: str, value: str, parent_key: str, parent_value: str,
+    key: str,
+    value: str,
+    parent_key: str,
+    parent_value: str,
     contains: dict[tuple[str, str], tuple[tuple[str, str], ...]],
 ) -> bool:
     """判断 (key, value) 是否 (直接或沿声明链) 落入 (parent_key, parent_value).
@@ -150,3 +157,44 @@ def guard_matches_context(guard: Guard, context: Guard) -> bool:
     """
     right = dict(context)
     return not any(key in right and value != right[key] for key, value in guard)
+
+
+_MONTHS = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二"]
+_MONTH = r"(?:1[012]|0?[1-9]|十一|十二|[一二三四五六七八九十])月"
+
+
+def _next_month(day: date) -> date:
+    return date(day.year + (day.month == 12), day.month % 12 + 1, 1)
+
+
+def calendar_window(body: str, anchor: date) -> tuple[str, str, str]:
+    """从消息日期解析相对月份，去掉得知时间，返回待解析正文和有效期。"""
+    text = re.sub(rf"^(?:\d{{4}}年)?{_MONTH}(?:才)?(?:得知|获悉|发现)[，,:： ]*", "", body)
+    future = re.search(r"(?:从)?下个?月(?:开始|起)", text)
+    if future:
+        return text[: future.start()] + text[future.end() :], _next_month(anchor).isoformat(), ""
+    match = re.search(rf"(只在|仅在)?(?:(\d{{4}})年)?({_MONTH})", text)
+    if not match or not (match[1] or text != body or "更正" in text):
+        return body, "", ""
+    token = match[3][:-1]
+    month = int(token) if token.isdigit() else _MONTHS.index(token) + 1
+    year = int(match[2] or anchor.year)
+    if not 1 <= year < 9999:
+        return body, "", ""
+    start = date(year, month, 1)
+    return (
+        text[: match.start()] + text[match.end() :],
+        start.isoformat(),
+        _next_month(start).isoformat(),
+    )
+
+
+def renamed_subjects(rows: list[sqlite3.Row]) -> dict[str, str]:
+    """按来源顺序应用明确更名。旧名和新名均保留对当前规范名的映射。"""
+    names: dict[str, str] = {}
+    for row in rows:
+        if row["relation"] == "rename" and row["modality"] == "assert" and row["role"] == "user":
+            old, new = row["subject"], row["value"]
+            names = {key: new if name == old else name for key, name in names.items()}
+            names[old] = new
+    return names

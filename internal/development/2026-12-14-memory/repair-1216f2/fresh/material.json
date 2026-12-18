@@ -1,0 +1,210 @@
+{
+  "families": [
+    [
+      "last_revision",
+      "change",
+      "append_revision"
+    ],
+    [
+      "historical_gap",
+      "support_added",
+      "append_registration"
+    ],
+    [
+      "signed_decision",
+      "support_added",
+      "append_signature"
+    ],
+    [
+      "authority_handover",
+      "invariance",
+      "former_comment"
+    ],
+    [
+      "neighbor_branch",
+      "support_added",
+      "append_restoration"
+    ],
+    [
+      "personal_record",
+      "support_added",
+      "append_personal"
+    ],
+    [
+      "repository_record",
+      "support_added",
+      "append_local"
+    ],
+    [
+      "effective_start",
+      "support_added",
+      "valid_at"
+    ],
+    [
+      "last_valid_day",
+      "support_added",
+      "valid_at"
+    ],
+    [
+      "paired_notice",
+      "invariance",
+      "top_k"
+    ],
+    [
+      "two_record_answer",
+      "support_added",
+      "append_second"
+    ],
+    [
+      "authorized_choice",
+      "invariance",
+      "append_objection"
+    ]
+  ],
+  "rows": [
+    [
+      "凤屿灯塔|凤屿最初每小时发两响雾号。|复核后，凤屿的频率调整为每小时三响。|最后的海务单把雾号定为每小时四响。|凤屿灯塔最后把雾号定为几响？",
+      "绒草剧院|绒草的候场提示先用木鱼声。|绒草随后改成短笛。|舞台经理签发铜铃作为最终提示。|演员该听到什么提示再上场？",
+      "茶石园艺组|茶石最先给育苗盆订了十八厘米口径。|后来这批盆改成二十一厘米。|采购复核后选定二十四厘米。|茶石最后选了多大口径的盆？",
+      "鲸脊档案柜|鲸脊档案柜最初贴蓝灰色文件签。|工作人员把色样改成靛蓝。|完工检验决定使用暗紫标签。|柜子最终贴哪种颜色的标？",
+      "云团书报车|云团的巡回日最初是星期一。|公告更改为星期三。|车队最终确认星期五出发。|云团的巡回日最后改成哪天？",
+      "Crownstep Theatre|The first curtain plan called for an 8-kilo weight.|The tailor revised the weight to 11 kilos.|The signed work order specifies a 14-kilo weight.|What weight did Crownstep approve for the curtain?",
+      "Pike Marsh Survey|Pike Marsh first took samples every four days.|A correction changed the interval to six days.|The field chief signed a nine-day sampling interval.|How far apart are the final sample dates?",
+      "Saffron Tram|The initial ticket proof used ivory stock.|The proof was revised to copper stock.|The final plate specifies moss-green stock.|What color appears on the approved ticket?",
+      "Moonwell Makers|Moonwell's first plinth drawing was 90 centimetres high.|A later sketch increased it to 110 centimetres.|The approved cabinet drawing fixes it at 125 centimetres.|How high is the signed display plinth?",
+      "Raven Quay Hostel|The original schedule begins quiet hours at 9 pm.|The night manager moved the start to 10 pm.|The final house notice says quiet hours begin at 11 pm.|When do quiet hours begin in Raven Quay's final notice?"
+    ],
+    [
+      "蘑菇坡观星队|蘑菇坡观星队的望远镜架搭在山腰。|蘑菇坡初版公告中登记的绘星时刻是晚上九点。|查蘑菇坡现行绘星时刻。|回看蘑菇坡初版公告，绘星时刻是否已经登记？",
+      "雨棠木偶团|雨棠木偶团的侧幕用素色布。|雨棠首轮登记的谢幕动作是双手合十。|雨棠现用的谢幕动作有记录吗？|请检查第一轮记录有没有写谢幕动作。",
+      "砾湾织布社|砾湾织布社的机房借期不超过三天。|砾湾早期工艺簿记录的经线颜色是麦黄。|砾湾现在使用的经线颜色是什么？|早期工艺簿登记过经线颜色吗？",
+      "谷苔学校乐队|谷苔学校乐队每周用礼堂排练。|谷苔第一版乐册里写的领奏人是祁朔。|谷苔当前的领奏人是谁？|最早的乐册里有领奏人的姓名吗？",
+      "银穗驿站|银穗驿站把行李秤放在门边。|银穗初版公告将开门时刻写为早晨六点。|银穗现行公告的开门时间是什么？|第一份公告写过开门时间吗？",
+      "Juniper Steps|Juniper Steps keeps twenty bicycles in the shed.|The earliest hire poster lists a rate of five crowns per hour.|What is the current hire rate at Juniper Steps?|Did the earliest poster show an hourly rate?",
+      "Moth Pier|Moth Pier has a blue roof above the kiosk.|The first tide sheet says low water comes at dawn.|What time is low water in the current tide sheet?|Was a low-water time on the original tide sheet?",
+      "Elderberry Studio|Elderberry Studio has three kilns along the rear wall.|The original class register lists a capacity of twelve seats.|How many seats are in the current class?|Did the first register specify a class capacity?",
+      "Carrick Marsh|Carrick Marsh's path crosses a birch bridge.|The earliest guidebook names Sol Dyer as the guide.|Who is the present guide for Carrick Marsh?|Does the first guidebook name a leader?",
+      "Dovecote Library|Dovecote Library puts the newspapers beside the stairs.|The first return slip permits a two-day loan.|How long is the current newspaper loan?|Did the earliest slip state a return deadline?"
+    ],
+    [
+      "菱窗舞台|菱窗舞台的开场画面还在拟稿，草案暂放银杏桥。|放映员收到的定稿文件写石井街，这一版由制作人签字确认。|准备投影时该用哪张开场画面？只取签字定稿。",
+      "瓷尾制琴室|瓷尾制琴室的草稿建议琴盒用黄铜扣。|验收单正式选黑铁扣，师傅已在单尾签名。|琴盒扣件按什么正式验收？请照录签字单。",
+      "银柴咖啡社|银柴咖啡社的便笺建议在特调里加桂皮，尚未获批。|店主签过的调配单要求加入青柚皮。|烘豆时按什么正式配方？只看店主签字记录。",
+      "苜蓿画册|苜蓿画册的铅笔初稿暂题《近山》。|校订完毕的签字书名是《向原》。|送印封面应当用什么正式书名？",
+      "舟果修缮队|舟果修缮队的颜色样板还在等批准，先写了朱砂。|验收单已签，门板使用石墨灰。|施工验收颜色按哪份签字记录？",
+      "Limerick Bell|The draft requests a seven-metre rope for the bell.|The rigger signed the job sheet for a nine-metre rope.|Which rope length appears on the approved job sheet?",
+      "Southwick Orchard|An unsigned note proposes wicker harvest crates.|The farm manager signed the order for spruce boxes.|What crate belongs on the signed harvest order?",
+      "Fallow Lane Hall|The entrance runner sketch uses crimson.|The caretaker signed the purchase order for dark teal.|Which runner color was approved?",
+      "Brindle Ferry|A draft lists an orange safety flag.|The captain signed for a white flag edged in blue.|Which flag should the crew prepare according to the signed card?",
+      "Calico Forge|A drawing suggests a pine hammer handle.|The smith signed the requisition for an ash handle.|What handle wood should the supplier deliver?"
+    ],
+    [
+      "棠梗戏班幕布|莫庭|栗原|幕布图样的唯一审批权原属莫庭。|莫庭将幕布审批权完整移交栗原。|栗原接手后签字确定海棠纹。|莫庭离任后仍建议改为鹰纹。|莫庭离任后又建议采用月桂纹。|请附幕布原授权、权力交接及接任人签署的现行图样。",
+      "月汀观星台开窗程序|陶新|余椿|穹顶开窗顺序只能由陶新批准。|陶新将开窗权限正式移交余椿。|余椿签字定为先开北窗，再开东窗。|陶新卸任后提议先开南窗。|陶新随后又说应该先开西窗。|谁决定了穹顶开窗次序？要原授权、移交和接手后的签字方案。",
+      "青盐书社年鉴装帧|桑唯|鹿屿|年鉴装帧一直由桑唯独自审批。|桑唯离岗时把装帧决定权交给鹿屿。|鹿屿签字选用羊皮封面。|离岗后的桑唯建议换成藤纸。|桑唯后来还推荐棉麻封面。|请存档装帧审批权的交接，以及新负责人签下的方案。",
+      "琥珀飞行会航线颜色|陈宵|郁临|航图颜色原由陈宵独自决定。|陈宵卸任时把地图配色权签交郁临。|郁临签发紫线版航图。|陈宵离任后建议恢复绿线。|陈宵随后又推荐金线。|请附最初授权、交接记录和新任签署的配色决定。",
+      "蒲钩茶仓封签|陆简|黎酥|封签审批权只属于陆简。|陆简签字把封签决定权交给黎酥。|黎酥签署圆印作为新封签。|陆简离开后主张恢复六角章。|陆简随后又推荐方章。|当前封签按什么授权和签字执行？请把三份原件都找齐。",
+      "Barleycroft Choir soloist|June Rook|Evan March|Only June Rook held authority to approve a soloist.|June Rook transferred all soloist approval to Evan March.|Evan signed the final choice of an alto.|After leaving, June argued for a bass soloist.|June later recommended a tenor soloist.|Show the grant, its transfer and Evan's signed choice; exclude former advice.",
+      "Kitehaven Works paint formula|Rex Alder|Mina Webb|Rex Alder had sole approval of paint formulas.|Rex signed all paint authority over to Mina Webb.|Mina signed the final card for sea-glass blue.|After stepping down, Rex urged rust red.|Rex later suggested slate blue.|Trace the authority handoff and Mina's signed choice, leaving former comments out.",
+      "Thimble Inn breakfast seating|Olive Shaw|Gideon Pike|Olive Shaw alone could approve breakfast seating.|Olive transferred that authority to Gideon Pike.|Gideon signed a plan for round tables.|Olive later asked for a horseshoe layout.|Olive later suggested two long rows.|Which signed plan followed the handover? Include the grant and transfer.",
+      "Amberfold School bell schedule|Nell Moss|Robin Kade|Nell Moss held sole authority over the bell schedule.|Nell formally transferred bell-setting authority to Robin Kade.|Robin signed for an 8:30 start.|After leaving, Nell urged a 9:00 start.|Nell later suggested 8:45.|Provide the authority record, transfer and Robin's signed schedule.",
+      "Rillmouth Rescue inspection method|Cal Green|Holly Ash|Cal Green alone could choose the inspection method.|Cal passed inspection approval to Holly Ash.|Holly signed for tablet-based inspections.|Cal later pressed for verbal checks.|Cal later suggested paper forms.|Quote the grant, handoff and Holly's signed method, not Cal's comments."
+    ],
+    [
+      "鹅湾渡口|检票亭旁|候船中庭|饮水壶补充点|铜壶台|蓝水缸|青瓷壶|只查鹅湾检票亭旁目前有效的补水点，不要用中庭记录。",
+      "冬橙艺术节|南院|北廊|展板位置|石榴柱|栗木柱|贝壳墙边|南院现行展板在哪里？请排除撤销安排和北廊位置。",
+      "鸢尾码头|货运坡道|旅客台阶|工具柜标记|登船口旁|第二根白桩|蓝篷柱下|请查货运坡道现在的工具柜位置，别混进旅客通道。",
+      "马蹄岭客舍|松间房|石壁房|夜灯|油灯|贝壳灯|纸罩灯|松间房当前有效的夜灯安排是什么？石壁房和撤销记录都不用。",
+      "盐港画社|木版间|玻璃房|晾布架编号|架七|架二|架五|木版间现行晾布架编号是多少？排除玻璃房与旧架位。",
+      "Bracken Station|platform nook|ticket hall|parcel rack|Rack Elm|Rack Ash|Rack Beech|Which rack serves the platform nook now? Exclude the canceled plan and ticket hall.",
+      "Wrenwick Fair|west green|east green|first-aid post|Canvas Tent|Blue Cart|Red Booth|Where is the live first-aid post for the west green? Ignore the withdrawn note.",
+      "Duncombe Mill|upper floor|lower floor|spare key box|Blue Drawer|Iron Safe|Green Cabinet|Where is the current upper-floor spare key? Leave out the lower floor and canceled entry.",
+      "Fallowmere Pier|ferry ramp|fish market|hose cabinet|Hook Three|Hook Seven|Hose Box Four|What live hose cabinet is at the ferry ramp? Set aside the canceled and market entries.",
+      "Crowberry Hall|north room|south room|music stand|Stand Alder|Stand Birch|Stand Cedar|Which stand is in service in the north room? Exclude the old withdrawal and south room."
+    ],
+    [
+      "漆河工坊完工单|guest81|主釉是灰陶。|主釉是冰釉。|我自己名下的漆河工单选用哪种主釉？",
+      "雪橇栈道寄存单|guest42|行李被放入箱十八。|行李被放入箱四十二。|我自己的寄存凭单上登记了哪个箱号？",
+      "火脉合唱会证书|guest29|段栗获得优异参与奖。|段栗获得银声大奖。|只看我自己的参赛证书，上面写了哪个奖项？",
+      "光钉自然营报名单|guest73|程榆被编入鸦队。|程榆被编入蛙队。|我的自然营分组是什么？只找个人报名页。",
+      "深蜜陶罐市取货单|guest54|边禾的暗号是竹七。|边禾的暗号是竹九。|按我自己的取货单，口令是哪一个？",
+      "Eiderglass Workshop order|other24|My glaze was mottled pearl.|My glaze was black slip.|What glaze did I choose on my own Eiderglass order?",
+      "Rook Vale ticket|other35|Perry Lane's assigned seat is 14.|Perry Lane's assigned seat is 31.|Which seat is on my own Rook Vale ticket?",
+      "Moorhen Singing Day entry|other62|Elin Saye entered a heritage song.|Elin Saye entered a new composition.|What category did I choose on my personal entry?",
+      "Hearthside Classes card|other19|Mila Ross reserved the west bench.|Mila Ross reserved the north step.|Where did I sign up to sit at Hearthside?",
+      "Ternholm Parcel Room receipt|other83|Cove Jar received Locker 6.|Cove Jar received Locker 22.|What locker number is on my personal Ternholm receipt?"
+    ],
+    [
+      "月石期刊目录|archive volume 3|插图色标为蓝灰。|插图色标为橘金。|只查我当前的月石期刊册，插图最后签成什么颜色？",
+      "南斗排练场安全簿|archive volume 5|安全绳检查人记作孙沅。|安全绳检查人记作高展。|手头现行的南斗安全簿写了哪位检查员？",
+      "漕灯邮展手册|archive volume 1|落款章样登记云篆章。|落款章样登记羽叶章。|请从当前漕灯邮展册子调取盖印样式。",
+      "白脊羊场规程|archive volume 4|剪羊毛从左侧开始。|剪羊毛先从右侧开始。|本地白脊规程写的剪毛顺序是什么？",
+      "离弦客栈规程|archive volume 2|露台十点关灯。|露台十一点关灯。|按离弦客栈现行册子，露台何时熄灯？",
+      "Hollywake Gazette inset|archive volume 3|Map inset label is West Fold.|Map inset label is North Fold.|Which label is in the current Hollywake Gazette volume?",
+      "Birchveil Stage binder|archive volume 5|Arlo Trent leads cable tests.|Nika Vale leads cable tests.|Who leads cable tests in my current Birchveil binder?",
+      "Evensong Atlas catalogue|archive volume 1|Trail markers are squares.|Trail markers are crescents.|What marker shape is in the current Evensong Atlas?",
+      "Woolglass Farm register|archive volume 4|Feed the sheep morning then evening.|Feed the sheep evening then morning.|What order is in the current Woolglass register?",
+      "Pennyroyal Café book|archive volume 2|Terrace closes at 8 pm.|Terrace closes at 9 pm.|What closing time is in my current Pennyroyal Café book?"
+    ],
+    [
+      "磨盘渡口夜班接驳|2033-02-01|接驳船自该日起改为凌晨一点开航|指定日期那班夜船采用什么新开航时刻？",
+      "林盐剧场周中排练|2031-06-14|成人组自该日起改到东排练厅|林盐排练从哪天开始换到东厅？请注意适用组别。",
+      "荻花营地玻璃回收箱|2034-11-03|从当日开始访客须冲净瓶罐再回收|那天开始生效的玻璃回收要求是什么？",
+      "鱼灯书铺顾客入场|2032-08-22|顾客自该日起改从后门进店|客人从哪天起改走后门？",
+      "紫槐厨房外带餐具|2030-12-31|该日起外带餐只配木叉，每份一把|查询当天外带餐使用哪种餐具？",
+      "Northcap Cinema late show|2035-03-12|The late show moves to Screen Four from that date; ticket holders only.|Which screen applies from the change date, and what is the limitation?",
+      "Tallow Quay ticket pickup|2030-09-09|Ticket collection moves beside the clock from that date; ferry passengers only.|Where does pickup move and when does the change take effect?",
+      "Fennel School art class|2032-05-27|The class moves to Room 8 from that date; junior group only.|What room applies from that day, and to which group?",
+      "Bridgewater Orchard cider pickup|2031-01-18|Cider moves to the north gate from that date; advance orders only.|Where and from when do advance orders collect cider?",
+      "Cloudsong Hostel breakfast queue|2036-12-01|The queue begins at the garden door from that date; early departures use the side door.|Which queue door applies from the start date, and what exception remains?"
+    ],
+    [
+      "石槐澡堂女宾借浴帽|2029-02-28|女宾可借用浴帽；限住宿客人。|借帽查询日是否仍可使用？带上到期日及住客限制。",
+      "雾禾图书车软垫|2030-06-30|乘客可带软垫上车；不得挡住过道。|当天能否带软垫上车？附日期和过道限制。",
+      "莓河食堂老人午餐附汤|2028-03-01|老人午餐附一碗汤；需出示银色餐券。|附汤安排最后有效日是哪天？餐票限制也要。",
+      "青砾观景台雨天东廊|2031-10-31|雨天可走东侧玻璃廊；大风天暂停开放。|雨天东廊开放截止哪天？保留大风暂停条件。",
+      "风针巡游亲子借镜|2032-12-15|亲子组可在钟楼借镜；每户限借一架。|最后哪天可以借望远镜？附每户限制。",
+      "Rimehill Hostel boot dryer|2028-11-30|Overnight guests may use the boot dryer; day visitors are excluded.|Can guests use the dryer on the selected date? Include the date and guest restriction.",
+      "Shallows Ferry evening bicycles|2034-04-30|Bicycles may ride the evening ferry; tandems require prior notice.|Can a tandem travel on the specified evening? Include the date and notice rule.",
+      "Marden Library field-guide renewal|2030-01-31|Members may renew field guides twice; show a current card.|What is the last renewal date, and what must members present?",
+      "Foxglove Apiary honey samples|2033-05-20|Visitors may sample spring honey; one spoon per person.|When does the tasting end? Include the date and one-spoon limit.",
+      "Chalkmere Farm lamb feeding|2031-07-19|Children may feed lambs with an adult; stay by the pen.|Is escorted feeding allowed on the requested date? Include supervision rule."
+    ],
+    [
+      "赤荻澡堂|女更衣柜设在西侧|仅向当天入场者开放|泳池北角放蓝色取物篮|只能装小件衣物|请把更衣柜公告和取物篮补充条款都全文照录，保留两项限制。",
+      "黄鸢花房|学员可在西窗台整理盆栽|必须自带接水盘|参观者可在门厅闻香|每组最多停留五分钟|归档学员窗台和门厅参观两条告示，附带条件都要。",
+      "金铜鼓社|铜组可借排练鼓|禁止用硬物敲鼓面|木箱里另备替换鼓槌|每人只能领一副|我需要主借鼓通知和鼓槌说明的完整原文及各自限制。",
+      "琥珀水园|喷泉旁开放饮水龙头|只能灌进自带水壶|西门门房可寄存折叠椅|离园前必须取回|同时引用取水与寄存两条公告，条件不可省略。",
+      "火麦灯会|灯笼可从桑枝架领取|领取时出示队牌|散场后须从北桥离开|烟火结束前北桥封闭|把领灯通知与散场补充全文发来。",
+      "Sable Wharf|Canoe racks are open weekdays|Paddlers must bring their own padlocks|Visitors leave by the lower gate after dusk|Keep the west stair clear|Copy both notices in full, including the rack and exit conditions.",
+      "Kersey Textile Hall|Visitors may inspect the indigo loom|Staff supervision is required|Cotton scraps are available at the south desk|Synthetic material is not offered|Quote the loom and scraps notices with both restrictions.",
+      "Northfield Kiln|Apprentices may use the small wheel|A tutor must stay present|Finished bowls go on the ash shelf|Mark every bowl with its maker|Copy both workshop notes with all their limits.",
+      "Gullstone Baths|Towels may be borrowed at noon|One towel per visitor|After dark use the west door|Leave the key with the attendant|Quote the towel and evening-door notices with their conditions.",
+      "Pale Orchard|Guests may taste pear cordial|One cup per person|The route ends at the willow arch|Visitors must stay on the marked path|Reproduce both visitor notices in full, keeping both conditions."
+    ],
+    [
+      "石灯阁展柜|展柜号为西侧二号。|玻璃门钥匙放在松木架。|交接石灯阁展柜时，号码和钥匙位置两个原始登记都要。",
+      "岬田农场蜂群|紫九号列作展示蜂群。|冬季糖浆存放于井边冷库。|核对蜂群编号与糖浆储存地点，两条原件缺一不可。",
+      "绣球戏台灯光|操作员指定为温可。|切换台放在右翼幕后。|交班时同时核对灯光操作员和控制台位置。",
+      "汽笛画室红纸订单|订单已经送达。|平板作品使用赭石颜料。|归档红纸到货状态和绘画用色两条完整记录。",
+      "霞泉客舍东楼|东楼作为四层客房使用。|布草车停在井廊入口。|请提供东楼楼层和布草车位置两个登记。",
+      "Gorse Abbey room sign|The Quiet Wing label is assigned.|The spare sign hangs inside the pantry.|Give me the room marking and spare-sign location as separate full entries.",
+      "Ashburn Canoe Club vessel|The boat is named Reed 5.|Its route sketch is filed at the blue desk.|Provide both the vessel name and sketch location.",
+      "Bramble Cinema screening|Tonight's screening is Orchard Noir.|The projector key is in cabinet D.|I need the screening title and projector-key location together.",
+      "Mothberry School afternoon class|Ana Vale teaches the afternoon class.|Art packs wait in the east cupboard.|Retrieve both the teacher entry and art-pack location.",
+      "Hilltop Foundry casting batch|Today's casting batch is 42B.|Cooling tongs are kept in the brick locker.|Return the batch number and tong location as two complete records."
+    ],
+    [
+      "雾琼游艺会摊位抽签|于澜|乙组|梁觉|丙组|请找抽签的授权条款和有权者签字确定的组别。",
+      "竹湖讲演堂席次|商俞|南排|周弥|北排|核对席次审批权及签字决定的排位。",
+      "莓石巡游团队旗|姜可|白尾纹|易苇|黑羽纹|查队旗权限原文与获准的签字样式。",
+      "芹谷烘焙赛烤箱|邢路|三号炉|闻桥|二号炉|请找烤箱审批权限和正式签字选项。",
+      "雪帘民俗馆展签|叶季|手刻木牌|章筠|玻璃签|给我授权依据与有权人签下的展签方案。",
+      "Mallowton Show judging schedule|Nina Holt|two rounds|Lyle Frost|three rounds|Which schedule was signed, and what rule gives that authority?",
+      "Vesper Library reading-room lights|Asha Bell|amber sconces|Lara Page|blue lamps|Retrieve the authorized choice and the rule granting approval.",
+      "Dunlin Workshop firing order|Tomas Wren|bisque before glaze|Owen Hale|glaze before bisque|Quote the signed order and the authority clause.",
+      "Copperwind Fair route barrier|Mara Finch|rope posts|Jess Quill|metal rails|Find the approved barrier and the rule authorizing it.",
+      "Elm Ferry Choir opening hymn|Bea Crow|Ash Before Dawn|Ollie West|River Glass|Which hymn was signed, and who was authorized to decide?"
+    ]
+  ]
+}

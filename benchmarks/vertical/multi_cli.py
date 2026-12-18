@@ -22,6 +22,8 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.vertical.beam import load_beam
+from benchmarks.vertical.external_backends import DEFAULT_TIMEOUT, DEFAULT_URLS, EXTERNAL_ARMS
+from benchmarks.vertical.external_run import ExternalRunner
 from benchmarks.vertical.gate import DEFAULT_MIN_COVERAGE
 from benchmarks.vertical.locomo import load_locomo
 from benchmarks.vertical.longmemeval import load_dataset
@@ -32,10 +34,13 @@ from benchmarks.vertical.multi_runner import build_metrics, run_records
 from benchmarks.vertical.personamem import load_personamem
 from benchmarks.vertical.qa import DEFAULT_MODEL, DEFAULT_OLLAMA_URL, QA_ARMS
 from benchmarks.vertical.sampling import STRATEGIES, stratified_sample
+from benchmarks.vertical.travel import load_travel
 from dmsa.observability import get_logger, setup_logging
 
 _logger = get_logger("benchmarks.vertical.multi_cli")
-KINDS = ("longmemeval", "locomo", "personamem", "mab", "beam", "mem_gallery")
+KINDS = ("longmemeval", "locomo", "personamem", "mab", "beam", "mem_gallery", "travel")
+#: 可选臂：DMSA 自研臂 + 外部记忆后端臂（mem0 / memobase）。
+ARM_CHOICES = (*QA_ARMS, *EXTERNAL_ARMS)
 
 
 def _dataset_digest(path: Path) -> str | None:
@@ -78,6 +83,8 @@ def load_records(args: argparse.Namespace) -> list[dict[str, Any]]:
         return load_personamem(
             args.dataset, args.contexts, session_size=args.session_size
         )
+    if args.kind == "travel":
+        return load_travel(args.dataset)
     if args.kind == "beam":
         beam_categories = (
             tuple(str(item) for item in args.beam_categories)
@@ -138,7 +145,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--sample-strategy", choices=STRATEGIES, default="proportional")
     parser.add_argument("--seed", type=int, default=20261207)
     parser.add_argument("--resume", action="store_true", help="复用同名检查点中已完成题目")
-    parser.add_argument("--arms", nargs="+", choices=QA_ARMS, default=list(QA_ARMS))
+    parser.add_argument("--arms", nargs="+", choices=ARM_CHOICES, default=list(QA_ARMS))
+    parser.add_argument("--external-timeout", type=float, default=DEFAULT_TIMEOUT)
+    parser.add_argument("--mem0-url", default=DEFAULT_URLS["mem0"])
+    parser.add_argument("--memobase-url", default=DEFAULT_URLS["memobase"])
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--max-chars", type=int, default=1200)
     parser.add_argument("--ollama-url", default=DEFAULT_OLLAMA_URL)
@@ -182,26 +192,37 @@ def main() -> int:
         top_k=args.top_k, model=args.model, judge=args.qa_judge, cjk=args.cjk,
         sampling=sampling, resume=args.resume,
     )
-    rows, errors, wall = run_records(
-        selected,
-        arms=arms,
-        output=output,
-        top_k=args.top_k,
-        max_chars=args.max_chars,
-        ollama_url=args.ollama_url,
-        model=args.model,
-        chronological=not args.no_chronological,
-        gate_min_coverage=args.gate_min_coverage,
-        use_judge=args.qa_judge,
-        use_cjk=args.cjk,
-        dump_path=dump_path,
-        resume=args.resume,
-        progress_every=args.progress_every,
+    runner = ExternalRunner.create(
+        arms,
+        urls={"mem0": args.mem0_url, "memobase": args.memobase_url},
+        timeout=args.external_timeout,
     )
+    try:
+        rows, errors, wall = run_records(
+            selected,
+            arms=arms,
+            output=output,
+            top_k=args.top_k,
+            max_chars=args.max_chars,
+            ollama_url=args.ollama_url,
+            model=args.model,
+            chronological=not args.no_chronological,
+            gate_min_coverage=args.gate_min_coverage,
+            use_judge=args.qa_judge,
+            use_cjk=args.cjk,
+            dump_path=dump_path,
+            resume=args.resume,
+            progress_every=args.progress_every,
+            external=runner,
+        )
+    finally:
+        runner.close()
     file_count, total_bytes = _directory_stats(dataset_path)
     report = {
+        "evaluation_type": args.kind,
         "run_metadata": {
             "kind": args.kind,
+            "external_backends": runner.describe(),
             "dataset": str(dataset_path),
             "contexts": args.contexts,
             "dataset_sha256": _dataset_digest(dataset_path),

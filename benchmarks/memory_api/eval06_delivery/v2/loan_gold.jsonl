@@ -1,0 +1,1 @@
+{"case_id": "cf-loan-duration-v2", "relation": "change", "left": {"probes": {"p": {"required": [["14天", "14 days"]], "view": "current", "forbidden_current": ["21天", "21 days"]}}}, "right": {"probes": {"p": {"required": [["21天", "21 days"]], "view": "current", "forbidden_current": ["14天", "14 days"]}}}}

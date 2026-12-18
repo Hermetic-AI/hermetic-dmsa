@@ -185,6 +185,18 @@ def create_app(memory: CodingMemory, api_key: str, rsi: IntegratedRSI | None = N
             if not query.strip():
                 raise CodingMemoryValidationError("empty query")
             images = tuple(p for p in parts if isinstance(p, ImagePart))
+            if "task_state" in request.options:
+                if images or request.options != ["task_state"]:
+                    raise CodingMemoryValidationError("task_state requires a text-only query")
+                return memory.views.task_state(
+                    query,
+                    request.user_id,
+                    request.repo,
+                    request.top_k,
+                    memory.policy,
+                    request.known_at_revision,
+                    request.valid_at,
+                )
             views = memory.views.resolve(
                 query,
                 request.user_id,
@@ -214,6 +226,7 @@ def create_app(memory: CodingMemory, api_key: str, rsi: IntegratedRSI | None = N
                     request.user_id,
                     request.top_k,
                     task_id=request.task_id,
+                    valid_at=request.valid_at,
                     repo=request.repo,
                 )
                 memory.views.deliver(

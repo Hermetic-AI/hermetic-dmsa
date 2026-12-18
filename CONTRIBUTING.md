@@ -79,11 +79,11 @@ Layering is strict: `L1 memory` may only import `L0`; `L2 gradient` may import
 
 ## Documentation checklist
 
-- Public API changes → update `docs/api-reference.md`.
-- Algorithm changes → update `docs/paper-mapping.md` and `docs/algorithms/`.
+- Public API changes → update `docs/api/api-reference.md`.
+- Algorithm changes → update `docs/evaluation/paper-mapping.md` and `docs/algorithms/`.
 - Behavior changes → update `CHANGELOG.md`.
-- User-visible changes → update `docs/quickstart.md` and, when the flow changes,
-  `docs/coding-memory-guide.md`.
+- User-visible changes → update `docs/guides/quickstart.md` and, when the flow changes,
+  `docs/guides/connect.md`.
 
 ## Security
 
@@ -121,7 +121,7 @@ The pull request template asks for:
 门禁 80% 不得下调；评测数字必须来自可复现的 run artifact，合成代理结果不得标成
 外部评测成绩；检索必须按 user scope 约束，历史证据一律视为不可信输入。
 
-文档：公共 API 改动同步 `docs/api-reference.md`；算法改动同步 `docs/paper-mapping.md`
+文档：公共 API 改动同步 `docs/api/api-reference.md`；算法改动同步 `docs/evaluation/paper-mapping.md`
 与 `docs/algorithms/`；行为改动同步 `CHANGELOG.md`。
 
 提交信息使用 [Conventional Commits](https://www.conventionalcommits.org/)。

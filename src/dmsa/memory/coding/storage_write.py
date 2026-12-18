@@ -31,6 +31,7 @@ from dmsa.memory.coding.trust_store import ensure_stats
 from dmsa.memory.coding.vector_codec import encode_vector, text_hash
 from dmsa.memory.kernel.observations import index_message
 from dmsa.memory.kernel.provenance import publish_episode
+from dmsa.memory.kernel.source_span import bound_digest
 
 
 def existing_revision(
@@ -94,6 +95,18 @@ def publish_request(
                 message.content,
             ),
         )
+        if message.content.strip():
+            db.execute(
+                "INSERT INTO source_bindings VALUES(?,?,?,?,?,?)",
+                (
+                    user_id,
+                    mid,
+                    request_id,
+                    session_id,
+                    revision,
+                    bound_digest(user_id, mid, revision, message.content),
+                ),
+            )
         index_fact(db, user_id, mid, revision, message)
         # 条件化局部更新: 断言与覆盖事件在同一事务内落库, 保证原子回滚.
         index_claims(db, user_id, mid, request_id, revision, message)
@@ -182,7 +195,8 @@ def delete_scope(db: sqlite3.Connection, user_id: str) -> None:
     db.execute("BEGIN IMMEDIATE")
     row = db.execute("SELECT revision FROM corpus WHERE user_id=?", (user_id,)).fetchone()
     current = int(row[0]) if row else 0
-    epoch = current + 1
+    previous = db.execute("SELECT epoch FROM scope_epochs WHERE user_id=?", (user_id,)).fetchone()
+    epoch = max(current, int(previous[0]) if previous else 0) + 1
     for table in (
         "chunks",
         "vectors",
@@ -209,6 +223,7 @@ def delete_scope(db: sqlite3.Connection, user_id: str) -> None:
         "procedure_terms",
         "write_authors",
         "write_conflicts",
+        "source_bindings",
         "messages",
         "requests",
         "corpus",

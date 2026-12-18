@@ -27,15 +27,27 @@ class ConsoleSettings:
     allow_jobs: bool = False
     allow_models: bool = False
     repo_root: Path = field(default_factory=Path.cwd)
+    dataset_roots: tuple[Path, ...] = ()
 
     def __post_init__(self) -> None:
         """把路径规范化为绝对路径并校验端口范围。"""
         object.__setattr__(self, "database", Path(self.database).expanduser().resolve())
         object.__setattr__(self, "repo_root", Path(self.repo_root).expanduser().resolve())
+        roots: list[Path] = []
+        for root in self.dataset_roots:
+            resolved = Path(root).expanduser().resolve()
+            if not resolved.is_dir():
+                raise ConsoleError(f"dataset root not found: {resolved}")
+            roots.append(resolved)
+        object.__setattr__(self, "dataset_roots", tuple(roots))
         if not 1 <= self.port <= 65535:
             raise ConsoleError("port must be between 1 and 65535")
         if not self.database.is_file():
             raise ConsoleError(f"DMSA database not found: {self.database}")
+
+    def allowed_dataset_roots(self) -> list[Path]:
+        """返回允许作为评测输入的根目录：仓库根 + 显式配置的数据集根。"""
+        return [self.repo_root, *self.dataset_roots]
 
     @property
     def results_root(self) -> Path:

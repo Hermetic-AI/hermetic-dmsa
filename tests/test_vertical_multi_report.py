@@ -76,8 +76,8 @@ def test_summarize_judge_and_mcq_blocks() -> None:
 
 
 def test_summarize_missing_arm_returns_empty() -> None:
-    """边界：臂不存在时只返回 task_count 0，不抛异常."""
-    assert summarize([_row("t1")], "no_memory") == {"task_count": 0}
+    """边界：臂不存在时只返回 task_count 0 与 skipped_count 0，不抛异常."""
+    assert summarize([_row("t1")], "no_memory") == {"task_count": 0, "skipped_count": 0}
 
 
 def test_aggregate_splits_by_question_type() -> None:

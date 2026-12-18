@@ -3,7 +3,12 @@ include Makefile AGENTS.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CITATI
 include README.md README.zh-CN.md mkdocs.yml mkdocs_hooks.py
 recursive-include vendor *.tar.gz *.md SHA256SUMS
 recursive-include deploy *.yaml *.lock
-recursive-include docs *.md
+include current_docs.py principles_docs.py workspace_docs.py docs-evidence.json
+recursive-include overrides *.html
+recursive-include docs *.md *.html *.css *.js *.svg *.png *.ttf
+prune docs/note
+prune internal
+recursive-exclude docs AGENTS.md
 recursive-include examples *.py
 recursive-include integrations *.md *.json *.toml
 recursive-include src/dmsa/console/static *

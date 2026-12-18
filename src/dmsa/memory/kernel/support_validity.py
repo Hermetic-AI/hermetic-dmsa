@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 from dmsa.memory.kernel.support_rules import plain
 
@@ -90,12 +90,44 @@ def _iso(value: str | None) -> str:
         return ""
 
 
+# 未声明包含时保持原有的右开边界。只接受紧随终点的日期限定。
+_INCLUDED = re.compile(
+    r"^\s*[,，]?\s*[（(]?\s*(?:(?:含|包括|包含)(?:首尾(?:两[日天])?|两[日天]|"
+    r"(?:截止|到期)?(?:当日|当天|日)|末日)|含(?=\s*[）)])|inclusive\b)"
+    r"(?=\s*(?:[）),，。.;；]|$))",
+    re.I,
+)
+_POSTFIX = re.compile(
+    rf"\s*[,，]\s*(?P<start>{_ANY_DATE})\s*(?:正式)?(?:生效|开始|启用)\s*[,，]\s*"
+    rf"(?P<end>{_ANY_DATE})\s*(?:当日|当天)?(?:结束|届满|日终)(?:时)?(?:到期|失效|终止)?\s*"
+)
+
+
+def _after(day: str) -> str:
+    """将明确包含的末日换为右开终点。最大日期不扩成无界。"""
+    value = date.fromisoformat(day)
+    return (value + timedelta(days=1)).isoformat() if value < date.max else day
+
+
+def trailing_validity(tail: str) -> Validity | None:
+    """只接受紧接同一断言的完整日期补语，不跨其他子句反向套用。"""
+    match = _POSTFIX.fullmatch(tail)
+    if not match:
+        return None
+    start, end = _iso(match["start"]), _iso(match["end"])
+    if not start or not end or start > end:
+        return None
+    return Validity(start, _after(end))
+
+
 def _window(found: re.Match[str] | None) -> Validity | None:
     """从一次匹配里取起止日; 两侧都没写出合法日期时视为没有有效期."""
     if found is None:
         return None
     start = _iso(found.groupdict().get("start") or found.groupdict().get("begin"))
     until = _iso(found.groupdict().get("until") or found.groupdict().get("end"))
+    if until and _INCLUDED.match(found.string[found.end() :]):
+        until = _after(until)
     return Validity(start, until) if start or until else None
 
 

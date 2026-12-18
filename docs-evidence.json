@@ -1,0 +1,417 @@
+{
+  "m5": {
+    "snapshot": "d6d893409540887f7477f991df5a44d5634e19291104aad497c28a9c8c3164e9",
+    "python": "975ced550df7a18c621ccb47b75453df553f4b2ddfe236acefc5ff2f11b5bda4",
+    "groups": {
+      "baseline": [
+        "全关",
+        110,
+        240,
+        371,
+        500,
+        42,
+        60
+      ],
+      "core_01_05": [
+        "核心 01+05",
+        109,
+        240,
+        367,
+        500,
+        42,
+        60
+      ],
+      "core_02": [
+        "核心加 02",
+        85,
+        240,
+        284,
+        500,
+        50,
+        60
+      ],
+      "core_03": [
+        "核心加 03",
+        80,
+        240,
+        279,
+        500,
+        50,
+        60
+      ],
+      "core_04": [
+        "核心加 04",
+        109,
+        240,
+        367,
+        500,
+        42,
+        60
+      ],
+      "full": [
+        "五项全开",
+        79,
+        240,
+        277,
+        500,
+        50,
+        60
+      ]
+    }
+  },
+  "reviewed": {
+    "blog/architecture/overview.md": "52a461dadad3adb4a114049043eca86b7b07f523633ae58686900d406c8c47d2",
+    "blog/experiments/black-box.md": "024f11837a773fa3d33d3d1005815f6b98c9c1d38443b44a820e0a762f6f91f4",
+    "blog/experiments/m5.md": "23a73f2cb158ea636d4f2e5a1d69aa9611717b2de2ef797ff00719021b4ec1c4",
+    "blog/foundation/evidence.md": "fa196e89c6922b92ca18fb0b4c265408f2d4147e5c1d611fe8ad3813734c4ae9",
+    "blog/foundation/revision.md": "4a80341d22d3aee4216bf3824ae96116ef7f94d695aedfb283156e9fd737e5ea",
+    "blog/frontier/next.md": "3737815754525d99a3e66e1919cb5970f65e2581b43b0029708e6d7ac1771760",
+    "blog/innovations/01-scope.md": "905fde653adb701f6a843117f4b5e913c907e3b688fca08d11e0097deed7a14c",
+    "blog/innovations/02-recheck.md": "cb619ecd4b94ed07fd8c604f902f752959237a525744761b8787fcee319378e3",
+    "blog/innovations/03-sets.md": "5bf80be9da4b473030efc58ff49a5c822dd46c8275ad197faf4db5f00db4ec4c",
+    "blog/innovations/04-span.md": "e2cc55e8f4f62c96a3fb3a163b2f75e32081d7b06d8e496c3140afff3e7acea9",
+    "blog/innovations/05-state.md": "28955fc37aa2bb964235cfabc6fdbc4e3f8cbeab7e1d2d28bf7ce4d7a18f3bf3",
+    "blog/innovations/06-eval.md": "f01481028162d05cf121e6ced501cb3b756c127cb4b175940d5c08a86043aa06",
+    "blog/architecture/reading-scope.md": "c6a70727c7419ff893a531331384e01aa1c1f70332311a4317c02db3b1dd529c"
+  },
+  "repair": {
+    "sources": {
+      "old": "d6d893409540887f7477f991df5a44d5634e19291104aad497c28a9c8c3164e9",
+      "new": "2210e4561ded75ac915eb5b5aaa00dcd7b04e1722c6569632cef38de7369d540"
+    },
+    "inputs": [
+      "cb25266e7dfdbb088f04162611a313da925bec87dea9c54b76a6778b7a759421",
+      "395f649d2b19d4a148021da9666c2f9824639c9ca798bdeb4c52c84a53e50bb0"
+    ],
+    "results": "7de0bafc91bcbbbcd324ff23849d736ac8721ad3f3b522052d7b6f6fdd647a79",
+    "python": "e8a69302e0f4530a17c58e877bbedf143c75ebae0a3b90c554678f9b64201f0e",
+    "groups": {
+      "baseline": [
+        "全关",
+        32,
+        32,
+        120,
+        0,
+        0,
+        260
+      ],
+      "core_01_05": [
+        "核心 01+05",
+        32,
+        45,
+        120,
+        0,
+        5,
+        260
+      ],
+      "core_02": [
+        "核心加 02",
+        25,
+        30,
+        120,
+        100,
+        85,
+        260
+      ],
+      "core_03": [
+        "核心加 03",
+        25,
+        30,
+        120,
+        100,
+        85,
+        260
+      ],
+      "core_04": [
+        "核心加 04",
+        32,
+        45,
+        120,
+        0,
+        5,
+        260
+      ],
+      "full": [
+        "五项全开",
+        25,
+        30,
+        120,
+        100,
+        85,
+        260
+      ]
+    }
+  },
+  "followup": {
+    "sources": {
+      "old": "d6d893409540887f7477f991df5a44d5634e19291104aad497c28a9c8c3164e9",
+      "new": "36ecda0786be599904cb8c40ddf7686d9f8d074c4be0790a011936db2d712846"
+    },
+    "inputs": [
+      "308103cc5eb4cddc5bae58ac620aad446eaa1aede4d4aaeb8dbfc0400878b5a9",
+      "1302bbf96fac6418287f97930e7d264b453215518c5eaa5fb1a9cb37b154579a"
+    ],
+    "results": "8640a8d900cd82711c6e92c345d5f1e4132b8cd6089146a7f76c0fc48697274e",
+    "python": "d0cc97b3dd8ace6c54471d7bb18bb581b64a20075a65bd6359990f6fa2800c20",
+    "groups": {
+      "baseline": [
+        "全关",
+        0,
+        0,
+        120,
+        0,
+        0,
+        260
+      ],
+      "core_01_05": [
+        "核心 01+05",
+        0,
+        8,
+        120,
+        4,
+        16,
+        260
+      ],
+      "core_02": [
+        "核心加 02",
+        1,
+        9,
+        120,
+        87,
+        103,
+        260
+      ],
+      "core_03": [
+        "核心加 03",
+        1,
+        9,
+        120,
+        87,
+        103,
+        260
+      ],
+      "core_04": [
+        "核心加 04",
+        0,
+        8,
+        120,
+        4,
+        16,
+        260
+      ],
+      "full": [
+        "五项全开",
+        1,
+        9,
+        120,
+        87,
+        103,
+        260
+      ]
+    }
+  },
+  "final": {
+    "sources": {
+      "old": "d6d893409540887f7477f991df5a44d5634e19291104aad497c28a9c8c3164e9",
+      "new": "81e694069696abc9806d7c789eb592f0e8b88207700c985b3227aa6575146507"
+    },
+    "inputs": [
+      "0dabb88105e1118b0b19fcd80ff1613491d573863490cacd83ef8906f4c11406",
+      "fba726f7ebeb47b0b1ef7055f8d2c8b9ae8fa28322b90657a9114c6a71c70af0"
+    ],
+    "results": "f6856e2a4d4bf0ba7bbb1b76301d62b774bcc37b86cba996fc58ef9e33d520a0",
+    "python": "2d4dd74c6b9f29ce30dc8e95b083ece66e77fbf665bd3911f484ebeab9491cf5",
+    "groups": {
+      "baseline": [
+        "全关",
+        20,
+        20,
+        120,
+        0,
+        0,
+        250
+      ],
+      "core_01_05": [
+        "核心 01+05",
+        20,
+        43,
+        120,
+        0,
+        0,
+        250
+      ],
+      "core_02": [
+        "核心加 02",
+        20,
+        43,
+        120,
+        107,
+        62,
+        250
+      ],
+      "core_03": [
+        "核心加 03",
+        20,
+        43,
+        120,
+        107,
+        62,
+        250
+      ],
+      "core_04": [
+        "核心加 04",
+        20,
+        43,
+        120,
+        0,
+        0,
+        250
+      ],
+      "full": [
+        "五项全开",
+        15,
+        39,
+        120,
+        110,
+        64,
+        250
+      ]
+    }
+  },
+  "batch_e": {
+    "sources": {
+      "old": "81e694069696abc9806d7c789eb592f0e8b88207700c985b3227aa6575146507",
+      "new": "a0b6eb42a82a17d26aa7366552a4ef9eff18c6f9cd0f6c87ac6ee5f51bb97942"
+    },
+    "inputs": [
+      "ae5d7e3592fc8538e837ac31e3e9f63803b305137b63e7517d093cecbf665175",
+      "f73f52cf53b4a8ebb89b1db75ce1a205d36085f01cec33a4a86a5a3cf260b22c"
+    ],
+    "results": "37e4ff0a9059e7897945ea94ab1f68f91eaa12ef6e53eddd0eae3afddb21a1c6",
+    "python": "5268fc137e28539fb6a4416cb577317d66d1d68571af70350cc72aa32c47c887",
+    "groups": {
+      "baseline": [
+        "全关",
+        30,
+        30,
+        120,
+        0,
+        0,
+        220
+      ],
+      "core_01_05": [
+        "核心 01+05",
+        35,
+        35,
+        120,
+        6,
+        30,
+        220
+      ],
+      "core_02": [
+        "核心加 02",
+        10,
+        10,
+        120,
+        182,
+        186,
+        220
+      ],
+      "core_03": [
+        "核心加 03",
+        10,
+        10,
+        120,
+        182,
+        186,
+        220
+      ],
+      "core_04": [
+        "核心加 04",
+        35,
+        35,
+        120,
+        6,
+        30,
+        220
+      ],
+      "full": [
+        "五项全开",
+        10,
+        10,
+        120,
+        184,
+        188,
+        220
+      ]
+    }
+  },
+  "batch_f": {
+    "sources": {
+      "old": "a0b6eb42a82a17d26aa7366552a4ef9eff18c6f9cd0f6c87ac6ee5f51bb97942",
+      "new": "926d35c4dec1264a2d567b09b8ebe5c3a6896bcf13be2da055e3aff509c788f0"
+    },
+    "inputs": [
+      "4a0829b77ea2964e43d562ba4a35b0bf075e6aea135ab45e5216ecaa7e39ca06",
+      "c6365440cb0d2618e46f90ac0871d9394cf65fe2ad36d47020accd23afe91de9"
+    ],
+    "results": "5f3e397b0edcc307c2abc681f8f1d1d7ce6152da4a48548e7b71d80d45744824",
+    "python": "19468a12284b58e0cf40a9504672fb6527a4c26ffe7196c670765898da7503eb",
+    "groups": {
+      "baseline": [
+        "全关",
+        27,
+        27,
+        120,
+        51,
+        51,
+        180
+      ],
+      "core_01_05": [
+        "核心 01+05",
+        46,
+        45,
+        120,
+        55,
+        57,
+        180
+      ],
+      "core_02": [
+        "核心加 02",
+        21,
+        20,
+        120,
+        152,
+        153,
+        180
+      ],
+      "core_03": [
+        "核心加 03",
+        21,
+        20,
+        120,
+        152,
+        153,
+        180
+      ],
+      "core_04": [
+        "核心加 04",
+        46,
+        45,
+        120,
+        55,
+        57,
+        180
+      ],
+      "full": [
+        "五项全开",
+        20,
+        19,
+        120,
+        154,
+        155,
+        180
+      ]
+    }
+  }
+}

@@ -35,14 +35,16 @@ def relation_ok(
     reasons: list[str] = []
     ok = True
     if relation == RELATION_INVARIANCE:
-        shared = left_values & right_values
-        if not shared:
+        a = {p.probe_id: set(p.current_values) for p in left}
+        b = {p.probe_id: set(p.current_values) for p in right}
+        shared = a.keys() & b.keys()
+        if not shared or any(a[k] != b[k] for k in shared):
             ok = False
             reasons.append(
                 f"应保持不变但两侧结论不同: 左={sorted(left_values)} 右={sorted(right_values)}"
             )
         else:
-            reasons.append(f"两侧结论一致: {sorted(shared)}")
+            reasons.append(f"两侧共同检索点结论一致: {sorted(shared)}")
     elif relation in (RELATION_CHANGE, RELATION_HISTORY):
         if not left_values:
             ok = False
@@ -57,7 +59,9 @@ def relation_ok(
         else:
             reasons.append(f"两侧结论已区分: 左={sorted(left_values)} 右={sorted(right_values)}")
     elif relation == RELATION_STABLE:
-        if left_values != right_values:
+        if {p.probe_id: set(p.current_values) for p in left} != {
+            p.probe_id: set(p.current_values) for p in right
+        }:
             ok = False
             reasons.append(
                 f"同一输入两侧结论不同: 左={sorted(left_values)} 右={sorted(right_values)}"
@@ -65,7 +69,7 @@ def relation_ok(
         else:
             reasons.append(f"同一输入两侧结论一致: {sorted(left_values)}")
     elif relation == RELATION_SUPPORT_ADDED:
-        if not right_values:
+        if left_values or not right_values:
             ok = False
             reasons.append("补足独立依据后仍无有效结论")
         else:

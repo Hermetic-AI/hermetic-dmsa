@@ -1,0 +1,1575 @@
+{
+  "date": "2026-12-15",
+  "head_at_start": "c4127c6",
+  "worktree_dirty": true,
+  "evaluation_type": "local_proxy_not_official",
+  "official_score": null,
+  "python": "3.12.11",
+  "hashseed": 0,
+  "repeat": 1,
+  "stages": [
+    "before",
+    "initial",
+    "final"
+  ],
+  "snapshot_sha256": [
+    "0a0ed5bb6dc1353337e4e2e049c40ee9fb2a58ee8aadd3b93a644944d2776775",
+    "09b2a48e82e5a6afe4a92bd3efe224ab81ead78e64ed353781646fb86ef48033",
+    "d6d893409540887f7477f991df5a44d5634e19291104aad497c28a9c8c3164e9"
+  ],
+  "product_python_sha256": [
+    "7d62fdeedfe88396d42f9210f1d2f441da8c393b8b57f124902583380ded6b3b",
+    "13820487957676d68c06106eadf04cfbe9aa1abe08557d55ec314147a9e1e10a",
+    "975ced550df7a18c621ccb47b75453df553f4b2ddfe236acefc5ff2f11b5bda4"
+  ],
+  "product_files": 327,
+  "snapshot_files": [
+    369,
+    371,
+    372
+  ],
+  "frozen_manifest_sha256": "b47effdc0fc95263754c56ca1d59fd15f86c36363874c4b572d791e0d07002fa",
+  "frozen_entries_matched": 58,
+  "source_changes_before_final": {
+    "src/dmsa/memory/coding/evidence_pack.py": [
+      "de3d0e3857f1a8ddbf9a93c2dd54c0431d35cc7e97c5c5a9662eb28369a891a4",
+      "7e025064acf8458566b7e91213598b9bb8da9bcf90a3d656257815af2c8afde7"
+    ],
+    "src/dmsa/memory/coding/read_frame.py": [
+      null,
+      "acbccd3b7b540bc1167baee4d11fc16b27fd2ef3eacf9c625975391ef6b1e0df"
+    ],
+    "src/dmsa/memory/coding/recheck_lookup.py": [
+      "8d002f2e71284f5a2ac79a1b7cdfbe2e56be180872b13321143ba861e608ecdf",
+      "1f6ff6fdbf7d9ee336fc15444d0880b2de1fd863a67f342bb1b79730a1fce970"
+    ],
+    "src/dmsa/memory/coding/retrieval.py": [
+      "29937ab91a1c046042e020b5dd4aad13134fc28568d42ffce5f0501703585f99",
+      "06dcd3df8b5ed24a16483e2e583fcb551489768e427448222fa9f144e5cab97b"
+    ],
+    "src/dmsa/memory/coding/schema.py": [
+      "41cef1ca087c6cf99a74d42eee705b53ff1f7378812a299c8ca3caf885c359e4",
+      "49b01d1fbe5b6d3a68c5130e7a3144026e03bd6f2c5d7e9ab8e5ac9b3418711f"
+    ],
+    "src/dmsa/memory/coding/search_flow.py": [
+      "63a94428fed1c1c02ed1259fcf1eccabd003cf8463574298d8a010a0c80746c0",
+      "61c1578202f3a79f23c9ad1ace457f8cc2f3859e1548ced57557363f56df0540"
+    ],
+    "src/dmsa/memory/coding/source_choices.py": [
+      null,
+      "9b6561795a9d9518618b73bd8b88f542b20045bca3ed57d13a2e1605db19230b"
+    ],
+    "src/dmsa/memory/coding/storage_write.py": [
+      "2ad7a1f19afcfc3a5a3d4ce8bd2a7febe20d9d397adb07adcd48a14052234df3",
+      "fceaa49559c3ef791d8b0c1c5824611d5b5597236e96647a85881b1a7be6e9de"
+    ],
+    "src/dmsa/memory/kernel/evidence_choice.py": [
+      "3270a4220ce77b73ba3bdf6ca126aa0a68a2ac21d22c1328fd9614e2e26d824e",
+      "9260436f56e863329c60822b823afc48bdeab5db2727d9b573a270138345be89"
+    ],
+    "src/dmsa/memory/kernel/evidence_exact.py": [
+      "cd19ee5dabf644fcf2c08cf38d578c1af95d988800bb97c57ab729c6ce1706bd",
+      "4f01156b2300a215da62c1a742bd426b35ee196b5ac38476e2d9459ef351e932"
+    ],
+    "src/dmsa/memory/kernel/evidence_groups.py": [
+      "69c314dbaa582ede5a7f75a5ca23a70eb5a52689ba1b04bf667bf771b92e4e74",
+      "59ef2021208c826714a14c47610f2f53746f249b7de8a03d64968834e85eb17c"
+    ],
+    "src/dmsa/memory/kernel/evidence_render.py": [
+      "d8ce57e756049dbf56d2e32c78c2bc31f1860ddbbb0a756f88bc634799cec118",
+      "989d082125131165b2ba6b2306a435f6b7add26d35c407699d0a43a272aa5052"
+    ],
+    "src/dmsa/memory/kernel/evidence_scope.py": [
+      null,
+      "18e859a3171a824ef9a6c1cf20118a4045456e2613fe1888755ce0be3fb3509d"
+    ],
+    "src/dmsa/memory/kernel/evidence_text.py": [
+      "57d4121d666f5e38b54e89e26637c63b42e6f8ae4ae12407be462ce5ffd1bea5",
+      "1957cf4784cac80beabe3422f07d837ddc62d969ba0739e2e6b7a818e4cc46a6"
+    ],
+    "src/dmsa/memory/kernel/recheck.py": [
+      "678fd02078714ba02e4c36f958177d071902fea5bceb56c972f6ba0345c61188",
+      "0a27300c86bdac1ec105eb79f7d9b688bc4f7df188d111cc90e8e4c4c7b991f4"
+    ],
+    "src/dmsa/memory/kernel/recheck_signals.py": [
+      "941def1d3dee6d140df2fdcfbc3afb629b6070dca2b1e309494cb3e93f9d93b9",
+      "f07974f4b3a8eed8ddecafa9d4e60edd6839801b5343dfdc90e1001114a87410"
+    ],
+    "src/dmsa/memory/kernel/recheck_types.py": [
+      "6ea48cb0689974f593c03a72949567d46049c5a03ee9a979f5a31931a4bb6927",
+      "fc347a4aa0153947390cfb11f37352a0d58c2caa36a1fe784c48a5d75b700e1f"
+    ],
+    "src/dmsa/memory/kernel/source_span.py": [
+      "6272cfeb539267d41a7dbdfcee73afb0b0519a7047135cdd08cdbbdb16d82f38",
+      "679afb1e6f2f89c5a2e98b49b9258246931e1c714fb61c35424327f8e42dac10"
+    ],
+    "src/dmsa/memory/kernel/support_recheck.py": [
+      "a2d6959522c6c6220e602c868e8ddf0a64fcfcd15d87f75b3f33ec2a5c254f94",
+      "c808198b64869a9b5794062249b9904b4e9f4ede1d15811bfa502a56d4f06938"
+    ],
+    "src/dmsa/memory/kernel/support_sets.py": [
+      "e5d23e1c01c1afe673966ddf8cacefd135a1cfe440a1deb5218e01eb30c51b62",
+      "9cf75861c9b4acd7c28463e375c2c10ac9184dcef36c5ccabf7c377f6afaa306"
+    ],
+    "src/dmsa/memory/kernel/support_spec_lexicon.py": [
+      "d8640b8e99702d4317f5679ceb5a027409af7ff30b4cb61a8e37f77082226009",
+      "495a55f2236dd85774594856886cc1b09a02af65beb1125410608f67a4830081"
+    ],
+    "src/dmsa/memory/kernel/views.py": [
+      "fb559a877c34d1e6b8e1daebeb8d765b83b3dd8a20633d09e05289578ec391ef",
+      "c64fb2c95dade4c866b6cfdab8b3a1f4dbf8973c2c0f9bf2c3769c016b430fb6"
+    ]
+  },
+  "tests_sha256": {
+    "tests/test_m4_02.py": "6e14df42be0e5726832ae6dfbcf8676d7fa0bd199870dcda42414c9d871c413a",
+    "tests/test_m4_03.py": "3c3861b90acc13a6b0051d902f31cfec11fc43682af258f11be93a226195407f",
+    "tests/test_m4_04.py": "21d985d6a715ceeacf7e501f6ac206b037956965bf8fdbd43cae77b12fbf1b69",
+    "tests/test_m4_05.py": "5b41c246218ed45e6fa1d742fc1a6034f3a6f717cfef8bad5225140cf5f4e834",
+    "tests/test_m4_relevance.py": "4e05b0cdeddefd2cd7ba780436e96f1520dec30256927f5e7fdc6421722ccb2f"
+  },
+  "runs": [
+    {
+      "suite": "v2",
+      "arm": "baseline",
+      "switches_01_02_03_04_05": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 25,
+      "passed": [
+        14,
+        14,
+        14
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [
+        "cf-move-paraphrase",
+        "cf-preference-order",
+        "cf-gap-then-support",
+        "cf-policy-amount",
+        "cf-weekday-correction",
+        "cf-sets-negation",
+        "cf-sets-budget",
+        "cf-scope-exception-window",
+        "cf-state-dependent-chain",
+        "cf-state-validity-gate",
+        "cf-recheck-conflict"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true
+    },
+    {
+      "suite": "v2",
+      "arm": "only_01",
+      "switches_01_02_03_04_05": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 25,
+      "passed": [
+        21,
+        21,
+        21
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [
+        "cf-gap-then-support",
+        "cf-sets-budget",
+        "cf-state-dependent-chain",
+        "cf-state-validity-gate"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true
+    },
+    {
+      "suite": "v2",
+      "arm": "only_05",
+      "switches_01_02_03_04_05": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 25,
+      "passed": [
+        18,
+        18,
+        18
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [
+        "cf-preference-order",
+        "cf-gap-then-support",
+        "cf-policy-amount",
+        "cf-weekday-correction",
+        "cf-sets-negation",
+        "cf-sets-budget",
+        "cf-scope-exception-window"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true
+    },
+    {
+      "suite": "v2",
+      "arm": "core_01_05",
+      "switches_01_02_03_04_05": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 25,
+      "passed": [
+        23,
+        23,
+        23
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [
+        "cf-gap-then-support",
+        "cf-sets-budget"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "53/54",
+        "53/54",
+        "53/54"
+      ],
+      "first_hit_valid_rate": [
+        "40/53",
+        "40/53",
+        "40/53"
+      ],
+      "required_evidence_coverage": [
+        "58/58",
+        "58/58",
+        "58/58"
+      ],
+      "complete_evidence_set_rate": [
+        "3/4",
+        "3/4",
+        "3/4"
+      ],
+      "stale_leak_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "scope_violation_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "foreign_leak_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "pending_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "error_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "search_latency_p95_ms": [
+        14.093,
+        8.127,
+        11.073
+      ],
+      "context_chars_per_search": [
+        294.7037037037037,
+        294.7037037037037,
+        294.7037037037037
+      ]
+    },
+    {
+      "suite": "v2",
+      "arm": "core_02",
+      "switches_01_02_03_04_05": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "total": 25,
+      "passed": [
+        23,
+        21,
+        24
+      ],
+      "initial_regressions": [
+        "cf-state-dependent-chain",
+        "cf-sets-crowded-budget-v2-noise",
+        "cf-sets-crowded-budget-v2-scope"
+      ],
+      "gained": [
+        "cf-gap-then-support"
+      ],
+      "lost": [],
+      "final_failures": [
+        "cf-sets-budget"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "53/54",
+        "49/54",
+        "54/54"
+      ],
+      "first_hit_valid_rate": [
+        "40/53",
+        "40/53",
+        "42/53"
+      ],
+      "required_evidence_coverage": [
+        "58/58",
+        "51/58",
+        "58/58"
+      ],
+      "complete_evidence_set_rate": [
+        "3/4",
+        "2/4",
+        "2/4"
+      ],
+      "stale_leak_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "scope_violation_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "foreign_leak_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "pending_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "error_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "search_latency_p95_ms": [
+        16.413,
+        11.248,
+        13.063
+      ],
+      "context_chars_per_search": [
+        294.7037037037037,
+        238.77777777777777,
+        258.44444444444446
+      ]
+    },
+    {
+      "suite": "v2",
+      "arm": "core_03",
+      "switches_01_02_03_04_05": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "total": 25,
+      "passed": [
+        23,
+        21,
+        24
+      ],
+      "initial_regressions": [
+        "cf-state-dependent-chain",
+        "cf-sets-crowded-budget-v2-noise",
+        "cf-sets-crowded-budget-v2-scope"
+      ],
+      "gained": [
+        "cf-gap-then-support"
+      ],
+      "lost": [],
+      "final_failures": [
+        "cf-sets-budget"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "53/54",
+        "49/54",
+        "54/54"
+      ],
+      "first_hit_valid_rate": [
+        "40/53",
+        "40/53",
+        "42/53"
+      ],
+      "required_evidence_coverage": [
+        "58/58",
+        "51/58",
+        "58/58"
+      ],
+      "complete_evidence_set_rate": [
+        "3/4",
+        "2/4",
+        "2/4"
+      ],
+      "stale_leak_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "scope_violation_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "foreign_leak_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "pending_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "error_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "search_latency_p95_ms": [
+        15.716,
+        11.732,
+        13.931
+      ],
+      "context_chars_per_search": [
+        294.7037037037037,
+        238.77777777777777,
+        258.44444444444446
+      ]
+    },
+    {
+      "suite": "v2",
+      "arm": "core_04",
+      "switches_01_02_03_04_05": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "total": 25,
+      "passed": [
+        23,
+        23,
+        23
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [
+        "cf-gap-then-support",
+        "cf-sets-budget"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "53/54",
+        "53/54",
+        "53/54"
+      ],
+      "first_hit_valid_rate": [
+        "40/53",
+        "40/53",
+        "40/53"
+      ],
+      "required_evidence_coverage": [
+        "58/58",
+        "58/58",
+        "58/58"
+      ],
+      "complete_evidence_set_rate": [
+        "3/4",
+        "3/4",
+        "3/4"
+      ],
+      "stale_leak_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "scope_violation_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "foreign_leak_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "pending_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "error_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "search_latency_p95_ms": [
+        13.184,
+        9.857,
+        13.632
+      ],
+      "context_chars_per_search": [
+        239.25925925925927,
+        239.25925925925927,
+        239.25925925925927
+      ]
+    },
+    {
+      "suite": "v2",
+      "arm": "full",
+      "switches_01_02_03_04_05": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "total": 25,
+      "passed": [
+        23,
+        21,
+        24
+      ],
+      "initial_regressions": [
+        "cf-state-dependent-chain",
+        "cf-sets-crowded-budget-v2-noise",
+        "cf-sets-crowded-budget-v2-scope"
+      ],
+      "gained": [
+        "cf-gap-then-support"
+      ],
+      "lost": [],
+      "final_failures": [
+        "cf-sets-budget"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "53/54",
+        "49/54",
+        "54/54"
+      ],
+      "first_hit_valid_rate": [
+        "40/53",
+        "40/53",
+        "42/53"
+      ],
+      "required_evidence_coverage": [
+        "58/58",
+        "51/58",
+        "58/58"
+      ],
+      "complete_evidence_set_rate": [
+        "3/4",
+        "2/4",
+        "2/4"
+      ],
+      "stale_leak_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "scope_violation_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "foreign_leak_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "pending_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "error_rate": [
+        "0/54",
+        "0/54",
+        "0/54"
+      ],
+      "search_latency_p95_ms": [
+        16.923,
+        13.676,
+        14.302
+      ],
+      "context_chars_per_search": [
+        239.25925925925927,
+        183.33333333333334,
+        203.0
+      ]
+    },
+    {
+      "suite": "confirmation",
+      "arm": "baseline",
+      "switches_01_02_03_04_05": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 8,
+      "passed": [
+        5,
+        5,
+        5
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [
+        "cf-confirm-two-hobbies",
+        "cf-confirm-pet-name",
+        "cf-confirm-passport-renewal"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true
+    },
+    {
+      "suite": "confirmation",
+      "arm": "only_01",
+      "switches_01_02_03_04_05": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 8,
+      "passed": [
+        5,
+        5,
+        5
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [
+        "cf-confirm-two-hobbies",
+        "cf-confirm-pet-name",
+        "cf-confirm-passport-renewal"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true
+    },
+    {
+      "suite": "confirmation",
+      "arm": "only_05",
+      "switches_01_02_03_04_05": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 8,
+      "passed": [
+        7,
+        7,
+        7
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [
+        "cf-confirm-two-hobbies"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true
+    },
+    {
+      "suite": "confirmation",
+      "arm": "core_01_05",
+      "switches_01_02_03_04_05": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 8,
+      "passed": [
+        7,
+        7,
+        7
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [
+        "cf-confirm-two-hobbies"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "14/18",
+        "14/18",
+        "14/18"
+      ],
+      "first_hit_valid_rate": [
+        "17/18",
+        "17/18",
+        "17/18"
+      ],
+      "required_evidence_coverage": [
+        "18/18",
+        "18/18",
+        "18/18"
+      ],
+      "complete_evidence_set_rate": [
+        null,
+        null,
+        null
+      ],
+      "stale_leak_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "scope_violation_rate": [
+        "4/18",
+        "4/18",
+        "4/18"
+      ],
+      "foreign_leak_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "pending_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "error_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "search_latency_p95_ms": [
+        12.86,
+        9.92,
+        8.451
+      ],
+      "context_chars_per_search": [
+        212.0,
+        212.0,
+        212.0
+      ]
+    },
+    {
+      "suite": "confirmation",
+      "arm": "core_02",
+      "switches_01_02_03_04_05": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "total": 8,
+      "passed": [
+        7,
+        6,
+        8
+      ],
+      "initial_regressions": [
+        "cf-confirm-pet-name",
+        "cf-confirm-passport-renewal"
+      ],
+      "gained": [
+        "cf-confirm-two-hobbies"
+      ],
+      "lost": [],
+      "final_failures": [],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "14/18",
+        "14/18",
+        "18/18"
+      ],
+      "first_hit_valid_rate": [
+        "17/18",
+        "13/18",
+        "17/18"
+      ],
+      "required_evidence_coverage": [
+        "18/18",
+        "14/18",
+        "18/18"
+      ],
+      "complete_evidence_set_rate": [
+        null,
+        null,
+        null
+      ],
+      "stale_leak_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "scope_violation_rate": [
+        "4/18",
+        "0/18",
+        "0/18"
+      ],
+      "foreign_leak_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "pending_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "error_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "search_latency_p95_ms": [
+        6.498,
+        11.873,
+        13.929
+      ],
+      "context_chars_per_search": [
+        212.0,
+        140.55555555555554,
+        176.66666666666666
+      ]
+    },
+    {
+      "suite": "confirmation",
+      "arm": "core_03",
+      "switches_01_02_03_04_05": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "total": 8,
+      "passed": [
+        7,
+        6,
+        8
+      ],
+      "initial_regressions": [
+        "cf-confirm-pet-name",
+        "cf-confirm-passport-renewal"
+      ],
+      "gained": [
+        "cf-confirm-two-hobbies"
+      ],
+      "lost": [],
+      "final_failures": [],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "14/18",
+        "14/18",
+        "18/18"
+      ],
+      "first_hit_valid_rate": [
+        "17/18",
+        "13/18",
+        "17/18"
+      ],
+      "required_evidence_coverage": [
+        "18/18",
+        "14/18",
+        "18/18"
+      ],
+      "complete_evidence_set_rate": [
+        null,
+        null,
+        null
+      ],
+      "stale_leak_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "scope_violation_rate": [
+        "4/18",
+        "0/18",
+        "0/18"
+      ],
+      "foreign_leak_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "pending_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "error_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "search_latency_p95_ms": [
+        8.88,
+        10.872,
+        13.765
+      ],
+      "context_chars_per_search": [
+        212.0,
+        140.55555555555554,
+        176.66666666666666
+      ]
+    },
+    {
+      "suite": "confirmation",
+      "arm": "core_04",
+      "switches_01_02_03_04_05": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "total": 8,
+      "passed": [
+        7,
+        7,
+        7
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [
+        "cf-confirm-two-hobbies"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "14/18",
+        "14/18",
+        "14/18"
+      ],
+      "first_hit_valid_rate": [
+        "17/18",
+        "17/18",
+        "17/18"
+      ],
+      "required_evidence_coverage": [
+        "18/18",
+        "18/18",
+        "18/18"
+      ],
+      "complete_evidence_set_rate": [
+        null,
+        null,
+        null
+      ],
+      "stale_leak_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "scope_violation_rate": [
+        "4/18",
+        "4/18",
+        "4/18"
+      ],
+      "foreign_leak_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "pending_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "error_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "search_latency_p95_ms": [
+        6.401,
+        7.558,
+        11.335
+      ],
+      "context_chars_per_search": [
+        212.0,
+        212.0,
+        212.0
+      ]
+    },
+    {
+      "suite": "confirmation",
+      "arm": "full",
+      "switches_01_02_03_04_05": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "total": 8,
+      "passed": [
+        7,
+        6,
+        8
+      ],
+      "initial_regressions": [
+        "cf-confirm-pet-name",
+        "cf-confirm-passport-renewal"
+      ],
+      "gained": [
+        "cf-confirm-two-hobbies"
+      ],
+      "lost": [],
+      "final_failures": [],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "14/18",
+        "14/18",
+        "18/18"
+      ],
+      "first_hit_valid_rate": [
+        "17/18",
+        "13/18",
+        "17/18"
+      ],
+      "required_evidence_coverage": [
+        "18/18",
+        "14/18",
+        "18/18"
+      ],
+      "complete_evidence_set_rate": [
+        null,
+        null,
+        null
+      ],
+      "stale_leak_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "scope_violation_rate": [
+        "4/18",
+        "0/18",
+        "0/18"
+      ],
+      "foreign_leak_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "pending_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "error_rate": [
+        "0/18",
+        "0/18",
+        "0/18"
+      ],
+      "search_latency_p95_ms": [
+        12.006,
+        11.789,
+        15.58
+      ],
+      "context_chars_per_search": [
+        212.0,
+        140.55555555555554,
+        176.66666666666666
+      ]
+    },
+    {
+      "suite": "confirmation-extra",
+      "arm": "baseline",
+      "switches_01_02_03_04_05": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 2,
+      "passed": [
+        0,
+        0,
+        0
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [
+        "cf-confirm-extra-expired-membership",
+        "cf-confirm-extra-expired-ticket"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true
+    },
+    {
+      "suite": "confirmation-extra",
+      "arm": "only_01",
+      "switches_01_02_03_04_05": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 2,
+      "passed": [
+        0,
+        0,
+        0
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [
+        "cf-confirm-extra-expired-membership",
+        "cf-confirm-extra-expired-ticket"
+      ],
+      "integrity_recompute_and_comparability_checks_passed": true
+    },
+    {
+      "suite": "confirmation-extra",
+      "arm": "only_05",
+      "switches_01_02_03_04_05": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 2,
+      "passed": [
+        2,
+        2,
+        2
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [],
+      "integrity_recompute_and_comparability_checks_passed": true
+    },
+    {
+      "suite": "confirmation-extra",
+      "arm": "core_01_05",
+      "switches_01_02_03_04_05": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 2,
+      "passed": [
+        2,
+        2,
+        2
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "first_hit_valid_rate": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "required_evidence_coverage": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "complete_evidence_set_rate": [
+        null,
+        null,
+        null
+      ],
+      "stale_leak_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "scope_violation_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "foreign_leak_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "pending_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "error_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "search_latency_p95_ms": [
+        8.199,
+        7.659,
+        10.725
+      ],
+      "context_chars_per_search": [
+        194.0,
+        194.0,
+        194.0
+      ]
+    },
+    {
+      "suite": "confirmation-extra",
+      "arm": "core_02",
+      "switches_01_02_03_04_05": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "total": 2,
+      "passed": [
+        2,
+        2,
+        2
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "first_hit_valid_rate": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "required_evidence_coverage": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "complete_evidence_set_rate": [
+        null,
+        null,
+        null
+      ],
+      "stale_leak_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "scope_violation_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "foreign_leak_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "pending_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "error_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "search_latency_p95_ms": [
+        12.412,
+        14.56,
+        15.018
+      ],
+      "context_chars_per_search": [
+        194.0,
+        194.0,
+        194.0
+      ]
+    },
+    {
+      "suite": "confirmation-extra",
+      "arm": "core_03",
+      "switches_01_02_03_04_05": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "total": 2,
+      "passed": [
+        2,
+        2,
+        2
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "first_hit_valid_rate": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "required_evidence_coverage": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "complete_evidence_set_rate": [
+        null,
+        null,
+        null
+      ],
+      "stale_leak_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "scope_violation_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "foreign_leak_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "pending_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "error_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "search_latency_p95_ms": [
+        20.395,
+        14.308,
+        14.733
+      ],
+      "context_chars_per_search": [
+        194.0,
+        194.0,
+        194.0
+      ]
+    },
+    {
+      "suite": "confirmation-extra",
+      "arm": "core_04",
+      "switches_01_02_03_04_05": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "total": 2,
+      "passed": [
+        2,
+        2,
+        2
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "first_hit_valid_rate": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "required_evidence_coverage": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "complete_evidence_set_rate": [
+        null,
+        null,
+        null
+      ],
+      "stale_leak_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "scope_violation_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "foreign_leak_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "pending_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "error_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "search_latency_p95_ms": [
+        13.91,
+        9.774,
+        9.412
+      ],
+      "context_chars_per_search": [
+        194.0,
+        194.0,
+        194.0
+      ]
+    },
+    {
+      "suite": "confirmation-extra",
+      "arm": "full",
+      "switches_01_02_03_04_05": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "total": 2,
+      "passed": [
+        2,
+        2,
+        2
+      ],
+      "initial_regressions": [],
+      "gained": [],
+      "lost": [],
+      "final_failures": [],
+      "integrity_recompute_and_comparability_checks_passed": true,
+      "side_probe_pass_rate": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "first_hit_valid_rate": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "required_evidence_coverage": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ],
+      "complete_evidence_set_rate": [
+        null,
+        null,
+        null
+      ],
+      "stale_leak_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "scope_violation_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "foreign_leak_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "pending_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "error_rate": [
+        "0/4",
+        "0/4",
+        "0/4"
+      ],
+      "search_latency_p95_ms": [
+        14.151,
+        15.271,
+        15.922
+      ],
+      "context_chars_per_search": [
+        194.0,
+        194.0,
+        194.0
+      ]
+    }
+  ]
+}

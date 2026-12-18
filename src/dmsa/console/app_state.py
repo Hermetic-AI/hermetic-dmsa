@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 
 from fastapi import Request
 
+from dmsa.console.comparison.runner import Runner
 from dmsa.console.security import ConsoleSecurity
 from dmsa.console.settings import ConsoleSettings
 from dmsa.errors import ConsoleError
@@ -31,6 +32,7 @@ class AppState:
         """保存设置并初始化惰性资源。"""
         self.settings = settings
         self.security = ConsoleSecurity(settings)
+        self.comparison = Runner(settings)
         self.lock = threading.RLock()
         self._memory: CodingMemory | None = None
         self._rsi: IntegratedRSI | None = None
@@ -77,6 +79,7 @@ class AppState:
     def close(self) -> None:
         """释放可写连接并终止后台任务；重复调用安全。"""
         with self.lock:
+            self.comparison.executor.shutdown(wait=False)
             if self._jobs is not None:
                 self._jobs.close()
                 self._jobs = None

@@ -9,7 +9,7 @@
 - 中文 docstring + 英文变量名
 - 严格 mypy + ruff
 - 任何超过 300 行的 .py 必须拆分子模块
-- 公共 API 改动必须有测试 + 更新 docs/api-reference.md
+- 公共 API 改动必须有测试 + 更新 docs/api/api-reference.md
 - 错误必须 raise DMSAError 子类，不允许裸 raise
 - 禁止 `print()`，统一用 `dmsa.observability.logging`
 - 禁止 `import *`
@@ -70,6 +70,21 @@ L5 integrations/*   只能 import L4（通过 MCP 协议，不直接 import dmsa
 
 ## 论文相关
 
-- 任何算法改动同步更新 `docs/paper-mapping.md` + `docs/algorithms/*.md`
+- 任何算法改动同步更新 `docs/evaluation/paper-mapping.md` + `docs/algorithms/*.md`
 - 任何破坏性 API 改动先在 GitHub Discussions 讨论
 - 论文相关代码优先：算法正确性 > 性能 > 美观
+
+## 技术原理专章
+
+改写技术原理或讲解创新点前，先读 [文档编写规范](internal/rules/文档编写规范.md) 和对应的 [六篇深度讲解原稿](internal/development/2026-12-14-memory/)。本节优先于下方通用标题与博客模板。
+
+- 每个创新点只在一个原理页讲完。主标题采用编号和技术名，下一行加粗英文副标题。先作直白判断，让一个生活故事贯穿整篇，每次只增加一个条件。正文用反问检验直觉，亲手演示朴素方案失败的原因。
+- 机制图、难点对照、最新能力与限制、教学原型、Add / Search 全局关系图、相关论文的已有成果、两三个可验证的研究问题和三句递进收束都在本页完成。图表用自包含的内联 SVG 或 HTML，不用字符画。
+- 正文零跳转，禁止开发入口、文件路径、命令、参数表与源码链接。开发细节放开发参考。读者无需先读博客、源码或任何其他文章。查最新已验收结果，并分开注明更新中的实现和局部检查。
+
+## 文档管理与持续同步
+
+- 本项目读者文档唯一入口是 [docs/index.md](docs/index.md)，技术科普放 [docs/blog/](docs/blog/index.md)。遵守 [公开文档规则](docs/AGENTS.md) 和 [博客规则](docs/blog/AGENTS.md)。开发计划、过程报告、历史资料、Agent 交接和本地备份统一放 [internal/](internal/INDEX.md)，遵守 [研发资料规则](internal/AGENTS.md)。新实验归 benchmarks/。禁止在 docs/note/ 追加材料或改动冻结依赖。
+- 标题只用「主标题：副标题」或「编号 + 核心主题｜辅助说明」。技术概念在前，场景、问题或通俗说明在后。禁提问、场景引入、悬念和情绪词。ELI5 用生活例子讲清直觉，再讲原理、项目实现、失败与验证，代码和用例下沉到折叠区。
+- 每次变更源码、策略默认值、评测结论或使用流程，必须在同一任务内核对受影响的指南、算法、博客、研究进展和内部状态。以当前代码和已完成的验证为准。结论冲突要解释，提案、候选和已合入行为分开。不能靠修改摘要跳过实质复核。
+- 交付前运行在线和离线严格构建，核对来源、链接、搜索和相关测试。持续预览、单篇确认命令及分工见 [docs/AGENTS.md](docs/AGENTS.md)。

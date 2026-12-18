@@ -1,0 +1,12 @@
+{
+  "opened": "2026-12-16T09:25:58.748218+08:00",
+  "official_score": null,
+  "group": "loan",
+  "pairs": 1,
+  "cases_sha256": "2cd80ea5ee8b6418cdcfce38c6ac72ff190c5a0a840ae2ce98fe1405d0651058",
+  "gold_sha256": "26ba506f3cf163d6982465897a2047d00a96a84dbca368be57bf33ed256b8343",
+  "operations_sha256": "31fbd51b01eea2bffdb927330b4ba11a854f3078e23e4cf885fe4669a839e87a",
+  "family": [
+    "loan"
+  ]
+}

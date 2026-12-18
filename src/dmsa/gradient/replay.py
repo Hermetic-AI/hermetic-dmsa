@@ -13,7 +13,7 @@ from pathlib import Path
 
 from dmsa.gradient.policy import OfflineRSIError, RetrievalPolicy
 from dmsa.gradient.replay_gate import gate as gate
-from dmsa.gradient.replay_models import CaseResult, ReplayCase, ReplayReport
+from dmsa.gradient.replay_models import CaseResult, ReplayCase, ReplayReport, search_coordinates
 from dmsa.memory import CodingMemory, SearchHit, estimate_tokens
 
 _EXECUTED_REPORTS: set[str] = set()
@@ -99,7 +99,13 @@ def run_replay(
         output = []
         for case in cases:
             user, _, repo = case.user_id.partition("#")
-            hits = memory.search(case.query, user, case.top_k or top_k, policy.search, repo=repo)
+            hits = memory.search(
+                case.query,
+                user,
+                case.top_k or top_k,
+                policy.search,
+                **search_coordinates(repo, case.valid_at),
+            )
             chars = sum(len(hit.content) for hit in hits)
             tokens = sum(_count_tokens(hit.content) for hit in hits)
             if chars > max_chars or tokens > max_tokens:

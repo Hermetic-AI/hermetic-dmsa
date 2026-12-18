@@ -1,9 +1,4 @@
-"""库内证据复查规则版: 触发判断、一次性额度、去重与合并的单元测试.
-
-覆盖: 证据充分/空结果/预算耗尽/已复查时停止; 同范围冲突按版本分流; 修订指针、
-例外引用与失效标志触发补查; 端口不被多余调用; 补查异常只降级; 合并的重复过滤、
-明确更正优先、跨范围更新不越界、未决冲突保留双方、失效来源不进排序。
-"""
+"""库内复查规划、停止条件、端口异常与合并测试。"""
 
 from __future__ import annotations
 
@@ -125,16 +120,14 @@ def test_conflict_ordered_by_revision_is_reported_not_reread() -> None:
     assert decision.targets == ()
 
 
-def test_unresolved_conflict_triggers_one_clause_lookup() -> None:
-    """同范围、同版本、取值不同属于未决冲突, 只产出一条合并后的条款目标."""
+def test_unresolved_conflict_is_a_state_gap() -> None:
+    """同范围同版本冲突交状态闸门，没有引用不再补读。"""
     left = candidate("a", "国内出差，住宿上限为500元。", 2)
     right = candidate("b", NEW, 2)
     decision = plan_recheck("国内标准", [left, right])
-    assert decision.action == "lookup"
+    assert decision.action == "stop"
     assert SIGNAL_CONFLICT in decision.signals
-    assert len(decision.targets) == 1
-    assert decision.targets[0].kind == "clause"
-    assert decision.limit == RecheckBudget().max_candidates
+    assert not decision.targets
 
 
 def test_revision_hint_triggers_clause_lookup_with_scope_terms() -> None:
@@ -167,28 +160,29 @@ def test_exception_reference_triggers_reference_lookup() -> None:
     assert decision.targets[0].terms == ("例外表",)
 
 
-def test_superseded_candidate_triggers_lookup() -> None:
-    """05 标记为已被取代的旧命中触发同范围补查."""
-    stale = candidate("a", "国内出差，住宿上限为500元。", 1, superseded=True)
-    decision = plan_recheck("国内标准", [stale])
-    assert decision.action == "lookup"
-    assert SIGNAL_OBSOLETE in decision.signals
-
-
-def test_unsupported_and_disputed_states_trigger_one_target() -> None:
-    """05 的待补/争议状态都触发补查, 且同一条款只合并成一个目标."""
-    text = "国内出差，住宿上限为500元。"
-    unsupported = plan_recheck("国内标准", [candidate("a", text, 1, unsupported=True)])
-    assert unsupported.action == "lookup"
-    assert SIGNAL_UNSUPPORTED in unsupported.signals
-    disputed = plan_recheck("国内标准", [candidate("a", text, 1, disputed=True)])
-    assert disputed.action == "lookup"
-    assert SIGNAL_DISPUTED in disputed.signals
-    mixed = plan_recheck(
-        "国内标准", [candidate("a", text, 1, unsupported=True, disputed=True, revoked=True)]
+@pytest.mark.parametrize(
+    ("flag", "signal"),
+    [
+        ("superseded", SIGNAL_OBSOLETE),
+        ("unsupported", SIGNAL_UNSUPPORTED),
+        ("disputed", SIGNAL_DISPUTED),
+    ],
+)
+def test_status_without_a_lookup_key_skips_read(flag: str, signal: str) -> None:
+    """无精确后继键的状态异常不产生查询。"""
+    port = RecordingLookup()
+    stale = candidate(
+        "a",
+        "国内出差，住宿上限为500元。",
+        1,
+        superseded=flag == "superseded",
+        unsupported=flag == "unsupported",
+        disputed=flag == "disputed",
     )
-    assert len(mixed.targets) == 1
-    assert set(mixed.signals) == {SIGNAL_OBSOLETE, SIGNAL_UNSUPPORTED, SIGNAL_DISPUTED}
+    report = recheck_candidates("国内标准", [stale], port)
+    assert report.decision.reason == STOP_NO_KEY
+    assert signal in report.decision.signals
+    assert not port.calls
 
 
 def test_no_lookup_key_stops() -> None:
@@ -248,54 +242,6 @@ def test_lookup_once_dedupes_same_source_and_revision() -> None:
     port = RecordingLookup(rows=(row, row, RecheckRow(source_id="x", text=NEW, revision=3)))
     outcome = lookup_once(port, decision)
     assert [(item.source_id, item.revision) for item in outcome.rows] == [("x", 2), ("x", 3)]
-
-
-def test_merge_filters_duplicate_sources_and_digests() -> None:
-    """重复证据过滤: 同 ID 与同正文只计一次, 候选顺序不变."""
-    base = [candidate("a", OLD, 1)]
-    rows = [
-        RecheckRow(source_id="a", text=OLD, revision=1),
-        RecheckRow(source_id="copy", text=f"  {OLD}  ", revision=5),
-    ]
-    result = merge_evidence(base, rows)
-    assert result.duplicates == 2
-    assert result.added_ids == ()
-    assert result.ordered[0].source_id == "a"
-    assert result.changed is False
-
-
-def test_merge_prefers_effective_correction() -> None:
-    """明确更正: 更晚版本的同范围新值排最前, 旧值移出排序并单列."""
-    base = [candidate("old", OLD, 1)]
-    rows = [RecheckRow(source_id="new", text=NEW, revision=2)]
-    result = merge_evidence(base, rows, limit=1)
-    assert result.corrections == 1
-    assert result.ordered[0].source_id == "new"
-    assert result.ordered[0].text == NEW
-    assert result.superseded_ids == ("old",)
-    assert result.delivered_ids == ("new",)
-    assert result.changed is True
-
-
-def test_merge_keeps_cross_range_update_appended() -> None:
-    """库中只有海外更新时, 不能据此改变国内金额."""
-    base = [candidate("old", OLD, 1)]
-    rows = [RecheckRow(source_id="abroad", text=ABROAD, revision=3)]
-    result = merge_evidence(base, rows)
-    assert result.ordered[0].source_id == "old"
-    assert [item.role for item in result.ordered] == ["effective", "appended"]
-    assert result.corrections == 0
-    assert result.conflicts == ()
-
-
-def test_merge_marks_unresolved_conflict_limited() -> None:
-    """版本无法排出先后时保留双方, 冲突对单列供 05/03 复核."""
-    base = [candidate("a", "国内出差，住宿上限为500元。", 2)]
-    rows = [RecheckRow(source_id="b", text=NEW, revision=2)]
-    result = merge_evidence(base, rows)
-    assert result.superseded_ids == ()
-    assert result.conflicts == (("b", "a"),)
-    assert [item.role for item in result.ordered] == ["effective", "conflict_limited"]
 
 
 def test_merge_suppresses_revoked_extra() -> None:

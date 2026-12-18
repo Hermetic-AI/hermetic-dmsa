@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from dmsa.memory import CodingMemory, SearchPolicy, SourceMessage
-from dmsa.memory.coding.evidence_pack import EXPANSION_DISCOUNT, _discount
+from dmsa.memory.coding.evidence_expand import EXPANSION_DISCOUNT, _discount
 
 
 def test_discount_keeps_positive_base_ratio() -> None:

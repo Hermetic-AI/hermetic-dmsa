@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "empty_rejected": 260,
+    "group_dropped": 320,
+    "historical": 40,
+    "limit_dropped": 140,
+    "mixed_foreign": 60,
+    "mixed_scope": 470,
+    "mixed_stale": 90,
+    "no_answer": 20,
+    "pairs": 120,
+    "probes": 280,
+    "single_wrong_rejected": 620
+  },
+  "families": {
+    "absence": 10,
+    "activation": 10,
+    "audience": 10,
+    "dimensions": 10,
+    "expiry": 10,
+    "linked_terms": 10,
+    "mandate": 10,
+    "partition": 10,
+    "quotation": 10,
+    "replacement": 10,
+    "rescission": 10,
+    "snapshot": 10
+  },
+  "official_score": null,
+  "relations": {
+    "change": 60,
+    "history": 10,
+    "invariance": 30,
+    "support_added": 20
+  },
+  "sha256": {
+    "blind.jsonl": "dca89e3defdd21f9713e5be3a6d67dc8aa07b2b759c6c185d83199230eb14825",
+    "cases.jsonl": "308103cc5eb4cddc5bae58ac620aad446eaa1aede4d4aaeb8dbfc0400878b5a9",
+    "exercise.py": "bf1e33bab37269538e6d0662ac43c617f3e270dadddb9d96dc8b40cf905b94ed",
+    "infer.py": "230f65ede1b3abb8826c665de983ed337cdba340014245b0c397d75079215bc1",
+    "panel.py": "56745a3c21750fadbc8b02d99cf5f86bab8d759c82cdf996c030d70dec14dd76",
+    "sign.py": "ad2d52a9df72536418c6769ade6c1ba5052122c7d9973f6c1dcdb5e44319894b"
+  },
+  "stage": "blind_inference",
+  "utc": "2026-12-16T02:34:20.072309+00:00"
+}

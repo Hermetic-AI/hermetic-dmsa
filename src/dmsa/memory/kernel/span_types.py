@@ -35,7 +35,7 @@ class SourceSpanError(MemoryLayerError):
 class SpanAnchor:
     """定位锚点：目标句逐字引文与可选的消歧提示。
 
-    ``quote`` 必须逐字出现在原文中；``heading_hint`` 用于同名命中的小节
+    ``quote`` 允许兼容归一化匹配，交付始终逐字还原；``heading_hint`` 用于同名命中的小节
     消歧；``qualifiers`` 是调用方点名的必要限定句提示，只在目标句同小节
     内生效；``symbol`` 用于 Python 历史代码的符号定位（支持
     ``Class.method``）。``quote`` 与 ``symbol`` 至少提供一个。
@@ -72,8 +72,51 @@ class SpanLocation:
     symbol: str = ""
     first_line: int | None = None
     last_line: int | None = None
+    required: tuple[tuple[int, int], ...] = ()
+    target: tuple[int, int] | None = None
 
 
 def refuse(source_id: str, revision: int, reason: str) -> SpanLocation:
     """拒绝结果：不返回正文与任何定位线索。"""
     return SpanLocation(source_id, revision, 0, 0, "", False, reason)
+
+
+@dataclass(frozen=True)
+class SpanSource:
+    """05 固定的原件身份。digest 来自入库时的 bound_digest，epoch 是读取代次。"""
+
+    scope: str
+    source_id: str
+    revision: int
+    digest: str
+    epoch: int
+
+
+@dataclass(frozen=True)
+class SpanPart:
+    """05 按同一快照授权的连续片，start 是原件内偏移。"""
+
+    source: SpanSource
+    start: int
+    text: str
+    visible: bool = False
+    revoked: bool = False
+
+
+@dataclass(frozen=True)
+class SpanOption:
+    """03 按整体选择。required 含目标和所有不可拆限制语的原件区间。"""
+
+    location: SpanLocation
+    rendered: str
+    chars: int
+    tokens: int
+
+
+@dataclass(frozen=True)
+class SpanChoices:
+    """短档为空表示无法安全缩短，长档也为空时禁止交付。"""
+
+    reason: str
+    short: SpanOption | None = None
+    long: SpanOption | None = None

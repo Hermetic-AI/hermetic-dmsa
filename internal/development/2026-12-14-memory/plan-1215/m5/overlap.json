@@ -1,0 +1,71 @@
+{
+  "new_sha256": "dce2a4d09e544a62e1a9ff352cdae3a367c57c69262dd937e007241b2a377c6c",
+  "public": {
+    "dev": {
+      "pairs": 24,
+      "sha256": "90ef914cd2b6257817b3fbb6e329cfb583c245d0f24fc6a43d0a3ba88c79779f",
+      "same": {
+        "id": 0,
+        "message": 0,
+        "question": 0,
+        "chain": 0,
+        "pair": 0
+      }
+    },
+    "v2": {
+      "pairs": 25,
+      "sha256": "67bc39866afacbec130d8f12861dbdd99f8aa41158481b337f0d5d09b33530d9",
+      "same": {
+        "id": 0,
+        "message": 0,
+        "question": 0,
+        "chain": 0,
+        "pair": 0
+      }
+    },
+    "confirmation": {
+      "pairs": 8,
+      "sha256": "5a41b85db34424ce445ba8ea1c44a5aa5e0a64fdfe675c7eb4842298d664c9c8",
+      "same": {
+        "id": 0,
+        "message": 0,
+        "question": 0,
+        "chain": 0,
+        "pair": 0
+      }
+    },
+    "extra": {
+      "pairs": 2,
+      "sha256": "671351bec6fbe07997eea23afff385d804aebaf66dc0a59dc7f52742327013d9",
+      "same": {
+        "id": 0,
+        "message": 0,
+        "question": 0,
+        "chain": 0,
+        "pair": 0
+      }
+    },
+    "smoke7": {
+      "pairs": 32,
+      "sha256": "cd30c617326d79f34b6e245dea26d8fbea268c7bd469f28400e8fb1cc390a88f",
+      "same": {
+        "id": 0,
+        "message": 0,
+        "question": 0,
+        "chain": 0,
+        "pair": 0
+      }
+    }
+  },
+  "new_reused_by_multiple_pairs": {
+    "id": 0,
+    "message": 0,
+    "question": 0,
+    "chain": 0,
+    "pair": 0
+  },
+  "handoff_same_ids": 0,
+  "handoff_text_checked": false,
+  "loan_text_checked": false,
+  "semantic_similarity_checked": false
+}

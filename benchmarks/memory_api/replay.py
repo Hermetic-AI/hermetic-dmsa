@@ -1,16 +1,4 @@
-"""反事实评测的 HTTP 回放引擎。
-
-口径:
-
-* 只用 ``POST /add`` 与 ``POST /search`` 两个接口, 不新增字段、不改契约;
-* 每一侧从**全新的临时 SQLite** 开始, 两侧互不共享数据库;
-* 请求顺序固定: 先按顺序写入, 再按顺序检索;
-* 默认 SearchPolicy、无向量模型、无 RSI, 不开启任何外部模型;
-* 每次交互都留下原始记录（请求摘要、状态码、耗时、命中正文）, 汇总数字必须
-  能从这些记录重新算出来。
-
-回放器**只读题目文件**, 不读答案文件: 标准答案不会进入被测系统。
-"""
+"""双接口回放，每侧新库，策略经产品加载并核验。"""
 
 from __future__ import annotations
 
@@ -19,17 +7,18 @@ import secrets
 import sqlite3
 import time
 from collections.abc import Iterator, Mapping
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
+from threading import RLock
 from typing import Any
 
 from fastapi.testclient import TestClient
 
+from benchmarks.memory_api.arms import feature_env as defaults
 from benchmarks.memory_api.spec import CaseSpec, SideSpec, digest
-from dmsa.observability.logging import get_logger
 
-LOG = get_logger(__name__)
+_ENV_LOCK = RLock()
 
 # 评测用的一次性本地凭据: 每次运行随机生成, 不写进任何落盘文件。
 API_KEY = secrets.token_urlsafe(24)
@@ -62,11 +51,14 @@ class SideResult:
 
 @contextmanager
 def feature_environment(values: Mapping[str, str]) -> Iterator[None]:
-    """临时设置功能开关环境变量。
+    """临时覆写五项开关，同进程串行构造实例，异常退出也恢复。"""
+    with _ENV_LOCK, _environment(values):
+        yield
 
-    产品的共享加载工厂 (``dmsa.memory.kernel.features``) 只在**没有显式传入
-    策略**时读环境变量, 因此回放刻意不传策略, 让开关走生产同一条路径。
-    """
+
+@contextmanager
+def _environment(values: Mapping[str, str]) -> Iterator[None]:
+    values = {**defaults(()), **values}
     previous = {key: os.environ.get(key) for key in values}
     os.environ.update({key: str(value) for key, value in values.items()})
     try:
@@ -138,67 +130,82 @@ def replay_side(
     from dmsa.memory import CodingMemory
 
     workdir.mkdir(parents=True, exist_ok=True)
-    db_path = workdir / f"{label}.sqlite"
+    db_path = workdir / f"{Path(label).name}.sqlite"
+    try:
+        db_path.touch(exist_ok=False)
+    except FileExistsError:
+        db_path = workdir / f"{secrets.token_hex(16)}.sqlite"
     result = SideResult(case_id=case_id, side=side_name)
-    with feature_environment(feature_env or {}):
-        # 必须在开关环境变量生效**之后**构造实例: 策略是在 CodingMemory 构造时
-        # 由共享工厂一次性读入的。
-        memory = CodingMemory(db_path)
-        with TestClient(
-            create_app(memory, API_KEY), headers={"X-Api-Key": API_KEY}
-        ) as client:
-            status_response = client.get("/status")
-            if status_response.status_code == 200:
-                result.features = dict(status_response.json().get("features", {}))
-            for index, add in enumerate(side.adds):
-                started = time.perf_counter()
-                status, body, error = _post(client, "/add", add)
-                elapsed = (time.perf_counter() - started) * 1000
-                result.records.append(
-                    {
-                        "case_id": case_id,
-                        "side": side_name,
-                        "op": "add",
-                        "index": index,
-                        "request_id": add["request_id"],
-                        "request": dict(add),
-                        "request_digest": digest(add),
-                        "status_code": status,
-                        "latency_ms": round(elapsed, 3),
-                        "error": error,
-                        "response_digest": digest(body) if body is not None else None,
-                    }
-                )
-            for index, search in enumerate(side.searches):
-                probe_id = search["probe_id"]
-                request = search["request"]
-                started = time.perf_counter()
-                status, body, error = _post(client, "/search", request)
-                elapsed = (time.perf_counter() - started) * 1000
-                hits = list(body.get("data", [])) if isinstance(body, dict) else []
-                result.records.append(
-                    {
-                        "case_id": case_id,
-                        "side": side_name,
-                        "op": "search",
-                        "index": index,
-                        "probe_id": probe_id,
-                        "request": dict(request),
-                        "request_digest": digest(request),
-                        "status_code": status,
-                        "latency_ms": round(elapsed, 3),
-                        "error": error,
-                        "hit_count": len(hits),
-                        "hits": hits,
-                        "response_digest": digest(body) if body is not None else None,
-                    }
-                )
-                if error is not None:
-                    result.errors[probe_id] = error
-                else:
-                    result.hits[probe_id] = hits
-        memory.close()
+
+    with (
+        feature_environment(feature_env or {}),
+        closing(CodingMemory(db_path)) as memory,
+        TestClient(create_app(memory, API_KEY), headers={"X-Api-Key": API_KEY}) as client,
+    ):
+        status_response = client.get("/status")
+        if status_response.status_code == 200:
+            result.features = dict(status_response.json().get("features", {}))
+        for index, add in enumerate(side.adds):
+            started = time.perf_counter()
+            status, body, error = _post(client, "/add", add)
+            elapsed = (time.perf_counter() - started) * 1000
+            result.records.append(
+                {
+                    "case_id": case_id,
+                    "side": side_name,
+                    "op": "add",
+                    "index": index,
+                    "success": isinstance(body, dict) and body.get("success") is True,
+                    "request_id": add["request_id"],
+                    "request": dict(add),
+                    "request_digest": digest(add),
+                    "status_code": status,
+                    "latency_ms": round(elapsed, 3),
+                    "error": error,
+                    "response_digest": digest(body) if body is not None else None,
+                }
+            )
+        for index, search in enumerate(side.searches):
+            probe_id = search["probe_id"]
+            request = search["request"]
+            started = time.perf_counter()
+            status, body, error = _post(client, "/search", request)
+            elapsed = (time.perf_counter() - started) * 1000
+            hits = body.get("data") if isinstance(body, dict) else None
+            if not isinstance(hits, list) or not all(
+                isinstance(h, dict) and isinstance(h.get("content"), str) for h in hits
+            ):
+                hits, error = [], error or "检索响应结构无效"
+            result.records.append(
+                {
+                    "case_id": case_id,
+                    "side": side_name,
+                    "op": "search",
+                    "index": index,
+                    "probe_id": probe_id,
+                    "request": dict(request),
+                    "request_digest": digest(request),
+                    "status_code": status,
+                    "latency_ms": round(elapsed, 3),
+                    "error": error,
+                    "hit_count": len(hits),
+                    "hits": hits,
+                    "response_digest": digest(body) if body is not None else None,
+                }
+            )
+            if error is not None:
+                result.errors[probe_id] = error
+            else:
+                result.hits[probe_id] = hits
+    policy = {
+        k.removeprefix("DMSA_FEATURE_").lower(): int(v)
+        for k, v in {**defaults(()), **(feature_env or {})}.items()
+    }
+    for row in result.records:
+        row.update(features=result.features, policy=policy, config_digest=digest(policy))
     result.db_stats = _db_stats(db_path)
+    if result.records:
+        result.records[-1]["db_bytes"] = result.db_stats.get("bytes")
     return result
 
 
@@ -206,6 +213,7 @@ def replay_case(
     case: CaseSpec, workdir: Path, feature_env: Mapping[str, str] | None = None
 ) -> tuple[SideResult, SideResult]:
     """回放一道题的两侧（两侧各用独立数据库）。"""
+    run_id = secrets.token_hex(16)
     left = replay_side(
         case.left,
         case_id=case.case_id,
@@ -222,6 +230,8 @@ def replay_case(
         label=f"{case.case_id}-right",
         feature_env=feature_env,
     )
+    for row in left.records + right.records:
+        row["run_id"] = run_id
     return left, right
 
 
@@ -252,13 +262,20 @@ def replay_diagnostic(entry: dict[str, Any], workdir: Path) -> SideResult:
 
 
 def replay_all(
-    cases: list[CaseSpec], workdir: Path, feature_env: Mapping[str, str] | None = None
+    cases: list[CaseSpec],
+    workdir: Path,
+    feature_env: Mapping[str, str] | None = None,
+    *,
+    run_id: str | None = None,
 ) -> tuple[list[SideResult], list[SideResult]]:
     """回放全部题目, 返回 (左, 右) 两侧结果。"""
     lefts: list[SideResult] = []
     rights: list[SideResult] = []
+    run_id = run_id or secrets.token_hex(16)
     for case in cases:
         left, right = replay_case(case, workdir, feature_env)
+        for row in left.records + right.records:
+            row["run_id"] = run_id
         lefts.append(left)
         rights.append(right)
     return lefts, rights

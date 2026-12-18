@@ -20,6 +20,8 @@ from typing import Any
 
 from benchmarks.vertical import cjk
 from benchmarks.vertical.errors import VerticalDatasetError
+from benchmarks.vertical.external_backends import EXTERNAL_ARMS
+from benchmarks.vertical.external_run import ExternalRunner, run_external_arm
 from benchmarks.vertical.gate import DEFAULT_MIN_COVERAGE, should_abstain
 from benchmarks.vertical.longmemeval import (
     chunk_sessions,
@@ -38,6 +40,7 @@ from benchmarks.vertical.qa import (
     variants_for,
 )
 from benchmarks.vertical.qa_judge import judge_answer
+from benchmarks.vertical.travel_metrics import compute_travel_metrics
 from dmsa.memory import CodingMemory
 from dmsa.observability import get_logger
 
@@ -103,9 +106,11 @@ def _run_arm(
     options = record.get("options") if isinstance(record.get("options"), list) else None
     if arm == "no_memory":
         evidence, ranked = "", []
+        hits: Any = []
     elif arm == "recency_evidence":
         ranked = recency_sessions(record, top_k)
         evidence = sessions_evidence(record, ranked, max_chars)
+        hits = []
     else:
         variant = variant_for_arm(arm)
         hits = memories[variant].search(record["question"], scope, top_k)
@@ -162,6 +167,9 @@ def _run_arm(
         result["judge_seconds"] = round(time.time() - started, 2)
     if keep_evidence:
         result["evidence_text"] = evidence
+    travel = record.get("travel")
+    if isinstance(travel, dict):
+        result.update(compute_travel_metrics(travel, list(hits or []), answer))
     return result
 
 
@@ -179,16 +187,24 @@ def evaluate_record(
     use_cjk: bool = False,
     keep_evidence: bool = False,
     ask: AskCall = ask_ollama,
+    external: ExternalRunner | None = None,
 ) -> dict[str, Any]:
-    """单题端到端评测：写入 → 逐臂取证据 → 问答 → 判分."""
-    unknown = [arm for arm in arms if arm not in QA_ARMS]
+    """单题端到端评测：写入 → 逐臂取证据 → 问答 → 判分.
+
+    外部后端臂（``mem0`` / ``memobase``）由 ``external`` 驱动，写入与检索走后端
+    自己的接口；其余环节与 DMSA 臂完全相同。
+    """
+    unknown = [arm for arm in arms if arm not in QA_ARMS and arm not in EXTERNAL_ARMS]
     if unknown:
         raise VerticalDatasetError(f"unknown arms: {unknown}")
+    if external is None and any(arm in EXTERNAL_ARMS for arm in arms):
+        raise VerticalDatasetError("external arms require an ExternalRunner")
+    dmsa_arms = tuple(arm for arm in arms if arm in QA_ARMS)
     scope = f"mq-{record['question_id']}"
     raw_gold = record.get("answer")
     golds = [str(item) for item in (raw_gold if isinstance(raw_gold, list) else [raw_gold])]
     record = {**record, "_golds": golds}
-    variants = variants_for(arms)
+    variants = variants_for(dmsa_arms)
     memories = {name: CodingMemory(":memory:") for name in variants}
     try:
         infos: dict[str, Any] = {}
@@ -216,6 +232,22 @@ def evaluate_record(
             "arms": {},
         }
         for arm in arms:
+            if arm in EXTERNAL_ARMS:
+                if external is None:  # pragma: no cover - 上面已校验
+                    raise VerticalDatasetError("external arms require an ExternalRunner")
+                row["arms"][arm] = run_external_arm(
+                    external,
+                    arm,
+                    record,
+                    top_k=top_k,
+                    max_chars=max_chars,
+                    ollama_url=ollama_url,
+                    model=model,
+                    use_cjk=use_cjk,
+                    keep_evidence=keep_evidence,
+                    ask=ask,
+                )
+                continue
             row["arms"][arm] = _run_arm(
                 arm,
                 record,

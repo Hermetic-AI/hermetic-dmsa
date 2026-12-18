@@ -30,7 +30,6 @@ from dmsa.memory.adapters.claim_scope import (
     MODALITY_RETRACT,
     MODALITY_UNCERTAIN,
     ScopedClaim,
-    value_shape,
 )
 from dmsa.memory.adapters.fact_supersede import STATE_REVOKED, ensure_status_table
 from dmsa.memory.adapters.fact_support import propagate, set_state
@@ -43,6 +42,7 @@ from dmsa.memory.kernel.scope_guards import (
     guard_from_json,
     guard_relation,
     guard_to_json,
+    renamed_subjects,
 )
 
 # 覆盖事件档位; 与提案校验的 ADD/REPLACE/EXCEPT/RETRACT/UNCERTAIN 枚举对应.
@@ -89,7 +89,7 @@ def reconcile_claim(
     只对 REPLACE 与 RETRACT 同步撤销 temporal_facts 中的同源行; 例外与
     并存不改旧状态, 残余范围交读取侧标注.
     """
-    if claim.relation == "belongs_to":
+    if claim.relation not in FACT_RELATIONS or claim.modality == MODALITY_UNCERTAIN:
         return []
     events: list[dict[str, Any]] = []
     seq = _next_event_seq(db, scope)
@@ -97,7 +97,22 @@ def reconcile_claim(
         rel = guard_relation(claim.guard, guard_from_json(str(row["guard"])), contains)
         if rel == REL_DISJOINT:
             continue
+        # 同版的枚举顺序不代表时间先后。只有明确更正或局部例外才改变同版事实。
+        if (
+            row["revision"] == revision
+            and claim.modality == MODALITY_ASSERT
+            and row["modality"] != MODALITY_UNCERTAIN
+            and (claim.valid_from, claim.valid_to) == (row["valid_from"], row["valid_to"])
+        ):
+            continue
         op, reason = _decide_op(claim, rel)
+        if row["modality"] == MODALITY_UNCERTAIN:
+            if rel != REL_EQUAL or claim.value != row["value"]:
+                continue
+            if claim.valid_from or claim.valid_to:
+                op, reason = OP_EXCEPT, "confirmed"
+            else:
+                op, reason = OP_REPLACE, "confirmed"
         if op == OP_ADD:
             continue
         events.append(
@@ -105,7 +120,7 @@ def reconcile_claim(
                 db, scope, seq + len(events), revision, op, str(row["claim_id"]), claim_id, reason
             )
         )
-        if op in (OP_REPLACE, OP_RETRACT):
+        if op in (OP_REPLACE, OP_RETRACT) and reason != "confirmed" and not claim.valid_from:
             _revoke_source_fact(db, scope, str(row["mid"]), str(row["body"]), revision, mid)
     return events
 
@@ -159,8 +174,11 @@ def _record_event(
         (scope, event_id, revision, seq, op, old_claim_id, new_claim_id, reason),
     )
     return {
-        "event_id": event_id, "op": op,
-        "old": old_claim_id, "new": new_claim_id, "reason": reason,
+        "event_id": event_id,
+        "op": op,
+        "old": old_claim_id,
+        "new": new_claim_id,
+        "reason": reason,
     }
 
 
@@ -171,50 +189,43 @@ def _next_event_seq(db: sqlite3.Connection, scope: str) -> int:
     return int(row[0]) + 1
 
 
+def current_candidates(db: sqlite3.Connection, scope: str, revision: int) -> list[sqlite3.Row]:
+    """只排除已经整体失效的旧断言。窗口例外仍须参与后续交集计算。"""
+    return list(
+        db.execute(
+            "SELECT * FROM scope_claims WHERE user_id=? AND revision<=? AND role='user' "
+            "AND modality!='retract' AND relation!='belongs_to' AND claim_id NOT IN "
+            "(SELECT o.old_claim_id FROM scope_overrides o JOIN scope_claims n ON "
+            "n.user_id=o.user_id AND n.claim_id=o.new_claim_id WHERE o.user_id=? "
+            "AND o.revision<=? AND n.valid_from='' AND n.valid_to='' "
+            "AND op IN ('REPLACE','RETRACT')) ORDER BY revision, rowid",
+            (scope, revision, scope, revision),
+        )
+    )
+
+
 def _prior_claims(
     db: sqlite3.Connection, scope: str, revision: int, claim: ScopedClaim
 ) -> list[sqlite3.Row]:
-    """可被新断言作用到的旧断言: 主语相容、关系相容、值不同、窗口重叠."""
-    rows = db.execute(
-        "SELECT * FROM scope_claims WHERE user_id=? AND revision<? AND role='user' "
-        "AND relation IN ('preference','home','manager','limit','closing') "
-        "ORDER BY revision DESC, rowid DESC",
-        (scope, revision),
-    ).fetchall()
+    """同一实体与属性且有相交可能的当前来源。猜测只供同值确认。"""
+    rows = current_candidates(db, scope, revision)
+    names = renamed_subjects(rows)
     selected: list[sqlite3.Row] = []
     for row in rows:
-        if not _subjects_compatible(claim.subject, str(row["subject"])):
+        if not claim.subject or names.get(row["subject"], row["subject"]) != claim.subject:
             continue
-        old_guard = guard_from_json(str(row["guard"]))
-        if guard_conflicts(claim.guard, old_guard):
+        if row["relation"] != claim.relation or not row["value"]:
             continue
-        old_value = str(row["value"])
-        if claim.old_value and old_value != claim.old_value:
+        if guard_conflicts(claim.guard, guard_from_json(row["guard"])):
             continue
-        if old_value == claim.value or not old_value:
-            continue
-        if not _windows_intersect(
-            claim.valid_from, claim.valid_to,
-            str(row["valid_from"]), str(row["valid_to"]),
-        ):
-            continue
-        if claim.relation and claim.relation != str(row["relation"]):
-            continue
-        if not claim.relation and value_shape(claim.value) != value_shape(old_value):
-            continue
-        selected.append(row)
+        if row["modality"] != MODALITY_UNCERTAIN:
+            if claim.old_value and row["value"] != claim.old_value:
+                continue
+            if row["value"] == claim.value:
+                continue
+        if _windows_intersect(claim.valid_from, claim.valid_to, row["valid_from"], row["valid_to"]):
+            selected.append(row)
     return selected
-
-
-def _subjects_compatible(left: str, right: str) -> bool:
-    """主语相容: 相等、一方省略, 或短主语被另一方包含."""
-    if not left or not right:
-        return True
-    return (
-        left == right
-        or (len(right) >= 2 and right in left)
-        or (len(left) >= 2 and left in right)
-    )
 
 
 def _windows_intersect(from_a: str, to_a: str, from_b: str, to_b: str) -> bool:
@@ -228,12 +239,14 @@ def _decide_op(claim: ScopedClaim, rel: str) -> tuple[str, str]:
     """按语气档位与集合关系选择覆盖档位与依据; 不确定语气永不覆盖."""
     if claim.modality == MODALITY_UNCERTAIN:
         return OP_ADD, ""
-    if claim.modality == MODALITY_RETRACT:
-        return OP_RETRACT, REASON_RETRACT
-    if claim.valid_to and claim.modality in (MODALITY_REPLACE, MODALITY_ASSERT):
-        # 有界时间窗是覆盖层, 不整体替换长期事实 (沿用事实层同键口径):
-        # 窗口期内生效, 期满自动回落到一般规则.
+    if rel not in (REL_EQUAL, REL_SUBSET, REL_SUPERSET):
+        return OP_ADD, ""
+    if claim.valid_to or (claim.valid_from and rel != REL_EQUAL):
         return OP_EXCEPT, REASON_TEMPORAL_WINDOW
+    if claim.modality == MODALITY_RETRACT:
+        if rel == REL_SUBSET:
+            return OP_EXCEPT, REASON_NARROW_EXCEPT
+        return OP_RETRACT, REASON_RETRACT
     if claim.modality == MODALITY_EXCEPT:
         if rel == REL_SUBSET:
             return OP_EXCEPT, REASON_NARROW_EXCEPT
@@ -265,5 +278,12 @@ def _revoke_source_fact(
     if row is None:
         return
     ensure_status_table(db)
+    # 共享事实写入可能已为相同来源登记本次撤销并传播。
+    if db.execute(
+        "SELECT 1 FROM fact_status WHERE user_id=? AND mid=? AND body=? "
+        "AND state=? AND decided_revision=? AND decided_by=?",
+        (scope, old_mid, old_body, STATE_REVOKED, revision, decided_by),
+    ).fetchone():
+        return
     set_state(db, scope, old_mid, old_body, STATE_REVOKED, revision, decided_by)
     propagate(db, scope, old_mid, old_body, revision)

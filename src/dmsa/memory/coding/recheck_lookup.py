@@ -1,28 +1,13 @@
-"""库内复查的只读 SQLite 适配器: 一次批量取证, 过滤全部在 SQL 层完成.
-
-映射关系:
-
-- ``scope`` 复用项目的用户与仓库隔离键(``scope_key``), 查询始终带 ``user_id=?``,
-  不做「先把别的用户取回来再过滤」;
-- ``known_rev`` 走 :func:`as_of_filter`, 只看到不晚于该写入版本的证据, 历史查询
-  不会读到之后才出现的更正;
-- ``valid_at`` 只作用于 ``temporal_facts`` 的有效日期区间, 因为切片没有事实
-  有效日; 左闭右开与原文字符区间口径一致;
-- 失效状态由 :func:`fact_state_at` 按版本回放判定, 已撤销或 stale 的条目仍返回
-  但带 ``revoked`` 标记, 由 :func:`merge_evidence` 决定是否进入交付。
-
-本模块只读, 不写回、不重建索引、不调用公开 Search; 失败包装成
-:class:`CodingMemoryError` 交给 ``lookup_once`` 记成「已使用但无新增」。
-"""
+"""只读补查仅返回可追溯的切片，事实表提供定位键和状态。"""
 
 from __future__ import annotations
 
+import json
+import re
 import sqlite3
+import time
 from collections.abc import Mapping, Sequence
 
-from dmsa.memory.adapters.fact_events import INACTIVE_STATES, fact_state_at
-from dmsa.memory.adapters.fact_supersede import active_filter
-from dmsa.memory.adapters.text import valid_date
 from dmsa.memory.coding.models import (
     CodingMemoryError,
     CodingMemoryValidationError,
@@ -30,7 +15,6 @@ from dmsa.memory.coding.models import (
     require_identifier,
 )
 from dmsa.memory.coding.storage import CodingStore
-from dmsa.memory.coding.temporal import AsOf, as_of_filter
 from dmsa.memory.kernel.recheck import (
     MAX_LOOKUP_TERMS,
     RecheckCandidate,
@@ -38,23 +22,80 @@ from dmsa.memory.kernel.recheck import (
     RecheckTarget,
 )
 from dmsa.memory.kernel.recheck_text import like_pattern
+from dmsa.memory.kernel.recheck_types import MAX_TARGETS, ReadMeter
+from dmsa.memory.kernel.support_state import SupportContext
+
+
+class RecheckTimeout(CodingMemoryError):
+    """请求的共享截止时间已过。"""
+
+
+def _predicate(target: RecheckTarget, args: list[object]) -> str:
+    """编号和条款只在授权切片内匹配，事实索引只负责定位原件。"""
+    if target.kind == "clause" and target.subject and target.relation:
+        args.extend((target.subject, target.relation))
+        return "(f.subject=? AND f.relation=?)"
+    if (
+        target.kind != "clause"
+        and target.terms in ((), (target.key,))
+        and re.fullmatch(r"[A-Za-z]{1,3}-?\d{1,4}", target.key)
+    ):
+        # GLOB 的编号由白名单约束。两侧补空格，让起止位置和中文标点也能通过。
+        args.append(f"*[^A-Z0-9_]{target.key.upper()}[^A-Z0-9_]*")
+        return "(' ' || upper(c.text) || ' ') GLOB ?"
+    terms = tuple(dict.fromkeys(target.terms or (target.key,)))[:MAX_LOOKUP_TERMS]
+    for term in terms:
+        args.append(like_pattern(term))
+    return "(" + " AND ".join("c.text LIKE ? ESCAPE '\\'" for _ in terms) + ")"
+
+
+def first_pass_rows(
+    db: sqlite3.Connection, scope: str, ordered: Sequence[str], ctx: SupportContext
+) -> sqlite3.Cursor:
+    """同一快照下装配已召回的切片，按事实逐句核对有效期和撤销账本。"""
+    return db.execute(
+        """
+        SELECT c.id,c.text,r.revision,f.subject,f.relation,f.body,
+               (f.valid_from>? OR (f.valid_until<>'' AND f.valid_until<=?)
+                OR f.revision>?) AS expired,
+               (SELECT CASE WHEN e.actor_kind='system' AND e.state='revoked'
+                            THEN 'replaced' ELSE e.state END FROM fact_status_events e
+                WHERE e.user_id=c.user_id AND e.mid=c.message_id
+                AND e.body=coalesce(f.body,c.text) AND e.decided_revision<=?
+                ORDER BY e.event_seq DESC LIMIT 1) AS state
+        FROM chunks c JOIN requests r ON r.user_id=c.user_id AND r.request_id=c.request_id
+        LEFT JOIN temporal_facts f ON f.user_id=c.user_id AND f.mid=c.message_id
+            AND instr(c.text,f.body)>0
+        WHERE c.user_id=? AND c.id IN (SELECT value FROM json_each(?)) AND r.revision<=?
+            AND c.outcome NOT IN ('superseded','legacy_unverified')
+        """,
+        (ctx.day, ctx.day, ctx.rev, ctx.rev, scope, json.dumps(list(ordered)), ctx.rev),
+    )
 
 
 class SqliteRecheckLookup:
-    """在给定 scope 上执行一次有界只读取证的适配器.
+    """一次请求一条 SELECT。多个目标共享去重、行数和截止时间。"""
 
-    实例可复用, 但每次 ``__call__`` 只针对 ``plan_recheck`` 给出的一批目标
-    读取一次; 条数由 ``limit`` 与 ``max_rows`` 双重收敛。
-    """
-
-    def __init__(self, store: CodingStore, scope: str, *, max_rows: int = 32) -> None:
-        """绑定存储与已派生的 scope; 拒绝空 scope 与越界上限."""
+    def __init__(
+        self,
+        store: CodingStore,
+        scope: str,
+        *,
+        max_rows: int = 32,
+        allowed_ids: frozenset[str] | None = None,
+        epoch: int | None = None,
+        seen_ids: Sequence[str] = (),
+    ) -> None:
+        """绑定授权范围与快照。"""
         require_identifier(scope, "scope")
         if type(max_rows) is not int or not 1 <= max_rows <= 200:
             raise CodingMemoryValidationError("max_rows must be in [1, 200]")
         self.store = store
         self.scope = scope
         self.max_rows = max_rows
+        self.allowed_ids = allowed_ids
+        self.epoch = epoch
+        self.seen_ids = tuple(seen_ids)
 
     def __call__(
         self,
@@ -64,121 +105,131 @@ class SqliteRecheckLookup:
         known_rev: int | None = None,
         valid_at: str | None = None,
     ) -> tuple[RecheckRow, ...]:
-        """按目标读取同 scope 的来源; 所有约束在 SQL 层生效."""
+        """兼容未传计量器的调用。"""
+        return self.read_batch(
+            targets,
+            limit=limit,
+            known_rev=known_rev,
+            valid_at=valid_at,
+            meter=ReadMeter(time.perf_counter() + 0.1),
+        )
+
+    def _statement(
+        self,
+        context: SupportContext,
+        targets: Sequence[RecheckTarget],
+        cap: int,
+    ) -> tuple[str, list[object]]:
+        """先按快照和权限过滤，再取同一原件的首个匹配目标，最后统一 LIMIT。"""
+        args: list[object] = []
+        cases = " ".join(f"WHEN {_predicate(t, args)} THEN {i}" for i, t in enumerate(targets))
+        args.extend((context.rev, self.scope, context.rev))
+        filters = ""
+        if self.epoch is not None:
+            filters += " AND (SELECT epoch FROM scope_epochs WHERE user_id=c.user_id)=?"
+            args.append(self.epoch)
+        if self.allowed_ids is not None:
+            filters += " AND c.id IN (SELECT value FROM json_each(?))"
+            args.append(json.dumps(sorted(self.allowed_ids)))
+        if self.seen_ids:
+            filters += " AND c.id NOT IN (SELECT value FROM json_each(?))"
+            args.append(json.dumps(self.seen_ids))
+        # 事实行与切片可仅相差标点。按原事实正文回放，不能因走切片分支绕过有效期。
+        day = context.day
+        args.extend((day, day, context.rev, cap))
+        sql = f"""
+            WITH matched AS (
+              SELECT c.id,c.message_id,c.text,c.start,c.end,c.outcome,r.revision,
+                     f.valid_from,f.valid_until,f.subject,f.relation,
+                     CASE {cases} END AS priority,
+                     (SELECT e.state FROM fact_status_events e
+                      WHERE e.user_id=c.user_id AND e.mid=c.message_id
+                      AND e.body=coalesce(f.body,c.text) AND e.decided_revision<=?
+                      ORDER BY e.event_seq DESC LIMIT 1) AS state
+              FROM chunks c JOIN requests r ON r.user_id=c.user_id AND r.request_id=c.request_id
+              LEFT JOIN temporal_facts f ON f.user_id=c.user_id AND f.mid=c.message_id
+                    AND instr(c.text,f.body)>0
+              WHERE c.user_id=? AND r.revision<=? {filters}
+                AND NOT EXISTS (SELECT 1 FROM temporal_facts x
+                    WHERE x.user_id=c.user_id AND x.mid=c.message_id AND instr(c.text,x.body)>0
+                    AND (x.valid_from>? OR (x.valid_until<>'' AND x.valid_until<=?)
+                         OR x.revision>?))
+            ), ranked AS (
+              SELECT *,row_number() OVER (PARTITION BY id ORDER BY priority,subject,relation) n,
+                     max(state IN ('revoked','stale')) OVER (PARTITION BY id) inactive
+              FROM matched WHERE priority IS NOT NULL
+            )
+            SELECT * FROM ranked WHERE n=1 ORDER BY priority,revision DESC,id LIMIT ?
+        """
+        return sql, args
+
+    def read_batch(
+        self,
+        targets: Sequence[RecheckTarget],
+        *,
+        limit: int,
+        known_rev: int | None,
+        valid_at: str | None,
+        meter: ReadMeter,
+    ) -> tuple[RecheckRow, ...]:
+        """计量包含失败的语句与去重前实际取出的行；超时整批放弃。"""
         if type(limit) is not int or limit < 1:
             raise CodingMemoryValidationError("limit must be a positive integer")
-        if known_rev is not None and (
-            isinstance(known_rev, bool) or type(known_rev) is not int or known_rev < 0
-        ):
+        if known_rev is not None and (type(known_rev) is not int or known_rev < 0):
             raise CodingMemoryValidationError("known_rev must be a nonnegative integer")
-        day = valid_date(valid_at) if valid_at else ""
-        as_of = AsOf(revision=known_rev) if known_rev is not None else None
-        cap = min(limit, self.max_rows)
-        rows: list[RecheckRow] = []
-        seen: set[tuple[str, int]] = set()
-        with self.store.lock:
+        context = SupportContext(self.scope, valid_at, known_rev)
+        batch = tuple(dict.fromkeys(targets))[:MAX_TARGETS]
+        if not batch or self.allowed_ids == frozenset() or meter.sql:
+            return ()
+        sql, args = self._statement(context, batch, min(limit, self.max_rows))
+        db = self.store.db
+        rows = []
+
+        def expired() -> bool:
+            return time.perf_counter() >= meter.deadline
+
+        if not self.store.lock.acquire(timeout=max(0.0, meter.deadline - time.perf_counter())):
+            raise RecheckTimeout("recheck lock deadline")
+        try:
+            if expired():
+                raise RecheckTimeout("recheck deadline")
             try:
-                for target in targets:
-                    for raw in self._raw_rows(target, cap, as_of, known_rev, day):
-                        row = self._to_row(raw, target, known_rev)
-                        marker = (row.source_id, row.revision)
-                        if marker in seen:
-                            continue
-                        seen.add(marker)
-                        rows.append(row)
-                        if len(rows) >= self.max_rows:
-                            return tuple(rows)
+                db.set_progress_handler(expired, 500)
+                meter.sql += 1
+                for raw in db.execute(sql, args):
+                    meter.returned += 1
+                    if expired():
+                        raise RecheckTimeout("recheck deadline")
+                    target = batch[raw["priority"]]
+                    rows.append(self._to_row(raw, target))
             except sqlite3.Error as exc:
+                if expired():
+                    raise RecheckTimeout("recheck deadline") from exc
                 raise CodingMemoryError("recheck lookup failed") from exc
+            finally:
+                db.set_progress_handler(None, 0)
+        finally:
+            self.store.lock.release()
+        if expired():
+            raise RecheckTimeout("recheck deadline")
         return tuple(rows)
 
-    def _raw_rows(
-        self,
-        target: RecheckTarget,
-        limit: int,
-        as_of: AsOf | None,
-        known_rev: int | None,
-        day: str,
-    ) -> list[sqlite3.Row]:
-        """一个目标的读取: 有事实键时先读事实表, 再按检索词读切片."""
-        rows: list[sqlite3.Row] = []
-        if target.kind == "clause" and target.subject and target.relation:
-            rows.extend(self._fact_rows(target, limit, known_rev, day))
-        rows.extend(self._text_rows(target, limit, as_of))
-        return rows[:limit]
-
-    def _fact_rows(
-        self, target: RecheckTarget, limit: int, known_rev: int | None, day: str
-    ) -> list[sqlite3.Row]:
-        """按 subject/relation 读取同键事实, 版本与有效日都进 WHERE."""
-        clause, params = active_filter("t", known_rev)
-        where = ["t.user_id=?", "t.subject=?", "t.relation=?"]
-        values: list[object] = [self.scope, target.subject, target.relation]
-        if known_rev is not None:
-            where.append("t.revision<=?")
-            values.append(known_rev)
-        if day:
-            where.extend(["t.valid_from<=?", "(t.valid_until='' OR t.valid_until>?)"])
-            values.extend([day, day])
-        sql = (
-            "SELECT t.mid AS id,t.mid AS message_id,t.body AS text,t.revision,t.valid_from,"
-            "t.valid_until,0 AS start,0 AS end,'' AS outcome FROM temporal_facts t WHERE "
-            + " AND ".join(where)
-            + clause
-            + " ORDER BY t.revision DESC,t.mid LIMIT ?"
-        )
-        return list(self.store.db.execute(sql, (*values, *params, limit)).fetchall())
-
-    def _text_rows(
-        self, target: RecheckTarget, limit: int, as_of: AsOf | None
-    ) -> list[sqlite3.Row]:
-        """按检索词在 scope 内读取切片; 词数受 ``MAX_LOOKUP_TERMS`` 限制."""
-        needles = tuple(dict.fromkeys(target.terms))[:MAX_LOOKUP_TERMS]
-        if not needles and target.key:
-            needles = (target.key,)
-        if not needles:
-            return []
-        clause, params = as_of_filter("c", as_of)
-        where = " AND ".join(
-            "(c.text LIKE ? ESCAPE '\\' OR c.paths LIKE ? ESCAPE '\\' "
-            "OR c.symbols LIKE ? ESCAPE '\\')"
-            for _ in needles
-        )
-        values: list[object] = [self.scope]
-        for term in needles:
-            values.extend((like_pattern(term),) * 3)
-        sql = (
-            "SELECT c.id,c.message_id,c.text,c.start,c.end,c.outcome,r.revision,"
-            "'' AS valid_from,'' AS valid_until FROM chunks c JOIN requests r ON "
-            "r.user_id=c.user_id AND r.request_id=c.request_id WHERE c.user_id=? AND "
-            + where
-            + clause
-            + " ORDER BY r.revision DESC,c.id LIMIT ?"
-        )
-        return list(self.store.db.execute(sql, (*values, *params, limit)).fetchall())
-
-    def _to_row(self, raw: sqlite3.Row, target: RecheckTarget, known_rev: int | None) -> RecheckRow:
-        """把 SQL 行转成复查来源, 失效状态按版本回放判定."""
-        state = fact_state_at(
-            self.store.db,
-            self.scope,
-            str(raw["message_id"]),
-            str(raw["text"]),
-            known_rev,
-        )
+    @staticmethod
+    def _to_row(raw: sqlite3.Row, target: RecheckTarget) -> RecheckRow:
         return RecheckRow(
-            source_id=str(raw["id"]),
-            text=str(raw["text"]),
-            revision=int(raw["revision"]),
+            source_id=raw["id"],
+            message_id=raw["message_id"],
+            text=raw["text"],
+            revision=raw["revision"],
             kind=target.kind,
             key=target.key,
-            valid_from=str(raw["valid_from"] or ""),
-            valid_until=str(raw["valid_until"] or ""),
-            superseded=str(raw["outcome"] or "") == "superseded",
-            revoked=state in INACTIVE_STATES,
-            message_id=str(raw["message_id"] or ""),
-            start=int(raw["start"] or 0),
-            end=int(raw["end"] or 0),
+            clause=f"{raw['subject']}|{raw['relation']}" if raw["subject"] else "",
+            valid_from=raw["valid_from"] or "",
+            valid_until=raw["valid_until"] or "",
+            start=raw["start"],
+            end=raw["end"],
+            revoked=bool(raw["inactive"]),
+            superseded=raw["outcome"] in ("superseded", "legacy_unverified"),
         )
 
 

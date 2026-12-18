@@ -1,19 +1,4 @@
-"""检索主流程: 库内召回 → 外部向量化 → 稠密通道 → 调分装包.
-
-普通检索与时序检索共用这一条主流程, 差别只在候选召回与证据扩展时带上时序
-坐标, 因此两条路径的排序口径必然一致.
-
-外部调用 (查询向量化、远端向量检索) 始终在数据库锁之外执行, 避免慢上游阻塞
-同进程的其他写入与检索.
-
-证据状态开关 (``SearchPolicy.support_state``) 打开时, 候选在召回之后、排序之前
-先过一次有效性闸门: 承载的断言已不是现状的候选让出名额, 并做一次有界补位 ——
-先排除失效区间再取候选, 而不是等装包时才剔除, 否则旧条目会先把名额占满。
-条件化更新开关 (``SearchPolicy.scope_revision``) 单独打开时走同一个位置, 只是只按
-方向 01 的可见性核对; 开关分派见 :func:`dmsa.memory.kernel.support_policy_gate.policy_gate`。
-库内证据复查开关 (``SearchPolicy.recheck``) 打开时, 候选在闸门之后做一次有界补查
-(:mod:`dmsa.memory.kernel.support_recheck`)。
-"""
+"""普通与时序检索共享授权、补查、装包及最终核验。外部向量化始终在锁外。"""
 
 from __future__ import annotations
 
@@ -23,14 +8,20 @@ from contextlib import contextmanager
 from dataclasses import replace
 
 from dmsa.memory.coding.models import CodingMemoryError, SearchHit, SearchPolicy
+from dmsa.memory.coding.preference_sources import _preference_sources
+from dmsa.memory.coding.read_frame import ReadFrame
 from dmsa.memory.coding.recall import ChannelRecall, merge_channels
 from dmsa.memory.coding.retrieval import CodingRetriever
+from dmsa.memory.coding.semantic_focus import apply_focus, rules, short_matches
 from dmsa.memory.coding.storage import CodingStore
 from dmsa.memory.coding.temporal import AsOf
+from dmsa.memory.kernel.search_trace import mark, search
 from dmsa.memory.kernel.support_gate import GateResult
 from dmsa.memory.kernel.support_policy_gate import policy_gate
 from dmsa.memory.kernel.support_propagate import sync_support
 from dmsa.memory.kernel.support_recheck import CandidateSet, merge_fact_hits, recheck_stage
+from dmsa.memory.kernel.support_store import history_floor
+from dmsa.memory.kernel.verbatim_intent import request_scope
 from dmsa.observability import observe_count, timed
 
 # 时序检索时远端向量索引无法按时间过滤, 因此多取一些候选再按坐标收敛。
@@ -61,8 +52,9 @@ def run_search(
     valid_at: str | None = None,
 ) -> list[SearchHit]:
     """执行一次检索，并记录端到端延迟与交付条数。"""
-    with timed("dmsa.search.latency"):
+    with timed("dmsa.search.latency"), search(), request_scope(query):
         hits = _run_search(store, retriever, policy, query, scope, top_k, as_of, valid_at)
+        mark("delivery", (hit.id for hit in hits))
     # 交付条数直接对应平台写死的 top_k 契约，比排序质量更致命，必须可见。
     observe_count("dmsa.search.returned", len(hits))
     return hits
@@ -77,11 +69,12 @@ def _gated_candidates(
     top_k: int,
     as_of: AsOf | None,
     valid_at: str | None,
+    frame: ReadFrame | None,
 ) -> CandidateSet:
     """召回后先过有效性闸门; 有候选被剔除时多取一批补位, 原候选的名次不变."""
     if policy.support_state >= 2:
         sync_support(store.db, scope)
-    known = as_of.revision if as_of is not None and as_of.revision is not None else None
+    known = frame.known if frame else (as_of.revision if as_of else None)
 
     def check(ids: abc.Iterable[str]) -> GateResult:
         return policy_gate(
@@ -89,21 +82,49 @@ def _gated_candidates(
         )
 
     channels, features = retriever.collect_channels(query, scope, policy, as_of)
+    if policy.scope_revision:
+        sources = _preference_sources(
+            store.db, scope, query, valid_at, as_of, policy.candidate_limit
+        )
+        if sources:
+            channels["preference"] = ChannelRecall("preference", policy.sparse_weight, sources)
     seen = {item for channel in channels.values() for item in channel.ids}
+    if not seen and (short := short_matches(store, scope, query, policy, as_of)):
+        channels["short"] = ChannelRecall("short", policy.sparse_weight, short)
+        seen.update(short)
     gate = check(seen)
     if gate.dropped:
         limit = min(1000, policy.candidate_limit + BACKFILL_PER_DROP * len(gate.dropped))
         wider = replace(policy, candidate_limit=limit)
         more, _ = retriever.collect_channels(query, scope, wider, as_of)
         gate = gate | _extend(store, scope, channels, more, seen, check)
+    mark("recall", seen)
+    mark("gate", gate.dropped, "invalid")
     ranks = merge_channels(channels)
+    if frame and policy.support_state and gate.dropped:
+        frame.remember_revocations(gate.dropped)
     for chunk in gate.dropped:
         ranks.pop(chunk, None)
+    mark("gated", ranks)
     if not policy.recheck:
         return CandidateSet(ranks, features)
+    if frame:
+        frame.verify(ranks)
+        ranks = {i: v for i, v in ranks.items() if i in frame}
     return recheck_stage(
-        store, scope, query, ranks, features, gate,
-        policy=policy, valid_at=valid_at, known_rev=known, top_k=top_k,
+        store,
+        scope,
+        query,
+        ranks,
+        features,
+        gate,
+        policy=policy,
+        valid_at=valid_at,
+        known_rev=known,
+        top_k=top_k,
+        allowed_ids=frame.allowed_ids if frame else None,
+        epoch=frame.epoch if frame else None,
+        budget=frame.budget if frame else None,
     )
 
 
@@ -116,17 +137,35 @@ def _candidates(
     top_k: int,
     as_of: AsOf | None,
     valid_at: str | None,
+    frame: ReadFrame | None,
 ) -> CandidateSet:
     """候选阶段: 按开关过闸门, 再按开关做一次库内补查 (02)."""
     if policy.support_state or policy.scope_revision:
-        return _gated_candidates(store, retriever, policy, query, scope, top_k, as_of, valid_at)
+        return _gated_candidates(
+            store, retriever, policy, query, scope, top_k, as_of, valid_at, frame
+        )
     ranks, features = retriever.collect_candidates(query, scope, policy, as_of)
+    mark("recall", ranks)
     if not policy.recheck:
         return CandidateSet(ranks, features)
-    known = as_of.revision if as_of is not None and as_of.revision is not None else None
+    known = frame.known if frame else (as_of.revision if as_of else None)
+    if frame:
+        frame.verify(ranks)
+        ranks = {i: v for i, v in ranks.items() if i in frame}
     return recheck_stage(
-        store, scope, query, ranks, features, GateResult(),
-        policy=policy, valid_at=valid_at, known_rev=known, top_k=top_k,
+        store,
+        scope,
+        query,
+        ranks,
+        features,
+        GateResult(),
+        policy=policy,
+        valid_at=valid_at,
+        known_rev=known,
+        top_k=top_k,
+        allowed_ids=frame.allowed_ids if frame else None,
+        epoch=frame.epoch if frame else None,
+        budget=frame.budget if frame else None,
     )
 
 
@@ -165,9 +204,29 @@ def _run_search(
 ) -> list[SearchHit]:
     """检索主流程本体: 库内召回 → 外部向量化 → 稠密通道 → 调分装包."""
     with operation(store):
+        epoch = store.revision(scope)
+        if (
+            as_of is not None
+            and as_of.revision is not None
+            and as_of.revision < history_floor(store.db, scope)
+        ):
+            return []
+        frame = None
+        day = valid_at
+        active = rules(policy, query, day)
+        if active or policy.recheck or policy.source_span or policy.evidence_sets:
+            frame = ReadFrame.begin(store, scope, query, policy, top_k, as_of, valid_at)
+            valid_at = frame.day
         candidates = _candidates(
-            store, retriever, policy, query, scope, top_k, as_of, valid_at
+            store, retriever, policy, query, scope, top_k, as_of, valid_at, frame
         )
+        mark("recheck" if policy.recheck else "candidates", candidates.ranks)
+        if frame:
+            frame.narrow(candidates)
+            mark("visibility", candidates.ranks)
+            apply_focus(frame, candidates, active, day)
+            if frame.focus is not None:
+                mark("focus", candidates.ranks)
     vector = retriever.query_vector(query)
     dense_rows: list[sqlite3.Row] = []
     if vector is not None and policy.dense_weight:
@@ -182,6 +241,15 @@ def _run_search(
             with operation(store):
                 dense_rows = retriever.dense_scan_rows(scope, vector, policy, as_of)
     with operation(store):
+        if store.revision(scope) != epoch:
+            return []
+        if frame:
+            frame.verify([*candidates.ranks, *(str(r["id"]) for r in dense_rows)])
+            dense_rows = [r for r in dense_rows if str(r["id"]) in frame]
+            for cid in list(candidates.ranks):
+                if cid not in frame:
+                    del candidates.ranks[cid]
+        mark("verified", [*candidates.ranks, *(str(r["id"]) for r in dense_rows)])
         hits = retriever.assemble(
             query,
             scope,
@@ -192,6 +260,12 @@ def _run_search(
             dense_rows,
             as_of,
             valid_at=valid_at,
+            frame=frame,
         )
-    # 事实层的补查证据不是切片, 装包之后才插入 (明确更正在前, 总条数仍不超过 top_k)。
-    return merge_fact_hits(hits, candidates.extra_hits, top_k, policy.max_chars)
+        mark("assembled", (hit.id for hit in hits))
+        if frame:
+            merged = merge_fact_hits(
+                hits, candidates.extra_hits, top_k, policy.max_chars, policy.max_tokens
+            )
+            return frame.finish(store, [hit for hit in merged if hit in hits])
+        return hits if store.revision(scope) == epoch else []

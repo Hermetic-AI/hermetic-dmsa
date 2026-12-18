@@ -1,0 +1,21 @@
+V1
+[request=12]19日 fail
+[source=abc19] pass
+119th pass
+19元 pass
+[预约19日] pass
+12日已作废，当前19日 fail
+fail 1 1
+error 1 1
+1 True ("补足依据后给出结论: ['business class']",)
+
+V2
+[request=12]19日 pass
+[source=abc19] fail
+119th fail
+19元 fail
+[预约19日] pass
+12日已作废，当前19日 pass
+fail 0 2
+error 0 2
+1 False ('操作数量不符: 1/5', 'left/p_claim: missing', 'right/p_claim: missing', '补足独立依据后仍无有效结论')

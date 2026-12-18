@@ -1,229 +1,154 @@
-"""接入方向 03 的完整证据组合: 最终选取的优先序 (``SearchPolicy.evidence_sets`` 打开时使用).
-
-03 负责建组、覆盖贪心与替换 (:func:`select_sets`); 本模块只做接线:
-
-- **子问题规格**从查询确定性地派生: 英文单词、数字、按虚词切开的中文词段各是一个必需
-  子问题; 再按一张领域词典补上查询问到的答案成分 —— 数额、期限、例外与限制
-  (:mod:`support_spec_lexicon`)。只有查询词时, 一条同词却没有数额的句子与一条带数额的
-  句子得分相同, 中文问英文记时更是一条都对不上。03 的贪心只认必需子问题的覆盖增益,
-  没有规格时它一条都不选;
-- **已登记支持组**: 证据状态开关打开时, 候选里带完整依据的结论连同依据所在的切片登记为
-  一组 (依据不在候选里时补进来, 补进来的照样过有效性闸门)。这是「必须成套出现」的组:
-  结论被交付时, 接线层保证它缺的依据紧跟其后 —— 03 的覆盖贪心不会给依据加分, 整组又
-  比单条结论长, 单靠增益比较会落选;
-- **取舍只在装不下时发生**: 候选条数超过 ``top_k``、或正文字符总数超过预算时, 才采用
-  ``plan.order`` —— 03 选中的候选 (及其顺序) 排在前面, 其余候选保持原相关度顺序接在后面。
-  条数与预算都装得下时不存在取舍, 保持相关度顺序 (03 在覆盖增益相同时先取更短的证据,
-  把它的方案直接当作优先序会让首条变成更短但不对口的证据);
-- 装包、预算与交付格式仍由现有装包器负责 —— 03 自己的渲染格式与证据包不同, 不替换。
-
-与 03 文档的差异: 完整的子问题规格是答案成分 (如「金额 → 650」)。领域词典给出确定性
-的一条路 (通用成分词, 不含具体地名、表名与金额); 模型提名规格是另一条路, 按共用的模型
-实验协议另行联调, 词典不替代它。
-"""
+"""03 装包接线。先收集已登记依据，再让首轮、补查与前提一起过闸和装包。"""
 
 from __future__ import annotations
 
-import re
 import sqlite3
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 
-from dmsa.memory.coding.models import SearchPolicy
-from dmsa.memory.coding.storage import CodingStore
-from dmsa.memory.coding.temporal import AsOf
-from dmsa.memory.kernel.evidence_adapter import candidates_from_messages
-from dmsa.memory.kernel.evidence_models import EvidenceBudget, FacetSpec
-from dmsa.memory.kernel.evidence_sets import select_sets
+from dmsa.memory.kernel.evidence_choice import length_choices
+from dmsa.memory.kernel.evidence_exact import Delivery as Delivery
+from dmsa.memory.kernel.evidence_groups import relevant
+from dmsa.memory.kernel.evidence_text import answer_facets
+from dmsa.memory.kernel.span_types import SpanChoices
 from dmsa.memory.kernel.support_claims import claims_in, layout_of
-from dmsa.memory.kernel.support_nodes import as_node
-from dmsa.memory.kernel.support_policy_gate import policy_gate
-from dmsa.memory.kernel.support_spec_lexicon import components
+from dmsa.memory.kernel.support_gate import GateResult
+from dmsa.memory.kernel.support_groups import visible_groups
+from dmsa.memory.kernel.support_nodes import Node, as_node
+from dmsa.memory.kernel.support_sets_pack import _choose_lengths, _groups, pack_sets
+from dmsa.memory.kernel.support_spec_lexicon import query_specs
 from dmsa.memory.kernel.support_state import SupportContext, resolve_support
-from dmsa.observability import observe_count
+from dmsa.memory.kernel.verbatim_intent import clean_query
+
+Options = Mapping[str, SpanChoices]
+Resolver = Callable[[Mapping[str, Mapping[str, object]], GateResult | None], Options]
 
 Ranked = tuple[str, float, Mapping[str, object]]
+# 每个可见结论行必须至少有一个完整组，成员绑定 (切片，原句)。
+Proofs = dict[str, dict[str, list[tuple[tuple[str, str], ...]]]]
+Render = Callable[[str, Mapping[str, object], bool], str]
 
-_TOKEN = re.compile(r"[A-Za-z][A-Za-z'-]+|\d+(?:\.\d+)?|[\u4e00-\u9fff]+")
-_CJK_SPLIT = re.compile(
-    r"[的了吗呢吧啊呀是在有和与及或也对就被把从到对于关于请问多少什么哪怎样如何还是能否可以"
-    r"需要应该是否已经]"
-)
-_ENGLISH_STOP = frozenset(
-    (
-        "a", "an", "the", "is", "are", "was", "were", "be", "been", "being", "am", "do",
-        "does", "did", "what", "which", "who", "whom", "whose", "how", "where", "when",
-        "why", "of", "in", "on", "at", "to", "for", "from", "with", "by", "and", "or",
-        "not", "it", "its", "this", "that", "these", "those", "i", "me", "my", "we",
-        "our", "you", "your",
+__all__ = [
+    "Delivery",
+    "Options",
+    "Proofs",
+    "Ranked",
+    "Render",
+    "Resolver",
+    "_choose_lengths",
+    "_groups",
+    "_registered",
+    "extra_ids",
+    "pack_sets",
+    "relevant_rows",
+    "resolve_lengths",
+]
+
+
+def _carrier(db: sqlite3.Connection, scope: str, member: str) -> tuple[str, str]:
+    """不可定位或跨域时保留缺口，禁止过滤掉缺失成员后把剩余成员当整组。"""
+    node = as_node(member)
+    if node.scope != scope:
+        return "", ""
+    if node.kind == "chunk":
+        return node.key, ""
+    if not node.body:
+        return "", ""
+    rows = db.execute(
+        "SELECT id,text FROM chunks WHERE user_id=? AND message_id=? "
+        "AND instr(text,?)>0 ORDER BY start,id",
+        (scope, node.key, node.body),
     )
-)
-# 03 的候选池上限。
-MAX_CANDIDATES = 64
-
-
-def _variants(term: str) -> tuple[str, ...]:
-    """英文词给出几种大小写写法 (03 按原文逐字匹配关键词)."""
-    if not term[0].isascii():
-        return (term,)
-    return tuple(dict.fromkeys((term, term.capitalize(), term.upper())))
-
-
-def query_specs(query: str, *, dictionary: bool = True) -> tuple[FacetSpec, ...]:
-    """把查询切成子问题规格: 英文实词、数字与中文词段各是一个必需子问题.
-
-    ``dictionary`` 打开时再按领域词典补上查询问到的答案成分 (数额 / 期限 / 例外);
-    查询词与成分同名时只留成分那一条。关掉即回到只有查询词的规格。
-    """
-    terms: list[str] = []
-    for token in _TOKEN.findall(query):
-        if token[0].isascii() and not token[0].isdigit():
-            lowered = token.casefold()
-            if len(lowered) >= 2 and lowered not in _ENGLISH_STOP:
-                terms.append(lowered)
-        elif token[0].isdigit():
-            terms.append(token)
-        else:
-            terms.extend(piece for piece in _CJK_SPLIT.split(token) if len(piece) >= 2)
-    extra = components(query) if dictionary else ()
-    named = {spec.facet for spec in extra}
-    words = tuple(
-        FacetSpec(term, keywords=_variants(term), label=term)
-        for term in dict.fromkeys(terms)
-        if term not in named
-    )
-    return (*words, *extra)
-
-
-def _carrying_chunk(db: sqlite3.Connection, scope: str, node: str) -> str:
-    """返回承载某个事实行或原文行的切片 ID; 找不到时返回空串."""
-    parsed = as_node(node)
-    row = db.execute(
-        "SELECT id FROM chunks WHERE user_id=? AND message_id=? AND instr(text,?)>0 "
-        "ORDER BY start LIMIT 1",
-        (scope, parsed.key, parsed.body),
-    ).fetchone()
-    return str(row[0]) if row else ""
+    for cid, text in rows:
+        if node.body in {line.strip() for line in text.splitlines()}:
+            return str(cid), node.body
+    return "", node.body
 
 
 def _registered(
-    db: sqlite3.Connection, scope: str, ids: Sequence[str], known_rev: int | None
-) -> dict[str, tuple[str, ...]]:
-    """候选里带完整依据的结论: (结论切片, 依据所在切片...) 登记为一组."""
-    layout = layout_of(db, scope, ids)
-    found, nodes = claims_in(db, scope, layout, ids)
-    if not found:
-        return {}
-    verdicts = resolve_support(db, SupportContext(scope, known_rev=known_rev), nodes.values())
-    groups: dict[str, tuple[str, ...]] = {}
-    for (item, _text), node in nodes.items():
-        for number, group in enumerate(verdicts[node].groups):
-            premises = tuple(
-                dict.fromkeys(
-                    chunk
-                    for chunk in (_carrying_chunk(db, scope, member) for member in group)
-                    if chunk and chunk != item
-                )
-            )
-            if premises:
-                groups[f"{item}#{number}"] = (item, *premises)
-    return groups
-
-
-def select_order(
-    store: CodingStore,
+    db: sqlite3.Connection,
     scope: str,
-    query: str,
-    ranked: Sequence[Ranked],
-    *,
-    policy: SearchPolicy,
-    valid_at: str | None,
+    ids: Sequence[str],
     known_rev: int | None,
-    top_k: int,
-    as_of: AsOf | None,
-) -> list[Ranked]:
-    """按 03 的交付方案调整最终选取的顺序 (见模块说明); 不需要取舍时只保证成套交付."""
-    specs = query_specs(query)
-    if not specs or not ranked:
-        return list(ranked)
-    groups = (
-        _registered(store.db, scope, [item[0] for item in ranked], known_rev)
-        if policy.support_state
-        else {}
-    )
-    known = {item[0] for item in ranked}
-    fresh = sorted({member for group in groups.values() for member in group} - known)
-    admitted = set(fresh) - policy_gate(
-        store.db, scope, fresh, policy=policy, valid_at=valid_at, known_rev=known_rev
-    ).dropped
-    rows = {
-        str(row["id"]): row
-        for row in store.rows_by_ids(scope, tuple(cid for cid in fresh if cid in admitted), as_of)
-    }
-    by_id = {item[0]: item for item in ranked}
-    by_id.update((cid, (cid, 0.0, dict(row))) for cid, row in rows.items())
-    chars = sum(len(str(item[2]["text"])) for item in ranked) + sum(
-        len(str(row["text"])) for row in rows.values()
-    )
-    if len(ranked) + len(rows) <= top_k and chars <= policy.max_chars:
-        # 条数与预算都装得下: 不存在取舍, 保持相关度顺序。
-        return _with_premises(list(ranked), groups, by_id)
-    records: list[dict[str, object]] = [
-        {"id": cid, "text": row["text"], "source": row["message_id"], "score": score}
-        for cid, score, row in ranked
-    ]
-    records.extend(
-        {"id": cid, "text": row["text"], "source": row["message_id"], "score": 0.0}
-        for cid, row in rows.items()
-    )
-    plan = select_sets(
-        candidates_from_messages(records, specs),
-        specs=specs,
-        budget=EvidenceBudget(policy.max_chars, policy.max_tokens, top_k),
-        registered_groups=groups,
-        annotate_missing=False,
-        max_candidates=max(MAX_CANDIDATES, len(records)),
-    )
-    chosen = [by_id[cid] for cid in plan.order if cid in by_id]
-    ordered = set(plan.order)
-    observe_count("dmsa.sets.selected", len(chosen))
-    final = [*chosen, *(item for item in ranked if item[0] not in ordered)]
-    return _with_premises(final, groups, by_id)
-
-
-def _shortest_per_head(groups: Mapping[str, Sequence[str]]) -> dict[str, tuple[str, ...]]:
-    """每条结论保留成员最少的那一组: 结论有多组完整依据时任选一组."""
-    picked: dict[str, tuple[str, ...]] = {}
-    for members in groups.values():
-        head = members[0]
-        if head not in picked or len(members) < len(picked[head]):
-            picked[head] = tuple(members)
-    return picked
-
-
-def _with_premises(
-    final: list[Ranked], groups: Mapping[str, Sequence[str]], by_id: Mapping[str, Ranked]
-) -> list[Ranked]:
-    """结论被交付时紧跟它缺的依据.
-
-    已登记支持组是必须成套出现的组; 03 的覆盖贪心只按子问题增益比较, 依据不加分子、
-    整组又比单条结论长, 所以这一条由接线层保证。
-    """
-    attached: dict[str, list[Ranked]] = {}
-    placed = {item[0] for item in final}
-    for head, members in _shortest_per_head(groups).items():
-        if head not in placed:
-            continue
-        missing = [
-            by_id[member] for member in members[1:] if member not in placed and member in by_id
-        ]
-        if missing:
-            attached[head] = missing
-            placed.update(item[0] for item in missing)
-    result: list[Ranked] = []
-    for item in final:
-        result.append(item)
-        result.extend(attached.get(item[0], ()))
+    valid_at: str | None = None,
+    *,
+    query: str = "",
+    claims: bool = False,
+) -> Proofs:
+    """按同一时点解析多层依赖；登记存在但无可用组时保留空选项。"""
+    context = SupportContext(scope, valid_at, known_rev, claims, query)
+    result: Proofs = {}
+    pending = set(ids)
+    seen: set[str] = set()
+    for _ in range(4):
+        batch = sorted(pending - seen)
+        if not batch:
+            break
+        seen.update(batch)
+        layout = layout_of(db, scope, batch)
+        _, nodes = claims_in(db, scope, layout, sorted(layout), claims=claims)
+        nodes.update({(cid, ""): Node.chunk(scope, cid).id for cid in layout})
+        registered = visible_groups(db, scope, sorted(set(nodes.values())), context.rev)
+        verdicts = resolve_support(db, context, registered)
+        for (cid, line), node in nodes.items():
+            if node not in verdicts:
+                continue
+            options = result.setdefault(cid, {}).setdefault(line, [])
+            verdict = verdicts[node]
+            if not verdict.current:
+                continue
+            for group in verdict.groups:
+                if not group:
+                    continue
+                members = tuple(_carrier(db, scope, m) for m in group)
+                options.append(members)
+                pending.update(m for m, _ in members if m)
+    for cid in pending - seen:
+        result[cid] = {"": []}
     return result
 
 
-__all__ = ["query_specs", "select_order"]
+def extra_ids(proofs: Proofs, original: set[str]) -> list[str]:
+    """只扩展域内已定位的来源。"""
+    return sorted(
+        {
+            m
+            for claims in proofs.values()
+            for options in claims.values()
+            for group in options
+            for m, _ in group
+            if m
+        }
+        - original
+    )
+
+
+def resolve_lengths(
+    ranked: Sequence[Ranked],
+    choices: Options | Resolver | None,
+    gate: GateResult | None,
+    db: sqlite3.Connection,
+    scope: str,
+    query: str,
+    known: int | None,
+) -> Options:
+    """只对获准行取档。已改写行不能恢复片外原句，明确拒绝时不能恢复任何正文。"""
+    pool = {m: r for m, _, r in ranked}
+    if choices is None:
+        return length_choices(db, scope, pool, query, known)
+    supplied = choices(pool, gate) if callable(choices) else choices
+    return {
+        m: supplied[m]
+        for m in pool
+        if m in supplied and not (gate and m in gate.rewrites and supplied[m].long)
+    }
+
+
+def relevant_rows(ranked: list[Ranked], query: str) -> list[Ranked]:
+    """按与组合路径相同的要求检查单开复查的候选。"""
+    business = clean_query(query)
+    specs = query_specs(business)
+    return [
+        r
+        for r in ranked
+        if relevant(r[2], query, answer_facets(str(r[2]["text"]), specs, business), specs, r[0])
+    ]

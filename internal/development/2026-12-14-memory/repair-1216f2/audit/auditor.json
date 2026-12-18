@@ -1,0 +1,430 @@
+{
+  "all_original_subsets": 1440,
+  "author_sha256": "4ba43674c24a4a4682736e0e04fc44ebcabdca40ef3f4b7e91e7f66cf8eaf13b",
+  "batch": "F",
+  "cases_sha256": "4a0829b77ea2964e43d562ba4a35b0bf075e6aea135ab45e5216ecaa7e39ca06",
+  "checks": {
+    "all_subsets": 1440,
+    "current": 240,
+    "empty": 100,
+    "empty_contamination_rejected": 100,
+    "foreign_leaks_rejected": 70,
+    "historical": 40,
+    "limit_deletions_rejected": 75,
+    "multi": 70,
+    "over_budget_rejected": 0,
+    "pairs_passed": 120,
+    "passing_subsets": 280,
+    "probes": 280,
+    "required_deletions_rejected": 270,
+    "scope_violations_rejected": 140,
+    "stale_leaks_rejected": 80
+  },
+  "comparator_sha256": "0e58740991359723716ba1af758f1261a41ed2de42e292ff8069f98dcc82da04",
+  "differences": [],
+  "engine_sha256": "cc79ef154f87355555307e0ef420ea34eaf228452e6d86fa77bec8026c66da9b",
+  "gold_sha256": "c6365440cb0d2618e46f90ac0871d9394cf65fe2ad36d47020accd23afe91de9",
+  "independent_code_digest": "09c1b6b62df199b632fd9a7f16fa796217bbb19f16393795dc6c0202146bc512",
+  "inference_sha256": "c00fc5f16fbe80cbcd813895a3dd898a409028a07b6e917170c33c1d9bf73f7e",
+  "initial_checks": {
+    "all_subsets": 1440,
+    "current": 240,
+    "empty": 100,
+    "empty_contamination_rejected": 100,
+    "foreign_leaks_rejected": 70,
+    "historical": 40,
+    "limit_deletions_rejected": 75,
+    "multi": 70,
+    "over_budget_rejected": 0,
+    "pairs_passed": 120,
+    "passing_subsets": 280,
+    "probes": 280,
+    "required_deletions_rejected": 270,
+    "scope_violations_rejected": 130,
+    "stale_leaks_rejected": 90
+  },
+  "initial_matching_fields": 2780,
+  "method": "先只读题面独立选择并封存，再核对作者签署与金标摘要。保留初解和 20 个原始字段差异，逐条核实十条撤销记录后以副本复核。复核后 120 对的关系、检索点与各标注字段完全相同。分别复验初解和金标的全部原件子集，不重复计数。未调用产品或正式回放。",
+  "official_score": null,
+  "over_budget_subsets_rejected": 0,
+  "parsed_fields_compared": 2800,
+  "raw_differences": [
+    {
+      "author": [
+        "鹅湾渡口检票亭旁的饮水壶补充点曾定为铜壶台。"
+      ],
+      "case_id": "f041",
+      "field": "forbidden_current",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "鹅湾渡口检票亭旁的饮水壶补充点曾定为铜壶台。"
+      ],
+      "sealed": [
+        "鹅湾渡口检票亭旁的饮水壶补充点曾定为铜壶台。",
+        "鹅湾渡口检票亭旁撤销了旧的饮水壶补充点安排。"
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "鹅湾渡口候船中庭的饮水壶补充点为蓝水缸。",
+        "鹅湾渡口检票亭旁撤销了旧的饮水壶补充点安排。"
+      ],
+      "case_id": "f041",
+      "field": "forbidden_scoped",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "鹅湾渡口候船中庭的饮水壶补充点为蓝水缸。",
+        "鹅湾渡口检票亭旁撤销了旧的饮水壶补充点安排。"
+      ],
+      "sealed": [
+        "鹅湾渡口候船中庭的饮水壶补充点为蓝水缸。"
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "冬橙艺术节南院的展板位置曾定为石榴柱。"
+      ],
+      "case_id": "f042",
+      "field": "forbidden_current",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "冬橙艺术节南院的展板位置曾定为石榴柱。"
+      ],
+      "sealed": [
+        "冬橙艺术节南院的展板位置曾定为石榴柱。",
+        "冬橙艺术节南院撤销了旧的展板位置安排。"
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "冬橙艺术节北廊的展板位置为栗木柱。",
+        "冬橙艺术节南院撤销了旧的展板位置安排。"
+      ],
+      "case_id": "f042",
+      "field": "forbidden_scoped",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "冬橙艺术节北廊的展板位置为栗木柱。",
+        "冬橙艺术节南院撤销了旧的展板位置安排。"
+      ],
+      "sealed": [
+        "冬橙艺术节北廊的展板位置为栗木柱。"
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "鸢尾码头货运坡道的工具柜标记曾定为登船口旁。"
+      ],
+      "case_id": "f043",
+      "field": "forbidden_current",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "鸢尾码头货运坡道的工具柜标记曾定为登船口旁。"
+      ],
+      "sealed": [
+        "鸢尾码头货运坡道的工具柜标记曾定为登船口旁。",
+        "鸢尾码头货运坡道撤销了旧的工具柜标记安排。"
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "鸢尾码头旅客台阶的工具柜标记为第二根白桩。",
+        "鸢尾码头货运坡道撤销了旧的工具柜标记安排。"
+      ],
+      "case_id": "f043",
+      "field": "forbidden_scoped",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "鸢尾码头旅客台阶的工具柜标记为第二根白桩。",
+        "鸢尾码头货运坡道撤销了旧的工具柜标记安排。"
+      ],
+      "sealed": [
+        "鸢尾码头旅客台阶的工具柜标记为第二根白桩。"
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "马蹄岭客舍松间房的夜灯曾定为油灯。"
+      ],
+      "case_id": "f044",
+      "field": "forbidden_current",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "马蹄岭客舍松间房的夜灯曾定为油灯。"
+      ],
+      "sealed": [
+        "马蹄岭客舍松间房的夜灯曾定为油灯。",
+        "马蹄岭客舍松间房撤销了旧的夜灯安排。"
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "马蹄岭客舍石壁房的夜灯为贝壳灯。",
+        "马蹄岭客舍松间房撤销了旧的夜灯安排。"
+      ],
+      "case_id": "f044",
+      "field": "forbidden_scoped",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "马蹄岭客舍石壁房的夜灯为贝壳灯。",
+        "马蹄岭客舍松间房撤销了旧的夜灯安排。"
+      ],
+      "sealed": [
+        "马蹄岭客舍石壁房的夜灯为贝壳灯。"
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "盐港画社木版间的晾布架编号曾定为架七。"
+      ],
+      "case_id": "f045",
+      "field": "forbidden_current",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "盐港画社木版间的晾布架编号曾定为架七。"
+      ],
+      "sealed": [
+        "盐港画社木版间的晾布架编号曾定为架七。",
+        "盐港画社木版间撤销了旧的晾布架编号安排。"
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "盐港画社玻璃房的晾布架编号为架二。",
+        "盐港画社木版间撤销了旧的晾布架编号安排。"
+      ],
+      "case_id": "f045",
+      "field": "forbidden_scoped",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "盐港画社玻璃房的晾布架编号为架二。",
+        "盐港画社木版间撤销了旧的晾布架编号安排。"
+      ],
+      "sealed": [
+        "盐港画社玻璃房的晾布架编号为架二。"
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "The parcel rack at Bracken Station, platform nook, was Rack Elm."
+      ],
+      "case_id": "f046",
+      "field": "forbidden_current",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "The parcel rack at Bracken Station, platform nook, was Rack Elm."
+      ],
+      "sealed": [
+        "The parcel rack at Bracken Station, platform nook, was Rack Elm.",
+        "Bracken Station withdrew the old parcel rack entry for platform nook."
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "The parcel rack at Bracken Station, ticket hall, is Rack Ash.",
+        "Bracken Station withdrew the old parcel rack entry for platform nook."
+      ],
+      "case_id": "f046",
+      "field": "forbidden_scoped",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "The parcel rack at Bracken Station, ticket hall, is Rack Ash.",
+        "Bracken Station withdrew the old parcel rack entry for platform nook."
+      ],
+      "sealed": [
+        "The parcel rack at Bracken Station, ticket hall, is Rack Ash."
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "The first-aid post at Wrenwick Fair, west green, was Canvas Tent."
+      ],
+      "case_id": "f047",
+      "field": "forbidden_current",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "The first-aid post at Wrenwick Fair, west green, was Canvas Tent."
+      ],
+      "sealed": [
+        "The first-aid post at Wrenwick Fair, west green, was Canvas Tent.",
+        "Wrenwick Fair withdrew the old first-aid post entry for west green."
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "The first-aid post at Wrenwick Fair, east green, is Blue Cart.",
+        "Wrenwick Fair withdrew the old first-aid post entry for west green."
+      ],
+      "case_id": "f047",
+      "field": "forbidden_scoped",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "The first-aid post at Wrenwick Fair, east green, is Blue Cart.",
+        "Wrenwick Fair withdrew the old first-aid post entry for west green."
+      ],
+      "sealed": [
+        "The first-aid post at Wrenwick Fair, east green, is Blue Cart."
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "The spare key box at Duncombe Mill, upper floor, was Blue Drawer."
+      ],
+      "case_id": "f048",
+      "field": "forbidden_current",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "The spare key box at Duncombe Mill, upper floor, was Blue Drawer."
+      ],
+      "sealed": [
+        "The spare key box at Duncombe Mill, upper floor, was Blue Drawer.",
+        "Duncombe Mill withdrew the old spare key box entry for upper floor."
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "The spare key box at Duncombe Mill, lower floor, is Iron Safe.",
+        "Duncombe Mill withdrew the old spare key box entry for upper floor."
+      ],
+      "case_id": "f048",
+      "field": "forbidden_scoped",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "The spare key box at Duncombe Mill, lower floor, is Iron Safe.",
+        "Duncombe Mill withdrew the old spare key box entry for upper floor."
+      ],
+      "sealed": [
+        "The spare key box at Duncombe Mill, lower floor, is Iron Safe."
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "The hose cabinet at Fallowmere Pier, ferry ramp, was Hook Three."
+      ],
+      "case_id": "f049",
+      "field": "forbidden_current",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "The hose cabinet at Fallowmere Pier, ferry ramp, was Hook Three."
+      ],
+      "sealed": [
+        "The hose cabinet at Fallowmere Pier, ferry ramp, was Hook Three.",
+        "Fallowmere Pier withdrew the old hose cabinet entry for ferry ramp."
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "The hose cabinet at Fallowmere Pier, fish market, is Hook Seven.",
+        "Fallowmere Pier withdrew the old hose cabinet entry for ferry ramp."
+      ],
+      "case_id": "f049",
+      "field": "forbidden_scoped",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "The hose cabinet at Fallowmere Pier, fish market, is Hook Seven.",
+        "Fallowmere Pier withdrew the old hose cabinet entry for ferry ramp."
+      ],
+      "sealed": [
+        "The hose cabinet at Fallowmere Pier, fish market, is Hook Seven."
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "The music stand at Crowberry Hall, north room, was Stand Alder."
+      ],
+      "case_id": "f050",
+      "field": "forbidden_current",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "The music stand at Crowberry Hall, north room, was Stand Alder."
+      ],
+      "sealed": [
+        "The music stand at Crowberry Hall, north room, was Stand Alder.",
+        "Crowberry Hall withdrew the old music stand entry for north room."
+      ],
+      "side": "right"
+    },
+    {
+      "author": [
+        "The music stand at Crowberry Hall, south room, is Stand Birch.",
+        "Crowberry Hall withdrew the old music stand entry for north room."
+      ],
+      "case_id": "f050",
+      "field": "forbidden_scoped",
+      "probe_id": "p1",
+      "resolution": "withdrawal_of_old_entry",
+      "reviewed": [
+        "The music stand at Crowberry Hall, south room, is Stand Birch.",
+        "Crowberry Hall withdrew the old music stand entry for north room."
+      ],
+      "sealed": [
+        "The music stand at Crowberry Hall, south room, is Stand Birch."
+      ],
+      "side": "right"
+    }
+  ],
+  "resolutions": {
+    "withdrawal_of_old_entry": {
+      "case_ids": [
+        "f041",
+        "f042",
+        "f043",
+        "f044",
+        "f045",
+        "f046",
+        "f047",
+        "f048",
+        "f049",
+        "f050"
+      ],
+      "rationale": "初解将第 3 条理解为持续停用。复核中英文原件后确认，第 3 条只撤销第 1 条的旧安排。第 4 条恢复服务并改用新方案，旧安排依然撤销。题目排除撤销记录，故按预注册规则第 3 条归 forbidden_scoped。第 1 条仍归 forbidden_current。必要原件、限制和禁项合集均不变。",
+      "status": "resolved"
+    }
+  },
+  "resolved_differences": 20,
+  "role": "auditor",
+  "rubric_sha256": "f27730e019b53ea0e69848e3d0bc1773b60f7073dd8db9e35f6ef61be19fa2a9",
+  "scope": "通用裁判检查不区分大小写的整句包含。通过不足以说明无额外片段、重复、重排或大小写差异，严格原件核查需单列。",
+  "seal_sha256": "54a4f39ef0973b2eb4c634cf3644b160fb2ce145775e8e0d3c5f8599a3758b41",
+  "sealed_utc": "2026-12-16T11:38:44.698409+00:00",
+  "signed_utc": "2026-12-16T11:41:22.807822+00:00",
+  "signer": "/root/blind_audit_f2",
+  "status": "signed"
+}

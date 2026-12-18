@@ -1,0 +1,33 @@
+{
+  "batch": "E",
+  "signer": "/root/verify_author",
+  "role": "author",
+  "status": "signed",
+  "official_score": null,
+  "rubric_sha256": "f27730e019b53ea0e69848e3d0bc1773b60f7073dd8db9e35f6ef61be19fa2a9",
+  "scripts_sha256": {
+    "author.py": "f7108d2400d72262994fe61fd7a9ae027a2b085296c9c1191937da22bfd761c6",
+    "questions.py": "ee7467bddf4e70448b1513c88b9f9330337f62f9408806fa9ef893b24258b155",
+    "material.py": "59e7c3e5daf922cb6931bd7a1e94ea18f9ea5545909b5365738091c403a26d1d"
+  },
+  "cases_sha256": "ae5d7e3592fc8538e837ac31e3e9f63803b305137b63e7517d093cecbf665175",
+  "gold_sha256": "f73f52cf53b4a8ebb89b1db75ce1a205d36085f01cec33a4a86a5a3cf260b22c",
+  "checks": {
+    "added_message": 40,
+    "current": 240,
+    "empty": 60,
+    "multi": 70,
+    "limits": 80,
+    "subset_checks": 1760,
+    "removed_required": 310,
+    "added_forbidden": 300,
+    "historical": 40,
+    "pairs": 120,
+    "query_or_time_or_budget": 40,
+    "changed_message": 40
+  },
+  "families": 12,
+  "zh_pairs": 60,
+  "en_pairs": 60,
+  "method": "独立编写。冻结解析器校验后逐点穷举所有原件组合，删除每条必要原件、添加每条禁项并逐项移除限制，核对整对关系。未调用产品或读取复核答案。"
+}

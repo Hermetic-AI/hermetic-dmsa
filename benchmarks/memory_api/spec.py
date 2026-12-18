@@ -210,3 +210,48 @@ __all__ = [
     "parse_side",
     "parse_side_gold",
 ]
+
+
+def operation_plan(cases: list[CaseSpec]) -> list[dict[str, Any]]:
+    """从冻结请求按实际执行顺序生成唯一操作清单。"""
+    rows: list[dict[str, Any]] = []
+    for case in cases:
+        for name, side in (("left", case.left), ("right", case.right)):
+            for op, items in (("add", side.adds), ("search", side.searches)):
+                for index, item in enumerate(items):
+                    key = "request_id" if op == "add" else "probe_id"
+                    request = item if op == "add" else item["request"]
+                    rows.append(
+                        {
+                            "case_id": case.case_id,
+                            "side": name,
+                            "op": op,
+                            "index": index,
+                            key: item[key],
+                            "request_digest": digest(request),
+                        }
+                    )
+    return rows
+
+
+def valid_response(row: dict[str, Any]) -> bool:
+    """按 HTTP 契约核实写入回执或完整检索响应。"""
+    if row.get("status_code") != 200 or row.get("error", True) is not None:
+        return False
+    if row.get("op") == "add":
+        req = row.get("request")
+        if not isinstance(req, dict):
+            return False
+        expected = {
+            "success": True,
+            **{k: req.get(k, "") for k in ("request_id", "user_id", "session_id", "repo")},
+        }
+        return row.get("success") is True and row.get("response_digest") == digest(expected)
+    hits = row.get("hits")
+    return (
+        row.get("op") == "search"
+        and isinstance(hits, list)
+        and row.get("hit_count") == len(hits)
+        and all(isinstance(h, dict) and isinstance(h.get("content"), str) for h in hits)
+        and row.get("response_digest") == digest({"data": hits})
+    )

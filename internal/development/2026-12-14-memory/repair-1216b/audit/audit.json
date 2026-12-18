@@ -1,0 +1,46 @@
+{
+  "blind_raw_substring_screen": {
+    "encoding_limit": 80,
+    "encoding_required": 140,
+    "required": 1
+  },
+  "checks": {
+    "category_scope_to_stale": 70,
+    "empty_rejected": 260,
+    "gold_banned_token_inserted": 730,
+    "gold_limit_removed": 220,
+    "gold_required_removed": 320,
+    "group_dropped": 320,
+    "historical": 40,
+    "limit_dropped": 140,
+    "matched_sources": 320,
+    "mixed_foreign": 60,
+    "mixed_scope": 470,
+    "mixed_stale": 90,
+    "no_answer": 20,
+    "pairs": 120,
+    "probes": 280,
+    "single_wrong_rejected": 620
+  },
+  "official_score": null,
+  "review": [
+    "封存后按正式裁判逐组隔离核对，全部必要组与推断的原文一一对应。",
+    "初筛有一处单位是另一单位的前缀。用正式裁判单独判断该组后排除了较长单位。",
+    "70 条盲推按范围排除的消息在金标中按非现行值排除。60 条已过期，10 条保底方案未启用，接受金标归类。",
+    "混入测试中的分类采用盲推标签。原文要求、短语与限制词标注可不同，原文归属及删组测试均须通过。",
+    "只验题面、金标和裁判，不对产品行为、历史题重合率或真实模型作结论。"
+  ],
+  "sha256": {
+    "blind.jsonl": "dca89e3defdd21f9713e5be3a6d67dc8aa07b2b759c6c185d83199230eb14825",
+    "cases.jsonl": "308103cc5eb4cddc5bae58ac620aad446eaa1aede4d4aaeb8dbfc0400878b5a9",
+    "exercise.py": "bf1e33bab37269538e6d0662ac43c617f3e270dadddb9d96dc8b40cf905b94ed",
+    "gold.jsonl": "1302bbf96fac6418287f97930e7d264b453215518c5eaa5fb1a9cb37b154579a",
+    "infer.py": "230f65ede1b3abb8826c665de983ed337cdba340014245b0c397d75079215bc1",
+    "panel.py": "56745a3c21750fadbc8b02d99cf5f86bab8d759c82cdf996c030d70dec14dd76",
+    "post/confirm.py": "4e6f73154e17931e3145eec4a23564dcc59623f16b65a84255b53a493eaae188",
+    "seal.json": "e9b66a0b249d5d8e0f5c39963c227f1d5dd3ff032d8640efd426e79f792f053c",
+    "sign.py": "ad2d52a9df72536418c6769ade6c1ba5052122c7d9973f6c1dcdb5e44319894b"
+  },
+  "stage": "approved",
+  "utc": "2026-12-16T02:36:13.934012+00:00"
+}

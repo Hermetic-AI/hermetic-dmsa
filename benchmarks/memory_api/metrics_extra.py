@@ -4,18 +4,87 @@
 
 * 原文可核验性与字符区间准确率（方向 04）;
 * 重复来源返回率（方向 02/03）;
-* 补查净增证据率（方向 02 的黑盒代理指标）;
+* 补查净增证据率（缺配对对照时未测）;
 * 按创新方向分组的通过率与缺陷分布（01–05）。
 """
 
 from __future__ import annotations
 
 from collections import Counter
+from dataclasses import dataclass
 from typing import Any
 
-from benchmarks.memory_api.metrics import Metric
 from benchmarks.memory_api.verbatim import SpanFinding
 from benchmarks.memory_api.verdicts import CaseVerdict
+
+STATUS_MEASURED = "measured"
+STATUS_NOT_MEASURED = "未测"
+
+# 通用的适用范围与异常处理口径, 具体指标在此基础上细化。
+DEFAULT_SCOPE = "全部预注册的检索点"
+DEFAULT_EXCEPTIONS = "分母为 0 时记未测; 接口失败与待审计入分母但单列"
+
+
+@dataclass
+class Metric:
+    """一项指标: 分子、分母、取值、适用范围与异常处理。"""
+
+    name: str
+    label: str
+    numerator: float
+    denominator: float
+    unit: str = "rate"
+    note: str = ""
+    scope: str = DEFAULT_SCOPE
+    exceptions: str = DEFAULT_EXCEPTIONS
+    value_override: float | None = None
+
+    @property
+    def value(self) -> float | None:
+        """取值; 分母为 0 时返回 None（未测）。"""
+        if self.value_override is not None:
+            return self.value_override
+        if self.denominator == 0:
+            return None
+        return self.numerator / self.denominator
+
+    @property
+    def status(self) -> str:
+        """是否测到。"""
+        return STATUS_MEASURED if self.denominator else STATUS_NOT_MEASURED
+
+    def to_dict(self) -> dict[str, Any]:
+        """导出为可写入 JSON 的记录。"""
+        return {
+            "name": self.name,
+            "label": self.label,
+            "numerator": self.numerator,
+            "denominator": self.denominator,
+            "value": self.value,
+            "unit": self.unit,
+            "status": self.status,
+            "note": self.note,
+            "scope": self.scope,
+            "exceptions": self.exceptions,
+        }
+
+    @classmethod
+    def from_dict(cls, raw: dict[str, Any]) -> Metric:
+        """从落盘记录还原指标。"""
+        override: float | None = None
+        if raw.get("unit") == "ms" and raw.get("value") is not None:
+            override = float(raw["value"])
+        return cls(
+            name=str(raw["name"]),
+            label=str(raw["label"]),
+            numerator=float(raw["numerator"]),
+            denominator=float(raw["denominator"]),
+            unit=str(raw.get("unit", "rate")),
+            note=str(raw.get("note", "")),
+            scope=str(raw.get("scope", DEFAULT_SCOPE)),
+            exceptions=str(raw.get("exceptions", DEFAULT_EXCEPTIONS)),
+            value_override=override,
+        )
 
 
 def verbatim_metrics(findings: list[SpanFinding]) -> list[Metric]:
@@ -52,37 +121,26 @@ def duplicate_hit_metric(records: list[dict[str, Any]]) -> Metric:
     duplicated = 0
     for record in searches:
         contents = [str(hit.get("content", "")) for hit in record.get("hits", [])]
-        duplicated += len(contents) - len(set(contents))
+        duplicated += int(len(contents) != len(set(contents)))
     return Metric(
         "duplicate_hit_rate",
         "重复来源返回率",
         duplicated,
         len(searches),
-        note="分子=同一次检索中内容重复的命中条数; 分母=检索次数",
+        note="分子=存在重复内容的检索次数; 分母=检索次数",
         scope="全部检索次数",
         exceptions="空返回计 0 条重复",
     )
 
 
 def net_new_evidence_metric(verdicts: list[CaseVerdict]) -> Metric:
-    """补查净增证据率: 必要证据不在首条、却在结果里找到。"""
-    probes = [probe for verdict in verdicts for probe in verdict.probes]
-    passed = [probe for probe in probes if probe.passed]
-    net_new = sum(1 for probe in passed if not probe.first_hit_valid)
+    """缺少同条件禁用补查的对照，不能从排名推断净增。"""
     return Metric(
-        "net_new_evidence_rate",
-        "补查净增证据率",
-        net_new,
-        len(passed),
-        note="分子=通过但首条不含必需依据的检索点数; 分母=通过的检索点数",
-        scope="通过的检索点",
-        exceptions="首条即含必需依据的不计入分子",
+        "net_new_evidence_rate", "补查净增证据率", 0, 0, note="需配对的开关对照，此处未测"
     )
 
 
-def direction_summary(
-    cases: list[Any], verdicts: list[CaseVerdict]
-) -> list[dict[str, Any]]:
+def direction_summary(cases: list[Any], verdicts: list[CaseVerdict]) -> list[dict[str, Any]]:
     """按创新方向汇总: 题数、逐点通过率与缺陷分布。"""
     by_case = {verdict.case_id: verdict for verdict in verdicts}
     buckets: dict[str, dict[str, Any]] = {}

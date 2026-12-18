@@ -976,7 +976,35 @@ function memoryDetail(id) {
   };
 }
 
+const datasetFixture = {
+  id: "ds-1", name: "Travel", source_path: "travel.jsonl", field_mapping: {},
+  splits: [{ name: "smoke", count: 1, seed: 42 }],
+};
+const systemFixture = { id: "sys-1", name: "Local", adapter_type: "local_python", default_params: { top_k: 3 } };
+const runFixture = {
+  id: "eval-1", system_id: systemFixture.id, system_snapshot: systemFixture, status: "completed",
+  progress: { completed: 1, total: 1, failed: 0 },
+};
+const experimentFixture = {
+  id: "experiment-1", name: "Travel Smoke", dataset_id: datasetFixture.id, split_name: "smoke",
+  status: "completed", runs: [runFixture], created_at: "2026-01-01T00:00:00Z",
+};
+const sampleFixture = { case_id: "FH-001", category: "酒店", sessions: [], query: "住在哪里？", ground_truth: "上海" };
 const PAYLOADS = [
+  ["/api/systems", () => ({ items: [systemFixture] })],
+  ["/api/experiments/", (path) => {
+    if (path.endsWith("/compare")) return { items: [{
+      ...runFixture.progress, system_id: systemFixture.id, name: systemFixture.name,
+      f1: 1, judge: null, p50_ms: 16, p95_ms: 16, category: sampleFixture.category,
+    }] };
+    if (path.endsWith("/cases")) return { items: [{ ...sampleFixture, results: [
+      { system_id: systemFixture.id, status: "success", prediction: "上海", scores: { f1: 1 } },
+    ] }], total: 1 };
+    return experimentFixture;
+  }],
+  ["/api/experiments", () => ({ items: [experimentFixture] })],
+  ["/api/datasets/ds-1/preview", () => ({ items: [sampleFixture] })],
+  ["/api/datasets/ds-1", () => datasetFixture],
   ["/api/health", () => ({ status: "ok", database: "/tmp/memory.sqlite", capabilities: { writes: false, jobs: false, models: false, token_required: false } })],
   ["/api/overview", () => ({
     backend: "sqlite",
@@ -1157,6 +1185,7 @@ const PAYLOADS = [
     return {};
   }],
   ["/api/datasets", () => ({
+    registered: [datasetFixture],
     items: [{ key: "acme/ds", source: "datasets", kind: "github", repo: "acme/ds", url: "https://github.com/acme/ds", license: "mit", note: "fixture", path: "datasets/external/acme__ds", bytes: 4096, files: 2, status: "ok", available: true }],
     total: 1,
     available: 1,
@@ -1369,7 +1398,7 @@ let refreshes = 0;
 function buildContext({ params = {}, query = {} } = {}) {
   return {
     route: { pattern: "/", path: "/", title: "smoke", group: "smoke", hidden: true, load: () => Promise.resolve(null) },
-    params,
+    params: { datasetId: datasetFixture.id, experimentId: experimentFixture.id, ...params },
     query,
     path: "/",
     navigate: (target) => navigations.push(String(target)),
@@ -1407,6 +1436,16 @@ const CONTEXTS = [
       }),
   ],
 ];
+
+const comparisonViews = new Map([
+  ["datasets.js", "数据集中心"],
+  ["dataset-detail.js", "FH-001"],
+  ["systems.js", "已接入项目"],
+  ["runs.js", "实验记录"],
+  ["run-detail.js", "实时日志"],
+  ["run-compare.js", "逐题对比"],
+  ["leaderboards.js", "项目排名"],
+]);
 
 async function runModule(entry, root) {
   const rel = path.relative(root, entry.file).split(path.sep).join("/");
@@ -1446,6 +1485,20 @@ async function runModule(entry, root) {
       };
     }
     children = Math.max(children, result.childNodes.length);
+    const evaluationContent = {
+      "datasets.js": "本地清单",
+      "dataset-detail.js": "FH-001",
+      "systems.js": "Local",
+      "runs.js": "Travel Smoke",
+      "run-detail.js": "实时日志",
+      "run-compare.js": "FH-001",
+      "leaderboards.js": "项目排名",
+    }[path.basename(entry.file)];
+    // 报告和榜单在渲染外框后异步填充表格，等当前桩请求的微任务执行完。
+    if (evaluationContent) await new Promise((resolve) => setImmediate(resolve));
+    if (evaluationContent && !result.textContent.includes(evaluationContent)) {
+      return { rel, group: entry.group, ok: false, message: `${label}：没有渲染预期评测内容 ${evaluationContent}，${result.textContent.slice(0, 150)}` };
+    }
     if (isView && result.childNodes.length === 0) {
       return {
         rel,
@@ -1458,6 +1511,25 @@ async function runModule(entry, root) {
       flushFrames(FRAME_BUDGET);
     } catch (error) {
       return { rel, group: entry.group, ok: false, message: `${label}：requestAnimationFrame 回调抛错：${error?.stack ?? error}` };
+    }
+  }
+  const expected = comparisonViews.get(path.basename(entry.file));
+  if (isView && expected) {
+    const before = requests.length;
+    const ctx = buildContext({
+      params: { datasetId: "demo-fh-travel", experimentId: "preview-travel-01" },
+      query: { preview: "1" },
+    });
+    try {
+      const preview = await withTimeout(mod.render(ctx), RENDER_TIMEOUT_MS, `${rel} preview`);
+      await new Promise((resolve) => setImmediate(resolve));
+      flushFrames(FRAME_BUDGET);
+      preview.destroy?.();
+      if (requests.length !== before || !preview.textContent.includes("交互预览") || !preview.textContent.includes(expected)) {
+        throw Error(`预览应独立展示「${expected}」，实际请求 ${requests.slice(before).join(", ")}，内容 ${preview.textContent.slice(0, 150)}`);
+      }
+    } catch (error) {
+      return { rel, group: entry.group, ok: false, message: `差旅预览：${error.message}` };
     }
   }
   return { rel, group: entry.group, ok: true, kind: isView ? "视图" : "render", children };

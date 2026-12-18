@@ -1,0 +1,1606 @@
+{
+  "official_score": null,
+  "group": "loan",
+  "pairs": 1,
+  "cases_sha256": "2cd80ea5ee8b6418cdcfce38c6ac72ff190c5a0a840ae2ce98fe1405d0651058",
+  "gold_sha256": "26ba506f3cf163d6982465897a2047d00a96a84dbca368be57bf33ed256b8343",
+  "operations_sha256": "31fbd51b01eea2bffdb927330b4ba11a854f3078e23e4cf885fe4669a839e87a",
+  "family": [
+    "loan"
+  ],
+  "arms": {
+    "baseline": {
+      "started": "2026-12-16T09:25:58.748760+08:00",
+      "finished": "2026-12-16T09:26:00.127004+08:00",
+      "exit": 0,
+      "comparable": true,
+      "run_id": "fc07abc26e76656fa26bf4b6e334e853",
+      "policy": {
+        "scope_revision": 0,
+        "support_state": 0,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "record_count": 4,
+      "sides": 2,
+      "add_count": 2,
+      "search_count": 2,
+      "total_ms": 17.675,
+      "budget": {
+        "max_tokens": 32000,
+        "max_chars": 120000
+      },
+      "checks": {
+        "foreign_gold_searches": 0,
+        "scope_gold_searches": 0,
+        "stale_gold_searches": 2,
+        "mixed_owner_searches": 0,
+        "searched": 2,
+        "request_options": 0,
+        "revision_filters": 0,
+        "date_filters": 0,
+        "estimated_tokens": 98,
+        "over_k": 0,
+        "over_chars": 0,
+        "over_tokens": 0,
+        "hits": 2,
+        "same_owner": 2,
+        "wrong_owner": 0,
+        "unresolved": 0
+      },
+      "status": {
+        "pass": 2
+      },
+      "recomputed_verdicts": 1,
+      "recomputed_metrics": 27,
+      "controls": [
+        4,
+        1
+      ],
+      "metrics": {
+        "run_incomplete": [
+          0,
+          1,
+          0.0
+        ],
+        "db_bytes_per_side": [
+          1138688,
+          2,
+          569344.0
+        ],
+        "operation_error_rate": [
+          0,
+          4,
+          0.0
+        ],
+        "paired_both_correct_rate": [
+          1,
+          1,
+          1.0
+        ],
+        "side_probe_pass_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "required_evidence_coverage": [
+          2,
+          2,
+          1.0
+        ],
+        "required_complete_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "allowed_empty_rate": [
+          0,
+          0,
+          null
+        ],
+        "missing_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "invalid_case_rate": [
+          0,
+          1,
+          0.0
+        ],
+        "first_hit_valid_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "stale_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "scope_violation_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "foreign_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "empty_response_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "pending_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "error_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "history_probe_pass_rate": [
+          0,
+          0,
+          null
+        ],
+        "search_latency_p50_ms": [
+          0,
+          2,
+          4.67
+        ],
+        "search_latency_p95_ms": [
+          0,
+          2,
+          5.929
+        ],
+        "context_chars_per_search": [
+          298,
+          2,
+          149.0
+        ],
+        "complete_evidence_set_rate": [
+          0,
+          0,
+          null
+        ],
+        "limit_condition_retention_rate": [
+          0,
+          0,
+          null
+        ],
+        "verbatim_source_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "source_span_accuracy_rate": [
+          0,
+          0,
+          null
+        ],
+        "duplicate_hit_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "net_new_evidence_rate": [
+          0,
+          0,
+          null
+        ]
+      },
+      "plan_digest": "9ca180b92a5596e4940e5037edf2101f93d4e496df116d1258158509de7cacae",
+      "evidence_digest": "c34b007b2746f3fb4f90159ef748bb334aec01dfce8424bac3e76889075fff02",
+      "records_sha256": "0b72689a1d56b93291120f74bd1cb4ce4c8fc3688f709ba42f0d66d211aef8eb",
+      "results_sha256": "4d70edafc93e4f145720e599a8eb57502f22312f4c8665089b2a7e7c0130b837",
+      "response_digest": [
+        "c8415e5137cb99ff37533752f276df63ff6cd3acd2709342e4e79c1b3969201f",
+        "0d61ceae09cb58db07c08a3faf7b9972cfa4c4b086b9329b044d5b53582f63a3"
+      ],
+      "pair_pass": [
+        1
+      ],
+      "failure_flags": []
+    },
+    "only_01": {
+      "started": "2026-12-16T09:26:00.139730+08:00",
+      "finished": "2026-12-16T09:26:01.496742+08:00",
+      "exit": 0,
+      "comparable": true,
+      "run_id": "ff1d403e4b312c7048d53d5720cdc150",
+      "policy": {
+        "scope_revision": 1,
+        "support_state": 0,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "record_count": 4,
+      "sides": 2,
+      "add_count": 2,
+      "search_count": 2,
+      "total_ms": 17.412,
+      "budget": {
+        "max_tokens": 32000,
+        "max_chars": 120000
+      },
+      "checks": {
+        "foreign_gold_searches": 0,
+        "scope_gold_searches": 0,
+        "stale_gold_searches": 2,
+        "mixed_owner_searches": 0,
+        "searched": 2,
+        "request_options": 0,
+        "revision_filters": 0,
+        "date_filters": 0,
+        "estimated_tokens": 98,
+        "over_k": 0,
+        "over_chars": 0,
+        "over_tokens": 0,
+        "hits": 2,
+        "same_owner": 2,
+        "wrong_owner": 0,
+        "unresolved": 0
+      },
+      "status": {
+        "pass": 2
+      },
+      "recomputed_verdicts": 1,
+      "recomputed_metrics": 27,
+      "controls": [
+        4,
+        1
+      ],
+      "metrics": {
+        "run_incomplete": [
+          0,
+          1,
+          0.0
+        ],
+        "db_bytes_per_side": [
+          1138688,
+          2,
+          569344.0
+        ],
+        "operation_error_rate": [
+          0,
+          4,
+          0.0
+        ],
+        "paired_both_correct_rate": [
+          1,
+          1,
+          1.0
+        ],
+        "side_probe_pass_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "required_evidence_coverage": [
+          2,
+          2,
+          1.0
+        ],
+        "required_complete_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "allowed_empty_rate": [
+          0,
+          0,
+          null
+        ],
+        "missing_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "invalid_case_rate": [
+          0,
+          1,
+          0.0
+        ],
+        "first_hit_valid_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "stale_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "scope_violation_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "foreign_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "empty_response_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "pending_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "error_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "history_probe_pass_rate": [
+          0,
+          0,
+          null
+        ],
+        "search_latency_p50_ms": [
+          0,
+          2,
+          4.237
+        ],
+        "search_latency_p95_ms": [
+          0,
+          2,
+          4.884
+        ],
+        "context_chars_per_search": [
+          298,
+          2,
+          149.0
+        ],
+        "complete_evidence_set_rate": [
+          0,
+          0,
+          null
+        ],
+        "limit_condition_retention_rate": [
+          0,
+          0,
+          null
+        ],
+        "verbatim_source_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "source_span_accuracy_rate": [
+          0,
+          0,
+          null
+        ],
+        "duplicate_hit_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "net_new_evidence_rate": [
+          0,
+          0,
+          null
+        ]
+      },
+      "plan_digest": "9ca180b92a5596e4940e5037edf2101f93d4e496df116d1258158509de7cacae",
+      "evidence_digest": "103f4f8016f0107e71d6657775bea4bee42537028b0c36a8c6b60143c2807bb5",
+      "records_sha256": "2bf18e82d974104c56bea638ff513b0aff8d05613799b53dfd2502565b5fee0b",
+      "results_sha256": "0156b2a2cf9804a1e0024a53e3ed0ff264b564688ae086baa6a073fb9fa0c80d",
+      "response_digest": [
+        "c8415e5137cb99ff37533752f276df63ff6cd3acd2709342e4e79c1b3969201f",
+        "0d61ceae09cb58db07c08a3faf7b9972cfa4c4b086b9329b044d5b53582f63a3"
+      ],
+      "pair_pass": [
+        1
+      ],
+      "failure_flags": []
+    },
+    "only_05": {
+      "started": "2026-12-16T09:26:01.508852+08:00",
+      "finished": "2026-12-16T09:26:02.878825+08:00",
+      "exit": 0,
+      "comparable": true,
+      "run_id": "f69bd8ca1a12ef051f750e13999edaf5",
+      "policy": {
+        "scope_revision": 0,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "record_count": 4,
+      "sides": 2,
+      "add_count": 2,
+      "search_count": 2,
+      "total_ms": 20.485,
+      "budget": {
+        "max_tokens": 32000,
+        "max_chars": 120000
+      },
+      "checks": {
+        "foreign_gold_searches": 0,
+        "scope_gold_searches": 0,
+        "stale_gold_searches": 2,
+        "mixed_owner_searches": 0,
+        "searched": 2,
+        "request_options": 0,
+        "revision_filters": 0,
+        "date_filters": 0,
+        "estimated_tokens": 98,
+        "over_k": 0,
+        "over_chars": 0,
+        "over_tokens": 0,
+        "hits": 2,
+        "same_owner": 2,
+        "wrong_owner": 0,
+        "unresolved": 0
+      },
+      "status": {
+        "pass": 2
+      },
+      "recomputed_verdicts": 1,
+      "recomputed_metrics": 27,
+      "controls": [
+        4,
+        1
+      ],
+      "metrics": {
+        "run_incomplete": [
+          0,
+          1,
+          0.0
+        ],
+        "db_bytes_per_side": [
+          1138688,
+          2,
+          569344.0
+        ],
+        "operation_error_rate": [
+          0,
+          4,
+          0.0
+        ],
+        "paired_both_correct_rate": [
+          1,
+          1,
+          1.0
+        ],
+        "side_probe_pass_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "required_evidence_coverage": [
+          2,
+          2,
+          1.0
+        ],
+        "required_complete_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "allowed_empty_rate": [
+          0,
+          0,
+          null
+        ],
+        "missing_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "invalid_case_rate": [
+          0,
+          1,
+          0.0
+        ],
+        "first_hit_valid_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "stale_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "scope_violation_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "foreign_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "empty_response_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "pending_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "error_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "history_probe_pass_rate": [
+          0,
+          0,
+          null
+        ],
+        "search_latency_p50_ms": [
+          0,
+          2,
+          5.355
+        ],
+        "search_latency_p95_ms": [
+          0,
+          2,
+          6.108
+        ],
+        "context_chars_per_search": [
+          298,
+          2,
+          149.0
+        ],
+        "complete_evidence_set_rate": [
+          0,
+          0,
+          null
+        ],
+        "limit_condition_retention_rate": [
+          0,
+          0,
+          null
+        ],
+        "verbatim_source_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "source_span_accuracy_rate": [
+          0,
+          0,
+          null
+        ],
+        "duplicate_hit_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "net_new_evidence_rate": [
+          0,
+          0,
+          null
+        ]
+      },
+      "plan_digest": "9ca180b92a5596e4940e5037edf2101f93d4e496df116d1258158509de7cacae",
+      "evidence_digest": "c0e0ad4bc577d2c90a90e0b1da72b895c7c4a1157e835064aac3525ec58631b7",
+      "records_sha256": "53aec06139eb894dc6aec25c48734b6edee64ff17f99b8ca75f58344ea73451c",
+      "results_sha256": "f9a5823634a835eda5e79f72c1b5e70d2ea6311c9ad5b71cc5002302aa3d608d",
+      "response_digest": [
+        "c8415e5137cb99ff37533752f276df63ff6cd3acd2709342e4e79c1b3969201f",
+        "0d61ceae09cb58db07c08a3faf7b9972cfa4c4b086b9329b044d5b53582f63a3"
+      ],
+      "pair_pass": [
+        1
+      ],
+      "failure_flags": []
+    },
+    "core_01_05": {
+      "started": "2026-12-16T09:26:02.890520+08:00",
+      "finished": "2026-12-16T09:26:04.291916+08:00",
+      "exit": 0,
+      "comparable": true,
+      "run_id": "4ad1fe8dac979331e7f79c55acaf677d",
+      "policy": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "record_count": 4,
+      "sides": 2,
+      "add_count": 2,
+      "search_count": 2,
+      "total_ms": 20.812,
+      "budget": {
+        "max_tokens": 32000,
+        "max_chars": 120000
+      },
+      "checks": {
+        "foreign_gold_searches": 0,
+        "scope_gold_searches": 0,
+        "stale_gold_searches": 2,
+        "mixed_owner_searches": 0,
+        "searched": 2,
+        "request_options": 0,
+        "revision_filters": 0,
+        "date_filters": 0,
+        "estimated_tokens": 98,
+        "over_k": 0,
+        "over_chars": 0,
+        "over_tokens": 0,
+        "hits": 2,
+        "same_owner": 2,
+        "wrong_owner": 0,
+        "unresolved": 0
+      },
+      "status": {
+        "pass": 2
+      },
+      "recomputed_verdicts": 1,
+      "recomputed_metrics": 27,
+      "controls": [
+        4,
+        1
+      ],
+      "metrics": {
+        "run_incomplete": [
+          0,
+          1,
+          0.0
+        ],
+        "db_bytes_per_side": [
+          1138688,
+          2,
+          569344.0
+        ],
+        "operation_error_rate": [
+          0,
+          4,
+          0.0
+        ],
+        "paired_both_correct_rate": [
+          1,
+          1,
+          1.0
+        ],
+        "side_probe_pass_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "required_evidence_coverage": [
+          2,
+          2,
+          1.0
+        ],
+        "required_complete_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "allowed_empty_rate": [
+          0,
+          0,
+          null
+        ],
+        "missing_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "invalid_case_rate": [
+          0,
+          1,
+          0.0
+        ],
+        "first_hit_valid_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "stale_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "scope_violation_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "foreign_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "empty_response_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "pending_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "error_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "history_probe_pass_rate": [
+          0,
+          0,
+          null
+        ],
+        "search_latency_p50_ms": [
+          0,
+          2,
+          5.882
+        ],
+        "search_latency_p95_ms": [
+          0,
+          2,
+          6.791
+        ],
+        "context_chars_per_search": [
+          298,
+          2,
+          149.0
+        ],
+        "complete_evidence_set_rate": [
+          0,
+          0,
+          null
+        ],
+        "limit_condition_retention_rate": [
+          0,
+          0,
+          null
+        ],
+        "verbatim_source_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "source_span_accuracy_rate": [
+          0,
+          0,
+          null
+        ],
+        "duplicate_hit_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "net_new_evidence_rate": [
+          0,
+          0,
+          null
+        ]
+      },
+      "plan_digest": "9ca180b92a5596e4940e5037edf2101f93d4e496df116d1258158509de7cacae",
+      "evidence_digest": "159fb04d6fe13921c55aa95bfd618704c61ab26e6c30c46e8ea8a4281c0a54a6",
+      "records_sha256": "9a50572ab88d65e677022e7452b5b2f3e17743e0fced38bbc7eef8ca0e0e0a1f",
+      "results_sha256": "7d31ca1061a1bed4e3dad8b24f5a24608bd99a028725d97212e3061cfdde2ce7",
+      "response_digest": [
+        "c8415e5137cb99ff37533752f276df63ff6cd3acd2709342e4e79c1b3969201f",
+        "0d61ceae09cb58db07c08a3faf7b9972cfa4c4b086b9329b044d5b53582f63a3"
+      ],
+      "pair_pass": [
+        1
+      ],
+      "failure_flags": []
+    },
+    "core_02": {
+      "started": "2026-12-16T09:26:04.302451+08:00",
+      "finished": "2026-12-16T09:26:05.784401+08:00",
+      "exit": 0,
+      "comparable": true,
+      "run_id": "f89d262f5e508b9c801a62bcbf275872",
+      "policy": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 1,
+        "evidence_sets": 0,
+        "source_span": 0
+      },
+      "record_count": 4,
+      "sides": 2,
+      "add_count": 2,
+      "search_count": 2,
+      "total_ms": 22.031,
+      "budget": {
+        "max_tokens": 32000,
+        "max_chars": 120000
+      },
+      "checks": {
+        "foreign_gold_searches": 0,
+        "scope_gold_searches": 0,
+        "stale_gold_searches": 2,
+        "mixed_owner_searches": 0,
+        "searched": 2,
+        "request_options": 0,
+        "revision_filters": 0,
+        "date_filters": 0,
+        "estimated_tokens": 98,
+        "over_k": 0,
+        "over_chars": 0,
+        "over_tokens": 0,
+        "hits": 2,
+        "same_owner": 2,
+        "wrong_owner": 0,
+        "unresolved": 0
+      },
+      "status": {
+        "pass": 2
+      },
+      "recomputed_verdicts": 1,
+      "recomputed_metrics": 27,
+      "controls": [
+        4,
+        1
+      ],
+      "metrics": {
+        "run_incomplete": [
+          0,
+          1,
+          0.0
+        ],
+        "db_bytes_per_side": [
+          1138688,
+          2,
+          569344.0
+        ],
+        "operation_error_rate": [
+          0,
+          4,
+          0.0
+        ],
+        "paired_both_correct_rate": [
+          1,
+          1,
+          1.0
+        ],
+        "side_probe_pass_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "required_evidence_coverage": [
+          2,
+          2,
+          1.0
+        ],
+        "required_complete_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "allowed_empty_rate": [
+          0,
+          0,
+          null
+        ],
+        "missing_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "invalid_case_rate": [
+          0,
+          1,
+          0.0
+        ],
+        "first_hit_valid_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "stale_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "scope_violation_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "foreign_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "empty_response_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "pending_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "error_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "history_probe_pass_rate": [
+          0,
+          0,
+          null
+        ],
+        "search_latency_p50_ms": [
+          0,
+          2,
+          6.676
+        ],
+        "search_latency_p95_ms": [
+          0,
+          2,
+          8.448
+        ],
+        "context_chars_per_search": [
+          298,
+          2,
+          149.0
+        ],
+        "complete_evidence_set_rate": [
+          0,
+          0,
+          null
+        ],
+        "limit_condition_retention_rate": [
+          0,
+          0,
+          null
+        ],
+        "verbatim_source_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "source_span_accuracy_rate": [
+          0,
+          0,
+          null
+        ],
+        "duplicate_hit_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "net_new_evidence_rate": [
+          0,
+          0,
+          null
+        ]
+      },
+      "plan_digest": "9ca180b92a5596e4940e5037edf2101f93d4e496df116d1258158509de7cacae",
+      "evidence_digest": "5dff34be10a5ef2f15a7f2ec498770e4128a288c7e2d35e503f21ee5c66bc55b",
+      "records_sha256": "a4178b9987bd34a7affbd595e349f73ed8cf99f505988e66600816aeebb20858",
+      "results_sha256": "c7752e2f9c71513dd101bf0fead63df704f83d29ca88430d32b0edf2362f2052",
+      "response_digest": [
+        "c8415e5137cb99ff37533752f276df63ff6cd3acd2709342e4e79c1b3969201f",
+        "0d61ceae09cb58db07c08a3faf7b9972cfa4c4b086b9329b044d5b53582f63a3"
+      ],
+      "pair_pass": [
+        1
+      ],
+      "failure_flags": []
+    },
+    "core_03": {
+      "started": "2026-12-16T09:26:05.795950+08:00",
+      "finished": "2026-12-16T09:26:07.228278+08:00",
+      "exit": 0,
+      "comparable": true,
+      "run_id": "e25ef954ef5013d9efa71e30b326d3ee",
+      "policy": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 1,
+        "source_span": 0
+      },
+      "record_count": 4,
+      "sides": 2,
+      "add_count": 2,
+      "search_count": 2,
+      "total_ms": 24.739,
+      "budget": {
+        "max_tokens": 32000,
+        "max_chars": 120000
+      },
+      "checks": {
+        "foreign_gold_searches": 0,
+        "scope_gold_searches": 0,
+        "stale_gold_searches": 2,
+        "mixed_owner_searches": 0,
+        "searched": 2,
+        "request_options": 0,
+        "revision_filters": 0,
+        "date_filters": 0,
+        "estimated_tokens": 98,
+        "over_k": 0,
+        "over_chars": 0,
+        "over_tokens": 0,
+        "hits": 2,
+        "same_owner": 2,
+        "wrong_owner": 0,
+        "unresolved": 0
+      },
+      "status": {
+        "pass": 2
+      },
+      "recomputed_verdicts": 1,
+      "recomputed_metrics": 27,
+      "controls": [
+        4,
+        1
+      ],
+      "metrics": {
+        "run_incomplete": [
+          0,
+          1,
+          0.0
+        ],
+        "db_bytes_per_side": [
+          1138688,
+          2,
+          569344.0
+        ],
+        "operation_error_rate": [
+          0,
+          4,
+          0.0
+        ],
+        "paired_both_correct_rate": [
+          1,
+          1,
+          1.0
+        ],
+        "side_probe_pass_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "required_evidence_coverage": [
+          2,
+          2,
+          1.0
+        ],
+        "required_complete_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "allowed_empty_rate": [
+          0,
+          0,
+          null
+        ],
+        "missing_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "invalid_case_rate": [
+          0,
+          1,
+          0.0
+        ],
+        "first_hit_valid_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "stale_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "scope_violation_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "foreign_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "empty_response_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "pending_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "error_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "history_probe_pass_rate": [
+          0,
+          0,
+          null
+        ],
+        "search_latency_p50_ms": [
+          0,
+          2,
+          7.745
+        ],
+        "search_latency_p95_ms": [
+          0,
+          2,
+          9.706
+        ],
+        "context_chars_per_search": [
+          298,
+          2,
+          149.0
+        ],
+        "complete_evidence_set_rate": [
+          0,
+          0,
+          null
+        ],
+        "limit_condition_retention_rate": [
+          0,
+          0,
+          null
+        ],
+        "verbatim_source_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "source_span_accuracy_rate": [
+          0,
+          0,
+          null
+        ],
+        "duplicate_hit_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "net_new_evidence_rate": [
+          0,
+          0,
+          null
+        ]
+      },
+      "plan_digest": "9ca180b92a5596e4940e5037edf2101f93d4e496df116d1258158509de7cacae",
+      "evidence_digest": "3fd287dced95f7ee98f4ef5130a3843526a9da32ddc96d9bba554b90f2260ccb",
+      "records_sha256": "f461c36bdccacd414c7f84fc42fd044bf787eafd2fa90ae79ab310e3ed93a61c",
+      "results_sha256": "d81dc148039625694ab5026a1f9b0c5fa2cf3276a768befeb20f67e5b34087de",
+      "response_digest": [
+        "c8415e5137cb99ff37533752f276df63ff6cd3acd2709342e4e79c1b3969201f",
+        "0d61ceae09cb58db07c08a3faf7b9972cfa4c4b086b9329b044d5b53582f63a3"
+      ],
+      "pair_pass": [
+        1
+      ],
+      "failure_flags": []
+    },
+    "core_04": {
+      "started": "2026-12-16T09:26:07.243616+08:00",
+      "finished": "2026-12-16T09:26:08.644283+08:00",
+      "exit": 0,
+      "comparable": true,
+      "run_id": "619a3545170e5176e2dc46e1781d0d70",
+      "policy": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 0,
+        "evidence_sets": 0,
+        "source_span": 1
+      },
+      "record_count": 4,
+      "sides": 2,
+      "add_count": 2,
+      "search_count": 2,
+      "total_ms": 22.01,
+      "budget": {
+        "max_tokens": 32000,
+        "max_chars": 120000
+      },
+      "checks": {
+        "foreign_gold_searches": 0,
+        "scope_gold_searches": 0,
+        "stale_gold_searches": 2,
+        "mixed_owner_searches": 0,
+        "searched": 2,
+        "request_options": 0,
+        "revision_filters": 0,
+        "date_filters": 0,
+        "estimated_tokens": 98,
+        "over_k": 0,
+        "over_chars": 0,
+        "over_tokens": 0,
+        "hits": 2,
+        "same_owner": 2,
+        "wrong_owner": 0,
+        "unresolved": 0
+      },
+      "status": {
+        "pass": 2
+      },
+      "recomputed_verdicts": 1,
+      "recomputed_metrics": 27,
+      "controls": [
+        4,
+        1
+      ],
+      "metrics": {
+        "run_incomplete": [
+          0,
+          1,
+          0.0
+        ],
+        "db_bytes_per_side": [
+          1138688,
+          2,
+          569344.0
+        ],
+        "operation_error_rate": [
+          0,
+          4,
+          0.0
+        ],
+        "paired_both_correct_rate": [
+          1,
+          1,
+          1.0
+        ],
+        "side_probe_pass_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "required_evidence_coverage": [
+          2,
+          2,
+          1.0
+        ],
+        "required_complete_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "allowed_empty_rate": [
+          0,
+          0,
+          null
+        ],
+        "missing_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "invalid_case_rate": [
+          0,
+          1,
+          0.0
+        ],
+        "first_hit_valid_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "stale_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "scope_violation_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "foreign_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "empty_response_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "pending_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "error_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "history_probe_pass_rate": [
+          0,
+          0,
+          null
+        ],
+        "search_latency_p50_ms": [
+          0,
+          2,
+          6.599
+        ],
+        "search_latency_p95_ms": [
+          0,
+          2,
+          7.635
+        ],
+        "context_chars_per_search": [
+          298,
+          2,
+          149.0
+        ],
+        "complete_evidence_set_rate": [
+          0,
+          0,
+          null
+        ],
+        "limit_condition_retention_rate": [
+          0,
+          0,
+          null
+        ],
+        "verbatim_source_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "source_span_accuracy_rate": [
+          0,
+          0,
+          null
+        ],
+        "duplicate_hit_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "net_new_evidence_rate": [
+          0,
+          0,
+          null
+        ]
+      },
+      "plan_digest": "9ca180b92a5596e4940e5037edf2101f93d4e496df116d1258158509de7cacae",
+      "evidence_digest": "80f304e1e26de62c09f4d00724c2eb76b282c600fb625acaff5b5c2a4d32cc22",
+      "records_sha256": "397e60b6e7c821709cae53d1046f1c25db35570f9ae39ca5c708c41780a1f809",
+      "results_sha256": "793fcd0881082bb4f194b212d9745ff0505f423712ddcc49522495289c2665d8",
+      "response_digest": [
+        "c8415e5137cb99ff37533752f276df63ff6cd3acd2709342e4e79c1b3969201f",
+        "0d61ceae09cb58db07c08a3faf7b9972cfa4c4b086b9329b044d5b53582f63a3"
+      ],
+      "pair_pass": [
+        1
+      ],
+      "failure_flags": []
+    },
+    "full": {
+      "started": "2026-12-16T09:26:08.656078+08:00",
+      "finished": "2026-12-16T09:26:09.972785+08:00",
+      "exit": 0,
+      "comparable": true,
+      "run_id": "cd6a9dd6f3ddf37154613380cc50ea3f",
+      "policy": {
+        "scope_revision": 1,
+        "support_state": 1,
+        "recheck": 1,
+        "evidence_sets": 1,
+        "source_span": 1
+      },
+      "record_count": 4,
+      "sides": 2,
+      "add_count": 2,
+      "search_count": 2,
+      "total_ms": 23.958,
+      "budget": {
+        "max_tokens": 32000,
+        "max_chars": 120000
+      },
+      "checks": {
+        "foreign_gold_searches": 0,
+        "scope_gold_searches": 0,
+        "stale_gold_searches": 2,
+        "mixed_owner_searches": 0,
+        "searched": 2,
+        "request_options": 0,
+        "revision_filters": 0,
+        "date_filters": 0,
+        "estimated_tokens": 98,
+        "over_k": 0,
+        "over_chars": 0,
+        "over_tokens": 0,
+        "hits": 2,
+        "same_owner": 2,
+        "wrong_owner": 0,
+        "unresolved": 0
+      },
+      "status": {
+        "pass": 2
+      },
+      "recomputed_verdicts": 1,
+      "recomputed_metrics": 27,
+      "controls": [
+        4,
+        1
+      ],
+      "metrics": {
+        "run_incomplete": [
+          0,
+          1,
+          0.0
+        ],
+        "db_bytes_per_side": [
+          1138688,
+          2,
+          569344.0
+        ],
+        "operation_error_rate": [
+          0,
+          4,
+          0.0
+        ],
+        "paired_both_correct_rate": [
+          1,
+          1,
+          1.0
+        ],
+        "side_probe_pass_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "required_evidence_coverage": [
+          2,
+          2,
+          1.0
+        ],
+        "required_complete_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "allowed_empty_rate": [
+          0,
+          0,
+          null
+        ],
+        "missing_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "invalid_case_rate": [
+          0,
+          1,
+          0.0
+        ],
+        "first_hit_valid_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "stale_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "scope_violation_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "foreign_leak_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "empty_response_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "pending_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "error_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "history_probe_pass_rate": [
+          0,
+          0,
+          null
+        ],
+        "search_latency_p50_ms": [
+          0,
+          2,
+          7.708
+        ],
+        "search_latency_p95_ms": [
+          0,
+          2,
+          9.459
+        ],
+        "context_chars_per_search": [
+          298,
+          2,
+          149.0
+        ],
+        "complete_evidence_set_rate": [
+          0,
+          0,
+          null
+        ],
+        "limit_condition_retention_rate": [
+          0,
+          0,
+          null
+        ],
+        "verbatim_source_rate": [
+          2,
+          2,
+          1.0
+        ],
+        "source_span_accuracy_rate": [
+          0,
+          0,
+          null
+        ],
+        "duplicate_hit_rate": [
+          0,
+          2,
+          0.0
+        ],
+        "net_new_evidence_rate": [
+          0,
+          0,
+          null
+        ]
+      },
+      "plan_digest": "9ca180b92a5596e4940e5037edf2101f93d4e496df116d1258158509de7cacae",
+      "evidence_digest": "ecd62aea15aab4ebe7fa9347583d3ff5b52a14d61fe70755be9c824157c93967",
+      "records_sha256": "4ef40effeb5c65f3187b21b87574a764c094c76559e38f336c4c6bd993c898b2",
+      "results_sha256": "2badd464e37c3259960c3b13b33c2fdf84f121d81480fec65a5759cc5348f279",
+      "response_digest": [
+        "c8415e5137cb99ff37533752f276df63ff6cd3acd2709342e4e79c1b3969201f",
+        "0d61ceae09cb58db07c08a3faf7b9972cfa4c4b086b9329b044d5b53582f63a3"
+      ],
+      "pair_pass": [
+        1
+      ],
+      "failure_flags": []
+    }
+  },
+  "finished": "2026-12-16T09:26:09.982828+08:00"
+}

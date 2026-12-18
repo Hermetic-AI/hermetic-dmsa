@@ -8,7 +8,7 @@
 ``source_span``, 取值 0=关闭）。评测端按实验组把这些开关置 1 后重建临时库,
 因此实验组之间的唯一差异就是这组开关。
 
-一个实验组只有在**模块确实存在**时才算可运行; 模块都在但开关没接到读���路径上时,
+一个实验组只有在**模块确实存在**时才算可运行; 模块都在但开关没接到读取路径上时,
 回放结果会与基线完全一致, 这时由 ``compare_runs`` 判定为「返回结果无变化 /
 功能未触发」, **不产出收益结论**。
 """
@@ -75,12 +75,16 @@ POLICY_SWITCHES = (
 
 def feature_env(switches: tuple[str, ...], level: str = "1") -> dict[str, str]:
     """把开关名翻译成产品共享工厂认识的环境变量取值。"""
-    return {f"DMSA_FEATURE_{name.upper()}": level for name in switches}
+    return {
+        f"DMSA_FEATURE_{name.upper()}": level if name in switches else "0"
+        for name in POLICY_SWITCHES
+    }
+
 
 ARM_SPECS: tuple[tuple[str, str, str, str, tuple[str, ...], tuple[str, ...]], ...] = (
     (
         "baseline",
-        "原始系统基线",
+        "同版本五开关关闭",
         "第一阶段",
         "当前工作副本的原始双接口行为, 作为一切对照的参照。",
         (),

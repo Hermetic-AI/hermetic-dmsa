@@ -110,7 +110,7 @@ def _rules(
 ) -> ClaimRules:
     """把 01 的可见断言与覆盖事件整理成规则 (键统一用定位键)."""
     shown_keys = {claim_key(c.mid, c.body) for c in shown}
-    # 01 按不带日期返回: 生效区间外的断言在这里判为不可作。
+    # 语境视图已按日过滤，保留无条件视图用于识别不应回流的原文。
     live = {claim_key(c.mid, c.body) for c in shown if _in_effect(c, day)}
     hidden: dict[tuple[str, str], tuple[str, tuple[str, ...]]] = {}
     for event in events:
@@ -135,6 +135,9 @@ def _rules(
             # 带真实起止日期、且不带其他条件的例外: 日期落在窗口内, 一般规则在此不作现状。
             # 按条件表达的例外 (如「仅北京 4 月」) 由 01 按语境判定, 日期不能单独确定。
             hidden[key] = ("excepted", successors)
+    for claim in broad:
+        if not _in_effect(claim, day):
+            hidden.setdefault(claim_key(claim.mid, claim.body), ("outside_validity", ()))
     for key in shown_keys - live:
         hidden.setdefault(key, ("outside_validity", ()))
     for key in {claim_key(c.mid, c.body) for c in broad} - shown_keys:
@@ -148,7 +151,7 @@ def _rules(
     )
 
 
-def _read(db: sqlite3.Connection, scope: str, rev: int, context: Guard) -> Read | None:
+def _read(db: sqlite3.Connection, scope: str, rev: int, context: Guard, day: str) -> Read | None:
     """调用 01 的读取接口, 返回 (语境下可见, 不带语境可见, 覆盖事件).
 
     没有断言可依时返回 None: 01 的模块不在、库里还没有断言表、或连接只读 / 被锁。
@@ -160,8 +163,8 @@ def _read(db: sqlite3.Connection, scope: str, rev: int, context: Guard) -> Read 
     if not _present(db):
         return None
     try:
-        shown = visible_claims(db, scope, known_rev=rev, context=context)
-        broad = visible_claims(db, scope, known_rev=rev) if context else shown
+        shown = visible_claims(db, scope, known_rev=rev, context=context, valid_at=day)
+        broad = visible_claims(db, scope, known_rev=rev)
         events = revision_changes(db, scope, until_revision=rev)
     except sqlite3.OperationalError as exc:
         if not any(mark in str(exc).lower() for mark in _SOFT_FAILURES):
@@ -183,13 +186,13 @@ def visible_claims_for(
     db: sqlite3.Connection, scope: str, day: str, rev: int, guard: Guard
 ) -> list[ClaimView]:
     """01 在该坐标下可见、且处于生效区间的断言; 没有断言可依时返回空列表."""
-    read = _read(db, scope, rev, context_for(day, guard))
+    read = _read(db, scope, rev, context_for(day, guard), day)
     return [claim for claim in read[0] if _in_effect(claim, day)] if read else []
 
 
 def claim_rules(db: sqlite3.Connection, scope: str, day: str, rev: int, guard: Guard) -> ClaimRules:
     """返回 01 的断言在该坐标下整理好的规则; 没有断言可依时返回空规则."""
-    read = _read(db, scope, rev, context_for(day, guard))
+    read = _read(db, scope, rev, context_for(day, guard), day)
     return _rules(scope, *read, day) if read else ClaimRules()
 
 

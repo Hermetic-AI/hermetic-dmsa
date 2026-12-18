@@ -3,6 +3,7 @@
 import secrets
 import sqlite3
 
+from dmsa.memory.coding.schema_binding_cleanup import CLEARED_BINDINGS_SQL
 from dmsa.memory.coding.schema_events import (
     FACT_STATUS_EVENTS_BACKFILL,
     FACT_STATUS_EVENTS_SCHEMA,
@@ -130,6 +131,10 @@ CREATE TABLE IF NOT EXISTS requests(
               user_id TEXT NOT NULL, root TEXT NOT NULL, created_at TEXT NOT NULL,
               payload TEXT NOT NULL, PRIMARY KEY(user_id, root));
             CREATE TABLE IF NOT EXISTS corpus(user_id TEXT PRIMARY KEY, revision INTEGER NOT NULL);
+            CREATE TABLE IF NOT EXISTS source_bindings(
+              user_id TEXT NOT NULL, message_id TEXT NOT NULL, request_id TEXT NOT NULL,
+              session_id TEXT NOT NULL, revision INTEGER NOT NULL, digest TEXT NOT NULL,
+              PRIMARY KEY(user_id,message_id)) WITHOUT ROWID;
             CREATE TABLE IF NOT EXISTS scope_epochs(
               user_id TEXT PRIMARY KEY, epoch INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS procedures(
@@ -269,8 +274,13 @@ def initialize(db: sqlite3.Connection) -> None:
             "DROP TABLE chunk_fts;"
         )
         suffix += "INSERT INTO chunk_fts(chunk_fts) VALUES('rebuild');"
+    # 避免首个 Add 中延迟建表的 executescript 提前提交请求和来源绑定。
+    from dmsa.memory.coding.scope_store import SCOPE_CLAIMS_SCHEMA, SCOPE_OVERRIDES_SCHEMA
+
+    suffix += SCOPE_CLAIMS_SCHEMA + SCOPE_OVERRIDES_SCHEMA
     suffix += FACT_STATUS_EVENTS_BACKFILL
     suffix += OBSERVATION_STATUS_EVENTS_BACKFILL
+    suffix += CLEARED_BINDINGS_SQL
     try:
         db.executescript("BEGIN IMMEDIATE;" + prefix + SCHEMA + suffix + "COMMIT;")
         db.execute(

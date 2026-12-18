@@ -35,6 +35,7 @@ from dmsa.memory.kernel.support_nodes import (
     KIND_FACT,
     KIND_LINE,
     Node,
+    SupportError,
     as_node,
     slots,
 )
@@ -47,6 +48,7 @@ from dmsa.memory.kernel.support_store import (
     Group,
     all_groups,
     ensure_support_tables,
+    history_floor,
     scope_revision,
 )
 
@@ -118,21 +120,13 @@ def whole_graph(
                 rows[key] = replace(rows[key], state=state)
         keys = sorted({(row.subject, row.relation) for row in rows.values()})
         graph.intrinsic.update(
-            fact_intrinsics(
-                parsed, rows, key_families(db, scope, keys, rev), day, rev, decisions
-            )
+            fact_intrinsics(parsed, rows, key_families(db, scope, keys, rev), day, rev, decisions)
         )
-    chunks = [
-        (item, node) for item, node in by_kind.get(KIND_CHUNK, []) if node.scope == scope
-    ]
-    foreign = [
-        (item, node) for item, node in by_kind.get(KIND_CHUNK, []) if node.scope != scope
-    ]
+    chunks = [(item, node) for item, node in by_kind.get(KIND_CHUNK, []) if node.scope == scope]
+    foreign = [(item, node) for item, node in by_kind.get(KIND_CHUNK, []) if node.scope != scope]
     if chunks or foreign:
         graph.intrinsic.update(chunk_intrinsics(db, [*chunks, *foreign], scope, rev, decisions))
-    lines = [
-        (item, node) for item, node in by_kind.get(KIND_LINE, []) if node.scope == scope
-    ]
+    lines = [(item, node) for item, node in by_kind.get(KIND_LINE, []) if node.scope == scope]
     if lines:
         graph.intrinsic.update(line_intrinsics(db, lines, scope, day, rev, decisions))
     for item, _node in by_kind.get(KIND_CLAIM, []):
@@ -188,9 +182,7 @@ def forward_chain(graph: Graph) -> dict[str, tuple[SupportState, tuple[str, ...]
         spreading = False
         for node in list(pending):
             if any(
-                all(
-                    member in supported or member in disputed for member in group.premises
-                )
+                all(member in supported or member in disputed for member in group.premises)
                 and all(root in supported for root in group.extra_roots)
                 for group in graph.groups[node]
             ):
@@ -200,7 +192,36 @@ def forward_chain(graph: Graph) -> dict[str, tuple[SupportState, tuple[str, ...]
                 spreading = True
     for node in pending:
         result[node] = (SupportState.PENDING, ())
+    # 较晚成立的第二组依据也要保留，不能在第一次得到支持时冻结依据列表。
+    for node in open_nodes:
+        if node in supported:
+            result[node] = (
+                SupportState.SUPPORTED,
+                tuple(
+                    group.group_id
+                    for group in graph.groups[node]
+                    if all(item in supported for item in (*group.premises, *group.extra_roots))
+                ),
+            )
     return result
+
+
+def _track_versions(db: sqlite3.Connection) -> None:
+    """全量重建时安装版本凭据，增量只给真正重写的节点记版本。"""
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS support_stamps("
+        "user_id TEXT,node TEXT,revision INTEGER,PRIMARY KEY(user_id,node)) WITHOUT ROWID"
+    )
+    for name, event in (("insert", "INSERT"), ("update", "UPDATE OF state,groups,intrinsic")):
+        db.execute(
+            f"CREATE TRIGGER IF NOT EXISTS support_stamp_{name} AFTER {event} ON support_current "
+            "BEGIN INSERT INTO support_stamps VALUES(NEW.user_id,NEW.node,NEW.computed_rev) "
+            "ON CONFLICT(user_id,node) DO UPDATE SET revision=excluded.revision; END"
+        )
+    db.execute(
+        "CREATE TRIGGER IF NOT EXISTS support_stamp_delete AFTER DELETE ON support_current "
+        "BEGIN DELETE FROM support_stamps WHERE user_id=OLD.user_id AND node=OLD.node; END"
+    )
 
 
 def rebuild_support(
@@ -212,8 +233,12 @@ def rebuild_support(
     persist: bool = False,
 ) -> dict[str, tuple[SupportState, tuple[str, ...]]]:
     """独立全量重算 scope 内正式登记的整张依赖图; ``persist`` 时整体覆盖累加器."""
-    ensure_support_tables(db)
+    if persist:
+        ensure_support_tables(db)
+        _track_versions(db)
     rev = scope_revision(db, scope) if revision is None else revision
+    if revision is not None and rev < history_floor(db, scope):
+        raise SupportError("history_unknown")
     effective = day if day is not None else date.today().isoformat()
     graph, _groups = whole_graph(db, scope, effective, rev)
     result = forward_chain(graph)

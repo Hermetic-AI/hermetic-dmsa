@@ -103,4 +103,4 @@ mcp call dmsa_tool_call \
 
 ## 详细文档
 
-参见 [docs/integrations.md](../../docs/integrations.md) 和论文对应章节。
+参见 [docs/guides/connect.md](../../docs/guides/connect.md) 和论文对应章节。

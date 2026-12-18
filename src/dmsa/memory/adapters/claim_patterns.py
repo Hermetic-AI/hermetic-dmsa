@@ -33,31 +33,34 @@ ALSO_RE = re.compile(r"也喜欢|也爱|也可以|也想加|另外喜欢")
 # 疑问句: 未决定, 不覆盖.
 QUESTION_RE = re.compile(r"[?？]\s*$")
 
-# ---- 范围 (guard) 模式 -------------------------------------------
 
 DAY_CLASS_RE = re.compile(
     r"工作日|平时|周一|周二|周三|周四|周五|星期一|星期二|星期三|星期四|星期五"
 )
 WEEKEND_RE = re.compile(r"周末|周六|周日|星期六|星期日|双休")
 EXAM_WEEK_RE = re.compile(r"考试周")
+_DIRECTIVE = r"(?:仅|只)(?:摘录|提取|引用|查|取|给出|列出|返回|回答|提供|显示|输出|保留|说明)"
 # 「X出差」「X地区」中的 X 是输入给定的范围名, 不做地名推断.
 REGION_SUFFIX_RE = re.compile(r"^([\u4e00-\u9fffA-Za-z]{1,8}?)(?:出差|地区|区域|范围)")
-# 显式限定: 仅(限)?X / 只针对X → city 级范围.
-CITY_LIMIT_RE = re.compile(r"(?:仅|只)(?:限|限定了?|针对|适用)?([\u4e00-\u9fffA-Za-z]{1,8})")
+# 不把查询指令当作地点。明确班次单列，其他显式限定保留既有 city 语义。
+CITY_LIMIT_RE = re.compile(
+    rf"(?!{_DIRECTIVE})(?:仅|只)(?!用)"
+    r"(?:限定了?|限|针对|适用)?([\u4e00-\u9fffA-Za-z]{1,8})"
+)
 MONTH_RE = re.compile(r"([0-9一二三四五六七八九十两]{1,3})月(?!日)")
 
-# ---- 关系与值模式 -------------------------------------------------
 
 RELATION_BELONGS_RE = re.compile(r"属于|隶属于|归入")
 RELATION_LIMIT_RE = re.compile(r"(?:住宿)?上限|标准|报销|额度|预算")
 RELATION_CLOSING_RE = re.compile(r"闭馆|关门|打烊|停止营业|营业到|开放到")
-# 喝/用 需要避开「不再喝」这类否定指向 (否定值由 NEGATION_VALUE_RE 单独提取).
-RELATION_PREFERENCE_RE = re.compile(r"喜欢|爱喝|爱用|偏好|(?<![不再])喝|(?<![不])用")
+# 排除否定指向和「借用」「费用」等复合词，主语边界与关系识别须一致。
+_PREFERENCE = r"喜欢|爱喝|爱用|偏好|(?<![不再])喝|(?<![不借租占费适引聘])用"
+RELATION_PREFERENCE_RE = re.compile(_PREFERENCE)
 RELATION_HOME_RE = re.compile(r"住在|搬到|搬到了|移居|迁居")
 # 主语边界: 关系词、替换词或否定指向中最早出现的位置之前是主语.
 SUBJECT_BOUNDARY_RE = re.compile(
     r"属于|隶属于|归入|上限|标准|报销|额度|预算|闭馆|关门|打烊|停止营业|"
-    r"营业到|开放到|喜欢|爱喝|爱用|偏好|(?<![不再])喝|(?<![不])用|住在|搬到|搬到了|"
+    rf"营业到|开放到|{_PREFERENCE}|住在|搬到|搬到了|"
     r"移居|迁居|改为|改成|改到|改喝|改用|改发|延到|延长到|换成|调整为|不再|改回|"
     r"作废|废除|全部取消|一律取消|不再有效|整体失效"
 )
@@ -76,10 +79,10 @@ ISO_RANGE_RE = re.compile(
 ISO_POINT_RE = re.compile(r"(?:从|自|since)?\s*(\d{4}-\d{2}-\d{2})(?:起)?")
 YEAR_FROM_RE = re.compile(r"(?:从|自|自打)?\s*(\d{4})年(?:起|开始|以来)")
 NEGATION_VALUE_RE = re.compile(r"不再(?:喝|用|吃|喜欢)?([\u4e00-\u9fffA-Za-z]{1,8})")
-CN_DIGITS = {
-    "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5,
-    "六": 6, "七": 7, "八": 8, "九": 9, "十": 10,
-}
+CN_DIGITS = {key: n for n, key in enumerate("一二三四五六七八九十", 1)}
+CN_DIGITS["两"] = 2
+_NON_SUBJECT = "考试周期间 考试周 工作日 平时 周末 周六 周日 每天 每日 全部 所有 一律 开放安排 安排"
+_TRIM_WORDS = tuple(_NON_SUBJECT.split())
 
 SUBJECT_MAX = 12
 
@@ -124,12 +127,16 @@ def extract_guards(text: str, *, month_from_date: bool) -> tuple[Guard, bool]:
             month = cn_number(found.group(1))
             if month is not None and 1 <= month <= 12:
                 pairs.append(("month", f"{month:02d}"))
-    region = REGION_SUFFIX_RE.match(text.strip())
-    if region and region.group(1):
+    topic = re.sub(rf"^{_DIRECTIVE}", "", text.strip())
+    region = REGION_SUFFIX_RE.match(topic)
+    if region and topic != text.strip() and region.group().endswith("范围"):
+        region = None
+    if region:
         pairs.append(("region", region.group(1)))
     limited = CITY_LIMIT_RE.search(text)
     if limited and limited.group(1) and not region:
-        pairs.append(("city", limited.group(1)))
+        name = limited.group(1)
+        pairs.append(("shift" if name.endswith("班") else "city", name))
     return normalize_guard(pairs), narrowing
 
 
@@ -243,21 +250,14 @@ def extract_subject(text: str) -> str:
     侧依据库内唯一候选做确定性继承.
     """
     head_text = re.split(r"[,，;；。]", text, maxsplit=1)[0]
-    starts = [
-        match.start()
-        for match in SUBJECT_BOUNDARY_RE.finditer(head_text)
-    ]
-    boundary = min(starts) if starts else len(head_text)
-    head = head_text[:boundary]
+    boundary = SUBJECT_BOUNDARY_RE.search(head_text)
+    head = head_text[: boundary.start()] if boundary else head_text
     region = REGION_SUFFIX_RE.match(head.strip())
     if region and region.group(1):
         head = head.strip()[len(region.group(0)) :]
     head = CITY_LIMIT_RE.sub("", head, count=1)
     head = re.sub(r"^(?:在|从|自|于|也|原|原有|原先|以前|之前)", "", head).strip()
-    for word in (
-        "考试周期间", "考试周", "工作日", "平时", "周末", "周六", "周日",
-        "每天", "每日", "全部", "所有", "一律", "开放安排", "安排",
-    ):
+    for word in _TRIM_WORDS:
         head = head.replace(word, "")
     head = TIME_RE.sub("", head)
     head = DATE_RANGE_RE.sub("", head)

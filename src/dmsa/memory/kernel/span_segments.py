@@ -12,7 +12,12 @@ import re
 from dataclasses import dataclass
 
 from dmsa.errors import MemoryLayerError
-from dmsa.memory.kernel.span_boundaries import ends_sentence, has_sentence_end
+from dmsa.memory.kernel.span_boundaries import (
+    ends_sentence,
+    extra_condition,
+    has_sentence_end,
+    independent_rate,
+)
 
 
 class SpanSegmentError(MemoryLayerError):
@@ -29,12 +34,10 @@ _HEADING_RE = re.compile(
     r"^(?:第[一二三四五六七八九十百千0-9０-９]+[章编部分]"
     r"|[一二三四五六七八九十]+\s*[、.]"
     r"|\d{1,3}(?:\.\d{1,3}){0,3}\s*[、.．)）]"
-    r"|#{1,6}\s)"
+    r"|表\s*[0-9０-９]+(?!.*[。！？；])|#{1,6}\s)"
 )
 _MAX_HEADING_CHARS = 60
 _MAX_TITLE_CHARS = 40
-# 句末标点；逗号、顿号与冒号不算句界。
-_TERMINATORS = "。！？!?；;"
 _LINE_SPLIT = re.compile(r"[^\r\n\u2028\u2029\u0085\u000b\u000c]+")
 
 # 否定与例外：裁掉任何一处都可能反转含义。
@@ -63,7 +66,7 @@ NEGATION_WORDS: tuple[str, ...] = (
 )
 # 生效日期与施行时间。
 DATE_RE = re.compile(
-    r"\d{1,4}\s*年|\d{1,2}\s*月|\d{1,2}\s*日"
+    r"\d{1,4}\s*年|[一二三四五六七八九十\d]{1,3}\s*月|\d{1,2}\s*日|\d{4}[-/]\d{1,2}"
     r"|自[^。！？;；]{0,10}起|生效|施行|实施|起执行|截止|有效期"
 )
 # 适用主体与范围。
@@ -121,7 +124,7 @@ class SymbolSpan:
 def qualifier_flags(text: str) -> tuple[bool, bool, bool]:
     """返回（否定或例外、日期或生效、主体或范围）三个布尔标记。"""
     return (
-        any(word in text for word in NEGATION_WORDS),
+        any(word in text for word in NEGATION_WORDS) or extra_condition(text),
         DATE_RE.search(text) is not None,
         any(word in text for word in SUBJECT_WORDS),
     )
@@ -186,6 +189,7 @@ def segment_text(text: str) -> tuple[Segment, ...]:
             and section < 0
             and len(content) <= _MAX_TITLE_CHARS
             and not has_sentence_end(content)
+            and not independent_rate(content)
         )
         is_heading = is_title or (
             len(content) <= _MAX_HEADING_CHARS and _HEADING_RE.match(content) is not None
@@ -279,9 +283,7 @@ def symbol_spans(text: str, symbol: str) -> tuple[SymbolSpan, ...]:
                 start = offset(first)
                 while start < len(text) and text[start].isspace():
                     start += 1
-                found.append(
-                    SymbolSpan(start, content_end(last), qualified, first, last)
-                )
+                found.append(SymbolSpan(start, content_end(last), qualified, first, last))
                 walk(child, qualified)
             else:
                 walk(child, prefix)

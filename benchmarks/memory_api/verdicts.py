@@ -43,6 +43,9 @@ class ProbeVerdict:
     pending: tuple[str, ...] = ()
     first_hit_valid: bool = False
     hit_count: int = 0
+    required_total: int = 0
+    allow_empty: bool = False
+    view: str = "current"
     text: str = ""
 
     @property
@@ -70,6 +73,9 @@ class ProbeVerdict:
             "pending": list(self.pending),
             "first_hit_valid": self.first_hit_valid,
             "hit_count": self.hit_count,
+            "required_total": self.required_total,
+            "allow_empty": self.allow_empty,
+            "view": self.view,
             "text": self.text,
         }
 
@@ -94,6 +100,9 @@ class ProbeVerdict:
             pending=tuple(raw.get("pending", [])),
             first_hit_valid=bool(raw.get("first_hit_valid", False)),
             hit_count=int(raw.get("hit_count", 0)),
+            required_total=int(raw.get("required_total", 0)),
+            allow_empty=bool(raw.get("allow_empty", False)),
+            view=str(raw.get("view", "current")),
             text=str(raw.get("text", "")),
         )
 
@@ -107,12 +116,18 @@ class CaseVerdict:
     passed: bool
     reasons: tuple[str, ...]
     probes: tuple[ProbeVerdict, ...] = field(default_factory=tuple)
+    integrity: str = ""
+    evidence_digest: str = ""
+    plan_digest: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         """导出为可写入 JSONL 的记录。"""
         return {
             "case_id": self.case_id,
             "relation": self.relation,
+            "integrity": self.integrity,
+            "plan_digest": self.plan_digest,
+            "evidence_digest": self.evidence_digest,
             "passed": self.passed,
             "reasons": list(self.reasons),
             "probes": [probe.to_dict() for probe in self.probes],
@@ -123,6 +138,9 @@ class CaseVerdict:
         """从落盘记录还原判定。"""
         return cls(
             case_id=str(raw["case_id"]),
+            integrity=str(raw.get("integrity", "")),
+            evidence_digest=str(raw.get("evidence_digest", "")),
+            plan_digest=str(raw.get("plan_digest", "")),
             relation=str(raw["relation"]),
             passed=bool(raw["passed"]),
             reasons=tuple(raw.get("reasons", [])),

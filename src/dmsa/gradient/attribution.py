@@ -6,7 +6,7 @@
 - 失败类型明确指向召回内容本身有错时, 召回但未被点名的条目记为「已反驳」;
 - 「证据不足」类失败(没召回到、缺上下文、缺关系等)不构成对召回条目的反驳,
   因为缺什么和召回错了是两回事;
-- 任务成功把该轨迹召回的条目记为「已验证」, 任务失败不产生任何归因.
+- 任务成功仅验证已明确确认相关且实际召回的条目, 任务失败不产生任何归因.
 """
 
 from __future__ import annotations
@@ -69,7 +69,7 @@ def attribute_feedback(
 
 
 def attribute_task(partition: str, recalled: Iterable[str], outcome: str) -> Attribution:
-    """把任务结果映射到条目级归因: 成功验证召回, 失败不归因.
+    """把任务结果映射到条目级归因: 成功验证传入的已确认来源, 失败不归因.
 
     任务失败往往来自任务本身或环境, 无法定位到某条记忆, 因此失败不产生反驳.
     """
@@ -137,6 +137,9 @@ def attribute_trace_task(
     if not recalled:
         return {"status": "no_recall", "confirmed": [], "contradicted": [], "verified": []}
     partition = scope_key(scope, repo)
-    attribution = attribute_task(partition, recalled, outcome)
+    # 未提供逐条采用证据时只保留任务级成功，不提升同批无关条目的信任。
+    row = db.execute("SELECT relevant FROM rsi_feedback WHERE trace_id=?", (trace_id,)).fetchone()
+    relevant = set(json.loads(row[0])) if row else set()
+    attribution = attribute_task(partition, relevant.intersection(recalled), outcome)
     applied = persist_attribution(db, attribution)
     return {"status": "applied", "applied": applied, **attribution.to_dict()}

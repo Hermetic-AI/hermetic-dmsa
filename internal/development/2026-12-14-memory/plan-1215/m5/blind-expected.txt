@@ -1,0 +1,240 @@
+01-01 爵士鼓|海潮声
+01-02 紫米餐包|坚果法棍
+01-03 自然白光|琥珀背灯
+01-04 卡其腰包|蓝色防水袋
+01-05 白色芍药|金色向日葵
+01-06 竹杆钢笔|语音便签
+01-07 白菜虾仁馅|香菇豆干馅
+01-08 黄釉陶杯|不锈钢折杯
+01-09 东侧地库|河畔车场
+01-10 丝绒相纸|金属相纸
+01-11 pear cider|mint tea
+01-12 back row|aisle seat
+01-13 denim apron|waxed jacket
+01-14 orange marmalade|olive tapenade
+01-15 bicycle|tram
+01-16 braided lead|flat strap
+01-17 glass jar|copper tin
+01-18 quilting|canoeing
+01-19 swing records|ambient piano
+01-20 handwritten card|voice memo
+02-01 发布样片|批注字幕
+02-02 关闭队列|转派工单
+02-03 调换展位|上传底片
+02-04 打印条码|设置借期
+02-05 裁定成绩|登记选手
+02-06 登记试用|确认退款
+02-07 核销票据|建立分组
+02-08 暂停发言|修订速记
+02-09 批准绕行|安排保养
+02-10 复核件数|签发放行单
+02-11 export stems|approve masters
+02-12 close trails|issue permits
+02-13 book boats|order supplies
+02-14 register lots|accept bids
+02-15 publish articles|replace covers
+02-16 reserve lanes|hire bands
+02-17 sign diplomas|file grades
+02-18 sign sponsors|choose teams
+02-19 release prints|revise titles
+02-20 reroute vans|handle baggage
+03-01 65元|仅限通宵班|165元|56元
+03-02 850元|经双签后|8500元|580元
+03-03 320元|仅限小客车|1320元|230元
+03-04 每小时180元|上门后计费|1180元|810元
+03-05 每户450元|仅面向常驻职工|1450元|540元
+03-06 39元|凭会员证免押|139元|93元
+03-07 24天|须出示运单|124天|42天
+03-08 每日680元|连续预订三日起|1680元|608元
+03-09 15%|验收合格后|5%|51%
+03-10 至少32人|须有家长陪同|132人|23人
+03-11 42 euros per stay|with advance booking only|142 euros|24 euros
+03-12 36 kilos|for members only|136 kilos|63 kilos
+03-13 720 pounds|on signed orders only|1720 pounds|702 pounds
+03-14 14 days|only for renewals|114 days|41 days
+03-15 57 dollars|for students only|157 dollars|75 dollars
+03-16 25 minutes|with a reservation only|125 minutes|52 minutes
+03-17 870 francs|for print editions only|1870 francs|780 francs
+03-18 12 hours|in daylight only|112 hours|21 hours
+03-19 43 votes|at annual meetings only|143 votes|34 votes
+03-20 64 guests|with tickets only|164 guests|46 guests
+04-01 纸质邀请函|一楼礼宾台
+04-02 实验主管|器材北库
+04-03 行程清单|工资卡转账
+04-04 春分当天|文体中心
+04-05 执行秘书|铅封袋
+04-06 学籍证明|视频会议
+04-07 胸卡条码|西廊
+04-08 蓝联清册|库区班长
+04-09 跟车老师|家校平台
+04-10 服务回执|月末
+04-11 cost estimate|regional desk
+04-12 branch chief|green binder
+04-13 plain black attire|stage door
+04-14 sunrise|south gym
+04-15 training lead|sketch pad
+04-16 original invoice|registered post
+04-17 returning the locker key|signing the exit sheet
+04-18 Portuguese|round table
+04-19 signed spreadsheet|finance committee
+04-20 lockers|lottery
+05-01 莲花厅|松涛厅
+05-02 孙师傅|吴师傅
+05-03 榛子味|青柠味
+05-04 柳港|荷桥
+05-05 红柜|银柜
+05-06 章主任|秦经理
+05-07 站会|电话会议
+05-08 青芽驿站|飞鹭便利店
+05-09 锁线装订|骑马钉
+05-10 海风|野径
+05-11 Celia|Nolan
+05-12 Clover Pier|Beacon Wharf
+05-13 River Times|Metro Herald
+05-14 heron|badger
+05-15 cheque|direct debit
+05-16 Maple Freight|Swift Parcel
+05-17 linen|velvet
+05-18 Pebble|Rocket
+05-19 Rosa|Amir
+05-20 orchard|boathouse parking lot
+06-01 金桂厅|裙楼三层|樊女士
+06-02 白塔广场|齐哥|橙汁
+06-03 沉默的田野|叶南|午后
+06-04 云杉谷|大巴|石锅饭
+06-05 夏岚|降音吉他|降E大调
+06-06 安然房产|正南|落地窗
+06-07 地貌小记|秋灯社|修订版
+06-08 鹿溪湾|山泉|砾石滩
+06-09 白牡丹|绿豆糕|盖碗
+06-10 叠影迷城|四人|半小时
+06-11 Summer Wings|Dawn Wu|comedy
+06-12 Olive Hall|Henry Norris|ceramics
+06-13 Bergen|Sea Lark|suite
+06-14 Sun Mill|rye rolls|East End
+06-15 Hill Rover|emerald|slick tires
+06-16 premium economy|Alder Air|checked baggage
+06-17 Urban Sketching|noon|Pine Studio
+06-18 ten miles|gravel|dusk
+06-19 moth orchid|clay pot|bark chips
+06-20 Lucy James|City Radio|Juniper Foods
+07-01 Falcon Chapel|North Gym
+07-02 董薇|邵平
+07-03 Fern Gate|Cedar Gate
+07-04 燕麦色|雾灰色
+07-05 Maya Patel|Rose Brook
+07-06 瑞郎|日元
+07-07 mineral wool|cork
+07-08 尹伯伯|杨阿姨
+07-09 live chat|box office
+07-10 双层床|单人床
+07-11 lemon tart|baked apple
+07-12 电瓶车|面包车
+07-13 Theo|Sara
+07-14 尼龙刷|海绵块
+07-15 extra large|medium
+07-16 杜航|唐月
+07-17 web form|paper slips
+07-18 白帆码头|长堤港
+07-19 canvas|recycled paper
+07-20 红梅|白鹤
+08-01 临水路|广济巷
+08-02 杨柳银行|金桥银行
+08-03 清明次日|寒露当天
+08-04 傍晚六点|早上八点
+08-05 顾海|赵舟
+08-06 同版替换|线上申请
+08-07 客房管理部|前台接待部
+08-08 电子普票|柜台缴费
+08-09 中央看台|亲子套票
+08-10 江岚|吕华
+08-11 Nepal|Boston
+08-12 daybreak|midnight
+08-13 Grace|Omar
+08-14 electricity|gas
+08-15 ivory|teal
+08-16 Labor Day|New Year's Day
+08-17 Brook Lodge|Meadow House
+08-18 Ella|Jonah
+08-19 83 pounds|27 pounds
+08-20 dry clean only|pure silk
+09-01 丹霞公寓|和顺公馆|云杉小区
+09-02 榉木板|胡桃木板|橡木板
+09-03 夹层|顶层|地下层
+09-04 颜青|乐琴|施璐
+09-05 西岛线|北塔线|白沙线
+09-06 南乔花艺|知竹商行|泊湾书屋
+09-07 毛球|橘皮|桃酥
+09-08 铜雀印厂|冬枫印厂|虹光印厂
+09-09 袁滨|华堃|丁舟
+09-10 水墨风|复古风|极简风
+09-11 Clara|Selma|Dean
+09-12 Granite Goods|Snowdrop Supply|Poppy Trade
+09-13 Birch Alcove|Lime Loft|Rose Tower
+09-14 Moira|Gina|Bryce
+09-15 mangoes|apricots|peaches
+09-16 Field Notes|City Breeze|Deep Water
+09-17 Foxtail|Harborlight|Shoreline
+09-18 rail freight|air cargo|road haulage
+09-19 spiral|crescent|starburst
+09-20 Dundee|Leeds|Norwich
+10-01 仅限非营利展商|仅限首展品牌
+10-02 仅限铺装道路行驶|仅限市区范围行驶
+10-03 同城且送至首层|同城且楼内有电梯
+10-04 仅在自然褪色情形下|仅在包装老化情形下
+10-05 仅限同班学员之间|仅限家庭成员之间
+10-06 仅限公益义卖|仅限线下首单
+10-07 只限校园内部纸刊|只限图书馆内网
+10-08 只限直系亲属|只限同校访客
+10-09 场地完好且道具归还|场地完好且电费结清
+10-10 仅限病假并有证明者|仅限事假并获批者
+10-11 only for island residents|only for local students
+10-12 solely in exhibition catalogs|solely in museum leaflets
+10-13 only with a stamped receipt|only with a dealer certificate
+10-14 only with written consent|only after a site inspection
+10-15 for choir members only|for guest speakers only
+10-16 only during initial delivery|only during return transit
+10-17 for private study only|for library deposit only
+10-18 only by prior arrangement|only with a signed pass
+10-19 only to unopened packets|only to damaged packets
+10-20 only among registered artisans|only among affiliated schools
+11-01 前台领取|带教老师发放
+11-02 东栈桥|浮动坡道
+11-03 三周|五天
+11-04 田径场|风雨馆
+11-05 货运单|公司结算函
+11-06 仓管员|值班主任
+11-07 扫码支付|对公汇款
+11-08 每季度|每周
+11-09 工卡|预约码
+11-10 寄回网点|上门取回
+11-11 paper tube|rigid box
+11-12 Friday noon|Tuesday evening
+11-13 main queue|side entrance
+11-14 webinar|workshop
+11-15 38 dollars|62 dollars
+11-16 morning|afternoon
+11-17 public shelves|climate vault
+11-18 ordinary mail|bonded courier
+11-19 Oak Room|Elm Room
+11-20 supervisor|treasurer
+12-01 半年|两年
+12-02 集中授课|线上自学
+12-03 纸质票根|实名手环
+12-04 电子清单|黄联单
+12-05 实际重量|体积
+12-06 免费寄存|免费代订
+12-07 位图|矢量图
+12-08 流星速运|春雨物流
+12-09 固定车位|共享车位
+12-10 龙门|竹亭
+12-11 nine pounds|twelve pounds
+12-12 violet|amber
+12-13 cash refunds|store credit
+12-14 Summit Drive|Valley Road
+12-15 ten day|six week
+12-16 lentil stew|rice noodles
+12-17 Lake Locker|Forest Locker
+12-18 polyester|cotton
+12-19 letter grades|written comments
+12-20 mobile passes|plastic cards

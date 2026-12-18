@@ -1,0 +1,28 @@
+{
+  "batch": "D",
+  "signer": "/root/verify_author",
+  "role": "author",
+  "status": "signed",
+  "signed_utc": "2026-12-16 04:10:13 UTC",
+  "official_score": null,
+  "cases_sha256": "48a3f78adb2d948a98f26d3aa7f6ef0d83c942a88a6dd6d44ca09f43643345a6",
+  "gold_sha256": "47841983972f4ab838fab612f45f93a772b321e0be37c0af70f901f81d0b42cd",
+  "seal_sha256": "c8e07f17eb33a3d82ecf943246d908809e15a11e2aa22d44769f9b30b6ebdc51",
+  "inference_sha256": "be77c663952ae685a88043c100d0f6d79ea02744e1680d90a73c1f39e64ecd44",
+  "seal_reference": "协调方核对并转交了盲审封存与独立推断摘要。盲审签署另记。",
+  "gold_source": "出题时在同一会话生成配对题面与答案。为隔离盲审曾移除落盘答案，后从该会话保留的原始 120 行答案恢复。未读取开发数据、产品实现、运行结果或盲审推断内容。首次针对恢复文件发布摘要，移除前未单独存证金标摘要。",
+  "revision_note": "盲审封存前，曾将日期题从仅改到期条款改为仅改查询日。初版同样符合单因素，先前判断有误。首次传递的初稿摘要弃用，封存对象为现列题面。",
+  "withdrawn_cases_sha256": "b13c6035c1608647717e7a2a874722f1c2796a957117b08eaebc00b0dd68301a",
+  "checks": {
+    "family_count": 12,
+    "pairs": 120,
+    "zh_pairs": 60,
+    "en_pairs": 60,
+    "current": 240,
+    "historical": 60,
+    "allow_empty": 50,
+    "unique_minimal_evidence_sets": 300,
+    "solvable_pairs": 120,
+    "method": "冻结通用解析器、单因素核对和裁判。筛选用户、仓库与版本可见的原文后，枚举预算内原文组合，逐点寻找唯一最小通过集合并整对判定。未运行产品。"
+  }
+}

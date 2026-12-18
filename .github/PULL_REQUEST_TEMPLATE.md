@@ -33,8 +33,10 @@
 - [ ] `make ci` 通过
 
 ## 文档
-- [ ] 公共 API 改动已更新 docs/api-reference.md
-- [ ] 论文相关改动已更新 docs/paper-mapping.md
+- [ ] 已按 [文档规则](../docs/AGENTS.md) 更新受影响的指南、技术博客和研究进展，逐篇核实代码与证据
+- [ ] 已检查在线及离线严格构建，研发记录与备份未进入发布目录
+- [ ] 公共 API 改动已更新 docs/api/api-reference.md
+- [ ] 论文相关改动已更新 docs/evaluation/paper-mapping.md
 - [ ] CHANGELOG.md 已更新
 
 ## 截图 / 录屏

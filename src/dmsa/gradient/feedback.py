@@ -41,7 +41,7 @@ class RetrievalFeedbackStore:
     def _ensure_columns(self) -> None:
         """为既有库补齐新增的轨迹列, 保证旧数据库可继续使用."""
         existing = {str(row["name"]) for row in self.db.execute("PRAGMA table_info(rsi_traces)")}
-        for column in ("task_id", "corpus_hash", "repo"):
+        for column in ("task_id", "corpus_hash", "repo", "valid_at"):
             if column not in existing:
                 self.db.execute(f"ALTER TABLE rsi_traces ADD COLUMN {column} TEXT")
         self.db.commit()
@@ -57,14 +57,15 @@ class RetrievalFeedbackStore:
         task_id: str | None = None,
         corpus_hash: str = "",
         repo: str = "",
+        valid_at: str | None = None,
     ) -> str:
         """记录可回放查询, 含任务标识、语料指纹与仓库子域; 查询正文仅留在本地数据库."""
         trace_id = uuid.uuid4().hex
         with self.db:
             self.db.execute(
                 "INSERT INTO rsi_traces"
-                "(id,scope,query,top_k,hits,policy,task_id,corpus_hash,repo) "
-                "VALUES(?,?,?,?,?,?,?,?,?)",
+                "(id,scope,query,top_k,hits,policy,task_id,corpus_hash,repo,valid_at) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?)",
                 (
                     trace_id,
                     scope,
@@ -75,6 +76,7 @@ class RetrievalFeedbackStore:
                     task_id,
                     corpus_hash,
                     repo,
+                    valid_at,
                 ),
             )
         return trace_id
@@ -82,7 +84,7 @@ class RetrievalFeedbackStore:
     def trace_detail(self, scope: str, trace_id: str) -> dict[str, Any]:
         """读取轨迹的任务标识、语料指纹、仓库子域与命中列表."""
         row = self.db.execute(
-            "SELECT task_id, corpus_hash, hits, policy, repo FROM rsi_traces "
+            "SELECT task_id, corpus_hash, hits, policy, repo, valid_at FROM rsi_traces "
             "WHERE id=? AND scope=?",
             (trace_id, scope),
         ).fetchone()
@@ -90,6 +92,7 @@ class RetrievalFeedbackStore:
             raise OfflineRSIError("unknown scoped trace")
         return {
             "task_id": row["task_id"],
+            "valid_at": row["valid_at"],
             "corpus_hash": row["corpus_hash"],
             "hits": json.loads(str(row["hits"])),
             "policy": row["policy"],
@@ -171,7 +174,8 @@ class RetrievalFeedbackStore:
         if type(limit) is not int or limit < 1:
             raise OfflineRSIError("trace limit must be a positive integer")
         rows = self.db.execute(
-            "SELECT id, query, top_k, hits, policy, task_id, corpus_hash, repo FROM rsi_traces "
+            "SELECT id, query, top_k, hits, policy, task_id, corpus_hash, repo, valid_at "
+            "FROM rsi_traces "
             "WHERE scope=? ORDER BY created_at DESC LIMIT ?",
             (scope, limit),
         ).fetchall()
@@ -179,6 +183,7 @@ class RetrievalFeedbackStore:
             {
                 "trace_id": str(row["id"]),
                 "query": str(row["query"]),
+                "valid_at": row["valid_at"],
                 "top_k": int(row["top_k"]),
                 "hits": tuple(json.loads(str(row["hits"]))),
                 "policy": str(row["policy"]),
@@ -214,7 +219,7 @@ class RetrievalFeedbackStore:
         证据集合上配对检索。
         """
         rows = self.db.execute(
-            "SELECT t.id,t.query,f.relevant,f.kind,t.repo,t.top_k FROM rsi_traces t "
+            "SELECT t.id,t.query,f.relevant,f.kind,t.repo,t.top_k,t.valid_at FROM rsi_traces t "
             "JOIN rsi_feedback f ON f.trace_id=t.id WHERE t.scope=? "
             "AND f.relevant!='[]' ORDER BY t.rowid DESC LIMIT 100",
             (scope,),
@@ -227,6 +232,7 @@ class RetrievalFeedbackStore:
                 tuple(json.loads(r[2])),
                 str(r[3]),
                 top_k=int(r[5]),
+                valid_at=r[6],
             )
             for r in rows
         )

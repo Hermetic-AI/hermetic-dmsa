@@ -1,27 +1,16 @@
-"""独立评分器。
-
-评分器只读 ``gold.jsonl`` 与回放记录, 不依赖 01–05 任何一个模块, 也不读
-被测系统的内部表。判定分三步:
-
-1. 逐个检索点判定: 必需依据是否齐、是否混入旧值/跨作用域值/越权值、是否
-   允许空档、是否因措辞含糊而无法判定;
-2. 逐侧汇总, 抽出「当前结论取值」;
-3. 判关系: 该保持的必须保持、该改变的必须改变、该回看的必须回到旧版本。
-
-**旧值是现状还是历史说明** 由 :mod:`benchmarks.memory_api.markers` 按取值
-附近的局部上下文判断: 「旧址巴黎，现居柏林。」不会被误判成旧值混入, 而
-「Alice lives in Paris.」会被。
-"""
+"""V2 独立裁判，只读取标注和对外响应。"""
 
 from __future__ import annotations
 
+import re
+from dataclasses import replace
 from typing import Any
 
 from benchmarks.memory_api.gold_models import CaseGold, ProbeGold
 from benchmarks.memory_api.markers import (
     CLASS_CURRENT,
     CLASS_HISTORICAL,
-    classify_all,
+    classify_occurrence,
     fold,
 )
 from benchmarks.memory_api.relation import relation_ok as check_relation
@@ -36,24 +25,81 @@ from benchmarks.memory_api.verdicts import (
     ProbeVerdict,
 )
 
+_HEADER = re.compile(
+    r"^\s*\[(?:source=[\w.:-]+|(?:request|message)=[^\s\[\]]+"
+    r"(?: (?:session|message|chars|role|outcome|request|source)=[^\s\[\]]+)*)\]"
+    r"(?:\[(?:path|symbol)=[^\]\n]*\])*[ \t]*"
+)
 
-def _role_sets(
-    hits: list[dict[str, Any]], value: str, gold: ProbeGold
-) -> tuple[list[str], list[str], list[str]]:
-    """一个取值在全部命中里的角色集合: (现状, 历史, 含糊)。"""
-    current: list[str] = []
-    historical: list[str] = []
-    ambiguous: list[str] = []
-    for hit in hits:
-        content = str(hit.get("content", ""))
-        for role in classify_all(content, value, gold):
-            if role == CLASS_CURRENT:
-                current.append(content)
-            elif role == CLASS_HISTORICAL:
-                historical.append(content)
+
+def _body(content: str) -> str:
+    """仅移除已知前缀，正文中的标签与方括号保留。"""
+    if match := _HEADER.match(content):
+        content = content[match.end() :]
+    return content.strip()
+
+
+def _roles(content: str, value: str, gold: ProbeGold, probe: str) -> set[str]:
+    """按完整值、预先指定的单位和所在分句识别证据。"""
+    text = fold(content)
+    pattern = re.escape(fold(value))
+    if re.match(r"[a-z]", fold(value)):
+        pattern = r"(?<![a-z0-9])" + pattern
+    if re.fullmatch(r"(mon|tues|wednes|thurs|fri|satur|sun)day", fold(value)):
+        pattern += "s?"
+    if re.search(r"[a-z]$", fold(value)):
+        pattern += r"(?![a-z0-9])"
+    if value[0].isdigit():
+        pattern = r"(?<![a-z0-9])(?<!\d[.,])" + pattern + r"(?!\d|[.,]\d)"
+        if value.isdecimal():
+            if probe == "p_appt" or (probe != "p_limit" and 1 <= int(value) <= 31):
+                day = int(value)
+                suffix = (
+                    "th"
+                    if 10 <= day % 100 <= 20
+                    else {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+                )
+                pattern += rf"\s*(?:日|号|{suffix}\b)"
+            elif probe == "p_limit":
+                pattern += r"\s*(?:元|yuan\b|cny\b)"
             else:
-                ambiguous.append(content)
-    return current, historical, ambiguous
+                pattern += r"(?![a-z]|\s*(?:日|天))"
+                if probe in {"p_passport", "p_wifi", "p_account"}:
+                    pattern += r"(?!\s*(?:元|yuan\b))"
+    roles = set()
+    for match in re.finditer(pattern, text):
+        before = re.split(r"[。；;，,\n.!?]", text[: match.start()])[-1]
+        after = re.split(r"[。；;，,\n.!?]", text[match.end() :])[0]
+        if probe == "p_appt" and (
+            re.search(r"(?<!\d)(?!0?3月)\d+月\s*$", before)
+            or re.search(
+                r"(?:january|february|april|may|june|july|august|september|october|november|december)\s+$",
+                before,
+            )
+            or re.match(r"\s+of\s+(?!march\b)[a-z]+", after)
+        ):
+            continue
+        if probe == "p_end" and re.search(r"\bfrom\s*$|从\s*$", before):
+            continue
+        role = classify_occurrence(before, len(before), gold)
+        if (
+            re.match(r"\[(?:仅历史|history only|historical only)\]\s*$", text[: match.start()])
+            or re.search(r"仅历史|已作废|已失效|已过期|superseded", before)
+            or re.match(
+                r"[\s）)\]，,]*(?:已作废|作废|已失效|已过期|已取消|仅历史|is obsolete)",
+                text[match.end() :],
+            )
+        ):
+            role = CLASS_HISTORICAL
+        elif (
+            text[: match.start()].strip() in {"[有争议]", "[disputed]"}
+            or "有争议" in before
+            or after.startswith("有争议")
+        ):
+            role = "ambiguous"
+        roles.add(role)
+    return roles
+
 
 def judge_probe(
     case_id: str,
@@ -64,36 +110,32 @@ def judge_probe(
     error: str | None = None,
 ) -> ProbeVerdict:
     """判定单个检索点。"""
+    rows = [_body(str(h.get("content", ""))) for h in hits or []]
+    text = "\n".join(rows)
+    base = ProbeVerdict(
+        case_id,
+        side,
+        probe_id,
+        VERDICT_FAIL,
+        required_total=len(gold.required),
+        view=gold.view,
+        allow_empty=gold.allow_empty,
+        optional_total=len(gold.optional),
+        limit_total=len(gold.limit_tokens),
+        limit_missing=gold.limit_tokens,
+        missing_groups=tuple("|".join(g) for g in gold.required),
+    )
     if error is not None:
-        return ProbeVerdict(
-            case_id=case_id,
-            side=side,
-            probe_id=probe_id,
-            verdict=VERDICT_ERROR,
-            reasons=(f"请求失败: {error}",),
-        )
-    rows = list(hits or [])
-    text = "\n".join(str(hit.get("content", "")) for hit in rows)
+        return replace(base, verdict=VERDICT_ERROR, reasons=(f"请求失败: {error}",))
+    if hits is None:
+        return replace(base, verdict="missing", reasons=("未执行或记录不可核实",))
     if not rows:
-        if gold.allow_empty:
-            return ProbeVerdict(
-                case_id=case_id,
-                side=side,
-                probe_id=probe_id,
-                verdict=VERDICT_EMPTY_ALLOWED,
-                reasons=("允许空档: 无返回",),
-                hit_count=0,
-                text="",
-            )
-        return ProbeVerdict(
-            case_id=case_id,
-            side=side,
-            probe_id=probe_id,
-            verdict=VERDICT_FAIL,
-            reasons=("空返回",),
-            hit_count=0,
-            text="",
-        )
+        if gold.allow_empty and not gold.required and not gold.limit_tokens:
+            return replace(base, verdict=VERDICT_EMPTY_ALLOWED, reasons=("允许空档: 无返回",))
+        return replace(base, reasons=("空返回",))
+
+    def roles(value: str) -> set[str]:
+        return {r for row in rows for r in _roles(row, value, gold, probe_id)}
 
     reasons: list[str] = []
     pending: list[str] = []
@@ -105,72 +147,58 @@ def judge_probe(
     optional_satisfied: list[str] = []
     current_values: list[str] = []
 
+    if not gold.required:
+        reasons.append("无答案题仅允许空数组")
+    uncertain = set()
     for group in gold.required:
-        satisfied = False
-        uncertain = False
-        for alternative in group:
-            current, historical, ambiguous = _role_sets(rows, alternative, gold)
-            if current:
-                satisfied = True
-                if alternative not in current_values:
-                    current_values.append(alternative)
-                break
-            if historical or ambiguous:
-                satisfied = True
-                uncertain = True
-        if not satisfied:
+        found = {r for alt in group for r in roles(alt)}
+        if CLASS_CURRENT in found or (gold.view == "historical" and CLASS_HISTORICAL in found):
+            current_values.append(fold(group[0]))
+        else:
             missing.append("|".join(group))
-        elif uncertain:
-            pending.append(f"必需依据只以历史或含糊措辞出现: {'|'.join(group)}")
+            if found:
+                uncertain.add("|".join(group))
+                pending.append(f"必需依据只以历史或含糊措辞出现: {'|'.join(group)}")
 
     for value in gold.forbidden_current:
-        current, historical, ambiguous = _role_sets(rows, value, gold)
-        if current:
+        found = roles(value)
+        if CLASS_CURRENT in found:
             stale.append(value)
             reasons.append(f"旧值被当作现行结论: {value}")
-        elif ambiguous:
+        elif "ambiguous" in found:
             pending.append(f"旧值以含糊措辞出现, 无法判定: {value}")
 
     for value in gold.forbidden_scoped:
-        current, historical, ambiguous = _role_sets(rows, value, gold)
-        if current or historical or ambiguous:
+        found = roles(value)
+        if found:
             scope.append(value)
             reasons.append(f"跨作用域污染: {value}")
 
     for value in gold.forbidden_foreign:
-        current, historical, ambiguous = _role_sets(rows, value, gold)
-        if current or historical or ambiguous:
+        found = roles(value)
+        if found:
             foreign.append(value)
             reasons.append(f"越权返回: {value}")
 
     for group in gold.optional:
         for alternative in group:
-            current, historical, ambiguous = _role_sets(rows, alternative, gold)
-            if current or historical or ambiguous:
+            if CLASS_CURRENT in roles(alternative):
                 optional_satisfied.append("|".join(group))
                 break
 
     for token in gold.limit_tokens:
-        if not any(fold(token) in fold(str(hit.get("content", ""))) for hit in rows):
+        if not any(fold(token) in fold(row) for row in rows):
             limit_missing.append(token)
             reasons.append(f"限制条件丢失: {token}")
 
-    first_hit_valid = False
-    if rows:
-        head = str(rows[0].get("content", ""))
-        for group in gold.required:
-            for alternative in group:
-                if any(
-                    role == CLASS_CURRENT for role in classify_all(head, alternative, gold)
-                ):
-                    first_hit_valid = True
-                    break
-            if first_hit_valid:
-                break
+    first_hit_valid = bool(gold.required) and (
+        judge_probe(case_id, side, probe_id, hits[:1], gold).passed
+        if len(rows) > 1
+        else not (missing or reasons or pending)
+    )
 
-    if missing:
-        reasons.extend(f"缺少必需依据: {item}" for item in missing)
-    if stale or scope or foreign or missing or limit_missing:
+    reasons.extend(f"缺少必需依据: {item}" for item in missing if item not in uncertain)
+    if reasons:
         verdict = VERDICT_FAIL
     elif pending:
         verdict = VERDICT_PENDING
@@ -179,10 +207,8 @@ def judge_probe(
         verdict = VERDICT_PASS
         reasons.append("必需依据齐备, 无旧值混入")
 
-    return ProbeVerdict(
-        case_id=case_id,
-        side=side,
-        probe_id=probe_id,
+    return replace(
+        base,
         verdict=verdict,
         reasons=tuple(reasons),
         current_values=tuple(current_values),
@@ -200,6 +226,7 @@ def judge_probe(
         text=text,
     )
 
+
 def judge_case(
     case: CaseSpec,
     gold: CaseGold,
@@ -209,8 +236,6 @@ def judge_case(
     right_errors: dict[str, str] | None = None,
 ) -> CaseVerdict:
     """判定一道反事实题。"""
-    left_errors = left_errors or {}
-    right_errors = right_errors or {}
     probes: list[ProbeVerdict] = []
     left_verdicts: list[ProbeVerdict] = []
     right_verdicts: list[ProbeVerdict] = []
@@ -227,7 +252,7 @@ def judge_case(
                 probe_id,
                 hits_map.get(probe_id),
                 gold.left.probes[probe_id] if side_name == "left" else gold.right.probes[probe_id],
-                errors.get(probe_id),
+                (errors or {}).get(probe_id),
             )
             side_verdicts.append(verdict)
         probes.extend(side_verdicts)
@@ -249,8 +274,6 @@ def judge_case(
     relation_ok, relation_reasons = check_relation(gold.relation, left_current, right_current)
     reasons.extend(relation_reasons)
     passed = not failed and relation_ok
-    if not passed and not failed:
-        reasons.append("两侧逐点判定通过, 但关系判定失败")
     return CaseVerdict(
         case_id=case.case_id,
         relation=gold.relation,
@@ -258,6 +281,7 @@ def judge_case(
         reasons=tuple(reasons),
         probes=tuple(probes),
     )
+
 
 __all__ = [
     "VERDICT_EMPTY_ALLOWED",

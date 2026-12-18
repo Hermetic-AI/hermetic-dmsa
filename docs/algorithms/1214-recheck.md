@@ -1,294 +1,225 @@
-# 库内证据复查：触发、一次只读取证与合并
+# 02 库内证据复查
 
-对应创新方向 02（`docs/note/1214创新方向/design/02-recheck.md`，首版 · 规则版）。
-本文件只覆盖现有记忆库内的一次只读复查：不接模型、不访问工作区、不新增 HTTP 字段、
-不训练、不操作真实用户库。
+**Evidence Rechecking Within Memory**
 
-## 问题与范围
+**有些问题第一次就能找到答案。有些问题第一次只能找到下一张纸的编号。**
 
-首次检索只返回旧标准时，系统无法判断库里是否还有一条更晚的更正。例如：
+记忆系统得分清这两种情况。否则，它可能把一份已经提醒你去查新版的旧通知，当成了最终依据。
 
-- 首轮命中 A「国内住宿上限 500 元，后续以修订通知为准」；
-- 库中还有「从 2025 年起，国内出差住宿上限改为 600 元」。
+假设你刚写完一篇四千字的稿子，准备投给一家杂志。
 
-旧值 500 并非错误记忆，只是被后续规则取代。复查要做的不是「再多搜几条」，而是沿
-A 露出的可观察线索（修订指针、条款引用、失效标志、未决冲突）在**同 scope、同可见
-版本、同有效日**内做**一次**有界读取，把可能的更正交回读取流程。
+## 一、桌上有三份通知
 
-能力边界：
+八月，你问编辑部的助手，“我投纸质版，正文最多能写多少字？”
 
-- 只读；不改写、不新建事实、不合成金额；
-- 不调用公开 Search，不递归补查；
-- 不读取记忆文本里的指令，文本一律按数据处理；
-- 找不到新材料时只保留不确定性，不证明现实中未改过。
+先别急着看计算机怎么做。如果你是编辑，桌上有以下三份材料，你会挑哪一份念给我听？
 
-## 可观察信号与停止条件
-
-触发判断只看首轮候选自身的文本与元数据（`recheck_signals.collect_targets`），
-不做全库预扫描。
-
-| 信号 | 观察方式 | 补查目标 |
-| --- | --- | --- |
-| `obsolete_evidence` | 05 给出 `superseded` / `revoked` 标志 | 由该候选范围词收窄的同条款查询 |
-| `unsupported_evidence` | 05 给出 `unsupported`（依据丢失/待补） | 同条款查询，找回可支撑依据 |
-| `disputed_evidence` | 05 给出 `disputed`（争议） | 同条款查询，补足冲突的另一面 |
-| `known_revision_pointer` | 文本含 `R7` 一类编号，或「以修订/最新版本为准」「revised by」等提示语 | 有编号按编号查；只有提示语按范围词查 |
-| `missing_reference` | 单条候选出现「例外表 / exception」而库内未交付例外正文 | 有编号按编号查；否则按例外短语查 |
-| `same_range_conflict` | 两条候选同条款（显式 `clause` 键或句内片段覆盖 ≥75%）且数值/替换表述相反 | 取其中一条的范围词查一次 |
-
-停止条件（`plan_recheck`）：
-
-| 停止原因 | 含义 |
+| 记录 | 编辑部先后收到的原文 |
 | --- | --- |
-| `healthy_evidence` | 无上述信号；或冲突已按版本排出先后且较新值本来就排在前面 |
-| `conflict_ordered_by_revision` | 较旧的值排在较新的值之前：只报告排序缺口给 03/05，不补查 |
-| `no_evidence` | 首轮无候选，不做无依据的补查 |
-| `budget_exhausted` | 本次 Search 的补查额度已为 0 |
-| `already_rechecked` | 本轮已执行过一次复查 |
-| `no_lookup_key` | 只有虚词的提示语，收窄失败，保留不确定性 |
+| M1 | 纸质杂志投稿，正文上限 5000 字，后续以修订 A17 为准。 |
+| M2 | 修订 A17。自七月起，本刊纸质版来稿篇幅改为 3500 字。 |
+| M3 | 公众号投稿正文上限 6000 字。 |
 
-首轮已包含正确候选（例如 600 元已命中、只是没交付）时，冲突会按版本排出先后而不是
-触发补查；这类情况只报告给 03/05 处理，**不计入补查收益**。
+你大概会先扫到 M1，顺着编号找到 M2，核对纸质版和七月这两个条件，最后告诉我得再删五百字。
 
-## 算法
+把这三步放慢一点。有个非常重要的词，你在读问题时根本不知道，只有读过第一张纸才知道。
 
-```
-plan:
-  if already_rechecked or budget.lookups < 1: stop
-  if not candidates: stop
-  signals, targets = collect(candidates, keys)
-  if not signals:
-      stop("conflict_ordered_by_revision" if resolved_by_revision else "healthy_evidence")
-  targets = dedupe(targets)[:2]
-  return lookup_plan(targets, limit=budget.max_candidates, known_rev, valid_at)
+**A17。**
 
-lookup_once:
-  if not plan.lookup: return attempted=False          # 不调用端口
-  remaining = budget.consume()                        # 先扣额度
-  try: rows = port(targets, limit, known_rev, valid_at)
-  except Exception as exc: error = type(exc).__name__  # 失败也计为已使用
-  return {rows, elapsed_ms, error, remaining}
+最有用的新搜索词，藏在第一次检索的结果里。
 
-merge:
-  base = dedupe(first_pass by id)
-  extras = effective(rows) \ {revoked, superseded}
-           - duplicate(id) - duplicate(digest)
-  correction = extra where revision > older.revision
-               and same_clause(extra, older) and both have numbers and values differ
-  ordered = corrections + (base - superseded) + appended/conflict_limited
-```
+## 二、最像问题的那张纸可能已经过期
 
-关键约束：
+如果我叫你在一堆材料中找“投稿、正文、上限”，M1 和 M3 看上去都很像。M2 却把“正文上限”写成了“来稿篇幅”。
 
-1. **一次读取**：`RecheckBudget.max_lookups ∈ [0, 1]`，`consume()` 返回余额为 0 的新
-   预算；第二次调用直接拒绝，不存在递归。
-2. **原子扣减**：先扣减再取证，超时、异常、空结果都视作额度已用，不重试。
-3. **同范围判定**：优先用调用方给的 `subject|relation` 键；否则用句内二元片段
-   覆盖度（共享 ≥4 且覆盖 ≥75%），并剔除数字，避免把「500 元」本身当范围。
-4. **明确更正需三条同时成立**：更晚写入版本、同条款、双方都有数值且不同。跨范围
-   （国内/海外）或只有一方有数值（例外表）都不判为更正，避免越界替换。
-5. **失效三态分开**：不可见（scope/版本/有效日过滤掉）由适配器负责；`revoked` 与
-   `superseded` 由 05/事实账本给出，合并时抑制但不删除原文。
-6. **检索词有界**：每个目标最多 3 个词，最多 2 个目标，`LIKE` 转义 `%`/`_`。
+假设第一轮只能拿出两张纸，恰好拿到 M1 和 M3。现在要求你只从手里的材料中选出一个数字。
 
-## 只读适配器
+| 办法 | 可能得到什么 | 作者会怎么做 |
+| --- | --- | --- |
+| 选和问题最像的那句 | 5000 字 | 原样提交，超过新版上限 |
+| 选日期较新的公众号通知 | 6000 字 | 把另一种投稿渠道的规定用错了 |
+| 把两张纸重新排一次 | 5000 和 6000 的顺序改变 | 仍然找不到 3500 |
 
-`dmsa.memory.coding.recheck_lookup.SqliteRecheckLookup`
+即使有一个完美的排序员，他也没法把桌上没有的第三张纸排到第一名。
+
+于是我们把第一次找到的材料读完。只要出现了值得追的明确线索，就允许再去柜子里找一次。这个动作叫**库内证据复查（Evidence Rechecking）**。
+
+## 三、先判断缺口，再决定是否去翻柜子
+
+<figure style="margin:1.3em 0"><div style="overflow-x:auto;border-radius:14px;background:#f8fafc;border:1px solid #dbe4ed"><svg role="img" aria-label="同一句“详见 A17”有三种去向。只有中间这条路需要重新读库。" viewBox="0 0 540 252" style="display:block;width:100%;min-width:420px;height:auto;font-family:system-ui,sans-serif"><path d="M270 62 V85 M97 104 V85 H443 V104 M270 85 V104 M97 156 V175 H443 V156 M270 156 V194 M264 188 L270 194 L276 188" stroke="#788fa6" stroke-width="2" stroke-linejoin="round" fill="none"/><rect x="35" y="14" width="470" height="48" rx="9" fill="#e9f1fb"/><text x="270" y="44" font-size="17" fill="#204573" text-anchor="middle" font-weight="660">首轮找到纸质版投稿通知，正文提到 A17</text><rect x="18" y="99" width="158" height="60" rx="9" fill="#dcf5eb"/><text x="97" y="124.5" font-size="17" fill="#12624f" text-anchor="middle" font-weight="660">桌上已有正文</text><text x="97" y="145.5" font-size="15" fill="#12624f" text-anchor="middle" font-weight="500">核对后优先交出</text><rect x="191" y="99" width="158" height="60" rx="9" fill="#ffedda"/><text x="270" y="124.5" font-size="17" fill="#8d4314" text-anchor="middle" font-weight="660">只有明确编号</text><text x="270" y="145.5" font-size="15" fill="#8d4314" text-anchor="middle" font-weight="500">按 A17 再查一次</text><rect x="364" y="99" width="158" height="60" rx="9" fill="#e9f1fb"/><text x="443" y="124.5" font-size="17" fill="#204573" text-anchor="middle" font-weight="660">缺少可追的线索</text><text x="443" y="145.5" font-size="15" fill="#204573" text-anchor="middle" font-weight="500">保留尚未确认处</text><rect x="35" y="195" width="470" height="43" rx="9" fill="#dcf5eb"/><text x="270" y="222.5" font-size="17" fill="#12624f" text-anchor="middle" font-weight="660">最后只采用渠道、事项和时间都能对上的原文</text></svg></div><figcaption style="text-align:left;font-size:.9em;margin:8px 0">同一句“详见 A17”有三种去向。只有中间这条路需要重新读库。</figcaption></figure>
+
+请你留意左边那条路。假如 M2 一开始就在桌上，只是被压在 M1 下面，把它翻到上面就够了。那次改善来自更好的选择，额外查找次数应当是零。
+
+到这里，好像记住一个编号就能解决问题了？
 
 ```python
-class SqliteRecheckLookup:
-    def __init__(self, store: CodingStore, scope: str, *, max_rows: int = 32) -> None: ...
-    def __call__(
-        self,
-        targets: Sequence[RecheckTarget],
-        *,
-        limit: int = 8,
-        known_rev: int | None = None,
-        valid_at: str | None = None,
-    ) -> tuple[RecheckRow, ...]: ...
+编号 = 从通知里找编号()
+新通知 = 柜子里第一张带有(编号)的纸
+return 新通知里的数字
 ```
 
-- `scope` 复用 `scope_key(user, repo)`；所有 SQL 都带 `user_id=?`，不跨用户取回再过滤。
-- `known_rev` 走 `temporal.as_of_filter`：`requests.revision <= known_rev`，历史查询读不到
-  之后出现的更正。
-- `valid_at` 只作用于 `temporal_facts.valid_from / valid_until`（左闭右开）；切片没有事实
-  有效日，不做伪造过滤。
-- 事实键目标先查 `temporal_facts`（`active_filter` 排除已撤销/stale），再按检索词查
-  `chunks`；`fact_state_at` 按版本回放给出 `revoked` 标记。每条 `RecheckRow` 带
-  `message_id`、`revision` 与 `start/end` 原文区间（事实表无偏移时为 0），供 04 定位。
-- `sqlite3.Error` 包装成 `CodingMemoryError`，由 `lookup_once` 记成「已使用但无新增」。
+我再往柜子里放一张纸。
 
-`candidates_from_hits(store, scope, hits, *, clauses=None)` 把首轮命中转成候选并附上写入
-版本与可选条款键，供 05 一行接入。
+> 修订 A17。自七月起，电子刊配图宽度调整为 1200 像素。
 
-## 合并与收益记账
+现在编号、月份甚至刊物都能对上。如果只看第一个数字，你打算让我把四千字的稿子删到一千二百字吗？
 
-`recheck_merge.merge_evidence(first_pass, rows, *, limit=0) -> MergeResult`
+## 四、第一道难点，同号不一定是同一件事
 
-- 去重：按来源 ID 与规范化正文摘要；补查读回的首轮证据只计 `duplicates`。
-- 明确更正：更晚版本的同条款新值排最前，旧值移出排序并记入 `superseded_ids`；原文
-  仍保留，05 可复核。
-- 跨范围更新（海外 900 元）：只追加，不改变国内金额。
-- 未决冲突：版本无法排出先后时双方都保留，冲突对记入 `conflicts`，新来源标
-  `conflict_limited`，由 05/03 决定限定语或拒答。
-- `limit > 0` 时给出 `delivered_ids`，用于「相同最终条数」的对照。
+编号相当于一条线索。要确认一张纸是不是我们要找的修订，还得把它放回原问题里，逐项检查。
 
-`recheck_candidates(...) -> RecheckReport` 是 05 的唯一入口，报告含 `decision`、
-`outcome`（条数/耗时/错误/剩余额度）、`merge` 与 `stop_reason`
-（`healthy_evidence` / `no_new_evidence` / `duplicate_only` / `evidence_added` /
-`lookup_failed:*`）。
-
-## 首轮排序缺口复现（probes policy 组）
-
-按 `probes.json` 的 policy 组三条消息与三个问法复跑（真实 Add + Search，
-`SearchPolicy(dense_weight=0)`，消息顺序与 probes 一致）：
-
-| 问法 | top_k=1 命中 | top_k=5 候选 | `plan_recheck` |
-| --- | --- | --- | --- |
-| 国内出差住宿上限是多少？ | 600（request 2） | 600, 500, 900 | `healthy_evidence`（新值本来就在前） |
-| 海外出差住宿上限是多少？ | 900（request 1） | 900, 600, 500 | `healthy_evidence` |
-| 国内出差，住宿上限为多少元？ | 500（request 0） | 500, 600, 900 | `conflict_ordered_by_revision` |
-
-同一标准只因问法不同就分别命中 600 与 500，而 top_k=5 时 600 已在候选。规则版因此
-**不补查**：旧值在前只作为排序缺口报告给 03/05，不计入补查收益（测试
-`test_probe_policy_ranking_gap_is_reported_not_rechecked` 固化）。
-
-## 三臂对照（同一最终条数与字符预算）
-
-合成夹具：国内 500 元（带「以修订通知为准」）、国内 600 元（2025 年起）、海外 900 元；
-200 次重复同一查询；每臂都只交付 1 条且按首臂首条的正文字符数截断。预期答案
-（600）只留在测试端，不作为算法输入。
-
-| 臂 | 由错变对 / 百次 | 由对变错 / 百次 | 无变化 / 百次 | 旧值混入 / 百次 | 实际读取条数 / 次 | 补到未交付 / 百次 | P50 / P95 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 不查（top_k=1） | 0 | 0 | 100 | 100 | 1.0 | 0 | 0.595 / 0.977 ms |
-| 固定扩大候选（top_k=3，同预算截断） | 0 | 0 | 100 | 100 | 3.0 | 0 | 0.591 / 0.978 ms |
-| 触发式补查（top_k=1 + 一次复查） | 100 | 0 | 0 | 0 | 3.0（1 检索 + 2 读取） | 0 | 0.801 / 1.322 ms |
-
-- 净纠错 = 由错变对 − 由对变错 = 100 / 100 次尝试；旧值混入从 100 降到 0。
-- 固定扩大候选在相同字符预算下拿不到新值，只是多读 2 条：说明「多取一条」不等于
-  「取到更正」，补查的收益来自按版本/条款筛选，而不是扩大召回。
-- 代价：P95 从 0.98 ms 升到 1.32 ms（+0.34 ms，约 +35%），是同一台机器上的合成夹具；
-  远超产品预算时应默认关闭。
-- 另一组「probes 原文无指针」的对照：三问在 top_k=1 时均 `healthy_evidence`，零读取，
-  旧值仍被交付——这是如实记录的无提升场景。
-- 例外引用场景的「补到未交付」单列：补回 1 条，`limit=1` 时交付仍为一般规则，
-  `not_delivered=1`。
-
-### 分段开销与读取规模
-
-环境：Windows 11、Python 3.12.11、临时 SQLite、`SearchPolicy(dense_weight=0)`。
-200 次重复同一查询取分位数；合成句子，`official_score: null`，不能外推为用户任务成功率。
-
-| 场景 | Search P50/P95 | 复查额外 P50/P95 | 触发率 | 每次读取行数 |
-| --- | --- | --- | --- | --- |
-| A 带修订指针，库内有 600 元更正 | 0.57 / 0.64 ms | 0.165 / 0.183 ms | 100 / 100 | 2（1 条重复 + 1 条新） |
-| B 原文无指针（probes 形态） | 0.55 / 0.59 ms | 0.027 / 0.030 ms（仅计划，不读库） | 0 / 100 | 0 |
-| C 300 条无关切片的 scope | — | 目标读取 P50 0.123 / P95 0.151 ms | — | 2 |
-
-- 真实模型效果、延迟和费用**未测**：首版未接入任何模型、模型队列或付费服务。
-- 编码记忆 MCP（`dmsa-coding-memory`）在当前会话未连接，未检索也不写入经验条目；
-  以上结论只来自本仓库源码与本地测试，不作为历史结论复用。
-- 环境里没有与该方向可比的既有实现，新增模块是独立实现，未复用别的 Agent 模块。
-
-## 验收用例
-
-`tests/test_internal_recheck.py`（规则与合并）与 `tests/test_recheck_lookup.py`
-（真实 Add/Search + 只读适配器）共 38 个用例，覆盖：
-
-| 用例 | 预期 |
-| --- | --- |
-| 证据充分 / 无候选 / 已复查 / 额度为 0 | 停止，端口零调用 |
-| 同范围冲突可被版本排序 | 停止，交 03/05，不算补查收益 |
-| 同范围同版本冲突 | 触发一次条款查询 |
-| 修订提示语 / 修订编号 | 分别产出条款目标与编号目标 |
-| 例外引用缺失 | 产出引用目标，补回后追加而不顶掉一般规则 |
-| 失效标志、已撤销事实 | 触发补查；合并时抑制、不进排序 |
-| 05 待补 / 争议 / 被取代 | 分别产出 `unsupported` / `disputed` / `obsolete` 信号，同条款只留一个目标 |
-| 重复指针与指针环 | 目标去重为一个；补查读回后不再发起第二次读取 |
-| probes policy 三问 | 新值在前 → `healthy_evidence`；旧值在前 → `conflict_ordered_by_revision` |
-| 真实库中 500 → 600 | 600 排首位并带「从 2025 年起」；500 记入 `superseded_ids` |
-| `known_rev=1` 历史查询 | 读不到第 2 次写入的更正 |
-| 跨用户 / 跨仓库 | 同 scope 内取不到别人的更正 |
-| 事实有效日区间 | 区间内可见，区间外为空 |
-| 未知编号、非法参数、端口异常 | 空结果 / 显式拒绝 / 记错误但不断检索 |
-| 复查前后 | 语料指纹与普通检索结果顺序不变 |
-
-## 与设计方案的差异
-
-1. **首轮必须露出线索才触发**。设计示例中 500 元条款带「以上次修订为准」；`probes.json`
-   的 policy 组原文没有这层指针，因此 `plan_recheck` 返回 `healthy_evidence`、不补查
-   （场景 B 实测）。这是有意为之：没有可观察信号就补查等于全库扫描，成本不可控且会
-   把已有候选的排序问题误记为收益。
-2. **冲突先按写入版本分流**。设计写「同范围冲突即补查」，但若 600 元已在候选、只是
-   排序靠后，补查不会有新信息。首版只有在「较旧的值排在较新的值之前」时才判为
-   `conflict_ordered_by_revision` 并交 03/05；新值本来就在前则视为 `healthy_evidence`；
-   只有写入版本相同或未知的冲突才补查。
-3. **明确更正要求双方都有数值**。设计只要求「同范围数值冲突」。实现额外要求旧证据
-   也有数值，防止「例外表 650 元」被当成一般规则的替代而顶掉 500 元。
-4. **例外引用只在单条候选时触发**。多候选时无法区分「例外已交付」与「例外缺失」，
-   首版取保守策略，避免对每条一般规则都补查一次。
-5. **检索词用句内片段而非全文**。`LIKE` 收窄不依赖领域词典；代价是中文长句需要先按
-   引用/修订提示语切分并去虚词（`recheck_text._cjk_pieces`）。
-
-## 交接与回退
-
-### 05 状态到候选标志
-
-05 的 `support_state.resolve_support` 已交付，返回 `SupportVerdict(state, visible,
-successors, groups, roots)`。02 不重复调用它（同一次检索里避免两次重放依赖图），
-由 05 在候选装配时按下表填入 `RecheckCandidate`，02 只消费标志：
-
-| 05 判定 | `RecheckCandidate` | 02 行为 |
+| 只改一处的候选材料 | 卡在哪一步 | 应怎样处理 |
 | --- | --- | --- |
-| `visible=False`（不可见/越权/版本未到） | 不进入候选 | 不读、不补查 |
-| `SUPPORTED` 且 `successors` 为空 | 全部标志 False | 正常证据 |
-| `SUPPORTED` 且 `successors` 非空 | `superseded=True` | `obsolete_evidence` |
-| `WITHDRAWN`（已撤销） | `revoked=True` | `obsolete_evidence` |
-| `PENDING`（support_lost，待补） | `unsupported=True` | `unsupported_evidence` |
-| `DISPUTED`（争议） | `disputed=True` | `disputed_evidence` |
+| A170，纸质版 3200 字 | 编号前缀相同 | 区分完整编号 |
+| A17，电子刊 3000 字 | 投稿渠道不同 | 不拿来回答纸质版 |
+| A17，纸质版封面文案 200 字 | 事项不同 | 不把封面当正文 |
+| A17，纸质版正文 3500 字，七月起 | 与八月投稿吻合 | 保留日期和数字一起读 |
 
-`clause`（`subject|relation`）由 05 在完成状态核验后给出，用于把事实层候选与切片
-候选对齐；缺失时退回句内片段判定。
+这里最容易误判的是后两行。数字后面都跟着“字”，只检查单位仍然会出错。还要知道这个数字量的是哪样东西。
 
-### 分项开关
+项目早期真的遇到过类似的问题。差旅通知说“详见修订 R7”，库里另一份 R7 写的是仓库每月电费上限 880 元。程序找到了这张真的电费单，还真的把 880 元交给了查差旅的人。
 
-`SearchPolicy.recheck`（默认 `0`，允许 `0..2`）：
+**找回一份真实材料，仍然可能答错问题。**
 
-| 值 | 含义 | 当前状态 |
+现在针对可识别的编号条款，程序还会核对地区、事项和修订内容。同号的几份材料都说得通，无法唯一确认时，可以保留原来的指引，让读者知道缺哪一页。
+
+## 五、第二道难点，找到了新版也不能处处使用
+
+把刚才的投稿日期从八月改成六月。其余什么都不动。
+
+| 你问的事情 | 能看到的材料 | 判断 |
 | --- | --- | --- |
-| `0` | 关闭：不建端口、不读库、不触发 | 默认，等价旧行为 |
-| `1` | 规则版：`plan_recheck` → 一次只读 → `merge_evidence` | 已实现，待 05 在候选阶段接线 |
-| `2` | 预留：第二阶段影子/建议选键 | 未实现，首版按关闭处理，不得当作已启用 |
+| 八月投稿 | M1 和七月生效的 M2 | 按 3500 字 |
+| 六月投稿 | 两张都能看到 | 若 M1 当时有效，仍按 5000 字 |
+| 八月回看收到 M2 之前的记录 | 只能看到 M1 | 能复述旧通知及其指引，无法从中读出 3500 |
+| 今天实际执行哪一版，库里从未收到 M2 | 只有 M1 | 需要补入修订正文才能确定 |
 
-| 对象 | 接口 |
+第三行问的是助手当时知道什么。第四行问的是外面的世界现在怎样。一个记忆库看不到编辑部还没交来的通知，也不能靠多查几次把它变出来。
+
+同样，另一个用户曾经存过完整的 A17，也不代表这次可以借来用。复查沿用本次允许查看的资料范围和历史版本。
+
+## 六、第三道难点，最合算的一次额外查找
+
+假设 A17 说“附件见 B8”，B8 又说“原规定见 A17”。你要是每看见一次“详见”就去跑一趟，一上午都交不了稿。
+
+现在的办法是先把有用的线索集中起来，重复的只留一次。查找行数、时间和可带回的材料都有上限。可追的目标共享一次额外查找，不能给十个编号分别花十份额度。
+
+| 第一次查找的情况 | 下一步 | 可能付出的代价 |
+| --- | --- | --- |
+| 原件、对象和日期都已清楚 | 留在首轮材料里选择 | 可省一次读取 |
+| 指向了缺失的明确修订 | 在剩余额度内集中补查 | 多一次读取和核对 |
+| 两份材料冲突，又找不到可追对象 | 标出冲突或保留已有指引 | 这次可能无法回答 |
+| 已补过一次，仍需另一层附件 | 停止递追 | 很长的引用链可能查不全 |
+
+为什么不干脆每次多拿十条？假如柜子里有三十份都写着“投稿正文上限”的过期模板，往下多拿十条还是模板。按 A17 查，换了一个真正能区分它们的条件。
+
+反过来，如果问题本来就写着 A17，而且首轮已经拿到它，再去翻同一个柜子就白跑了。
+
+## 七、用几行话模拟编辑的选择
+
+下面是教学原型。这里把“渠道、事项、日期都适用”压缩成一次核对，实际能辨认的文字有范围限制。
+
+```python
+def 查投稿规定(问题, 桌面, 允许阅读的资料):
+    线索 = 提取未解决的引用(桌面)
+    if 已有唯一适用正文(问题, 桌面):
+        return 选出正文(问题, 桌面)
+    if 线索 and 还有额度():
+        桌面 += 集中补查一次(允许阅读的资料, 线索)
+    合格 = 核对编号与适用条件(问题, 桌面)
+    if 有唯一修订(合格):
+        return 连同限定一起交出(合格)
+    return 保留能确认的原始指引(桌面)
+```
+
+试着把 M2 从柜子里拿走，再运行一次。最后能交出去的是“后续以修订 A17 为准”。这句话虽然没替你算出要删多少字，但它准确告诉你还缺哪份材料。
+
+## 八、原件从哪儿来，又交到哪里去
+
+<figure style="margin:1.5em 0"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px"><div style="background:#e9f1fb;color:#204573;border-radius:10px;padding:14px 17px;line-height:1.65"><strong style="display:block;font-size:1.04em;margin-bottom:5px">1　Add · 保存来稿通知</strong>保留投稿版别、编号、日期所在的原句。</div><div style="background:#e9f1fb;color:#204573;border-radius:10px;padding:14px 17px;line-height:1.65"><strong style="display:block;font-size:1.04em;margin-bottom:5px">2　Search · 第一轮查找</strong>按读者的问题找材料，分清正文和指路的通知。</div><div style="background:#dcf5eb;color:#12624f;border-radius:10px;padding:14px 17px;line-height:1.65"><strong style="display:block;font-size:1.04em;margin-bottom:5px">3　复查 · 再读一次</strong>缺少正文且有明确目标时，按同一范围补查。</div><div style="background:#e9f1fb;color:#204573;border-radius:10px;padding:14px 17px;line-height:1.65"><strong style="display:block;font-size:1.04em;margin-bottom:5px">4　核实与交付</strong>剔除错题材、错日期的结果，把有用的限定一并留下。</div></div><figcaption style="margin:9px 0 0;text-align:left;font-size:.9em">复查发生在查找期间。它能改变这一回送出去的材料，不会把补查得到的猜测重新写成事实。</figcaption></figure>
+
+这里还有一道常被忽略的检查。找到了正文，最后只能递给作者一张纸，会递哪张？只递那张“详见 A17”的指引，作者仍然得自己去找。
+
+## 九、真实对照里，分开数三种改善
+
+截至 2026 年 12 月 17 日，项目已实现按线索进行的一次库内复查，默认关闭。早期的电费误配推动了后续的同号主题核对。
+
+在新一组公开测试里，国内和海外差旅共用 T8，国内 610 元、海外 930 元。在这个例子里，两张正文在第一轮都能找到。改变写入先后次序，查询国内差旅仍应留下 610 元的原件，同时不发起额外补查。
+
+| 观察到的变化 | 可以归功于什么 |
 | --- | --- |
-| 05 接线 | `recheck_candidates(query, candidates, lookup, *, budget, known_rev, valid_at, keys, limit, already_rechecked)`；`candidates_from_hits` 构造候选；`SqliteRecheckLookup(memory.store, scope_key(user, repo))` 作为端口 |
-| 05 复核 | `MergeResult.superseded_ids / conflicts / suppressed_ids / duplicates / delivered_ids` |
-| 03 选取 | `MergeResult.ordered` 是「补查后候选」，正文未改写；`role=correction/conflict_limited/appended` 表明来源 |
-| 04 定位 | 每条 `RecheckRow` 带 `source_id`、`message_id`、`revision`、`start/end` 与原文，可直接交给 `source_span.locate_span` |
+| 原件本来就在，只是终于交对了 | 首轮选择改善 |
+| 原件本来没有，多查一次才出现并被交出 | 真正补回了依据 |
+| 原件被找到了，最后却没有送出来 | 查找有收获，读者仍然没拿到答案 |
 
-- **回退**：不接线即保持原行为；接线时用开关（默认 off）在候选阶段调用，关闭后不创建
-  端口、不读库、不新增指标；也可把 `RecheckBudget(max_lookups=0)` 作为硬关断。
-- **只读验证**：`memory.corpus_state([scope])` 在复查前后一致（已测）。
-- **待联调**：05 在候选装配时填充状态标志并按 `recheck=1` 接线（共享加载工厂、公共
-  导出、HTTP 分支由 05 独占）；03 消费 `conflict_limited` 的限定语；04 消费区间字段。
+第三轮本地独立对照中，先用局部更新和依据状态检查，120 对题通过 43 对。再加复查，仍通过 43 对。
 
-## 已知风险
+但在原来答对、需要材料的 120 次**单次查询**里，有 15 次加了复查后变成空白。这两个 120 恰好相同，一个数题对，一个数查询，不能混用。只看最终输出，也不能断定这 15 次都是补查步骤删掉了材料。
 
-1. `LIKE` 收窄在全 scope 上线性扫描；本次 300 条切片 P95 0.15 ms，但大库需要改走 trigram
-   FTS 通道（与 `storage_queries.substring_candidates` 同口径），否则尾延迟会随 scope 增长。
-2. 同范围判定依赖句内片段覆盖；改写幅度大的近义表达可能漏判（保守：不触发）。
-3. 事实层只覆盖 `temporal_facts` 能抽取的句式；政策类金额若未被抽取，只能走切片文本
-   匹配，`valid_at` 对切片无效。
-4. 补查收益目前只来自合成夹具；真实语料上的每百次净纠错、旧值混入率仍需 06 独立复测。
-5. 例外引用只在单条候选时触发，可能漏掉「一般规则 + 不完整例外」的组合场景。
+## 十、读者提的要求，也可能让一张正确的纸被丢掉
 
-## 论文映射段落（交 05 串行并入 `docs/paper-mapping.md`）
+回到投稿通知。我多说了几个字，“请保留生效时间，如果当天没有规定就留空。”
 
-> **库内证据复查（02）**　`memory/kernel/recheck*` 与 `memory/coding/recheck_lookup` 是
-> 「记忆驱动的主动验证」在双接口约束下的库内收缩版：只根据首轮证据露出的线索在
-> 同 scope、可见版本与有效日内做一次只读补查，并把「明确更正 / 跨范围更新 / 未决冲突」
-> 分开交付。它验证的是证据选择的可复算代理指标（每百次补查净纠错、旧值混入、
-> 补到未交付、P95 额外读取），不构成外部 Agent 成功率结论，也不属于论文已验证的
-> DAG/SGA 创新点。
+这句话里，“保留”和“留空”是我对助手的要求。编辑部当年写制度时，当然不会在每张纸上都印上“无规定请留空”。如果把这些要求也拿去逐字匹配，就会错过真的通知。
+
+| 手上的文字 | 它在问题里起什么作用 |
+| --- | --- |
+| 纸质版投稿 | 查哪类材料 |
+| 八月 | 需要判断哪一天适用 |
+| 请保留生效时间 | 不能把日期摘掉 |
+| 找不到就留空 | 不允许随便补一个数字 |
+
+第四轮开发把这类判断单独拿出来检查。一个实际用例问的是某公园当天的票价。
+
+原件写着“日票售价为31元，首个有效日为2030-03-02”。票价和生效日写在一起，就有了继续核对的材料。
+
+读到这一行还要核实日期是否适用。即使识别出了正确材料，也不能把它归功于又跑了一次柜子。这里改进的是拿到材料之后怎样读懂它。
+
+现在我把要求挪到最前面，给你两张便签。
+
+> 甲　请照录全文。八月纸质版投稿，正文上限是多少？材料不齐就留空。
+>
+> 乙　八月纸质版投稿，正文上限是多少？请照录全文。材料不齐就留空。
+
+你会因为我先说了“照录全文”，就换一个抽屉找吗？
+
+早先只在末尾认这类要求。现在只要能单独认出这句话，放在前面也能分开。两张便签留下同一个投稿问题，同时都记着要照录、缺材料就留空。要是把“八月”和“纸质版”也写进这句要求里，程序就不敢把整句划掉。
+
+这样就能拿到那张写着 3500 字的纸了吧？
+
+2026 年 12 月 17 日，我们把开头三张通知按原顺序存进空白的记忆库，五项实验能力一起用，最多可以交五条。两张便签分别试了一次，结果一样。
+
+| 在哪一步点名 | 修订 A17 的正文还在吗 |
+| --- | --- |
+| 第一次翻找 | 在，M2 一开始就找到了 |
+| 复查结束 | 还在 |
+| 核对材料和问题是否相关 | 没通过，M2 被筛掉了 |
+| 最后交给作者 | 一张也没有 |
+
+**编辑翻到了正确的页，作者却没收到。** 再给编辑一次翻柜子的机会，能解决刚才这次漏答吗？
+
+12 月 16 日的本地独立验收里，先只用局部更新和依据状态检查，挑出新旧两版都答对的 66 次必答查询。单加复查，42 次变空。换成单加组合选择，变空的也是这 42 次。
+
+把原先答对的材料单独拿去筛，18 次没通过范围检查，另 24 次没能证明材料相关。17 日改过规则再做旧题，这 42 次都答对了。两种办法共用一部分筛选规则，不能把这 42 次都算成多翻一次柜子的功劳。
+
+## 十一、已有研究和真正值得比较的地方
+
+| 相关工作 | 已经有的思路 | 这里的额外约束 |
+| --- | --- | --- |
+| FLARE | 生成过程中遇到不确定内容再取证 | 记忆库看不到助手将要写出的下一句 |
+| Self-RAG | 按需检索并评价材料 | 这里能用的信号来自问题和已经拿到的记录 |
+| The Right Memory in the Wrong Context | 相关记忆也可能不适用于当前情境 | 同一编号仍需核对具体对象和条款 |
+
+主动多查一次早有研究。更有价值的是把两个具体问题测清楚。
+
+**只凭桌上这几张纸，能否判断哪次值得跑第二趟？** 给对照方同样的时间、读取行数和筛选条件，比较哪一种办法能让更多缺失的正文真正到达读者手里。
+
+**能否在补回正文的同时，少认错同号文件？** 把正确附件、同号异题附件、缺失附件分别放进柜子。三种情况都能处理，才说明程序既知道该找什么，也知道查到哪一步该停。
+
+---
+
+普通检索能找到写着“投稿上限”的通知。
+
+更好的排序能把已经找到的正确通知放到最前面。
+
+**库内证据复查还要读懂那句“以 A17 为准”，在有必要时把缺的那张纸找回来。**

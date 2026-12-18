@@ -77,9 +77,7 @@ def make_client(path: Path, tmp_path: Path, **overrides: Any) -> TestClient:
     return TestClient(create_app(make_settings(path, tmp_path, **overrides)))
 
 
-def make_client_for(
-    module: Any, path: Path, tmp_path: Path, **overrides: Any
-) -> TestClient:
+def make_client_for(module: Any, path: Path, tmp_path: Path, **overrides: Any) -> TestClient:
     """只挂载单个路由模块的 TestClient。
 
     用于单模块测试：不必修改 :mod:`dmsa.console.api` 的注册表，也能拿到
@@ -103,7 +101,7 @@ def wait_for_status(manager: Any, job_id: str, timeout: float = 5.0) -> dict[str
     """轮询任务直到离开 running 状态。"""
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
-        snapshot = manager.get(job_id)
+        snapshot: dict[str, Any] = manager.get(job_id)
         if snapshot["status"] != "running":
             return snapshot
         time.sleep(0.01)

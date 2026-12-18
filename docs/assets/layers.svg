@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 340" fill="none">
+<defs>
+  <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle fill="#7e9ab9" opacity=".4" cx="4" cy="4" r="1"/></pattern>
+  <linearGradient id="face" x2="1" y2=".7"><stop stop-color="#fff"/><stop offset="1" stop-color="#e0ecfa"/></linearGradient>
+  <linearGradient id="amber" x2=".75" y2="1"><stop stop-color="#ffbb82"/><stop offset="1" stop-color="#ec662b"/></linearGradient>
+  <linearGradient id="side"><stop stop-color="#cdddf0"/><stop offset=".52" stop-color="#f9fbff"/><stop offset=".52" stop-color="#b1c9e3"/><stop offset="1" stop-color="#d7e6f7"/></linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#385b86" stop-opacity=".24"/><stop offset="1" stop-color="#6484a4" stop-opacity="0"/></radialGradient>
+  <g id="plate" stroke="#416386" stroke-width="1.45" stroke-linejoin="round">
+    <path d="M-149 0v12q0 4 7 8l129 64q12 6 25 0l130-64q7-3 7-8V0Z" fill="url(#side)"/>
+    <path d="M-142-7q-14 7 0 14l130 65q12 6 24 0L142 7q14-7 0-14L12-72q-12-6-24 0Z" fill="url(#face)"/>
+  </g>
+  <g id="dot"><circle r="8" fill="#fff" stroke="#30587e" stroke-width="2"/><circle r="3" fill="#30587e"/></g>
+</defs>
+<rect width="525" height="335" fill="url(#dots)"/>
+<ellipse cx="257" cy="262" rx="186" ry="78" fill="url(#shadow)"/>
+<g transform="translate(252 237)">
+  <use href="#plate"/>
+  <path d="m-100-1 91 46m-78-53 91 46m-74-54 53 27m-33-38 100 51m-82-60 100 51" stroke="#91aecb" stroke-width="4"/>
+  <path d="m-87 13 60 30m10 5 17 9" stroke="#d9632c" stroke-width="4"/>
+</g>
+<g transform="translate(252 163)">
+  <use href="#plate"/>
+  <path d="m-101 3 60 30L-2 13l43 22 60-30M-41 33l-7-52L17-45l84 50M-2 13l19-58" stroke="#4e729a" stroke-width="2"/>
+  <use href="#dot" x="-101" y="3"/><use href="#dot" x="-41" y="33"/><use href="#dot" x="41" y="35"/><use href="#dot" x="101" y="5"/>
+  <circle cx="-2" cy="13" r="9" fill="#e86b30" stroke="#fff" stroke-width="3"/>
+</g>
+<g transform="translate(252 88)">
+  <use href="#plate"/>
+  <path d="m-113 0 113 56L113 0 0-56Z" stroke="#9ab1cd" stroke-dasharray="4 4"/>
+  <path d="M-78-4v9L0 45 78 5v-9Z" fill="#cc4e19" stroke="#b54517"/>
+  <path d="M-78-4 0 35 78-4 0-43Z" fill="url(#amber)" stroke="#c35324"/>
+  <path d="m-36-6 32 16 41-21m-57-3 16 8 24-12" stroke="white" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g stroke="#7690aa" stroke-width="1.5"><path d="m358 68 47-24h94M145 172l-45-24H12M359 265l50 26h90"/></g>
+<g fill="#dd602b" stroke="#fff" stroke-width="2"><circle cx="358" cy="68" r="5"/><circle cx="145" cy="172" r="5"/><circle cx="359" cy="265" r="5"/></g>
+<g fill="#607e9a" font-family="Microsoft YaHei,sans-serif" font-size="15" font-weight="600">
+  <text x="413" y="34">检索证据</text><text x="16" y="138">记忆索引</text><text x="423" y="281">原始记录</text>
+</g></svg>

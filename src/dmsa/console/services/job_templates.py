@@ -1,30 +1,47 @@
 """评测任务模板：参数白名单校验与 argv 构造。
 
 安全边界（不可放宽）：
-- 只有三个固定模板，参数全部经过枚举、范围与路径白名单校验；
+- 只有固定模板，参数全部经过枚举、范围与路径白名单校验；
 - 绝不暴露 ``--agent-argv`` / ``--model`` / ``--api-key-env`` 等可以执行任意
   命令或产生付费调用的参数；需要 embedding 的 arm 一律拒绝；
 - 子进程固定为 ``sys.executable -m <module>``，``shell=False``，``cwd=repo_root``；
 - 输出文件必须落在 ``benchmarks/results`` 之内。
+
+参数校验的实现放在 :mod:`dmsa.console.services.job_template_params`。
 """
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from dmsa.console.path_guard import resolve_within
+from dmsa.console.services.job_template_params import (
+    choice_option,
+    enum_option,
+    input_dir_option,
+    input_path_option,
+    int_list_option,
+    int_option,
+    output_option,
+)
 from dmsa.console.settings import ConsoleSettings
 from dmsa.errors import ConsoleError, ConsoleJobError
 
-_OUTPUT_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.json$")
-_KIND_ORDER = {"enum": 0, "choice": 1, "int": 2, "int_list": 3, "name": 4, "path": 5}
+_KIND_ORDER = {"enum": 0, "choice": 1, "int": 2, "int_list": 3, "name": 4, "path": 5, "dir": 6}
 _CODING_ARMS = ("no_memory", "sparse")
 _VERTICAL_ARMS = ("sparse", "sparse_as_of", "recency")
 _SELFTEST_ARMS = ("baseline", "tuned")
 _SELFTEST_HISTORY = ("case", "analogy", "none")
+#: 差旅模板可选臂：DMSA 自研臂 + 外部记忆后端臂；外部臂走后端本地接口。
+_TRAVEL_ARMS = (
+    "no_memory",
+    "sparse_evidence",
+    "sparse_evidence_dated",
+    "recency_evidence",
+    "mem0",
+    "memobase",
+)
 _DEFAULT_MANIFEST = "benchmarks/coding/fixtures/mini.json"
 _DEFAULT_DATASET = (
     "data/vertical-eval/hf/xiaowu0162__longmemeval-cleaned/longmemeval_s_cleaned.json"
@@ -82,80 +99,31 @@ TEMPLATES: dict[str, JobTemplate] = {
             "attempts": {"type": "int", "default": 10, "min": 1, "max": 50},
         },
     ),
+    "vertical-travel": JobTemplate(
+        key="vertical-travel",
+        title="差旅记忆评测（可对比 mem0 / memobase）",
+        description=(
+            "在差旅数据集上跑端到端问答：可选 DMSA 自研臂与 mem0 / memobase 臂，"
+            "结果落在同一张表里对比。数据集目录需含 arcs.jsonl。"
+        ),
+        module="benchmarks.vertical.multi_cli",
+        options={
+            "dataset": {
+                "type": "dir",
+                "default": "",
+                "hint": "差旅数据集目录（必须包含 arcs.jsonl）",
+            },
+            "out": {"type": "name", "default": "console-vertical-travel.json"},
+            "arms": {
+                "type": "enum",
+                "choices": list(_TRAVEL_ARMS),
+                "default": ["no_memory", "sparse_evidence"],
+            },
+            "top_k": {"type": "int", "default": 5, "min": 1, "max": 50},
+            "limit": {"type": "int", "default": 0, "min": 0, "max": 5000},
+        },
+    ),
 }
-
-
-def _int(params: dict[str, Any], key: str, spec: dict[str, Any]) -> int:
-    """校验整数参数。"""
-    raw = params.get(key, spec["default"])
-    if isinstance(raw, bool) or not isinstance(raw, int):
-        raise ConsoleError(f"{key} must be an integer")
-    if not spec["min"] <= raw <= spec["max"]:
-        raise ConsoleError(f"{key} must be between {spec['min']} and {spec['max']}")
-    return raw
-
-
-def _enum(params: dict[str, Any], key: str, spec: dict[str, Any]) -> list[str]:
-    """校验枚举参数；支持单值或列表。"""
-    raw = params.get(key, spec["default"])
-    values = [raw] if isinstance(raw, str) else list(raw) if isinstance(raw, list) else []
-    if not values or any(value not in spec["choices"] for value in values):
-        raise ConsoleError(f"{key} must be a subset of {spec['choices']}")
-    return [str(value) for value in dict.fromkeys(values)]
-
-
-def _choice(params: dict[str, Any], key: str, spec: dict[str, Any]) -> str:
-    """校验单选枚举参数，返回字符串（argv 只能放字符串）。"""
-    raw = params.get(key, spec["default"])
-    if not isinstance(raw, str) or raw not in spec["choices"]:
-        raise ConsoleError(f"{key} must be one of {spec['choices']}")
-    return raw
-
-
-def _int_list(params: dict[str, Any], key: str, spec: dict[str, Any]) -> list[int]:
-    """校验整数列表参数。"""
-    raw = params.get(key, spec["default"])
-    values = [raw] if isinstance(raw, int) else list(raw) if isinstance(raw, list) else []
-    if not values:
-        raise ConsoleError(f"{key} must be a nonempty integer list")
-    parsed: list[int] = []
-    for value in values:
-        if isinstance(value, bool) or not isinstance(value, int):
-            raise ConsoleError(f"{key} must be a nonempty integer list")
-        if not spec["min"] <= value <= spec["max"]:
-            raise ConsoleError(f"{key} values must be between {spec['min']} and {spec['max']}")
-        parsed.append(value)
-    return sorted(set(parsed))
-
-
-def _output(
-    params: dict[str, Any], key: str, spec: dict[str, Any], settings: ConsoleSettings
-) -> str:
-    """校验输出文件名并返回相对仓库根的路径。"""
-    name = params.get(key, spec["default"])
-    if not isinstance(name, str) or not _OUTPUT_NAME.match(name):
-        raise ConsoleError(f"{key} must be a simple *.json file name")
-    try:
-        target = resolve_within(settings.results_root, settings.results_root / name)
-    except ConsoleError as exc:
-        raise ConsoleError(f"{key} escapes the results directory") from exc
-    return target.relative_to(settings.repo_root).as_posix()
-
-
-def _input_path(
-    params: dict[str, Any], key: str, spec: dict[str, Any], settings: ConsoleSettings
-) -> str:
-    """校验输入文件：必须位于仓库根内且真实存在。"""
-    raw = params.get(key, spec["default"])
-    if not isinstance(raw, str) or not raw:
-        raise ConsoleError(f"{key} must be a repository-relative path")
-    try:
-        target = resolve_within(settings.repo_root, raw)
-    except ConsoleError as exc:
-        raise ConsoleError(f"{key} escapes the repository root") from exc
-    if not target.is_file():
-        raise ConsoleError(f"{key} does not exist: {raw}")
-    return target.relative_to(settings.repo_root).as_posix()
 
 
 def build_argv(
@@ -173,17 +141,19 @@ def build_argv(
     for key, spec in ordered:
         kind = spec["type"]
         if kind == "int":
-            normalized[key] = _int(params, key, spec)
+            normalized[key] = int_option(params, key, spec)
         elif kind == "enum":
-            normalized[key] = _enum(params, key, spec)
+            normalized[key] = enum_option(params, key, spec)
         elif kind == "choice":
-            normalized[key] = _choice(params, key, spec)
+            normalized[key] = choice_option(params, key, spec)
         elif kind == "int_list":
-            normalized[key] = _int_list(params, key, spec)
+            normalized[key] = int_list_option(params, key, spec)
         elif kind == "name":
-            normalized[key] = _output(params, key, spec, settings)
+            normalized[key] = output_option(params, key, spec, settings)
         elif kind == "path":
-            normalized[key] = _input_path(params, key, spec, settings)
+            normalized[key] = input_path_option(params, key, spec, settings)
+        elif kind == "dir":
+            normalized[key] = input_dir_option(params, key, spec, settings)
         else:  # pragma: no cover - 模板定义错误
             raise ConsoleJobError(f"unsupported option type: {kind}")
     argv = ["-m", template.module]
@@ -212,6 +182,21 @@ def build_argv(
             str(normalized["offset"]),
             "--top-ks",
             ",".join(str(value) for value in normalized["top_ks"]),
+        ]
+    elif template_key == "vertical-travel":
+        argv += [
+            "--kind",
+            "travel",
+            "--dataset",
+            normalized["dataset"],
+            "--output",
+            normalized["out"],
+            "--arms",
+            *normalized["arms"],
+            "--top-k",
+            str(normalized["top_k"]),
+            "--limit",
+            str(normalized["limit"]),
         ]
     else:
         argv += [

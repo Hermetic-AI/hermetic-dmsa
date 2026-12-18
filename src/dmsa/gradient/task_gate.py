@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from dmsa.gradient.policy import OfflineRSIError, RetrievalPolicy
-from dmsa.gradient.replay_models import ReplayCase
+from dmsa.gradient.replay_models import ReplayCase, search_coordinates
 from dmsa.memory import CodingMemory, scope_key
 
 # 门禁比较时使用的 top_k, 与检索回放保持同一量级.
@@ -28,6 +28,7 @@ class TaskCase:
     outcome: str
     trace_id: str = ""
     top_k: int | None = None
+    valid_at: str | None = None
 
     def __post_init__(self) -> None:
         """拒绝空标识、未知终态与空证据标签."""
@@ -48,6 +49,8 @@ class TaskCase:
             query=self.query,
             relevant_ids=self.relevant_ids,
             slice=self.task_id,
+            top_k=self.top_k,
+            valid_at=self.valid_at,
         )
 
 
@@ -141,6 +144,7 @@ def task_cases(
                 outcome=outcome,
                 trace_id=str(trace["trace_id"]),
                 top_k=trace.get("top_k"),
+                valid_at=trace.get("valid_at"),
             )
         )
     return tuple(cases)
@@ -168,8 +172,20 @@ def run_task_gate(
     for case in cases:
         scope = case.scope or case.task_id
         user, _, repo = scope.partition("#")
-        before = memory.search(case.query, user, case.top_k or top_k, baseline.search, repo=repo)
-        after = memory.search(case.query, user, case.top_k or top_k, candidate.search, repo=repo)
+        before = memory.search(
+            case.query,
+            user,
+            case.top_k or top_k,
+            baseline.search,
+            **search_coordinates(repo, case.valid_at),
+        )
+        after = memory.search(
+            case.query,
+            user,
+            case.top_k or top_k,
+            candidate.search,
+            **search_coordinates(repo, case.valid_at),
+        )
         before_ids = {hit.id for hit in before}
         after_ids = {hit.id for hit in after}
         needed = set(case.relevant_ids)

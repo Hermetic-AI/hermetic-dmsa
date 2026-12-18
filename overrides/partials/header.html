@@ -1,0 +1,28 @@
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="主导航">
+    <label class="md-header__button md-icon" for="__drawer" aria-label="展开目录">{% include ".icons/material/menu.svg" %}</label>
+    <a class="brand" href="{{ nav.homepage.url | url }}"><img src="{{ config.theme.logo | url }}" alt="">{{ config.site_name }}</a>
+    <div hidden data-md-component="header-title"><span data-md-component="header-topic"></span></div>
+    <div class="links">
+      {% for item in nav.pages if item.file.src_uri in ["index.md", "blog/index.md", "evaluation/progress.md"] %}
+        {% set path = item.file.src_uri %}
+        {% set current = page.file.src_uri if page else "" %}
+        {% set blog = current.startswith("blog/") %}
+        {% set progress = current == "evaluation/progress.md" %}
+        <a href="{{ item.url | url }}" {% if (path == "index.md" and not blog and not progress) or (path == "blog/index.md" and blog) or (path == "evaluation/progress.md" and progress) %}aria-current="page"{% endif %}>{{ "Docs" if path == "index.md" else item.title }}</a>
+      {% endfor %}    </div>
+    <button id="find" class="md-icon" aria-label="搜索文档">{% include ".icons/material/magnify.svg" %}<span>搜索文档</span><kbd>/</kbd></button>
+    <button type="button" id="wide-view" class="md-icon" aria-label="全屏阅读" aria-pressed="false" title="全屏阅读">
+      <i class="expand" aria-hidden="true">{% include ".icons/material/fullscreen.svg" %}</i>
+      <i class="shrink" aria-hidden="true">{% include ".icons/material/fullscreen-exit.svg" %}</i>
+      <span>全屏</span>
+    </button>
+    {% include "partials/palette.html" %}
+    {% include "partials/javascripts/palette.html" %}
+    <a class="md-icon github" href="{{ config.repo_url }}" aria-label="GitHub 仓库" title="GitHub">{% include ".icons/fontawesome/brands/github.svg" %}</a>
+  </nav>
+</header>
+<dialog id="lookup" aria-label="搜索当前文档" data-index="{{ 'assets/index.js' | url }}">
+  <form method="dialog"><input autofocus type="search" placeholder="搜索技术博客、接口和控制台手册" aria-label="关键词"><button>关闭</button></form>
+  <div role="status"></div><div class="matches"></div>
+</dialog>

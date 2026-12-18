@@ -40,6 +40,11 @@ def digest(value: object) -> str:
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
+def search_coordinates(repo: str, valid_at: str | None) -> dict[str, str]:
+    """只转交实际指定的日期，兼容原有的无日期检索适配器。"""
+    return {"repo": repo} if valid_at is None else {"repo": repo, "valid_at": valid_at}
+
+
 @dataclass(frozen=True)
 class ReplayCase:
     """带分层标签的开发集样本."""
@@ -51,6 +56,7 @@ class ReplayCase:
     slice: str
     noise_group: str = "default"
     top_k: int | None = None
+    valid_at: str | None = None
 
     def __post_init__(self) -> None:
         """拒绝缺失标签、可变相关 ID 和非文本字段."""

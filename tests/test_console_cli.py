@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import logging
 from pathlib import Path
 
@@ -19,7 +20,7 @@ from dmsa.errors import ConsoleError
 from tests.console_support import build_store
 
 
-def _args(database: Path, tmp_path: Path, *extra: str) -> object:
+def _args(database: Path, tmp_path: Path, *extra: str) -> argparse.Namespace:
     """解析指向临时数据库与仓库根的 CLI 参数。"""
     return build_parser().parse_args(
         ["--database", str(database), "--repo-root", str(tmp_path), *extra]
@@ -39,10 +40,10 @@ def test_env_token_is_used_without_touching_the_token_file(
     assert not token_path(settings.database).exists()
 
 
-def test_default_token_is_generated_persisted_and_logged(
+def test_default_token_is_persisted_but_not_logged(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
-    """环境变量为空时生成随机令牌、落盘到 console-token 并打印 ready URL。"""
+    """环境变量为空时生成随机令牌，日志只记录位置。"""
     database = build_store(tmp_path / "memory.sqlite")
     monkeypatch.delenv("DMSA_CONSOLE_TOKEN", raising=False)
     caplog.set_level(logging.WARNING, logger="dmsa.console.cli")
@@ -56,8 +57,9 @@ def test_default_token_is_generated_persisted_and_logged(
     assert len(settings.token) >= 32
     assert path.read_text(encoding="utf-8") == settings.token
     record = caplog.records[-1]
-    assert record.getMessage() == "console token ready; open the ready URL to authenticate"
-    assert record.url == f"http://127.0.0.1:8765/?token={settings.token}"  # type: ignore[attr-defined]
+    assert record.getMessage() == "console token ready in token file"
+    assert record.url == "http://127.0.0.1:8765/"  # type: ignore[attr-defined]
+    assert settings.token not in repr(vars(record))
     assert record.token_file == str(path)  # type: ignore[attr-defined]
     assert record.reused is False  # type: ignore[attr-defined]
     assert settings.capabilities()["token_required"] is True

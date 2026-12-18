@@ -43,23 +43,39 @@ class Group:
 
 
 def ensure_support_tables(db: sqlite3.Connection) -> None:
-    """确保证据状态表存在且是当前的形状; 已就绪时只做两条只读探测.
-
-    经 :class:`CodingStore` 打开的库在建库脚本里已经建好这些对象 (打开时脚本会补上缺的
-    表、触发器与索引), 所以这里只处理两件事: 拿裸连接新建的库, 以及按更早的表结构建的
-    旧库 —— 脚本补不了旧表缺的列, 要在这里补。建表脚本会隐式提交, 不能在外层事务里跑,
-    所以建对象与补列分开: 补列和水位的重置都是普通的事务性语句, 在写入路径的中途调用
-    也安全。升级之后让已扫过的消息重扫一遍 (补齐条款索引与属性陈述), 累加器整体重建一次。
-    """
+    """升级与水位重置一起回滚，保留调用方未提交的修改。"""
     present = db.execute(
         f"SELECT COUNT(*) FROM sqlite_master WHERE name IN ({slots(_NEWEST)})", _NEWEST
     ).fetchone()[0]
+    if present == len(_NEWEST):
+        try:
+            db.execute("SELECT trust_at,node_count FROM support_progress WHERE 0")
+            return
+        except sqlite3.OperationalError:
+            pass
+    db.execute("SAVEPOINT support_upgrade")
+    try:
+        _install(db, present)
+    except BaseException:
+        db.execute("ROLLBACK TO support_upgrade")
+        raise
+    finally:
+        db.execute("RELEASE support_upgrade")
+
+
+def _install(db: sqlite3.Connection, present: int) -> None:
+    """逐句执行建表脚本，避免 executescript 隐式提交。"""
     if present < len(_NEWEST):
         shape = {str(row[1]) for row in db.execute("PRAGMA table_info(support_properties)")}
         if shape and "effective" not in shape:
             # 旧形状的属性索引只是可重扫的派生数据: 丢掉重建。
             db.execute("DROP TABLE support_properties")
-        db.executescript(SUPPORT_SCHEMA)
+        statement = ""
+        for line in SUPPORT_SCHEMA.splitlines(keepends=True):
+            statement += line
+            if sqlite3.complete_statement(statement):
+                db.execute(statement)
+                statement = ""
         _upgrade(db)
         return
     try:
@@ -104,6 +120,16 @@ def scope_revision(db: sqlite3.Connection, scope: str) -> int:
         if found is not None and found[0] is not None:
             return int(found[0])
     return 0
+
+
+def history_floor(db: sqlite3.Connection, scope: str) -> int:
+    """旧库回填只证明该版本起的状态，取整个作用域可可靠重放的下界。"""
+    row = db.execute(
+        "SELECT MAX(decided_revision) FROM fact_status_events "
+        "WHERE user_id=? AND actor_kind='backfill'",
+        (scope,),
+    ).fetchone()
+    return int(row[0] or 0)
 
 
 def visible_sql(known_rev: int) -> str:
@@ -209,10 +235,9 @@ def all_groups(db: sqlite3.Connection, scope: str, known_rev: int) -> list[Group
 def clear_support(db: sqlite3.Connection, scope: str) -> None:
     """在调用方事务内清理该 scope 的依赖、累加器与事实状态事件; 表不存在时跳过."""
     present = {
-        str(row[0])
-        for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")
+        str(row[0]) for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")
     }
-    for table in SUPPORT_SCOPE_TABLES:
+    for table in (*SUPPORT_SCOPE_TABLES, "support_stamps"):
         if table in present:
             db.execute(f"DELETE FROM {table} WHERE user_id=?", (scope,))
 

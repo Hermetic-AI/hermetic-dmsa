@@ -13,7 +13,7 @@ from dmsa.gradient.feedback import RetrievalFeedbackStore
 from dmsa.gradient.model_advisor import ModelAssistedPolicyProposer
 from dmsa.gradient.policy import OfflineRSIError, RetrievalPolicy, propose_policy
 from dmsa.gradient.replay import gate, run_replay
-from dmsa.gradient.replay_models import digest
+from dmsa.gradient.replay_models import digest, search_coordinates
 from dmsa.gradient.task_gate import TaskGateReport, run_task_gate, task_cases
 from dmsa.gradient.task_results import TaskResult, TaskResultStore
 from dmsa.memory import CodingMemory, scope_key, with_features
@@ -56,6 +56,7 @@ class IntegratedRSI:
         task_id: str | None = None,
         *,
         dense: bool = True,
+        valid_at: str | None = None,
         repo: str = "",
     ) -> dict[str, Any]:
         """检索采用活动策略，返回可提交反馈的轨迹 ID。"""
@@ -65,7 +66,8 @@ class IntegratedRSI:
             effective = policy.search if dense else replace(policy.search, dense_weight=0.0)
             # 分项开关不随活动策略或冻结快照走, 跟随记忆实例, 让各检索入口口径一致。
             gated = with_features(effective, self.memory.policy)
-            hits = self.memory.search(query, scope, top_k, gated, repo=repo)
+            params = search_coordinates(repo, valid_at)
+            hits = self.memory.search(query, scope, top_k, gated, **params)
             corpus_hash = self.memory.corpus_state((scope_key(scope, repo),)).fingerprint
             version = policy.artifact_version or digest(asdict(policy.search))
             trace = store.trace(
@@ -77,13 +79,10 @@ class IntegratedRSI:
                 task_id=task_id,
                 corpus_hash=corpus_hash,
                 repo=repo,
+                valid_at=valid_at,
             )
-            return {
-                "trace_id": trace,
-                "policy_version": version,
-                "repo": repo,
-                "data": [asdict(h) for h in hits],
-            }
+            data = [asdict(h) for h in hits]
+            return {"trace_id": trace, "policy_version": version, "repo": repo, "data": data}
         finally:
             store.close()
 
@@ -130,10 +129,8 @@ class IntegratedRSI:
         store = TaskResultStore(self.memory.store.path)
         try:
             results = store.list(scope)
-            return {
-                "results": [item.to_dict() for item in results],
-                "summary": store.summary(scope),
-            }
+            rows = [item.to_dict() for item in results]
+            return {"results": rows, "summary": store.summary(scope)}
         finally:
             store.close()
 

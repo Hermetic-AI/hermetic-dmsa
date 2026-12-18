@@ -65,8 +65,12 @@ export function buildField(key, spec, { idPrefix = "opt", disabled = false } = {
     placeholder: spec.type === "name" ? "console-run.json" : "benchmarks/…",
     disabled,
   });
-  const hint =
-    spec.type === "name" ? "输出文件名，必须以 .json 结尾，写入 benchmarks/results" : "仓库根目录内的相对路径，文件必须存在";
+  const hints = {
+    name: "输出文件名，必须以 .json 结尾，写入 benchmarks/results",
+    path: "仓库根目录内的相对路径，文件必须存在",
+    dir: "数据集目录，必须位于允许的数据集根目录内且包含 arcs.jsonl",
+  };
+  const hint = spec.hint || hints[spec.type] || hints.path;
   return wrap(input, hint, () => input.value.trim());
 }
 

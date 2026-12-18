@@ -1,0 +1,34 @@
+{
+  "batch": "F",
+  "signer": "/root/verify_author",
+  "role": "author",
+  "status": "signed",
+  "official_score": null,
+  "rubric_sha256": "f27730e019b53ea0e69848e3d0bc1773b60f7073dd8db9e35f6ef61be19fa2a9",
+  "scripts_sha256": {
+    "author.py": "7277355dfddffa6d36c4a016a8725940b0db0fd517a3565877aad27e99e9c1cf",
+    "material.json": "76027c79233fe9671f63ff8be45123ab7041e7d6933b70a5471cf7a2556aeb86",
+    "make_cases.py": "98c17031a18ef6089fe4a794f5d1db72df61728df305fdccda0c52b0a213c6cf",
+    "prompts.py": "d4e433140371acda70f0ea3f1014f063125f982c81615aacbb7b71dd80abe64e"
+  },
+  "cases_sha256": "4a0829b77ea2964e43d562ba4a35b0bf075e6aea135ab45e5216ecaa7e39ca06",
+  "gold_sha256": "c6365440cb0d2618e46f90ac0871d9394cf65fe2ad36d47020accd23afe91de9",
+  "checks": {
+    "added_message": 80,
+    "changed_message": 10,
+    "query_or_time_or_budget": 30,
+    "current": 240,
+    "empty": 100,
+    "multi": 70,
+    "subset_checks": 1440,
+    "removed_required": 270,
+    "added_forbidden": 290,
+    "historical": 40,
+    "pairs": 120,
+    "limits": 75
+  },
+  "families": 12,
+  "zh_pairs": 60,
+  "en_pairs": 60,
+  "method": "修正 F 初稿共享列表问题并单独封存。本版先在内存核对所有题的因素、中英文、版本、原件组合和错误交付，再写入文件。未调用产品或查看独立盲审答案。"
+}

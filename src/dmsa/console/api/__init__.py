@@ -10,6 +10,7 @@ from fastapi import FastAPI
 
 from dmsa.console.api import (
     audit,
+    comparison,
     dataset_builder,
     datasets_preview,
     datasets_registry,
@@ -49,6 +50,7 @@ _MODULES = (
     training_sandbox,
     datasets_registry,
     datasets_preview,
+    comparison,
     dataset_builder,
     audit,
 )

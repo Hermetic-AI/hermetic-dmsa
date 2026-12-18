@@ -29,7 +29,7 @@ from dmsa.memory.kernel.support_eval import (
 from dmsa.memory.kernel.support_load import load_graph
 from dmsa.memory.kernel.support_nodes import SupportError, as_node, node_scope, require_scope
 from dmsa.memory.kernel.support_revision import query_context
-from dmsa.memory.kernel.support_store import Group
+from dmsa.memory.kernel.support_store import Group, history_floor
 from dmsa.observability import get_logger, observe_count
 
 _logger = get_logger("dmsa.memory.kernel.support_state")
@@ -64,9 +64,7 @@ class SupportContext:
     def __post_init__(self) -> None:
         """校验作用域与版本上限; 日期在真正用到时才校验."""
         require_scope(self.scope)
-        if self.known_rev is not None and (
-            type(self.known_rev) is not int or self.known_rev < 0
-        ):
+        if self.known_rev is not None and (type(self.known_rev) is not int or self.known_rev < 0):
             raise SupportError("known_rev must be a nonnegative integer")
 
     @property
@@ -183,6 +181,10 @@ def resolve_support(
     }
     own = [item for item in ordered if item not in verdicts]
     if not own:
+        return verdicts
+    if context.known_rev is not None and context.rev < history_floor(db, context.scope):
+        for item in own:
+            verdicts[item] = SupportVerdict(item, SupportState.PENDING, False, "history_unknown")
         return verdicts
     materialize_citations(db, context.scope)
     guard = query_context(context.query) if context.claims else None

@@ -127,13 +127,21 @@ def test_duplicate_feedback_does_not_double_count(tmp_path) -> None:
         memory.close()
 
 
-def test_task_success_marks_recalled_items_verified(tmp_path) -> None:
+def test_task_success_only_verifies_confirmed_recall(tmp_path) -> None:
     memory = _memory(tmp_path)
     try:
         rsi = IntegratedRSI(memory)
         payload = rsi.search("handler", "u", 5, task_id="task-1")
         hits = [hit["id"] for hit in payload["data"]]
+        store = RetrievalFeedbackStore(memory.store.path)
+        try:
+            store.feedback_with_attribution(
+                "u", payload["trace_id"], "success", "unknown", [hits[0]]
+            )
+        finally:
+            store.close()
         result = rsi.record_task_result("u", "task-1", payload["trace_id"], "success")
+        assert result["attribution"]["verified"] == [hits[0]]
         assert result["attribution"]["status"] == "applied"
         assert _stats(memory)[hits[0]]["verified"] == 1
     finally:

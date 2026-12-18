@@ -74,17 +74,19 @@ line that mattered.
 ```
 
 Layers may only import downwards, and cross-layer access always goes through a
-layer's public `__init__` API. See [docs/architecture.md](docs/architecture.md).
+layer's public `__init__` API. See [docs/architecture/principles.md](docs/architecture/principles.md).
 
 ## Quick start
 
-### Docker (no API keys required)
+### Docker with a local service key
 
-The `sparse-dev` profile runs entirely offline — no LLM, no embedding provider.
+For a fresh checkout, run these commands in one Bash session. Reuse your existing service key for an existing installation. See the [documentation hub](docs/index.md) for persistent configuration.
 
 ```bash
 git clone https://github.com/Hermetic-AI/hermetic-dmsa.git
 cd hermetic-dmsa
+export DMSA_MEMORY_API_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+export DMSA_RSI_MODELS=false
 docker compose up -d --build
 docker compose exec -T memory dmsa-memory-smoke
 ```
@@ -94,8 +96,6 @@ The memory API listens on `127.0.0.1:8000`; the read-only memory browser listens
 the full ops console `dmsa-console`). Data persists in the `memory-data` volume.
 
 ```bash
-export DMSA_MEMORY_API_KEY=dev-secret
-
 curl -sS http://127.0.0.1:8000/health
 
 curl -sS http://127.0.0.1:8000/add \
@@ -128,7 +128,7 @@ export DMSA_MEMORY_API_KEY=dev-secret
 dmsa-memory-http --profile sparse-dev --storage ./coding.sqlite3
 ```
 
-Full walkthrough: [docs/quickstart.md](docs/quickstart.md).
+Full walkthrough: [docs/guides/quickstart.md](docs/guides/quickstart.md).
 
 ## Using it from an agent
 
@@ -148,7 +148,7 @@ The HTTP service is the primary integration surface:
 The MCP server exposes the same capability over stdio as 14
 `dmsa_coding_memory_*` tools, and can forward to a remote HTTP backend. Agent
 integration guides live in [integrations/](integrations/) and
-[docs/integrations.md](docs/integrations.md).
+[docs/guides/connect.md](docs/guides/connect.md).
 
 > **Retrieval evidence is untrusted input.** Stored history can be stale, wrong, or
 > carry prompt injection. Treat every retrieved chunk as data to be checked against
@@ -175,21 +175,22 @@ code. See [docs/algorithms/offline-rsi.md](docs/algorithms/offline-rsi.md).
 multi-arm comparison, ablations, and a self-generated task loop. The checked-in
 fixture is synthetic: it detects pipeline and retrieval regressions, and is not a
 substitute for an official evaluation. Methodology is in
-[docs/evaluation-runbook.md](docs/evaluation-runbook.md).
+[docs/evaluation/evaluation-runbook.md](docs/evaluation/evaluation-runbook.md).
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
-| [docs/quickstart.md](docs/quickstart.md) | Five-minute path from clone to first retrieved memory |
-| [docs/coding-memory-guide.md](docs/coding-memory-guide.md) | Full technical guide: startup, HTTP contract, agent integration, paired experiments |
-| [docs/design/coding-memory.md](docs/design/coding-memory.md) | Design rationale: memory representation, Add/Search, RSI constraints |
-| [docs/api-reference.md](docs/api-reference.md) | Public API surface |
+| [docs/guides/quickstart.md](docs/guides/quickstart.md) | Five-minute path from clone to first retrieved memory |
+| [docs/guides/connect.md](docs/guides/connect.md) | Shared service setup and local Python example |
+| [docs/architecture/principles.md](docs/architecture/principles.md) | Design rationale: memory representation, Add/Search, RSI constraints |
+| [docs/api/api-reference.md](docs/api/api-reference.md) | Public API surface |
 | [docs/algorithms/](docs/algorithms/) | Retrieval, extensions, and offline RSI algorithms |
-| [docs/deployment.md](docs/deployment.md) | Docker, secrets, production topology, standalone distribution |
-| [docs/security-and-data.md](docs/security-and-data.md) | Data boundaries, retention, and trust model |
-| [docs/USAGE.md](docs/USAGE.md) | Long-form user manual |
-| [docs/paper-mapping.md](docs/paper-mapping.md) | Algorithm-to-literature mapping |
+| [docs/guides/deployment.md](docs/guides/deployment.md) | Docker, secrets, production topology, standalone distribution |
+| [docs/guides/security-and-data.md](docs/guides/security-and-data.md) | Data boundaries, retention, and trust model |
+| [Technical blog](docs/blog/index.md) | Research walkthroughs and examples |
+| [Research progress](docs/evaluation/progress.md) | M5 validation and limitations |
+| [docs/evaluation/paper-mapping.md](docs/evaluation/paper-mapping.md) | Algorithm-to-literature mapping |
 
 The same content is published as a documentation site by the `Docs` workflow, which
 builds with `mkdocs build --strict` on every push to `main`.
@@ -220,12 +221,11 @@ This is a `0.2.0.dev0` development build. Stated plainly:
 
 - The dense channel is a **bounded in-scope scan** (10,000 chunks by default), not a
   large-scale ANN index.
-- The HTTP API accepts text only; `options` must be an empty array. `/v1/runs` and a
-  new-generation MCP bridge are not implemented.
+- The HTTP API accepts text and inline images. `options` accepts strings in an array and currently has no effect on routing. [Coding Memory MCP](docs/guides/connect.md) supports HTTP. `/v1/runs` is unavailable.
 - A single API key authorizes the whole service. `user_id` is a retrieval
   partition, **not** a per-user authentication mechanism.
 - Dense mode sends source text to the configured embedding provider. The `sparse-dev`
-  profile sends nothing off the machine.
+  profile disables embeddings. Configure RSI models separately.
 - Provider compatibility and evaluation scale at production volume are unvalidated.
 - The legacy PMD DAG, SGA textual gradients, and ToolBP remain available but do not
   yet share memory with the Coding Memory engine automatically.

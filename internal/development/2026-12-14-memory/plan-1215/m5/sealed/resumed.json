@@ -1,0 +1,27 @@
+{
+  "claimed_sha256": "71b25b1e260e540c5162b908e06c4371586681f6c98535329d73638ba5621efb",
+  "at": "2026-12-16T09:25:29.301733+08:00",
+  "official_score": null,
+  "checkpoint": "once.py:114 题族不符，原始摘要只在内存中，程序退出时临时副本已清理。",
+  "product_calls_before_resume": 0,
+  "lost_source_hash": true,
+  "file_metadata_match": true,
+  "atime_after_first_load_ns": {
+    "cases.jsonl": 1797384223330879300,
+    "gold.jsonl": 1797384223334135100,
+    "manifest.json": 1797384223351629400
+  },
+  "smoke_mapping": {
+    "paraphrase": "paraphrase",
+    "field": "field_change",
+    "order": "order_swap",
+    "stopped": "invalid_source",
+    "rename": "rename",
+    "isolation": "isolation",
+    "renewal": "renewal",
+    "synonym": "synonym"
+  },
+  "smoke_checked": 32,
+  "recovery": "沿用原登记、原文件、原组序及原评分。仅修复审计题型映射，未重建题目。",
+  "script_sha256": "fa0f3aa86f4f99899436f5301f9cc3e93c8ac2db3d512c52c04e8fb6edab5a41"
+}
