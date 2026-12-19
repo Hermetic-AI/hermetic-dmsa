@@ -47,6 +47,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+comparison-onnx = ["onnxruntime>=1.19", "tokenizers>=0.21", "numpy>=1.26"]
 # LLM 集成（v0.x 留接口不强制安装）
 llm = [
     "openai>=1.0.0",
@@ -87,6 +88,7 @@ benchmarks = [
 # 运维控制台（FastAPI + 静态前端），与 http extra 共用依赖
 console = [
     "hermetic-dmsa[http]",
+    "keyring>=25",
 ]
 http = [
     "Pillow>=10.0",

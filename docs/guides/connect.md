@@ -17,6 +17,14 @@
 
 如果只需要当前项目里仍有效的字段，可在 HTTP 检索中显式选择[项目状态实验](../api/api-reference.md#task-state)。请检查待核实项，再决定是否行动。如果需要区分重复转发和单独确认，可以沿用相同请求，按[原件与转发示例](../api/api-reference.md#task-lineage)在消息里注明引用关系。
 
+## 本机配置：统一修改默认值
+
+源码目录中的 `dmsa.toml` 是统一入口，每个设置旁都有中文说明。平时只需看 `[memory]` 和 `[features]`。做项目对比时，`[comparison]` 只需写与普通记忆库不同的策略。五项开关中，随附的横评配置单独开启了局部更新和失效传播。
+
+- 修改普通库设置后重启相应服务。显式传入的 Python 策略、命令行参数或环境变量优先。
+- 修改横评后，Windows 可双击 `sync-switches.cmd` 更新「DMSA 通用配置」，再刷新「评测 → 记忆项目」。其他项目与已完成的实验保留原设置。
+- 从不同目录启动时，可用 `DMSA_CONFIG_FILE` 指向同一份文件。运行 `python scripts/dmsa_switches.py` 能核对配置路径和默认值，无需启动评测。
+
 ## 通过 MCP 共用服务
 
 使用[源码安装](quickstart.md)的环境。将下面的启动项放进客户端的 MCP 配置。进程要能找到可执行文件，可改成虚拟环境中的绝对路径。让客户端从本机环境继承 `DMSA_MEMORY_API_KEY`，不要把实际值提交到仓库。
@@ -41,7 +49,7 @@
 3. 验证过修复后，用 `dmsa_coding_memory_record` 写入 `request_id`、`session_id` 和 `content`。新事件使用新请求号，重试保留原号。
 4. 只有结果包含 `trace_id` 时，才用它关联反馈。远程桥处理 status、search、record、feedback 和 task_result，后两项依赖服务端 RSI。
 
-不设 URL 时，stdio 默认使用 `~/.dmsa/coding-memory.sqlite`，可通过 `DMSA_CODING_MEMORY_PATH` 指定。默认 scope 来自启动时的目录名。切换到远程服务不会搬运旧数据。
+不设 URL 时，stdio 默认使用 `~/.dmsa/coding-memory.sqlite`，可通过 `DMSA_CODING_MEMORY_PATH` 指定。`[memory].scope` 留空时采用启动目录名。切换到远程服务不会搬运旧数据。
 
 ## 用 Python 做一次最小实验
 

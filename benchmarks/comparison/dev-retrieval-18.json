@@ -1,0 +1,117 @@
+{
+  "source_documents": [
+    "出差坐飞机一直选过道位，方便起身。",
+    "我的早餐固定喝无糖豆浆。",
+    "会议放到周四下午三点，地点在北楼。",
+    "项目代号是蓝鲸，发布负责人是小李。",
+    "发票抬头写云桥科技有限公司。",
+    "我的通勤交通工具是地铁。",
+    "酒店房间要远离电梯，晚上怕吵。",
+    "我对花生过敏，所有餐食都要避开。",
+    "订单编号 AB-2048，收件人小陈。",
+    "src/session.py 的 refreshToken 修复了过期重试。",
+    "我原来常喝拿铁。",
+    "从今天开始不喝拿铁了，换成美式。",
+    "看电影选靠过道的座位。",
+    "财务部开票流程每周四更新。",
+    "公司食堂供应豆浆和花生酱。",
+    "订单编号 AB-2046，收件人小王。",
+    "src/profile.py 的 refreshProfile 返回用户资料。",
+    "客房电梯正在维修。",
+    "蓝鲸是一种海洋哺乳动物。",
+    "周四早上去机场值机。"
+  ],
+  "model_fingerprint": "f38f910bf51004615fe6ad30fc26cbf110190f42e1096dd143c40d7dba545fa9",
+  "results": [
+    {
+      "query": "过道",
+      "category": "ambiguous",
+      "target": null
+    },
+    {
+      "query": "坐飞机我一般选哪个位置？",
+      "category": "known",
+      "target": 1
+    },
+    {
+      "query": "我每天早饭喝什么？",
+      "category": "known",
+      "target": 2
+    },
+    {
+      "query": "开会时间改到几点了？",
+      "category": "known",
+      "target": 3
+    },
+    {
+      "query": "蓝鲸",
+      "category": "ambiguous",
+      "target": null
+    },
+    {
+      "query": "蓝鲸项目谁管发布？",
+      "category": "known",
+      "target": 4
+    },
+    {
+      "query": "发票抬头",
+      "category": "known",
+      "target": 5
+    },
+    {
+      "query": "我上下班怎么走？",
+      "category": "known",
+      "target": 6
+    },
+    {
+      "query": "住店时我想要安静的房间，应该怎么选？",
+      "category": "known",
+      "target": 7
+    },
+    {
+      "query": "我有什么食物禁忌？",
+      "category": "known",
+      "target": 8
+    },
+    {
+      "query": "AB-2048",
+      "category": "known",
+      "target": 9
+    },
+    {
+      "query": "ＡＢ－２０４８",
+      "category": "known",
+      "target": 9
+    },
+    {
+      "query": "refresh_token",
+      "category": "known",
+      "target": 10
+    },
+    {
+      "query": "刷新令牌出错，改的是哪个文件？",
+      "category": "known",
+      "target": 10
+    },
+    {
+      "query": "我现在还喝拿铁吗？",
+      "category": "known",
+      "target": 12
+    },
+    {
+      "query": "以前我常喝哪种咖啡？",
+      "category": "known",
+      "target": 11
+    },
+    {
+      "query": "我的护照号是多少？",
+      "category": "absent",
+      "target": null
+    },
+    {
+      "query": "我养了几只猫？",
+      "category": "absent",
+      "target": null
+    }
+  ]
+}

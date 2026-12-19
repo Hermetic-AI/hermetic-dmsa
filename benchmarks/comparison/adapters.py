@@ -234,5 +234,9 @@ def adapter(config: Json, client: httpx.AsyncClient) -> BaseMemoryAdapter:
         arm = config["connection"]["arm"]
         if arm in SERVICE_ARMS:
             return ServiceAdapter(arm, config["default_params"].get("timeout_sec", 300))
+        if "retrieval" in config["connection"]:
+            from benchmarks.comparison.retrieval import RetrievalAdapter
+
+            return RetrievalAdapter(config, client)
         return LocalAdapter(arm)
     return HTTPAdapter(config, client)

@@ -162,11 +162,27 @@ def fuse(
         if channel not in names.setdefault(chunk_id, []):
             names[chunk_id].append(channel)
 
+    from dmsa.memory.coding.trials import active_trial
+
     for name, channel in channels.items():
         if channel.weight == 0:
             continue
         for rank, chunk_id in enumerate(channel.ids, 1):
-            record(chunk_id, name, channel.weight / (60.0 + rank))
+            value = channel.weight / (60.0 + rank)
+            if active_trial.get().grouped and name in {
+                "sparse",
+                "substring",
+                "short",
+                "words",
+                "cjk2",
+            }:
+                previous = parts.get(chunk_id, {}).get("lexical", 0.0)
+                if value <= previous:
+                    continue
+                scores[chunk_id] = scores.get(chunk_id, 0.0) - previous
+                record(chunk_id, "lexical", value)
+            else:
+                record(chunk_id, name, value)
     if policy.dense_weight:
         for chunk_id, value in _min_max(dense_similarities).items():
             record(chunk_id, DENSE_CHANNEL, policy.dense_weight * value * RRF_UNIT)

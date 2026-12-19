@@ -31,11 +31,14 @@ from dmsa.memory.coding.recall import (
 from dmsa.memory.coding.snapshot import RepoSnapshot, stale_anchors
 from dmsa.memory.coding.storage import CodingStore
 from dmsa.memory.coding.temporal import AsOf, as_of_filter, visible_outcome
+from dmsa.memory.coding.time_order import order
+from dmsa.memory.coding.trials import active_trial, identifier_matches
 from dmsa.memory.coding.trust import BASE_TRUST, trust_multiplier
 from dmsa.memory.coding.trust_store import evicted_ids, trust_map
 from dmsa.memory.coding.vector_codec import text_hash
 from dmsa.memory.coding.vector_index import VectorIndex
 from dmsa.memory.kernel.observations import condition_notes
+from dmsa.memory.kernel.search_trace import mark
 from dmsa.memory.kernel.selector import BUG, CHECK, discriminate
 
 # 显式结果标签是排序先验: 声称成功的来源优先, 已观测失败的来源降权。
@@ -191,6 +194,8 @@ class CodingRetriever:
                 )
             )
             key = str(row["id"])
+            if active_trial.get().protect and identifier_matches(query, text):
+                ranks[key] += 1.0
             ranks[key] = ranks.get(key, 0.0) + policy.experience_weight * (
                 applicability_adjustment(query, card)
             )
@@ -205,7 +210,6 @@ class CodingRetriever:
             ranks[key] = ranks.get(key, 0.0) + quality * evidence_adjustment(
                 features, text, str(row["paths"]), str(row["symbols"])
             )
-            # 快照确认失效的证据轻微降权, 但保留原文供人工判断。
             if snapshot is not None and stale_anchors(snapshot, anchors_map.get(key, ())):
                 ranks[key] = ranks.get(key, 0.0) - policy.stale_penalty
             unit = policy.adjustment_weight * _VERIFICATION_DELTA
@@ -214,8 +218,6 @@ class CodingRetriever:
                 ranks[key] = ranks.get(key, 0.0) - 2 * unit
             if key in checked:
                 ranks[key] += policy.verification_weight * unit
-        # 信任度参与调分: 已被观测证明有用的条目上调, 已被判定无用的条目下调;
-        # 已淘汰的条目不再进入结果, 但原文仍可按 ID 追溯。
         evicted = evicted_ids(self.store.db, user_id, tuple(ranks))
         # 来源全部失效的派生规则与被淘汰的条目同样对待, 不借派生条目重新进入检索。
         evicted |= unsupported_derived(self.store.db, user_id, tuple(ranks))
@@ -241,7 +243,8 @@ class CodingRetriever:
         frame: ReadFrame | None = None,
     ) -> list[SearchHit]:
         """按分数排序并装包, 返回带来源引用与定位信息的证据."""
-        ordered = sorted(ranks, key=lambda key: (-ranks[key], key))
+        day = None if frame and not frame.explicit_day else valid_at
+        ordered = order(self.store, user_id, query, ranks, as_of, day)
         return build_hits(
             self.store,
             user_id,
@@ -276,6 +279,7 @@ class CodingRetriever:
             raise CodingMemoryValidationError("top_k must be a positive integer")
         if dense_rows:
             add_channel(ranks, policy.dense_weight, dense_rows)
+        mark("rank.fusion", sorted(ranks, key=lambda cid: (-ranks[cid], cid)))
         snapshot = self.store.load_snapshot(user_id)
         self.score_candidates(query, user_id, policy, ranks, features, snapshot, as_of)
         notes = discriminate(self.store, user_id, query, ranks, policy, as_of)

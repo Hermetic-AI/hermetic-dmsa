@@ -1,7 +1,7 @@
 ---
 published: "2026-12-15"
 summary: "同一条原文里的地点、时间和例外共同决定金额能否适用。"
-verified: "2026-12-16"
+verified: "2026-12-18"
 sources:
   - tests/test_m4_05.py
   - src/dmsa/memory/coding/models.py
@@ -28,6 +28,8 @@ sources:
 继续读[完整证据组合](../../algorithms/1214-sets.md)和[原始证据定位](../../algorithms/1214-span.md)。
 
 `official_score: null · 本地代理指标`
+
+在[横评题](../../api/api-reference.md)里，给报销金额和培训例外各标一个来源编号。若同一张金额凭证以原文和摘要出现两次，仍只找回了一份依据。核分要看需要的编号是否齐全。
 
 ??? note "核对依据"
 

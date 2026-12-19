@@ -161,7 +161,12 @@ class LLMFusion:
         self.model = model
         self.temperature = temperature
         self._fallback = fallback
-        self._client = client if client is not None else _make_openai_client(api_key_env, base_url)
+        from dmsa.model_gateway import assigned
+
+        self._legacy = (api_key_env, base_url)
+        self._client = client
+        if client is None and not assigned("gradient.fusion"):
+            self._client = _make_openai_client(api_key_env, base_url)
 
     def fuse(
         self,
@@ -203,6 +208,21 @@ class LLMFusion:
             f"{i}. [sev={s.severity:.2f} source={s.source}] {s.feedback_text}"
             for i, s in enumerate(samples, 1)
         ]
+        from dmsa.model_gateway import invoke
+
+        routed = invoke(
+            "gradient.fusion",
+            {
+                "messages": [
+                    {"role": "system", "content": _FUSION_SYSTEM_PROMPT},
+                    {"role": "user", "content": "\n".join(lines)},
+                ]
+            },
+        )
+        if routed is not None:
+            return routed
+        if self._client is None:
+            self._client = _make_openai_client(*self._legacy)
         resp = self._client.chat.completions.create(
             model=self.model,
             temperature=self.temperature,

@@ -10,14 +10,16 @@ from dmsa.memory.coding.budget import estimate_tokens
 from dmsa.memory.coding.code_anchors import anchor_summary
 from dmsa.memory.coding.episode_store import REL_SUPERSEDED_BY
 from dmsa.memory.coding.episodes import SUPERSEDED_OUTCOME
-from dmsa.memory.coding.evidence_expand import EXPANSION_DISCOUNT, _discount, _expand
+from dmsa.memory.coding.evidence_expand import _expand
 from dmsa.memory.coding.models import SearchHit, SearchPolicy
 from dmsa.memory.coding.packing import select_evidence
+from dmsa.memory.coding.prepack_trial import reorder
 from dmsa.memory.coding.ranking import is_stale_write
 from dmsa.memory.coding.skeleton import extract_skeleton
 from dmsa.memory.coding.snapshot import RepoSnapshot, stale_anchors
 from dmsa.memory.coding.storage import CodingStore
 from dmsa.memory.coding.temporal import AsOf
+from dmsa.memory.coding.time_order import sort_expanded
 from dmsa.memory.coding.truncate import fit_text
 from dmsa.memory.coding.trust import STATE_DISPUTED, STATE_EVICTED
 from dmsa.memory.coding.trust_store import states_map
@@ -105,7 +107,7 @@ def build_hits(
     multi = bool(policy.source_span and (policy.evidence_sets or choices is not None))
     base = replace(policy, source_span=0) if multi else policy
     by_id = prepare_rows(store.db, user_id, rows, gate, policy=base, query=query, known_rev=known)
-    expanded.sort(key=lambda cid: (-ranks[cid], cid))
+    sort_expanded(expanded, ranks, seeds)
     ranked: list[tuple[str, float, Mapping[str, object]]] = []
     for cid in expanded:
         row = by_id.get(cid)
@@ -258,6 +260,7 @@ def build_hits(
         if policy.slot_packing and BUG.search(query)
         else None
     )
+    ranked = reorder(user_id, query, ranked)
     selected = select_evidence(ranked, top_k, policy, deliver, slots=slots)
     mark("packing", (hit.id for hit in hits))
     if (core_only or focus) and selected:

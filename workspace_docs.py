@@ -34,6 +34,7 @@ REDIRECTS = {
     "paper-mapping.md": "evaluation/paper-mapping.md",
     "library.md": "manual/library.md",
     "research.md": "algorithms/research.md",
+    "algorithms/task-state.md": "algorithms/1214-scope.md#task-state",
     "blog/revision.md": "blog/foundation/revision.md",
     "blog/evidence.md": "blog/foundation/evidence.md",
     "blog/black-box.md": "blog/experiments/black-box.md",
@@ -159,6 +160,7 @@ def _review(confirm: str | None = None) -> set[str]:
         uri = path.relative_to(DOCS).as_posix()
         if path.parent.name not in {
             "foundation",
+            "datasets",
             "architecture",
             "innovations",
             "experiments",
@@ -224,15 +226,18 @@ def on_post_build(config: Any, **kwargs: Any) -> None:
 
     for old, new in REDIRECTS.items():
         path = root / output(old)
-        dest = output(new)
+        target, _, anchor = new.partition("#")
+        dest = output(target)
         if not (root / dest).is_file():
             raise PluginError(f"缺失迁移目标 {dest}")
         path.parent.mkdir(parents=True, exist_ok=True)
         link = posixpath.relpath(dest, posixpath.dirname(output(old)))
+        fragment = f'"#{anchor}"' if anchor else "location.hash"
+        href = f"{link}#{anchor}" if anchor else link
         path.write_text(
             f'<!doctype html><html lang="zh"><meta charset="utf-8"><title>文档已迁移</title>'
-            f'<a href="{link}">前往新页面</a>'
-            f'<script>location.replace("{link}"+location.search+location.hash)</script></html>',
+            f'<a href="{href}">前往新页面</a>'
+            f'<script>location.replace("{link}"+location.search+{fragment})</script></html>',
             "utf8",
         )
 

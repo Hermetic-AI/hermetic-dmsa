@@ -8,6 +8,7 @@ import sqlite3
 from collections import defaultdict
 from statistics import fmean
 
+from dmsa.console.comparison.profiles import diagnostic
 from dmsa.console.comparison.store import Json, one
 from dmsa.errors import ConsoleError
 
@@ -28,6 +29,15 @@ def aggregate(rows: list[sqlite3.Row]) -> Json:
         "failed": sum(r["status"] == "failed" for r in rows),
         "f1": mean("f1"),
         "judge": mean("judge"),
+        "judge_all": sum(r["judge"] or 0 for r in valid) / len(rows)
+        if mean("judge") is not None
+        else None,
+        "unsupported": sum(bool(r["unsupported"]) for r in valid),
+        "dimensions": {k: mean(k) for k in ("recall", "current", "answer", "avoid_stale")},
+        "denominators": {
+            k: sum(r[k] is not None for r in valid)
+            for k in ("recall", "current", "answer", "avoid_stale")
+        },
         "p50_ms": latency[math.ceil(0.50 * len(latency)) - 1] if latency else None,
         "p95_ms": latency[math.ceil(0.95 * len(latency)) - 1] if latency else None,
         "tokens": sum(tokens) if tokens and len(tokens) == len(valid) else None,
@@ -45,7 +55,12 @@ def compare(db: sqlite3.Connection, exp: str, group_by: str, category: str) -> J
     ):
         groups: dict[str | None, list[sqlite3.Row]] = defaultdict(list)
         for r in db.execute(
-            """SELECT s.category,r.status,r.f1,r.judge,r.latency,r.tokens
+            """SELECT s.category,r.status,r.f1,r.judge,r.latency,r.tokens,
+                 json_extract(r.detail,'$.unsupported') AS unsupported,
+                 json_extract(r.detail,'$.dimensions.recall') AS recall,
+                 json_extract(r.detail,'$.dimensions.current') AS current,
+                 json_extract(r.detail,'$.dimensions.answer') AS answer,
+                 json_extract(r.detail,'$.dimensions.avoid_stale') AS avoid_stale
                  FROM samples s JOIN results r ON s.case_id=r.case_id
                  WHERE s.split_id=? AND r.run_id=? AND (?='' OR s.category=?)""",
             (sid, run, category, category),
@@ -56,6 +71,8 @@ def compare(db: sqlite3.Connection, exp: str, group_by: str, category: str) -> J
                 dict(
                     system_id=system,
                     name=json.loads(snapshot)["name"],
+                    diagnostic=diagnostic(json.loads(snapshot)),
+                    evaluation=json.loads(snapshot).get("evaluation"),
                     category=key,
                     **aggregate(rows),
                 )

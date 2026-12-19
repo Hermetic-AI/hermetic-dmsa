@@ -227,6 +227,9 @@ def create_app(settings: ConsoleSettings) -> FastAPI:
     app.add_middleware(AuditMiddleware, store=app.state.audit)
     _install_error_handlers(app)
     register_routers(app, state)
+    from dmsa.console.api.gateway import attach
+
+    attach(app, state)
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:

@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Mapping
 from dataclasses import replace
 from pathlib import Path
 from typing import cast
@@ -52,11 +53,53 @@ def _load_from_toml(path: Path) -> dict[str, object]:
             if not isinstance(data, dict):
                 raise ConfigError("TOML root must be a table")
             return data
-    except (OSError, tomllib.TOMLDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as exc:
         raise ConfigError(
             f"failed to load config from {path}",
             details={"path": str(path), "error": str(exc)},
         ) from exc
+
+
+def config_path(environ: Mapping[str, str] | None = None) -> Path | None:
+    """定位唯一的本地配置，显式路径不存在时由读取器报告错误。"""
+    source = os.environ if environ is None else environ
+    selected = source.get("DMSA_CONFIG_FILE") or source.get("DMSA_SWITCHES_FILE")
+    if selected:
+        return Path(selected).expanduser().resolve()
+    path = Path.cwd() / "dmsa.toml"
+    if path.is_file():
+        return path
+    root = Path(__file__).resolve().parents[2]
+    if (root / "src/dmsa/config.py").is_file() and (root / "dmsa.toml").is_file():
+        return root / "dmsa.toml"
+    return None
+
+
+def local_data(environ: Mapping[str, str] | None = None) -> dict[str, object]:
+    """按同一优先级读本机设置。只在本机使用，禁止原样返回给控制台。"""
+    path = config_path(environ)
+    if path is None:
+        return {}
+    try:
+        return _load_from_toml(path)
+    except ConfigError as exc:
+        raise ConfigError("无法读取 DMSA 配置，请检查文件路径和 TOML 语法") from exc
+
+
+def load_switches(
+    environ: Mapping[str, str] | None = None,
+) -> tuple[dict[str, object], dict[str, object]]:
+    """只读取本地功能开关，不把存储配置、凭据和地址传给控制台。"""
+    return switch_tables(local_data(environ))
+
+
+def switch_tables(data: dict[str, object]) -> tuple[dict[str, object], dict[str, object]]:
+    """从同一份已读取的配置提取两个开关表。"""
+    flags = data.get("features", {})
+    comparison = data.get("comparison", {})
+    if not isinstance(flags, dict) or not isinstance(comparison, dict):
+        raise ConfigError("DMSA 开关配置需要 [features] 和 [comparison] 表")
+    return flags, comparison
 
 
 def _load_from_env() -> dict[str, object]:
@@ -118,7 +161,7 @@ def _deep_merge(base: dict[str, object], override: dict[str, object]) -> dict[st
 def load_config(
     *,
     explicit: DMSAConfig | None = None,
-    search_paths: tuple[str, ...] = _CONFIG_SEARCH_PATHS,
+    search_paths: tuple[str, ...] | None = None,
 ) -> DMSAConfig:
     """按优先级加载配置并返回 :class:`DMSAConfig` 实例。.
 
@@ -128,19 +171,33 @@ def load_config(
         explicit.validate()
         return explicit
 
+    return _dict_to_config(_merged_config(search_paths))
+
+
+def _merged_config(search_paths: tuple[str, ...] | None) -> dict[str, object]:
+    """保留通用 MCP 已有的分层配置，主文件优先，显式路径列表按传入顺序覆盖。"""
     merged: dict[str, object] = {}
     # TOML 文件（按 search_paths 顺序，后面的覆盖前面的）
-    for candidate in search_paths:
+    paths = reversed(_CONFIG_SEARCH_PATHS[1:]) if search_paths is None else iter(search_paths)
+    for candidate in paths:
         path = Path(candidate).expanduser()
         if path.is_file():
             file_cfg = _load_from_toml(path)
             merged = _deep_merge(merged, file_cfg)
 
+    if search_paths is None:
+        merged = _deep_merge(merged, local_data())
     # 环境变量（覆盖 TOML）
-    env_cfg = _load_from_env()
-    merged = _deep_merge(merged, env_cfg)
+    return _deep_merge(merged, _load_from_env())
 
-    # 转成 DMSAConfig
+
+def mcp_defaults() -> DMSAConfig:
+    """通用 MCP 默认使用 64 维哈希，文件或环境显式指定的维度优先。"""
+    merged = _merged_config(None)
+    embedder = merged.get("embedder", {})
+    if isinstance(embedder, dict) and embedder.get("backend", "hash") == "hash":
+        embedder.setdefault("dim", 64)
+        merged["embedder"] = embedder
     return _dict_to_config(merged)
 
 
@@ -220,7 +277,9 @@ __all__ = [
     "GradientConfig",
     "MCPServerConfig",
     "StorageConfig",
+    "config_path",
     "load_config",
+    "load_switches",
     "merge_config",
     "replace",  # 重新导出，方便用户使用
 ]

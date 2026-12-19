@@ -1,6 +1,6 @@
 ---
 published: "2026-12-16"
-verified: "2026-12-17"
+verified: "2026-12-18"
 summary: "通过三张饮料订单区分生效日和记录版本，理解局部更新如何保留旧偏好的适用范围。"
 sources:
   - src/dmsa/memory/kernel/scope_revision.py
@@ -8,6 +8,8 @@ sources:
   - src/dmsa/memory/coding/models.py
   - src/dmsa/memory/coding/storage_write.py
   - src/dmsa/memory/coding/search_flow.py
+  - src/dmsa/memory/coding/time_order.py
+  - tests/test_time_order_trial.py
   - m5
   - src/dmsa/memory/kernel/search_trace.py
 ---
@@ -62,8 +64,11 @@ M5 还做过一次跨版本检查。新版写入，旧版清空，再交给新�
 
 正在开发的[候选筛选](../architecture/reading-scope.md)还会遇到任命日期和临时委派。正式换人、代收一次材料是两种范围完全不同的改动。
 
+另一个小实验只调整原句出现的先后。问“现在”时优先看明确的更正，问“以前”时优先看过去的偏好。它只比较已经允许读取的原句。遇到“四月工作日”这样的具体限定，仍要用上面的日期和条件判断。
+
 自己检查局部更新时，可以刻意选三处边界。问一次更正生效之前，问一次范围外的人或日期，再用补单前的版本重问。三处都能解释清楚，才知道这次改动到底覆盖了哪里。
 
+在[记忆项目](../../api/api-reference.md)里只改「条件化局部更新」，分别询问四月的工作日和周末。逐题查看原件编号。若周末的记录也被覆盖，即使工作日答对了，这次更新的范围依然过大。
 
 ??? note "实现与复核 · visible_claims"
 
@@ -72,6 +77,10 @@ M5 还做过一次跨版本检查。新版写入，旧版清空，再交给新�
     检查四月起止日和周末，再倒回尚未补录三月更正的版本。旧程序清空再升级还需检查请求号能否重用。
 
     [实现文件](../../../src/dmsa/memory/kernel/scope_revision.py) · [回归用例](../../../tests/test_joint_01_05.py) · [技术说明](../../algorithms/1214-scope.md)
+
+问“我现在坐飞机选哪里”，先区分自己的记录和家人的记录，再比较同一场景里的新旧偏好。问变化经过时，如果找到明确的一条旧记录和一条更正，可以按先后排列。材料能否同时交付还要看可见范围和剩余篇幅。
+
+检索实验会额外记录用户有没有明确给出生效日。比如问“我现在喝什么”，当天只用来检查哪些材料有效。问“截至2025年4月2日喝什么”，晚一天写入的材料不能作为当天已经知道的事实。如果还指定了更早的写入版本，两条限制都要满足。
 
 下一篇 · [库内证据复查](02-recheck.md)
 

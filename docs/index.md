@@ -9,9 +9,9 @@ template: home.html
 [快速开始](#quick-start) [接口与参数](#api) [算法与开关](#features) [最新验证](#validation)
 { .jump-links }
 
-[技术博客](blog/index.md) · [研究进展](evaluation/progress.md) · [创新原理](algorithms/research.md)
+[技术博客](blog/index.md) · [数据集与评测](blog/datasets/index.md) · [Agent Memory 技术与研究](memory/index.md) · [研究进展](evaluation/progress.md) · [创新原理](algorithms/research.md)
 
-[当前任务状态](algorithms/task-state.md) · [冲突中的确定答案](algorithms/certain-fields.md) · [多条记忆的协同贡献](algorithms/pair-utility.md) · [来源独立性](algorithms/source-lineage.md) · [增量重算](algorithms/incremental-state.md)
+[冲突中的确定答案](algorithms/certain-fields.md) · [多条记忆的协同贡献](algorithms/pair-utility.md) · [来源独立性](algorithms/source-lineage.md) · [增量重算](algorithms/incremental-state.md)
 
 <!-- status -->
 

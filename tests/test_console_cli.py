@@ -20,6 +20,12 @@ from dmsa.errors import ConsoleError
 from tests.console_support import build_store
 
 
+@pytest.fixture(autouse=True)
+def isolated_home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """隔离本机用户的免登录设置。"""
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
+
+
 def _args(database: Path, tmp_path: Path, *extra: str) -> argparse.Namespace:
     """解析指向临时数据库与仓库根的 CLI 参数。"""
     return build_parser().parse_args(
@@ -169,3 +175,19 @@ def test_parser_exposes_no_auth_flag() -> None:
     assert parser.parse_args([]).no_auth is False
     assert parser.parse_args(["--no-auth"]).no_auth is True
     assert parser.parse_args([]).token_env == "DMSA_CONSOLE_TOKEN"
+
+
+@pytest.mark.parametrize("host", ["127.0.0.1", "::1", "0.0.0.0", "::", "192.168.1.2"])
+def test_personal_loopback_setting(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, host: str
+) -> None:
+    """用户开关仅对回环地址生效，显式令牌仍优先。"""
+    database = build_store(tmp_path / "memory.sqlite")
+    marker = tmp_path / ".dmsa" / "console-loopback-no-auth"
+    marker.parent.mkdir()
+    marker.touch()
+    args = _args(database, tmp_path, "--host", host, "--port", "8776")
+    monkeypatch.delenv("DMSA_CONSOLE_TOKEN", raising=False)
+    assert bool(settings_from_args(args).token) == (host not in {"127.0.0.1", "::1"})
+    monkeypatch.setenv("DMSA_CONSOLE_TOKEN", "explicit")
+    assert settings_from_args(args).token == "explicit"

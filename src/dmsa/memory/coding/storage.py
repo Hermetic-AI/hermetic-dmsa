@@ -42,6 +42,7 @@ class CodingStore:
 
     def __init__(self, path: str | Path) -> None:
         """打开或创建数据库."""
+        self.pair_index: tuple[str, int, dict[str, list[str]]] | None = None
         self.path = str(path)
         if self.path != ":memory:":
             expanded = Path(self.path).expanduser()

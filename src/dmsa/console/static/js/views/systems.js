@@ -1,3 +1,5 @@
+import { controls } from "./system-health.js";
+import { retrievalForm, auditPanel, profileSummary } from "./retrieval.js";
 import { h, replace } from "../dom.js";
 import { abortScope } from "../api.js";
 
@@ -20,7 +22,6 @@ import {
   link,
   target,
   code,
-  ready,
   isPreviewMode,
   previewBanner,
   client,
@@ -79,11 +80,39 @@ export async function render(ctx) {
     head = h("div", {}),
     body = h("div", { class: "stack" });
   const preview = isPreviewMode(ctx),
-    c = client(scope.signal);
+    signal = scope.signal,
+    c = client(signal);
   root.append(head);
   if (preview) root.append(previewBanner(ctx, "/systems"));
   root.append(body, proxy());
-  let systems = [];
+  let systems = [],
+    fileDefaults = null,
+    fileParams = null,
+    snapshotOnly = false,
+    trialsAvailable = false,
+    verificationAvailable = false,
+    directAvailable = false,
+    domainLayersAvailable = false,
+    compiledRevisionAvailable = false,
+    semanticRevisionAvailable = false,
+    fieldRevisionAvailable = false,
+    fieldSearchAvailable = false,
+    conditionsAvailable = false,
+    fileError = null;
+  const live = preview ? null : controls(c, signal, () => systems);
+  if (live) root.insertBefore(live.wrapper, body);
+  const sharedProject = () =>
+    systems.find(
+      (x) => x.name === "DMSA 通用配置" && x.version === "dmsa.toml" && x.connection?.arm === "dmsa",
+    );
+  const openSwitches = () =>
+    edit(
+      sharedProject() ?? {
+        name: "DMSA 通用配置",
+        version: "dmsa.toml",
+        connection: { arm: "dmsa" },
+      },
+    );
   const drawHead = () =>
     replace(
       head,
@@ -94,13 +123,14 @@ export async function render(ctx) {
           "div",
           {},
           h("h1", {}, "记忆项目"),
-          h("p", { class: "lede" }, "配置记忆项目，依次测试写入、检索和清理。"),
+          h("p", { class: "lede" }, "在 DMSA 项目右侧选择「功能开关」，可查看和修改当前项目的检索配置。"),
         ),
         h(
           "div",
           { class: "actions" },
           preview ? null : previewBanner(ctx, "/systems"),
           button("刷新", () => load()),
+          !preview && (sharedProject() || fileDefaults) ? button("DMSA 功能开关", openSwitches) : null,
           h("button", { class: "btn btn-primary", onclick: () => edit() }, icon("plus"), "接入新项目"),
         ),
       ),
@@ -112,7 +142,7 @@ export async function render(ctx) {
     const name = h("input", {
       class: "input",
       value: base.name || "",
-      placeholder: "Mem0 / Memobase",
+      placeholder: "请为这套配置命名",
     });
     const version = h("input", {
       class: "input",
@@ -183,6 +213,15 @@ export async function render(ctx) {
       max: 60000,
       value: params.ingest_wait_ms,
     });
+    const applyLimits = () => {
+      if (base.id || base.default_params || !fileParams) return;
+      const dmsa = mode.value === "local_python" && arm.value === "dmsa";
+      topK.value = dmsa ? (fileParams.top_k ?? 5) : 5;
+      concurrency.value = dmsa ? (fileParams.concurrency ?? 1) : 1;
+    };
+    mode.addEventListener("change", applyLimits);
+    arm.addEventListener("change", applyLimits);
+    applyLimits();
     const output = h("div", { class: "stack" });
     function drawHeaders() {
       replace(
@@ -268,13 +307,34 @@ export async function render(ctx) {
       }),
     );
     endpointsNode.appendChild(endpointGrid);
+    const retrieval = retrievalForm(
+      base,
+      name,
+      fileDefaults,
+      snapshotOnly,
+      trialsAvailable,
+      verificationAvailable,
+      directAvailable,
+        conditionsAvailable,
+        fieldSearchAvailable,
+        fieldRevisionAvailable,
+        semanticRevisionAvailable,
+        compiledRevisionAvailable,
+        domainLayersAvailable,
+    );
+    const updateRetrieval = () => {
+      retrieval.node.hidden = mode.value !== "local_python" || arm.value !== "dmsa";
+    };
+    arm.addEventListener("change", updateRetrieval);
+    mode.addEventListener("change", updateRetrieval);
+    updateRetrieval();
     const collect = () => {
       const values = bodyOr(mapping.value, null);
       if (mode.value === "http_custom" && (!values || typeof values !== "object" || Array.isArray(values)))
         throw Error("映射需要合法的 JSON 对象。");
       const conn =
         mode.value === "local_python"
-          ? { arm: arm.value }
+          ? { arm: arm.value, ...(arm.value === "dmsa" ? retrieval.collect() : {}) }
           : {
               base_url: url.value.trim(),
               headers: Object.fromEntries(headers.map((x) => [x.name.trim(), x.value.trim()])),
@@ -307,6 +367,9 @@ export async function render(ctx) {
         payload_mapping: mode.value === "http_custom" ? values : {},
         default_params: {
           ...params,
+          ...(!base.id && !base.default_params && conn.arm === "dmsa" && fileParams?.timeout_sec
+            ? { timeout_sec: fileParams.timeout_sec }
+            : {}),
           top_k: Number(topK.value),
           concurrency: Number(concurrency.value),
           ingest_wait_ms: Number(wait.value),
@@ -364,6 +427,8 @@ export async function render(ctx) {
       try {
         if (dirty) {
           const values = collect();
+          if (fileError && !base.id && values.connection?.arm === "dmsa")
+            throw Error("通用配置错误，请修正文件并刷新后再新建。");
           if (!values.name) throw Error("请填写项目名称。");
           for (const control of [topK, concurrency, wait]) if (!control.reportValidity()) return;
           if (values.adapter_type === "http_custom" && !/^https?:\/\//.test(values.connection.base_url))
@@ -384,6 +449,8 @@ export async function render(ctx) {
             writeDemoState(state);
           } else {
             saved = await c.save(base.id, values);
+            if (values.connection.retrieval && !saved.connection?.retrieval)
+              throw Error("当前服务版本不支持实验配置，请先重启控制台。");
           }
           resetHealth(saved.id);
           await load(false);
@@ -430,6 +497,7 @@ export async function render(ctx) {
         h("label", { class: "field" }, h("span", { class: "field-label" }, "接入方式"), mode),
       ),
       localFields,
+      retrieval.node,
       httpFields,
       h(
         "div",
@@ -464,11 +532,17 @@ export async function render(ctx) {
       ),
     );
     openDrawer({
-      title: existing ? "编辑 " + systemName(base) : "接入新项目",
+      title: existing
+        ? (base.connection?.arm === "dmsa" ? "功能开关 · " : "编辑 ") + systemName(base)
+        : "接入新项目",
       subtitle: preview
         ? "交互预览 · 仅在当前标签页保存示例"
         : canWrite()
-          ? "原地址可保留已保存的鉴权引用。"
+          ? base.connection?.arm === "dmsa"
+            ? snapshotOnly && base.version === "dmsa.toml"
+              ? "当前显示已保存的项目。修改 dmsa.toml 后运行 sync-switches.cmd，再刷新页面。网页保存不会改写文件。"
+              : "保存只影响本项目，文件里的默认值保持不变。"
+            : "原地址可保留已保存的鉴权引用。"
           : "当前只读，可查看表单，保存及测试未开放。",
       body,
       footer,
@@ -480,13 +554,35 @@ export async function render(ctx) {
     drawHead();
     if (showSkeleton) replace(body, skeleton({ rows: 6, height: 48 }));
     try {
-      systems = preview ? readDemoState().systems : systemList(await c.systems());
+      const response = preview ? null : await c.systems();
+      systems = preview ? readDemoState().systems : systemList(response);
+      fileError = response?.retrieval_error ?? null;
+      fileParams = response?.parameter_defaults ?? sharedProject()?.default_params ?? null;
+      directAvailable = preview || response?.direct_evidence === true;
+      domainLayersAvailable = preview || response?.domain_layer_trials === true;
+      compiledRevisionAvailable = preview || response?.compiled_revision_trials === true;
+      semanticRevisionAvailable = preview || response?.semantic_revision_trials === true;
+      fieldRevisionAvailable = preview || response?.field_revision_trials === true;
+      fieldSearchAvailable = preview || response?.field_search_trials === true;
+      conditionsAvailable = preview || response?.condition_trials === true;
+      verificationAvailable = preview || response?.answer_verification === true;
+      trialsAvailable = preview || response?.retrieval_trials === true;
+      snapshotOnly = !preview && !fileError && !response?.retrieval_defaults;
+      fileDefaults = fileError
+        ? null
+        : (response?.retrieval_defaults ?? sharedProject()?.connection?.retrieval ?? null);
+      drawHead();
+      live?.reset();
       replace(
         body,
+        fileError
+          ? h("div", { class: "alert alert-bad" }, "通用配置文件无效，请检查 dmsa.toml。" + fileError)
+          : null,
         panel({
           title: "已接入项目",
-          subtitle:
-            systems.filter(ready).length + " / " + systems.length + " 个项目就绪，测试通过后可加入评测。",
+          subtitle: preview
+            ? "示例项目"
+            : "轻检只查看服务和资源。完整测试会写入临时记忆、检索并尝试清理，可离开页面。",
           actions: link("发起对比评测", target(ctx, "/runs?new=1")),
           body: dataTable({
             dense: true,
@@ -497,7 +593,13 @@ export async function render(ctx) {
                 key: "name",
                 label: "项目",
                 render: (x) =>
-                  h("div", {}, h("strong", {}, systemName(x)), h("span", { class: "mono dim" }, x.id)),
+                  h(
+                    "div",
+                    {},
+                    h("strong", {}, systemName(x)),
+                    profileSummary(x) ? h("div", { class: "dim" }, profileSummary(x)) : null,
+                    h("span", { class: "mono dim" }, x.id),
+                  ),
               },
               { key: "version", label: "版本" },
               {
@@ -509,7 +611,7 @@ export async function render(ctx) {
                     dot: false,
                   }),
               },
-              { key: "health", label: "健康状态", render: healthBadge },
+              { key: "health", label: "连接与完整测试", render: live ? live.cell : healthBadge },
               {
                 key: "default_params",
                 label: "默认参数",
@@ -534,11 +636,27 @@ export async function render(ctx) {
                   h(
                     "div",
                     { class: "row-tight" },
-                    preview || canWrite()
-                      ? h("button", { class: "btn btn-sm", onclick: () => edit(x) }, "编辑")
+                    x.connection?.arm === "dmsa"
+                      ? h("button", { class: "btn btn-sm", onclick: () => edit(x) }, "功能开关")
+                      : preview || canWrite()
+                        ? h("button", { class: "btn btn-sm", onclick: () => edit(x) }, "编辑")
+                        : null,
+                    (preview || canWrite()) && x.connection?.arm === "dmsa"
+                      ? h(
+                          "button",
+                          {
+                            class: "btn btn-sm",
+                            onclick: () => edit({ ...x, id: undefined, name: x.name + " 副本" }),
+                          },
+                          "复制",
+                        )
                       : null,
                     preview || canJob()
-                      ? h("button", { class: "btn btn-sm", onclick: () => runProbe(x) }, "测试连接")
+                      ? h(
+                          "button",
+                          { class: "btn btn-sm", dataset: { check: x.id }, onclick: () => runProbe(x) },
+                          "测试连接",
+                        )
                       : null,
                   ),
               },
@@ -551,6 +669,8 @@ export async function render(ctx) {
           }),
         }),
       );
+      live?.paint();
+      live?.monitor.tick();
     } catch (e) {
       replace(
         body,
@@ -564,8 +684,9 @@ export async function render(ctx) {
     await probe(system, result);
   }
   async function probe(system, output) {
-    markHealth(system, false);
-    replace(output, "正在检测 Ingest → Search → Reset…");
+    if (preview) markHealth(system, false);
+    else setTimeout(() => live.monitor.tick(), 400);
+    replace(output, "正在后台测试写入、检索和清理，可离开页面…");
     try {
       const data = preview
         ? {
@@ -581,12 +702,15 @@ export async function render(ctx) {
         system.demo_health = "preview_ready";
         writeDemoState(readDemoState());
       }
-      markHealth(system, data.ok);
+      if (preview) markHealth(system, data.ok);
+      else system.health = { ready: data.ok, last: data };
       replace(
         output,
         preview ? "模拟探针 · 未连接服务" : null,
         healthBadge(system),
+        data.error_message ? h("span", { class: "alert alert-bad" }, data.error_message) : null,
         steps(data),
+        data.audit ? auditPanel(data.audit) : null,
         data.memories?.length
           ? h("div", { class: "stack" }, h("strong", {}, "召回记忆"), code(data.memories))
           : null,
@@ -594,9 +718,13 @@ export async function render(ctx) {
     } catch (e) {
       replace(output, error(e));
     }
-    await load(false);
+    if (signal.aborted) return;
+    if (live) await live.monitor.tick();
+    else await load(false);
   }
   await load();
+  if (!preview && !signal.aborted && ctx.query?.switches === "default" && (sharedProject() || fileDefaults))
+    openSwitches();
   root.destroy = () => scope.abort();
   return root;
 }

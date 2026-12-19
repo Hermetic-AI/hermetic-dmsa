@@ -11,6 +11,7 @@ import sqlite3
 from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 
+from dmsa.memory.coding.calendar_trial import coordinates
 from dmsa.memory.coding.hybrid import HybridItem, HybridPolicy, HybridResult, fuse, rerank
 from dmsa.memory.coding.ids import scope_key
 from dmsa.memory.coding.models import (
@@ -26,6 +27,8 @@ from dmsa.memory.coding.recall import DENSE_CHANNEL, ChannelRecall, collect_chan
 from dmsa.memory.coding.retrieval import CodingRetriever
 from dmsa.memory.coding.storage import CodingStore
 from dmsa.memory.coding.storage_queries import vectors_by_ids
+from dmsa.memory.coding.temporal import AsOf
+from dmsa.memory.coding.trials import active_trial
 
 # 单次混合检索允许的最大返回条数.
 MAX_TOP_K = 50
@@ -74,18 +77,28 @@ class HybridService:
             raise CodingMemoryValidationError("hybrid must be HybridPolicy")
         scope = scope_key(user_id, repo)
         with self._operation():
-            channels, features = collect_channels(self.store, query, scope, selected)
-        dense_scores, dense_available = self._dense(scope, query, selected, hybrid_policy)
+            at, day = coordinates(self.store, scope, query)
+            channels, features = collect_channels(self.store, query, scope, selected, at)
+        dense_scores, dense_available = self._dense(scope, query, selected, hybrid_policy, at)
         fused, items = fuse(channels, dense_scores, hybrid_policy)
         with self._operation():
             snapshot = self.store.load_snapshot(scope)
             base = dict(fused)
-            self.retriever.score_candidates(query, scope, selected, base, features, snapshot)
+            self.retriever.score_candidates(query, scope, selected, base, features, snapshot, at)
             texts = self._texts(scope, base, hybrid_policy.rerank_depth)
             reranked, detail = rerank(
                 base, items, texts, hybrid_policy, selected.redundancy_threshold
             )
-            hits = self.retriever.pack_hits(scope, top_k, selected, reranked, snapshot)
+            hits = self.retriever.pack_hits(
+                scope,
+                top_k,
+                selected,
+                reranked,
+                snapshot,
+                as_of=at,
+                valid_at=day,
+                query=query if active_trial.get().temporal else "",
+            )
         return HybridResult(
             query=query,
             hits=tuple(hits),
@@ -100,6 +113,7 @@ class HybridService:
         query: str,
         policy: SearchPolicy,
         hybrid: HybridPolicy,
+        at: AsOf | None = None,
     ) -> tuple[dict[str, float], bool]:
         """取稠密候选及余弦相似度; 没有嵌入器或没有候选时如实报告不可用."""
         if not hybrid.dense_weight:
@@ -110,6 +124,9 @@ class HybridService:
         if self.retriever.vector_index is not None:
             ids = self.retriever.dense_index_ids(scope, vector, policy)
             with self._operation():
+                if at is not None:
+                    visible = {row["id"] for row in self.store.rows_by_ids(scope, tuple(ids), at)}
+                    ids = tuple(cid for cid in ids if cid in visible)
                 stored = vectors_by_ids(self.store.db, scope, ids)
             scores = {
                 chunk_id: cosine(vector, values)
@@ -118,7 +135,7 @@ class HybridService:
             }
         else:
             with self._operation():
-                rows = self.retriever.dense_scan_scores(scope, vector, policy)
+                rows = self.retriever.dense_scan_scores(scope, vector, policy, at)
             scores = {str(row["id"]): similarity for row, similarity in rows}
         filtered = {
             chunk_id: value

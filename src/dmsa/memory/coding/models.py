@@ -156,9 +156,13 @@ class SearchPolicy:
     recheck: int = 0
     evidence_sets: int = 0
     source_span: int = 0
+    cjk_bigrams: bool = False
+    dense_only: bool = False
 
     def __post_init__(self) -> None:
         """拒绝非有限权重、布尔整数和无界策略值."""
+        if type(self.cjk_bigrams) is not bool or type(self.dense_only) is not bool:
+            raise CodingMemoryValidationError("expected boolean retrieval switches")
         weights = (self.exact_weight, self.sparse_weight, self.dense_weight, self.experience_weight)
         for value in (
             *weights,

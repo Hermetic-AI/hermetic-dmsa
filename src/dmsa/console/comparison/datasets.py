@@ -101,6 +101,13 @@ def normalize(obj: Any, mapping: Json) -> Json:
         row[key] = str(row[key]).strip()
     if not isinstance(row.get("query"), str) or not row["query"].strip():
         raise ConsoleError("query 需要非空问题。")
+    if isinstance(obj, dict):
+        for optional in ("context", "rubric"):
+            if optional in obj:
+                row[optional] = obj[optional]
+    from dmsa.console.comparison.evidence import validate_labels
+
+    validate_labels(row)
     encode(row)
     return row
 

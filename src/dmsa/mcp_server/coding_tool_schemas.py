@@ -27,6 +27,14 @@ OUTCOMES: tuple[str, ...] = ("success", "failure")
 # 程序性记忆支持的动作.
 PROCEDURE_ACTIONS: tuple[str, ...] = ("record", "search")
 
+# 普通检索系列共享配置。程序性记忆有独立的条数与上限。
+SEARCH_TOOLS = {
+    "dmsa_coding_memory_search",
+    "dmsa_coding_memory_recall",
+    "dmsa_coding_memory_hybrid_search",
+    "dmsa_coding_memory_search_as_of",
+}
+
 CORE_TOOLS: list[dict[str, Any]] = [
     {
         "name": "dmsa_coding_memory_search",

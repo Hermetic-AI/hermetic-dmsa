@@ -18,8 +18,12 @@ export function client(signal) {
     checkDataset: (data) => post("/api/datasets/check", data),
     importDataset: (data) => post("/api/datasets/import", data),
     dataset: (id) => get(ds(id)),
-    preview: (id) => get(ds(id) + "/preview", { limit: 10 }),
+    preview: (id) => get(ds(id) + "/preview"),
+    samples: (id, offset, q) => get(ds(id) + "/samples", { offset, q }),
+    sample: (id, position) => get(ds(id) + "/samples/" + position),
     split: (id, data) => post(ds(id) + "/splits", data),
+    health: (top) => get("/api/systems/health", { top_k: JSON.stringify(top) }),
+    checks: (data) => post("/api/systems/checks", data),
     systems: () => get("/api/systems"),
     save: (id, data) => (id ? api.patch(sys(id), data, { signal }) : post("/api/systems", data)),
     remove: (id) => api.del(sys(id), { signal }),
@@ -78,15 +82,16 @@ export const utc = (value) =>
 export const dateText = (value) =>
   Number.isFinite(utc(value)) ? new Date(utc(value)).toLocaleString() : "—";
 export const score = (value) => (Number.isFinite(value) ? (value * 100).toFixed(1) + "%" : "—");
-export const textOf = (value) =>
-  typeof value === "string" ? value : JSON.stringify(value ?? null, null, 2);
+export const textOf = (value) => (typeof value === "string" ? value : JSON.stringify(value ?? null, null, 2));
 export const code = (value) => h("pre", { class: "code xp-code" }, textOf(value));
 export const asList = (value) => (Array.isArray(value) ? value : []);
 export const datasetList = (data) => asList(data?.registered);
 
-// 服务暂未持久化健康状态。测试结果只在本标签页、相同配置下复用。
+// 仅预览使用标签页缓存，真实状态来自服务。
 const checks = new Map();
 export function health(system) {
+  if (system.health && "ready" in system.health)
+    return system.health.ready ? "ready" : system.health.last?.ok === false ? "failed" : "unchecked";
   const check = checks.get(system.id);
   if (check?.snapshot === JSON.stringify(system)) return check.status;
   if (system.demo_health === "preview_ready") return "ready";
@@ -178,5 +183,5 @@ export function previewBanner(ctx, route) {
         "仅使用浏览器内的模拟数据，成绩不代表真实表现。",
         link("退出预览", route),
       )
-    : link("差旅示例", route + "?preview=1");
+    : link("查看示例", route + "?preview=1");
 }

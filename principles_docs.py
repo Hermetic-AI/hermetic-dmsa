@@ -55,7 +55,7 @@ def _features(*, reference: bool = False) -> str:
 
 def _lesson(page: Any) -> bool:
     """从实际导航识别整组原理文章，包括将来新增的文章。"""
-    return bool(page.parent and page.parent.title == "技术原理")
+    return any(section.title == "技术原理" for section in page.ancestors)
 
 
 def _check_lesson(markdown: str, name: str) -> None:

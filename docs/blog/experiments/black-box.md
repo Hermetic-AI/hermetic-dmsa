@@ -1,7 +1,7 @@
 ---
 published: "2026-12-14"
 summary: "用两个相近的姓名，分清检索命中、证据可用和任务完成。"
-verified: "2026-12-16"
+verified: "2026-12-18"
 sources:
   - tests/test_memory_api_eval06_dual.py
   - src/dmsa/memory/coding/models.py
@@ -24,6 +24,8 @@ sources:
 - 任务是否完成需要调用方的结果，例如隔离环境中的测试输出。仅有检索日志无法回答。
 
 这篇文章整理自 12 月 14 日的 Add/Search 接口评审。具体评分方法见[反事实评测](../../algorithms/1214-eval.md)，实验运行步骤见[评测手册](../../evaluation/evaluation-runbook.md)。
+
+在[横向评测](../../api/api-reference.md)中，可以给题目标出必须找回的消息编号。假设有人没拿到任何记录却猜中了座位，回答正确一栏会打勾，证据召回一栏仍然失败，整题标记为无依据猜中。这样就能看出是哪一步碰巧成功。
 
 ??? note "核对依据"
 

@@ -1,4 +1,4 @@
-"""1214 五个方向的共享加载工厂: 分项开关只有一个读入口, 默认全部关闭.
+"""1214 五个方向的共享加载工厂: dmsa.toml 文件和环境变量共用入口，库默认关闭。
 
 契约 (与 ``benchmarks/memory_api/arms.py`` 声明的一致): 每个方向一个模块、一个环境
 变量 ``DMSA_FEATURE_<NAME>``, 取值 ``1`` / ``true`` / ``yes`` / ``on`` 表示开启, 也可以
@@ -18,8 +18,9 @@ import os
 from collections.abc import Mapping
 from dataclasses import dataclass, fields, replace
 
+from dmsa.config import local_data, switch_tables
 from dmsa.errors import InvalidConfigValueError
-from dmsa.memory.coding.models import SearchPolicy
+from dmsa.memory.coding.models import CodingMemoryValidationError, SearchPolicy
 
 FEATURES = ("scope_revision", "support_state", "recheck", "evidence_sets", "source_span")
 FEATURE_ENV = {name: f"DMSA_FEATURE_{name.upper()}" for name in FEATURES}
@@ -69,27 +70,59 @@ def _level(name: str, raw: str) -> int:
     )
 
 
+def _settings(environ: Mapping[str, str] | None) -> tuple[FeatureFlags, bool | None, object]:
+    source = os.environ if environ is None else environ
+    data = local_data(source)
+    raw, _ = switch_tables(data)
+    if set(raw) - {*FEATURES, "cjk_bigrams"}:
+        raise InvalidConfigValueError("unknown key in [features]")
+    levels = {}
+    for name, variable in FEATURE_ENV.items():
+        value = raw.get(name, 0)
+        if type(value) is not int or not 0 <= value <= MAX_LEVEL:
+            raise InvalidConfigValueError(f"features.{name} requires 0, 1 or 2")
+        levels[name] = _level(name, source[variable]) if variable in source else value
+    pairs = raw.get("cjk_bigrams")
+    if pairs is not None and type(pairs) is not bool:
+        raise InvalidConfigValueError("features.cjk_bigrams requires true or false")
+    return FeatureFlags(**levels), pairs, data.get("search", {})
+
+
 def load_features(environ: Mapping[str, str] | None = None) -> FeatureFlags:
-    """从环境变量读出各方向的档位; ``environ`` 为空时读进程环境."""
-    source: Mapping[str, str] = os.environ if environ is None else environ
-    return FeatureFlags(
-        **{
-            name: _level(name, str(source.get(variable, "")))
-            for name, variable in FEATURE_ENV.items()
-        }
-    )
+    """读取文件里的五个档位，允许逐项用 DMSA_FEATURE_* 覆盖。"""
+    return _settings(environ)[0]
 
 
 def apply_features(policy: SearchPolicy, flags: FeatureFlags) -> SearchPolicy:
     """把档位写进一份策略的副本; 其余检索参数原样保留."""
-    return replace(policy, **flags.to_dict())
+    return replace(
+        policy,
+        scope_revision=flags.scope_revision,
+        support_state=flags.support_state,
+        recheck=flags.recheck,
+        evidence_sets=flags.evidence_sets,
+        source_span=flags.source_span,
+    )
 
 
 def load_policy(
     base: SearchPolicy | None = None, environ: Mapping[str, str] | None = None
 ) -> SearchPolicy:
-    """共享加载工厂: 给定策略 (缺省为默认策略) 叠加环境变量里的分项开关."""
-    return apply_features(base if base is not None else SearchPolicy(), load_features(environ))
+    """构建默认检索策略。先读文件，再应用环境变量。"""
+    flags, pairs, search = _settings(environ)
+    if base is not None:
+        return apply_features(base, flags)
+    allowed = {f.name for f in fields(SearchPolicy)} - {*FEATURES, "cjk_bigrams", "dense_only"}
+    if not isinstance(search, dict) or set(search) - allowed:
+        raise InvalidConfigValueError("[search] 包含未知参数，功能开关请放在 [features]")
+    try:
+        for key, value in search.items():
+            if type(value) not in (int, float):
+                raise InvalidConfigValueError(f"search.{key} 需要数字")
+        policy = SearchPolicy(**search, cjk_bigrams=pairs or False)
+    except (CodingMemoryValidationError, OverflowError) as exc:
+        raise InvalidConfigValueError(f"[search] 检索参数无效，{exc}") from exc
+    return apply_features(policy, flags)
 
 
 def feature_levels(policy: SearchPolicy) -> dict[str, int]:
@@ -99,7 +132,8 @@ def feature_levels(policy: SearchPolicy) -> dict[str, int]:
 
 def with_features(policy: SearchPolicy, source: SearchPolicy) -> SearchPolicy:
     """让 ``policy`` 沿用 ``source`` 的分项开关 (入口自己构造策略时保持开关一致)."""
-    return replace(policy, **feature_levels(source))
+    flags = FeatureFlags(**feature_levels(source))
+    return replace(apply_features(policy, flags), cjk_bigrams=source.cjk_bigrams)
 
 
 __all__ = [

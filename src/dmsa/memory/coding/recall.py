@@ -27,7 +27,9 @@ from dmsa.memory.coding.storage import CodingStore
 from dmsa.memory.coding.storage_queries import dense_candidates as dense_candidates_query
 from dmsa.memory.coding.temporal import AsOf, as_of_filter
 from dmsa.memory.coding.tokenize import query_terms
+from dmsa.memory.coding.trials import active_trial
 from dmsa.memory.coding.vector_index import VectorIndex
+from dmsa.memory.kernel.search_trace import mark
 from dmsa.observability import observe_count, timed
 
 # 稠密通道名; 其余通道名在 collect_channels 里定义.
@@ -57,17 +59,21 @@ def add_channel(ranks: dict[str, float], weight: float, rows: list[sqlite3.Row])
 
 
 def merge_channels(channels: Mapping[str, ChannelRecall]) -> dict[str, float]:
-    """把各通道命中按 RRF 合并成累计分数.
-
-    同一通道的命中顺序决定名次; 多轮召回时把各轮结果顺序拼接后再计分,
-    因此跨轮重复出现的切片会得到两次贡献, 形成强化信号.
-    """
+    """把各通道命中按 RRF 合并成累计分数."""
     ranks: dict[str, float] = defaultdict(float)
+    lexical: dict[str, float] = {}
+    grouped = active_trial.get().grouped
     for channel in channels.values():
         if channel.weight == 0:
             continue
         for rank, chunk in enumerate(channel.ids, 1):
-            ranks[chunk] += channel.weight / (60 + rank)
+            score = channel.weight / (60 + rank)
+            if grouped and channel.name in {"sparse", "substring", "cjk2", "short", "words"}:
+                lexical[chunk] = max(lexical.get(chunk, 0.0), score)
+            else:
+                ranks[chunk] += score
+    for chunk, score in lexical.items():
+        ranks[chunk] += score
     return dict(ranks)
 
 
@@ -141,6 +147,19 @@ def collect_channels(
                 channels["observed_test"] = ChannelRecall(
                     "observed_test", policy.exact_weight, (origin,)
                 )
+    if active_trial.get().segment and not policy.dense_only:
+        from dmsa.memory.coding.word_trial import word_ids
+
+        ids = word_ids(store.db, user_id, query, policy.candidate_limit, as_of)
+        channels["words"] = ChannelRecall("words", policy.sparse_weight, ids)
+    if policy.cjk_bigrams and not policy.dense_only:
+        from dmsa.memory.coding.bigrams import recall_pairs
+
+        pairs = recall_pairs(store, user_id, query, expanded, policy.candidate_limit, as_of)
+        channels["cjk2"] = ChannelRecall("cjk2", policy.sparse_weight, pairs)
+    for channel in channels.values():
+        if channel.weight:
+            mark("rank." + channel.name, channel.ids)
     return channels, query_features(query)
 
 

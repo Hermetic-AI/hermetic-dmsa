@@ -19,6 +19,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from dmsa.inspect.memory_browser_data import read_metadata, read_records
 from dmsa.inspect.rsi_data import read_rsi
+from dmsa.local_config import memory_defaults
 from dmsa.observability import add_logging_args, apply_cli_logging, get_logger
 
 _logger = get_logger("dmsa.inspect.memory_browser")
@@ -69,7 +70,7 @@ class MemoryBrowserHandler(BaseHTTPRequestHandler):
 def build_parser() -> argparse.ArgumentParser:
     """构造只读浏览器 CLI。"""
     parser = argparse.ArgumentParser(prog="dmsa-memory-browser")
-    parser.add_argument("--database", default="~/.dmsa/coding-memory.sqlite")
+    parser.add_argument("--database", default=str(memory_defaults().path))
     parser.add_argument("--host", default="127.0.0.1")
     # 8765 让位给正式控制台 dmsa-console，本备胎默认错开为 8766
     parser.add_argument("--port", type=int, default=8766)

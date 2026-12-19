@@ -1,3 +1,5 @@
+import { monitor, statusText, busy } from "./system-health.js";
+import { profileSummary } from "./retrieval.js";
 import { h, replace } from "../dom.js";
 import { panel, stat } from "../components/panel.js";
 import { dataTable } from "../components/table.js";
@@ -22,7 +24,6 @@ import {
   ready,
   target,
   previewBanner,
-  markHealth,
   encodeId,
   dateText,
   stateBadge,
@@ -297,11 +298,11 @@ async function openWizard(apiClient, ctx, signal, preview) {
     h("option", { value: "model", disabled: !canModel() }, "F1 + 模型裁判"),
   );
   const answerModel = input("", {
-    placeholder: "可选，需开启本地模型能力",
+    placeholder: "填 @gateway 使用网关回答模型",
     disabled: !canModel(),
   });
   const judgeModel = input("", {
-    placeholder: "选用模型裁判时填写",
+    placeholder: "填 @gateway 使用网关裁判模型",
     disabled: !canModel(),
   });
   const concurrency = integer(1, 1, 32);
@@ -313,6 +314,57 @@ async function openWizard(apiClient, ctx, signal, preview) {
   const footerNode = h("div", { class: "xp-wizard-footer" });
   let back;
   let next;
+
+  const watch = preview
+    ? null
+    : monitor(
+        apiClient,
+        signal,
+        () => systems,
+        syncStatuses,
+        () => body.isConnected && !!body.closest("#dialog.is-open"),
+      );
+  const chosenItems = () => systems.filter((x) => x.selected);
+  const valid = (x) => x.topK.checkValidity() && ready(x.system) && !busy(x.system);
+  const missing = () => chosenItems().filter((x) => !valid(x) && !busy(x.system));
+  const hint = h("small", { class: "muted", "aria-live": "polite" });
+  const verify = button("验证所选", () => {
+    const list = missing();
+    if (list.some((x) => !x.topK.reportValidity())) return;
+    if (preview) {
+      for (const x of list) x.system.demo_health = "preview_ready";
+      writeDemoState(readDemoState());
+      drawStep();
+    } else if (
+      list.length &&
+      window.confirm(
+        "完整测试可能调用模型、写入并清理临时记忆。确认测试 " +
+          list.map((x) => x.system.name).join("、") +
+          "？",
+      )
+    )
+      watch.verify(list);
+  });
+  function syncStatuses() {
+    if (!step) return;
+    for (const x of systems) {
+      if (!x.label) continue;
+      x.label.className = valid(x) ? "xp-system-health" : "xp-warn";
+      x.label.textContent = preview ? (valid(x) ? "已就绪" : "待验证") : statusText(x.system);
+    }
+    const todo = missing(),
+      selected = chosenItems(),
+      waiting = selected.filter((x) => !valid(x));
+    verify.disabled = !todo.length || (!preview && !canJob());
+    verify.textContent = "验证所选缺项 (" + todo.length + ")";
+    hint.textContent = waiting.length
+      ? "等待验证 · " +
+        waiting.map((x) => x.system.name + " " + (preview ? "" : statusText(x.system))).join("、") +
+        (step === 2 ? "。可返回上一步重试。" : "")
+      : "已就绪 " + selected.length + " 项";
+    if (!back.disabled)
+      next.disabled = !selected.length || (step === 2 && (waiting.length > 0 || (!preview && !canJob())));
+  }
 
   function paintStep() {
     replace(
@@ -445,22 +497,25 @@ async function openWizard(apiClient, ctx, signal, preview) {
               selected: false,
               topK: integer(system.default_params?.top_k ?? 5, 1, 1000),
             }));
-            if (!signal.aborted) drawStep();
+            if (!signal.aborted) {
+              drawStep();
+              watch?.tick();
+            }
           })
           .catch((error) => {
             replace(form, failure(error, "无法读取记忆项目。"));
           });
         return;
       }
-      const readySystems = systems.filter(({ system }) => ready(system));
+
       replace(
         form,
-        h("p", { class: "muted" }, "只选择已通过 Dry-Run 的项目。展开一项可调整本次检索参数。"),
+        h("p", { class: "muted" }, "可以先选择项目、调整 Top K。完整测试通过后才能启动评测。"),
+        h("div", { class: "row-tight" }, verify, hint, watch?.note),
         ...systems.map(({ system, selected, topK }, index) => {
           const checkbox = h("input", {
             type: "checkbox",
             checked: selected,
-            disabled: !ready(system),
           });
           const item = systems[index];
           checkbox.addEventListener("change", () => {
@@ -470,36 +525,19 @@ async function openWizard(apiClient, ctx, signal, preview) {
           const summary = h("summary", {}, "调整 Top K · 当前 " + topK.value);
           topK.oninput = () => {
             summary.textContent = "调整 Top K · 当前 " + topK.value;
+            if (watch) {
+              system.health = { changed: true, ready: false };
+              syncStatuses();
+              watch.change();
+            }
           };
-          const settings = ready(system)
-            ? h(
-                "details",
-                { class: "xp-overrides" },
-                summary,
-                field("检索 Top K", topK, "控制召回记忆条数。"),
-              )
-            : button(
-                "检查连通性",
-                async () => {
-                  if (preview) {
-                    item.system.demo_health = "preview_ready";
-                    writeDemoState(readDemoState());
-                    item.selected = true;
-                    drawStep();
-                    return;
-                  }
-                  try {
-                    const result = await apiClient.probe(system.id);
-                    markHealth(system, result.ok);
-                    if (result.ok) item.selected = true;
-                    drawStep();
-                  } catch (error) {
-                    replace(notice, failure(error, "连接测试失败。"));
-                  }
-                },
-                false,
-                { disabled: !preview && !canJob() },
-              );
+          item.label = h("span", {});
+          const settings = h(
+            "details",
+            { class: "xp-overrides" },
+            summary,
+            field("检索 Top K", topK, "控制召回记忆条数。"),
+          );
           return h(
             "article",
             { class: ["xp-system-card", selected ? "is-selected" : ""] },
@@ -512,30 +550,27 @@ async function openWizard(apiClient, ctx, signal, preview) {
                 "span",
                 {},
                 h("strong", {}, system.name),
+                profileSummary(system) ? h("small", { class: "dim" }, profileSummary(system)) : null,
                 h(
                   "small",
                   { class: "mono dim" },
                   system.version + " · " + (system.adapter_type === "http_custom" ? "HTTP" : "本地适配器"),
                 ),
               ),
-              h(
-                "span",
-                { class: ready(system) ? "xp-system-health" : "xp-warn" },
-                ready(system) ? "已就绪" : "待连接测试",
-              ),
+              item.label,
             ),
             settings,
           );
         }),
-        !readySystems.length
+        !systems.length
           ? emptyState({
-              title: "还没有通过连通性检查的项目",
-              hint: "到记忆项目页运行 Dry-Run 后再回来选择。",
+              title: "还没有接入项目",
+              hint: "请先接入记忆项目。",
               action: link("接入记忆项目", target(ctx, "/systems")),
             })
           : null,
       );
-      next.disabled = !systems.some((item) => item.selected && ready(item.system));
+      syncStatuses();
     } else {
       const modelFields =
         judge.value === "model" ? field("Judge 模型", judgeModel, "模型名由当前本地推理服务解释。") : null;
@@ -554,13 +589,20 @@ async function openWizard(apiClient, ctx, signal, preview) {
         ),
         !preview && !canJob() ? h("p", { class: "xp-warn" }, "当前未开启评测任务，暂不能启动。") : null,
         field("实验名称", experimentName, "用于区分后续的实验记录。"),
-        field("评测指标", judge, "默认只显示 F1、检索延迟和 token 用量。"),
-        field("统一回答模型", answerModel, canModel() ? "留空使用首条召回记忆。" : "需要开启模型能力。"),
+        field("评测指标", judge, "标注题优先核对证据与答案，其他题按所选指标评测。"),
+        field(
+          "统一回答模型",
+          answerModel,
+          canModel()
+            ? "留空以首条召回内容作预测。有证据标签的题和选座题优先用规则判分。"
+            : "需要开启模型能力。",
+        ),
         modelFields,
         field("并发数", concurrency, "同一切片上所有项目使用同一并发数。"),
         field("Seed", seedInput, "抽样 Seed 已随切片冻结，保证项目间题目一致。"),
       );
-      next.disabled = !preview && !canJob();
+      form.prepend(hint);
+      syncStatuses();
     }
   }
 
@@ -574,8 +616,8 @@ async function openWizard(apiClient, ctx, signal, preview) {
         step = 1;
         drawStep();
       } else if (step === 1) {
-        const chosen = systems.filter((item) => item.selected && ready(item.system));
-        if (!chosen.length) throw Error("请选择至少一个已经就绪的记忆项目。");
+        const chosen = chosenItems();
+        if (!chosen.length) throw Error("请选择至少一个记忆项目。");
         if (chosen.some((item) => !item.topK.checkValidity())) throw Error("请检查检索 Top K。");
         step = 2;
         drawStep();
@@ -591,7 +633,8 @@ async function openWizard(apiClient, ctx, signal, preview) {
           config.metrics = ["f1", "llm_judge"];
         }
         if (answerModel.value.trim()) config.answer_model = answerModel.value.trim();
-        const selected = systems.filter((item) => item.selected && ready(item.system));
+        const selected = chosenItems();
+        if (!selected.length || !selected.every(valid)) throw Error("请先验证所有所选项目。");
         if (preview) {
           const state = readDemoState();
           const id = "preview-" + Date.now().toString(36);
@@ -636,6 +679,7 @@ async function openWizard(apiClient, ctx, signal, preview) {
             ]),
           );
           const experiment = await apiClient.launch({
+            check_ids: Object.fromEntries(selected.map(({ system }) => [system.id, system.health.last.id])),
             name: experimentName.value.trim() || current.name + " / " + split.name,
             dataset_id: current.id,
             split_name: split.name,
@@ -654,8 +698,7 @@ async function openWizard(apiClient, ctx, signal, preview) {
     } finally {
       back.disabled = false;
       if (step === 0) next.disabled = !split;
-      else if (step === 1) next.disabled = !systems.some((item) => item.selected && ready(item.system));
-      else next.disabled = !preview && !canJob();
+      else syncStatuses();
     }
   }
 }

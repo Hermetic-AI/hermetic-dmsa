@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from dmsa.errors import ConfigError
+from dmsa.local_config import http_defaults
 
 # 可选的嵌入模型名。qwen3.7-text-embedding 与 qwen3.7-text-embedding-flash 是
 # 两个不同模型(实测同一条文本的向量余弦仅 0.065), 因此各自保留独立指纹,
@@ -75,7 +76,9 @@ def load_settings(
         valid = False
     if not valid:
         raise ConfigError(f"required valid HTTP endpoint: {endpoint_env}")
-    embedding_model = os.environ.get("DMSA_EMBEDDING_MODEL", "").strip()
+    embedding_model = os.environ.get(
+        "DMSA_EMBEDDING_MODEL", http_defaults().embedding_model
+    ).strip()
     if embedding_model not in EMBEDDING_MODELS:
         raise ConfigError(
             "DMSA_EMBEDDING_MODEL must be one of " + ", ".join(sorted(EMBEDDING_MODELS))

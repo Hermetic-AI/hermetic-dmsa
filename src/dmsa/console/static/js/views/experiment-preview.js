@@ -1,4 +1,4 @@
-// 与线上结果隔离。仅在显式选择差旅示例时读写标签页存储。
+// 与线上结果隔离。仅在显式选择交互预览时读写标签页存储。
 const KEY = "dmsa.eval.preview.v4";
 const trips = [
   ["上海", "周五", "19:40", "16:30", "地铁站", "机场", "600", "500", "静安香格里拉", "虹桥宾馆"],
@@ -47,7 +47,7 @@ export function samples(count = 10) {
           "上次在" + city + "开会，最后入住了" + hotel + "。",
         ],
       ].map(([category, query, ground_truth, wrong, before, after], j) => ({
-        case_id: "FH-" + String(4 * i + j + 1).padStart(3, "0"),
+        case_id: "CASE-" + String(4 * i + j + 1).padStart(3, "0"),
         category,
         query,
         ground_truth,
@@ -75,8 +75,8 @@ export function demoSamples(exp) {
 function initial() {
   const datasets = [
     {
-      id: "demo-fh-travel",
-      name: "FH 差旅记忆评测",
+      id: "demo-memory",
+      name: "对话记忆示例",
       source_path: "travel.jsonl",
       total_cases: 32,
       field_mapping: Object.fromEntries(

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -128,12 +130,35 @@ def test_mem0_backend_reports_http_failure() -> None:
         backend.health()
 
 
-def test_memobase_backend_requires_token(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_memobase_backend_requires_token(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """缺少令牌时直接判定不可用，由上层记 skipped。"""
     monkeypatch.delenv("MEMOBASE_API_KEY", raising=False)
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
 
     with pytest.raises(ExternalBackendError, match="MEMOBASE_API_KEY"):
         MemobaseBackend(MEMOBASE_URL)
+
+
+def test_local_memobase_credentials(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """仅回环默认服务使用配置文件，进程令牌优先且不污染环境。"""
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
+    monkeypatch.delenv("MEMOBASE_API_KEY", raising=False)
+    folder = tmp_path / ".dmsa"
+    folder.mkdir()
+    source = tmp_path / ".env"
+    (folder / "memobase-env-path").write_text(str(source), encoding="utf8")
+    with pytest.raises(ExternalBackendError, match="不可读"):
+        MemobaseBackend(MEMOBASE_URL)
+    source.write_text("MEMOBASE_ACCESS_TOKEN='fixture'\n", encoding="utf-8-sig")
+    with pytest.raises(ExternalBackendError, match="MEMOBASE_API_KEY"):
+        MemobaseBackend("https://example.org")
+    session = _Session()
+    MemobaseBackend(MEMOBASE_URL, session=session).health()
+    assert session.calls[-1]["headers"]["Authorization"] == "Bearer fixture"
+    assert "MEMOBASE_API_KEY" not in os.environ
+    monkeypatch.setenv("MEMOBASE_API_KEY", "explicit")
+    MemobaseBackend(MEMOBASE_URL, session=session).health()
+    assert session.calls[-1]["headers"]["Authorization"] == "Bearer explicit"
 
 
 def test_memobase_backend_writes_flushes_and_reads(monkeypatch: pytest.MonkeyPatch) -> None:

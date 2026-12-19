@@ -7,6 +7,7 @@ from collections.abc import Callable, Mapping, Sequence
 
 from dmsa.memory.coding.budget import estimate_tokens
 from dmsa.memory.coding.models import SearchPolicy
+from dmsa.memory.coding.trials import distinct_claim
 
 _TOKEN_RE = re.compile(r"[\w./-]+")
 
@@ -72,7 +73,8 @@ def select_evidence(
         terms = token_set(body)
         if token_sets and any(
             len(terms & existing) / max(1, len(terms | existing)) >= policy.redundancy_threshold
-            for existing in token_sets
+            and not distinct_claim(body, str(previous[2]["text"]))
+            for existing, previous in zip(token_sets, selected, strict=True)
         ):
             continue
         if accept and not accept(chunk_id, score, row):

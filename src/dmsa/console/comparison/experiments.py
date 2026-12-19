@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 
 from dmsa.console.comparison.config import check_service, evaluator, obj, params, public, safe
 from dmsa.console.comparison.datasets import required
+from dmsa.console.comparison.health import configured, validate
+from dmsa.console.comparison.profiles import SCORE, diagnostic
 from dmsa.console.comparison.store import Json, Store, encode, event, one, progress, uid
 from dmsa.errors import ConsoleError
 
@@ -52,6 +55,14 @@ def create(store: Store, body: Json, models: bool) -> str:
     if not isinstance(ids, list) or not 1 <= len(ids) <= 32:
         raise ConsoleError("expected 1 to 32 systems")
     cfg = evaluator(body.get("evaluator_config", {}), models)
+    from dmsa.model_gateway import freeze
+
+    cfg = dict(cfg)
+    for key, feature in (("answer_model", "eval.answer"), ("judge_model", "eval.judge")):
+        if cfg.get(key) == "@gateway":
+            cfg[key] = freeze(feature)
+        elif str(cfg.get(key, "")).startswith("@gateway:"):
+            raise ConsoleError("新建实验请使用 @gateway")
     safe(body.get("name"))
     with store.open(True) as db:
         sid = one(
@@ -64,6 +75,19 @@ def create(store: Store, body: Json, models: bool) -> str:
             "INSERT INTO experiments(id,name,split_id,evaluator,status) VALUES(?,?,?,?,'queued')",
             (exp, required(body.get("name", exp)), sid, encode(cfg)),
         )
+        digest = hashlib.sha256()
+        verified = True
+        labeled = 0
+        for (raw,) in db.execute(
+            "SELECT body FROM samples WHERE split_id=? ORDER BY position", (sid,)
+        ):
+            digest.update(raw.encode() + b"\n")
+            label = json.loads(raw).get("rubric")
+            verified = verified and bool(label and label.get("reviewed"))
+            labeled += int(label is not None)
+        count, seed = one(db, "SELECT count,seed FROM splits WHERE id=?", sid)
+        if labeled not in (0, count):
+            raise ConsoleError("同一切片不能混用已标注和未标注的证据")
         selected = set()
         for item in ids:
             spec = item if isinstance(item, dict) else {"id": item}
@@ -73,6 +97,23 @@ def create(store: Store, body: Json, models: bool) -> str:
             selected.add(key)
             snap = read_system(db, key)
             check_service(snap, models)
+            if diagnostic(snap) and (not verified or not cfg.get("answer_model")):
+                raise ConsoleError("上界组需要逐题人工确认的证据与回答模型")
+            if "check_ids" in body:
+                limits = obj(overrides.get(key, {})) | obj(
+                    spec.get("params", spec.get("overrides", {}))
+                )
+                validate(db, configured(snap, limits.get("top_k")), obj(body["check_ids"]).get(key))
+            snap["evaluation"] = {
+                "score_version": SCORE,
+                "sha256": digest.hexdigest(),
+                "seed": seed,
+                "labeled": labeled,
+                "reviewed": verified if labeled else None,
+                "split_id": sid,
+            }
+            if "retrieval" in snap["connection"]:
+                snap["family_id"] = "dmsa"
             snap["default_params"] = params(
                 {
                     **snap["default_params"],
@@ -102,7 +143,10 @@ def retry(store: Store, exp: str, models: bool) -> None:
         row = one(db, "SELECT status,evaluator FROM experiments WHERE id=?", exp)
         evaluator(json.loads(row[1]), models)
         for snapshot in db.execute("SELECT snapshot FROM runs WHERE experiment_id=?", (exp,)):
-            check_service(json.loads(snapshot[0]), models)
+            frozen = json.loads(snapshot[0])
+            check_service(frozen, models)
+            if frozen.get("evaluation", {}).get("score_version", SCORE) != SCORE:
+                raise ConsoleError("评分版本已改变，请新建评测")
         if row[0] != "partial_failed":
             raise ConsoleError("no failed cases to retry")
         db.execute("UPDATE experiments SET status='queued' WHERE id=?", (exp,))

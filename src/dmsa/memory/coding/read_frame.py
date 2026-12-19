@@ -79,6 +79,7 @@ class ReadFrame:
     focus: dict[str, str] | None = None
 
     notices: frozenset[str] = frozenset()
+    explicit_day: bool = False
 
     def remember_revocations(self, dropped: frozenset[str]) -> None:
         """仅跟踪本次召回中与查询有关的已撤销条款，不把被撤销的正文交给装包。"""
@@ -133,7 +134,19 @@ class ReadFrame:
         epoch = store.revision(scope)
         known = as_of.revision if as_of and as_of.revision is not None else epoch
         day = SupportContext(scope, valid_at, known).day
-        return cls(scope, epoch, day, known, as_of, policy, query, top_k, store, budget)
+        return cls(
+            scope,
+            epoch,
+            day,
+            known,
+            as_of,
+            policy,
+            query,
+            top_k,
+            store,
+            budget,
+            explicit_day=valid_at is not None,
+        )
 
     def options(self, store: CodingStore) -> dict[str, Any]:
         """向装包层传递不可扩大的授权及同请求回执容器。"""

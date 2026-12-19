@@ -20,6 +20,7 @@ const ROUTES = [
   { path: "/search", title: "检索实验室", group: "记忆", icon: "search", description: "对比稀疏 / 混合 / 时序检索，并解释每条命中的原因", load: () => import("./views/search.js") },
   { path: "/graph", title: "记忆图谱", group: "记忆", icon: "graph", description: "查看记忆条目之间的调用、支持与派生关系子图", load: () => import("./views/graph.js") },
   { path: "/governance", title: "治理与运维", group: "记忆", icon: "governance", description: "信任报告、冲突仲裁、遗忘恢复、合并迁移与索引维护", load: () => import("./views/governance.js") },
+  { path: "/model-gateway", title: "模型网关", group: "运维", icon: "compare", description: "登记、测试模型并按功能分配", load: () => import("./views/gateway.js") },
   { path: "/audit", title: "操作审计", group: "运维", icon: "activity", description: "控制台全部变更操作的只追加审计流水", load: () => import("./views/audit.js") },
   { path: "/eval/runs", hidden: true, title: "评测运行", group: "评测", icon: "runs", description: "浏览本地评测产物与逐题明细（official_score 恒为 null）", load: () => import("./views/eval-runs.js") },
   { path: "/eval/runs/:runId", title: "运行详情", group: "评测", icon: "eval", hidden: true, load: () => import("./views/eval-detail.js") },

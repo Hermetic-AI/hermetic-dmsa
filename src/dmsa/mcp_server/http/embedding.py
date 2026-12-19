@@ -64,7 +64,11 @@ class QwenTextEmbedding:
             raise ConfigError("embedding endpoint must be a credential-free HTTPS URL")
         if not api_key.strip():
             raise ConfigError("embedding API key must be nonempty")
-        if type(dimension) is not int or dimension not in _QWEN_DIMENSIONS:
+        if (
+            type(dimension) is not int
+            or dimension not in _QWEN_DIMENSIONS
+            or (model == "qwen3.7-text-embedding-flash" and dimension > 1024)
+        ):
             raise ConfigError("unsupported qwen3.7-text-embedding dimension")
         if model not in _QWEN_MODELS:
             raise ConfigError("unsupported Qwen embedding model")

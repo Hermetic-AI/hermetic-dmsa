@@ -18,10 +18,9 @@ import {
   previewBanner,
   proxy,
   failure,
-  code,
-  textOf,
 } from "./experiment-contracts.js";
-import { readDemoState, writeDemoState, samples } from "./experiment-preview.js";
+import { showSamples } from "./dataset-samples.js";
+import { readDemoState, writeDemoState } from "./experiment-preview.js";
 export async function render(ctx) {
   const ctrl = new AbortController(),
     c = client(ctrl.signal),
@@ -41,15 +40,26 @@ export async function render(ctx) {
     if (!ds) throw Error("找不到这个数据集。");
     const box = h("div");
     root.append(
-      head(ds.name, ds.storage === "import"
-        ? [ds.source_path, "已导入 " + ds.total_cases + " 题", ds.format === "fh" ? "FH · " + ds.part + " · " + ds.keyword_cases + " 题用关键词作参考" : "标准化副本"].join(" · ")
-        : ds.source_path, link("数据集中心", target(ctx, "/datasets")), link("发起对比", url(ds.storage === "import" ? "导入全量" : ""))),
+      head(
+        ds.name,
+        ds.storage === "import"
+          ? [
+              ds.source_path,
+              "已导入 " + ds.total_cases + " 题",
+              ds.part && (ds.part !== "all" || ds.keyword_cases)
+                ? "分组 " + ds.part + " · " + ds.keyword_cases + " 题用关键词作参考"
+                : "标准化副本",
+            ].join(" · ")
+          : ds.source_path,
+        link("数据集中心", target(ctx, "/datasets")),
+        link("发起对比", url(ds.storage === "import" ? "导入全量" : "")),
+      ),
     );
     if (demo) root.append(previewBanner(ctx, "/datasets"));
     root.append(
       tabs({
         items: [
-          { id: "preview", label: "样本预览" },
+          { id: "preview", label: "样本列表" },
           { id: "splits", label: "切片管理", count: ds.splits.length },
         ],
         active: splitTab ? "splits" : "preview",
@@ -126,86 +136,7 @@ export async function render(ctx) {
         }),
       );
     } else {
-      const rows = demo
-        ? ds.samples || samples().map(({ wrong, ...row }) => row)
-        : (await c.preview(id)).items;
-      const table = h("div"),
-        search = input("", { type: "search", placeholder: "搜索样本、类别或问题", oninput: draw });
-      function draw() {
-        const query = search.value.trim().toLowerCase();
-        const filtered = rows.filter((row) =>
-          [row.case_id, row.query, row.category, textOf(row.ground_truth)]
-            .join(" ")
-            .toLowerCase()
-            .includes(query),
-        );
-        function show(row) {
-          openDrawer({
-            title: row.case_id,
-            subtitle: row.category,
-            width: 620,
-            body: h(
-              "div",
-              { class: "stack" },
-              h("strong", {}, row.query),
-              h("div", { class: "xp-dimension" }, "参考答案", h("strong", {}, textOf(row.ground_truth))),
-              row.sessions.map((session, i) =>
-                h(
-                  "div",
-                  { class: "stack" },
-                  h("strong", {}, "会话 " + (i + 1)),
-                  Array.isArray(session)
-                    ? session.map((t) =>
-                        h(
-                          "blockquote",
-                          { class: "xp-memory" },
-                          (t.role === "user" ? "用户" : t.role || "记录") + " · " + textOf(t.content ?? t),
-                        ),
-                      )
-                    : code(session),
-                ),
-              ),
-              h("details", {}, h("summary", {}, "标准样本 JSON"), code(row)),
-            ),
-          });
-        }
-        replace(
-          table,
-          dataTable({
-            rows: filtered,
-            onRowClick: show,
-            columns: [
-              {
-                key: "case_id",
-                label: "样本 ID",
-                render: (x) =>
-                  button(x.case_id, (e) => {
-                    e.stopPropagation();
-                    show(x);
-                  }),
-              },
-              { key: "category", label: "类别" },
-              {
-                key: "query",
-                label: "问题",
-                render: (x) => h("span", { class: "xp-query", title: x.query }, x.query),
-              },
-              { key: "ground_truth", label: "参考答案", render: (x) => textOf(x.ground_truth) },
-            ],
-          }),
-        );
-      }
-      replace(
-        box,
-        panel({
-          title: "标准化样本",
-          subtitle: "在前 " + rows.length + " 条样本中搜索，点击查看原始对话。",
-          actions: search,
-          body: table,
-          foot: h("details", {}, h("summary", {}, "字段映射"), code(ds.field_mapping || {})),
-        }),
-      );
-      draw();
+      await showSamples(box, ds, demo, ctrl.signal);
     }
   } catch (e) {
     root.append(failure(e), link("返回数据集中心", target(ctx, "/datasets")));

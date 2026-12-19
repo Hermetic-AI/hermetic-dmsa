@@ -8,6 +8,7 @@ from typing import Any
 
 import httpx
 
+from dmsa.local_config import memory_defaults
 from dmsa.mcp_server.coding_memory import CodingMemoryMCPServer
 from dmsa.mcp_server.protocol import JsonRpcRequest, make_response
 from dmsa.observability import get_logger
@@ -21,6 +22,7 @@ class RemoteMemoryMCPServer(CodingMemoryMCPServer):
     def __init__(self, url: str, key: str, scope: str) -> None:
         """绑定私有 Compose 网络或本机服务及默认项目 scope。"""
         self.scope = scope
+        self.top_k = memory_defaults().top_k
         self.client = httpx.Client(
             trust_env=False, base_url=url, headers={"Authorization": f"Bearer {key}"}, timeout=180
         )
@@ -40,7 +42,7 @@ class RemoteMemoryMCPServer(CodingMemoryMCPServer):
                     "/search",
                     json={
                         "query": args.get("query"),
-                        "top_k": args.get("top_k", 5),
+                        "top_k": args.get("top_k", self.top_k),
                         "user_id": self.scope,
                         "task_id": args.get("task_id"),
                         "repo": args.get("repo", ""),

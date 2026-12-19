@@ -46,15 +46,16 @@ theme:
 
 plugins: []
 hooks:
-  - principles_docs.py
-  - mkdocs_hooks.py
-  - workspace_docs.py
+  - ./principles_docs.py
+  - ./mkdocs_hooks.py
+  - ./workspace_docs.py
   - ./current_docs.py
 extra_css:
   - assets/docs.css
   - assets/current.css
 extra_javascript:
   - assets/find.js
+  - assets/retrieval-lesson.js
 markdown_extensions:
   - admonition
   - attr_list
@@ -76,12 +77,114 @@ validation:
 nav:
   - 当前版本: index.md
   - 技术博客: blog/index.md
+  - 数据集与评测:
+      - 专栏导读: blog/datasets/index.md
+      - 一、基础知识:
+          - 01 数据集的概念与类型: blog/datasets/01-samples.md
+          - 02 文件格式与 Schema: blog/datasets/02-formats.md
+          - 03 数据划分与质量控制: blog/datasets/03-splits.md
+          - 04 检索指标与评分: blog/datasets/04-metrics.md
+          - 05 评测基准与对照实验: blog/datasets/05-memory.md
+      - 二、数据集构建与治理:
+          - 06 数据采集与采样方法: blog/datasets/06-sampling.md
+          - 07 数据标注与金标准: blog/datasets/07-annotation.md
+          - 08 合成数据生成: blog/datasets/08-synthesis.md
+          - 09 数据清洗、去重与分布: blog/datasets/09-cleaning.md
+          - 10 数据集版本与生命周期: blog/datasets/10-lifecycle.md
+      - 三、AI 评测指标体系:
+          - 11 分类与概率预测指标: blog/datasets/11-classification.md
+          - 12 自然语言生成评测: blog/datasets/12-generation.md
+          - 13 RAG 系统评测: blog/datasets/13-rag.md
+          - 14 Agent 系统评测: blog/datasets/14-agents.md
+          - 15 大模型裁判: blog/datasets/15-judge.md
+      - 四、统计学与实验设计:
+          - 16 样本量与统计可信度: blog/datasets/16-uncertainty.md
+          - 17 显著性检验与系统比较: blog/datasets/17-comparison.md
+          - 18 对照实验与消融设计: blog/datasets/18-experiments.md
+          - 19 实验公平性与可复现性: blog/datasets/19-reproducibility.md
+      - 五、评测基准设计与研究方法:
+          - 20 评测基准设计: blog/datasets/20-benchmark.md
+          - 21 题目难度与区分度: blog/datasets/21-difficulty.md
+          - 22 评测效度与信度: blog/datasets/22-validity.md
+          - 23 数据污染与基准过拟合: blog/datasets/23-contamination.md
+      - 六、Agent 记忆专项研究:
+          - 24 Agent 记忆能力分类: blog/datasets/24-capabilities.md
+          - 25 公开记忆评测基准: blog/datasets/25-benchmarks.md
+          - 26 记忆贡献与因果归因: blog/datasets/26-attribution.md
+          - 27 持续评测与系统自进化: blog/datasets/27-continuous.md
+      - 七、采样理论与数据分布:
+          - 28 采样理论与代表性: blog/datasets/28-sampling-theory.md
+          - 29 数据分布与概率模型: blog/datasets/29-distributions.md
+          - 30 有效样本量与样本相关性: blog/datasets/30-effective-size.md
+      - 八、信息论与数据价值:
+          - 31 信息熵与信息增益: blog/datasets/31-entropy.md
+          - 32 数据分布的相似性与距离: blog/datasets/32-distance.md
+          - 33 数据价值与样本选择: blog/datasets/33-valuation.md
+      - 九、机器学习与数据集原理:
+          - 34 拟合与泛化能力: blog/datasets/34-generalization.md
+          - 35 交叉验证与重采样: blog/datasets/35-cross-validation.md
+          - 36 学习范式与数据需求: blog/datasets/36-learning.md
+      - 十、大模型专用数据集技术:
+          - 37 大模型训练数据结构: blog/datasets/37-training-data.md
+          - 38 词元化与数据编码: blog/datasets/38-tokens.md
+          - 39 数据配比与课程学习: blog/datasets/39-mixture.md
+      - 十一、数据工程与底层存储:
+          - 40 行式与列式存储: blog/datasets/40-storage.md
+          - 41 大规模数据加载: blog/datasets/41-loading.md
+          - 42 数据流水线与质量自动化: blog/datasets/42-pipelines.md
+      - 十二、高级评测科学:
+          - 43 评分函数与指标聚合: blog/datasets/43-aggregation.md
+          - 44 排名模型与模型竞技场: blog/datasets/44-ranking.md
+          - 45 元评测与裁判校准: blog/datasets/45-meta-evaluation.md
+          - 46 鲁棒性与蜕变测试: blog/datasets/46-robustness.md
+      - 十三、因果推断与贡献归因:
+          - 47 因果推断基础: blog/datasets/47-causality.md
+          - 48 因果效应与贡献分解: blog/datasets/48-contribution.md
+      - 十四、前沿研究与工程实践:
+          - 49 基准饱和与能力边界: blog/datasets/49-saturation.md
+          - 50 动态基准与自适应评测: blog/datasets/50-adaptive.md
+          - 51 自动出题与自动验证: blog/datasets/51-generation-verification.md
+          - 52 数据飞轮与反馈偏差: blog/datasets/52-data-flywheel.md
+          - 53 可验证奖励: blog/datasets/53-verifiable-rewards.md
+          - 54 多模态数据集与评测: blog/datasets/54-multimodal.md
+          - 55 长上下文评测: blog/datasets/55-long-context.md
+          - 56 Agent 轨迹评测: blog/datasets/56-trajectory.md
+          - 57 评测成本优化: blog/datasets/57-budget.md
+          - 58 自动化评测平台架构: blog/datasets/58-platform.md
+  - Agent Memory 技术与研究:
+      - 专栏导读: memory/index.md
+      - 专业术语表: memory/glossary.md
+      - 01 Agent Memory 基础概念:
+          - 01 Agent Memory 的概念与定义: memory/01.md
+          - 02 大语言模型的记忆需求: memory/02.md
+          - 03 Agent Memory 的发展历程: memory/03.md
+          - 04 Memory、Context 与 RAG: memory/04.md
+          - 05 记忆、知识与经验: memory/05.md
+          - 06 Agent Memory 技术全景: memory/06.md
+      - 02 认知科学与记忆理论:
+          - 07 人类记忆系统的基本理论: memory/07.md
+          - 08 短期记忆与长期记忆: memory/08.md
+          - 09 工作记忆: memory/09.md
+          - 10 情景记忆与语义记忆: memory/10.md
+          - 11 程序性记忆: memory/11.md
+          - 12 遗忘与记忆巩固: memory/12.md
+      - 03 Agent Memory 分类体系:
+          - 13 按记忆持续时间分类: memory/13.md
+          - 14 按记忆内容与功能分类: memory/14.md
+          - 15 参数化记忆与非参数化记忆: memory/15.md
+          - 16 显式记忆与隐式记忆: memory/16.md
+          - 17 Token、潜在表示与参数记忆: memory/17.md
+          - 18 记忆的形式、功能与动态过程: memory/18.md
   - 研究进展: evaluation/progress.md
   - 技术原理:
       - 00.1 记忆读写流程: architecture/principles.md
       - 00.2 六个研究方向: algorithms/research.md
-      - 01 条件化局部更新: algorithms/1214-scope.md
-      - 01.1 当前任务状态: algorithms/task-state.md
+      - 01 条件化局部更新:
+          - 条件化局部更新原理: algorithms/1214-scope.md
+          - 01.0 衍生研究总览: algorithms/1214-scope/research.md
+          - 01.1 语义条件提取: algorithms/1214-scope/extraction.md
+          - 01.2 领域自适应条件表示: algorithms/1214-scope/schema.md
+          - 01.3 跨场景记忆修订: algorithms/1214-scope/revision.md
       - 02 库内证据复查: algorithms/1214-recheck.md
       - 03 完整证据组合: algorithms/1214-sets.md
       - 03.1 多条记忆的协同贡献: algorithms/pair-utility.md

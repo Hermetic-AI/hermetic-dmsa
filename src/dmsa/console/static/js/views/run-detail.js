@@ -1,3 +1,4 @@
+import { auditPanel } from "./retrieval.js";
 import { h, replace } from "../dom.js";
 import { getToken } from "../api.js";
 import { panel, stat } from "../components/panel.js";
@@ -95,9 +96,7 @@ export async function render(ctx) {
           h(
             "time",
             { class: "xp-logtime" },
-            Number.isFinite(utc(e.timestamp))
-              ? new Date(utc(e.timestamp)).toLocaleTimeString("en-GB")
-              : "—",
+            Number.isFinite(utc(e.timestamp)) ? new Date(utc(e.timestamp)).toLocaleTimeString("en-GB") : "—",
           ),
           e.level.toUpperCase(),
           h("span", { class: "xp-logproject" }, e.project),
@@ -131,12 +130,31 @@ export async function render(ctx) {
       runs.map((r) => {
         const { failed, completed, total } = r.progress,
           clock = times.get(r.id);
-        const elapsed =
-          r.elapsed_ms ?? (clock?.end ?? (active(r.status) ? Date.now() : NaN)) - clock?.start;
+        const elapsed = r.elapsed_ms ?? (clock?.end ?? (active(r.status) ? Date.now() : NaN)) - clock?.start;
         return h(
           "article",
           { class: "xp-run-card" },
           h("div", { class: "xp-run-title" }, h("strong", {}, runSystemName(r)), stateBadge(r.status)),
+          h(
+            "details",
+            {},
+            h("summary", {}, "冻结配置与模型版本"),
+            h(
+              "pre",
+              { class: "code xp-code" },
+              JSON.stringify(
+                {
+                  requested: r.system_snapshot?.connection?.retrieval || "旧版或其他系统",
+                  models: r.system_snapshot?.execution_models ?? "未记录",
+                  answer_digest: r.system_snapshot?.answer_digest,
+                  implementation: r.system_snapshot?.implementation,
+                  evaluation: r.system_snapshot?.evaluation ?? "历史未知",
+                },
+                null,
+                2,
+              ),
+            ),
+          ),
           h(
             "div",
             { class: "xp-run-metrics" },
@@ -317,6 +335,47 @@ export async function render(ctx) {
     exp = demo ? readDemoState().experiments.find((x) => x.id === id) : await c.detail(id);
     if (!exp?.id || ctrl.signal.aborted) throw Error("实验不存在。");
     for (const run of exp.runs) project.append(option(run.id, runSystemName(run)));
+    const sample = h("div", { class: "stack" });
+    let position = 0;
+    async function inspect(offset) {
+      try {
+        const data = await c.cases(id, { limit: 1, offset });
+        const item = data.items[0];
+        if (!item) return;
+        position = offset;
+        replace(
+          sample,
+          h(
+            "div",
+            { class: "xp-controls" },
+            button("上一题", () => inspect(position - 1), false, { disabled: position === 0 }),
+            h("strong", {}, item.case_id + " · " + (offset + 1) + " / " + data.total),
+            button("下一题", () => inspect(position + 1), false, { disabled: position + 1 >= data.total }),
+          ),
+          h("p", {}, item.query),
+          h(
+            "div",
+            { class: "xp-run-grid" },
+            item.results.map((r) =>
+              h(
+                "article",
+                { class: "xp-run-card" },
+                h(
+                  "strong",
+                  {},
+                  runSystemName(exp.runs.find((x) => x.system_id === r.system_id)) +
+                    " · " +
+                    localStatus(r.status),
+                ),
+                auditPanel(r.audit, r),
+              ),
+            ),
+          ),
+        );
+      } catch (e) {
+        replace(sample, failure(e));
+      }
+    }
     const actions = h(
       "div",
       { class: "xp-controls" },
@@ -345,6 +404,14 @@ export async function render(ctx) {
       summary,
       notice,
       cards,
+      demo
+        ? null
+        : panel({
+            title: "逐题执行记录",
+            subtitle: "已处理候选只说明实际调用。可在对比报告中核对交付顺序和得分。",
+            actions: button("查看本题执行记录", () => inspect(position)),
+            body: sample,
+          }),
       panel({ title: "实时日志", actions, body: terminal, foot: counter }),
       proxy(),
     );

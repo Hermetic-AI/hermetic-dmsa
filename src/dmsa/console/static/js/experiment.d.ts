@@ -32,6 +32,19 @@ export type Params = {
   timeout_sec?: number;
 };
 export type Endpoint = { path: string; method: string };
+export interface RetrievalProfile {
+  semantic_conditions?: "off" | "scan";
+  adaptive_schema?: "off" | "shadow" | "rank" | "aware" | "recall" | "revision" | "semantic" | "compiled" | "verified" | "domain" | "layers";
+  domain_revision?: "off" | "proposal";
+  version: 2;
+  features: Record<"scope_revision" | "support_state" | "recheck" | "evidence_sets" | "source_span", 0 | 1 | 2>;
+  lexical: "legacy" | "cjk23" | "cjk23-protect" | "cjk23-joint";
+  embedding: "off" | "nomic" | "nomic-prefix" | "qwen3-06b" | "qwen3-onnx";
+  fusion: "off" | "weighted_rrf";
+  extraction: "raw" | "rules" | "llm" | "cascade" | "none" | "oracle";
+  reranker: "off" | "qwen3-8b" | "qwen3-8b-pre" | "qwen3-8b-check" | "qwen3-8b-direct";
+  rsi: "off" | "shadow";
+}
 export interface SystemConfig {
   name: string;
   version: string;
@@ -42,7 +55,7 @@ export type SystemInput = SystemConfig &
   (
     | {
         adapter_type: "local_python";
-        connection: { arm: "dmsa" | "sparse" | "no_memory" };
+        connection: { arm: "dmsa"; retrieval?: RetrievalProfile } | { arm: "sparse" | "no_memory" | "mem0" | "memobase" };
       }
     | {
         adapter_type: "http_custom";
@@ -56,7 +69,24 @@ export type SystemInput = SystemConfig &
 export type System = SystemInput & {
   id: string;
   status?: string;
-  health?: { status: string };
+  evaluation?: { score_version: string; sha256: string; seed: number | null; reviewed: boolean | null };
+  execution_models?: Record<string, string>;
+  implementation?: {ruleset: string; worker_sha256: string};
+  answer_digest?: string;
+  health?: SystemHealth;
+};
+export type SystemHealth = {
+  status?: string;
+  ready: boolean;
+  changed?: boolean;
+  id?: string;
+  state?: "running" | "queued" | "interrupted" | "done";
+  stage?: string;
+  started?: number;
+  passed_at?: number;
+  light?: { state: string; at: number; failures?: number };
+  last?: { id?: string; at: number; ok: boolean; hits?: number; elapsed_ms?: number;
+    steps?: Probe["steps"]; error?: string | null };
 };
 export interface Probe {
   ok: boolean;
@@ -74,6 +104,7 @@ export interface Dimension {
   split_name: string;
 }
 export interface Launch extends Dimension {
+  check_ids?: Record<string, string>;
   name: string;
   system_ids: string[];
   overrides: Record<string, Params>;
@@ -114,7 +145,13 @@ export interface Scores {
   f1: number | null;
   judge: number | null;
 }
+type EvidenceMetric = "recall" | "current" | "answer" | "avoid_stale";
 export interface Summary extends Progress, Scores {
+  diagnostic?: boolean;
+  dimensions?: Record<EvidenceMetric,number | null>;
+  denominators?: Record<EvidenceMetric,number>;
+  judge_all?: number | null;
+  unsupported?: number;
   system_id: string;
   name: string;
   category: string | null;
@@ -123,6 +160,9 @@ export interface Summary extends Progress, Scores {
   tokens: number | null;
 }
 export interface Result {
+  audit?: Record<string, unknown>;
+  unsupported?: boolean;
+  dimensions?: Record<EvidenceMetric,boolean | null>;
   system_id: string;
   status: string;
   prediction?: string;
@@ -140,8 +180,24 @@ export interface Client {
   importDataset(data: Record<string, unknown>): Promise<Dataset>;
   dataset(id: string): Promise<Dataset>;
   preview(id: string): Promise<{ items: Sample[] }>;
+  samples(id: string, offset: number, q: string): Promise<{
+    items: (Omit<Sample, "sessions"> & { position: number })[];
+    total: number;
+    matched: number;
+  }>;
+  sample(id: string, position: number): Promise<Sample>;
   split(id: string, data: Omit<Split, "count"> & { count: number | null }): Promise<Split>;
-  systems(): Promise<{ items: System[] }>;
+  health(top: Record<string, number>): Promise<{items: Record<string, SystemHealth>, pending: boolean}>;
+  checks(data: object): Promise<{accepted: number}>;
+  systems(): Promise<{
+    items: System[];
+    retrieval_trials?: boolean;
+    answer_verification?: boolean;
+    direct_evidence?: boolean;
+    retrieval_defaults?: RetrievalProfile;
+    parameter_defaults?: Params;
+    retrieval_error?: string;
+  }>;
   save(id: string | undefined, data: SystemInput): Promise<System>;
   remove(id: string): Promise<unknown>;
   probe(id: string): Promise<Probe>;

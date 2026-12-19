@@ -1,7 +1,7 @@
 ---
 published: "2026-12-15"
 summary: "咖啡、牛奶、再到咖啡，三笔订单能检验重复请求和修改偏好的区别。"
-verified: "2026-12-16"
+verified: "2026-12-18"
 sources:
   - tests/test_joint_01_05.py
   - src/dmsa/memory/coding/models.py
@@ -31,6 +31,8 @@ sources:
 12 月 15 日的 01 与 05 联调记录把当前查询、历史读取、重复请求和重启拆开验证。可在 `tests/test_joint_01_05.py` 查看对应回归用例。部分用例显式启用了实验策略，默认配置的行为需要单独验证。
 
 参阅[条件化更新](../../algorithms/1214-scope.md)和[历史一致性](../../algorithms/1214-state.md)。
+
+例如在[横评](../../api/api-reference.md)中把查询日放在更正之前，带有更晚登记日期的消息不会交给检索系统。这能检查日期边界。要验证同一天里先后两次写入的差别，仍需用库里的修订号。
 
 ??? note "核对依据"
 

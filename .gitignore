@@ -118,6 +118,39 @@ benchmarks/results/*.log
 benchmarks/results/*.jsonl
 benchmarks/results/.*
 
+# 评测运行中的产品副本、对照组源码和本地回放材料
+/benchmarks/results/repair-*/dev.py
+/benchmarks/results/repair-*/dev_e.py
+/benchmarks/results/repair-*/diagnose.py
+/benchmarks/results/repair-*/README*.md
+/benchmarks/results/repair-*/trace*/README.md
+/benchmarks/results/repair-*/product/
+/benchmarks/results/repair-*/**/src/dmsa/
+/benchmarks/results/**/*.json
+/benchmarks/results/**/*.zip
+/benchmarks/results/**/*.log
+/benchmarks/results/**/test-summary.txt
+/benchmarks/results/vertical-travel-*.md
+/benchmarks/memory_api/eval06_delivery/**/*.log
+/benchmarks/memory_api/eval06_delivery/**/*.zip
+
+# 记忆实验的验收快照、日志和复跑结果
+/internal/development/*-memory/repair-*/acceptance/**/*.json
+/internal/development/*-memory/repair-*/acceptance/**/*.jsonl
+/internal/development/*-memory/repair-*/acceptance/**/*.json.gz
+/internal/development/*-memory/repair-*/acceptance/**/*.zip
+/internal/development/*-memory/repair-*/acceptance/work/
+/internal/development/*-memory/repair-*/audit/**/*verification.json
+/internal/development/*-memory/repair-*/audit/**/independent_seal.json
+/internal/development/*-memory/repair-*/audit/independent_blind/author_*.json
+/internal/development/*-memory/repair-*/diagnosis.json
+/internal/development/*-memory/review-*/results.json
+/internal/development/*-memory/plan-*/**/*results.json
+/internal/development/*-memory/plan-*/**/rerun.json
+/internal/development/*-memory/plan-*/m5/diagnostics.json
+/internal/development/*-memory/plan-*/m5/trace.json
+/internal/development/*-memory/plan-*/m5/sealed/*.json
+
 # 本地文档备份与临时 Agent 记录
 /internal/backups/
 /internal/agents/local/

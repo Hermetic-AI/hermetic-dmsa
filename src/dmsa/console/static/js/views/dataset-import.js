@@ -2,198 +2,517 @@ import { h, replace } from "../dom.js";
 import { icon } from "../icons.js";
 import { canWrite } from "../store.js";
 import { openDrawer, openDialog, closeDrawer } from "../components/drawer.js";
-import { button, code, field, input, isPreviewMode, option, target, failure } from "./experiment-contracts.js";
+import {
+  button,
+  code,
+  field,
+  input,
+  isPreviewMode,
+  option,
+  target,
+  failure,
+} from "./experiment-contracts.js";
 import { readDemoState, writeDemoState } from "./experiment-preview.js";
-import { keys, presets, extract } from "./dataset-formats.js";
+import { keys, labels, standard, groups, infer, prepare } from "./dataset-formats.js";
+import { directory, readText, records, verifyFolder } from "./dataset-files.js";
 
-const fh = "FH 差旅原始文件 · arcs.jsonl";
-const labels = ["唯一题号", "历史对话数组", "评测问题", "参考答案", "题目类别"];
+const hint = (text) => h("small", { class: "muted" }, text);
 const example = {
-  case_id: "seat-01", sessions: [[{role: "user", content: "我坐飞机喜欢靠窗。"}]],
-  query: "我喜欢坐哪里？", ground_truth: "靠窗", category: "座位偏好",
+  case_id: "001",
+  sessions: [[{ role: "user", content: "我喜欢科幻小说。" }]],
+  query: "我喜欢哪类小说？",
+  ground_truth: "科幻",
+  category: "阅读偏好",
 };
-const hint = (text) => h("small", {class:"muted"}, text);
-function template() {
-  return h("a", {class:"link", download:"memory-example.jsonl",
-    href:"data:application/octet-stream;charset=utf-8," + encodeURIComponent(JSON.stringify(example) + "\n")},
-    "下载标准样例");
-}
+const template = () =>
+  h(
+    "a",
+    {
+      class: "link",
+      download: "memory-example.jsonl",
+      href:
+        "data:application/octet-stream;charset=utf-8," + encodeURIComponent(JSON.stringify(example) + "\n"),
+    },
+    "下载标准样例",
+  );
 
 export function helpButton() {
-  return button("?", () => openDialog({
-    title:"数据集导入指南",
-    body:h("div",{class:"stack ds-guide"},
-      h("strong",{},"一次导入，重复使用同一套题"),
-      h("div",{},"① 选文件或填路径 → ② 核对格式与前三题 → ③ 保存。评测集是你的题库，本地清单是可浏览的已有文件。切片是固定了内容和顺序的一组题。"),
-      h("div",{},"导入副本会把文件发送给当前控制台，保存转换后的题目到本机横评数据库。移动原文件也能使用。请先脱敏。引用路径只记录地址和映射，之后创建切片时才保存题目。"),
-      h("strong",{},"文件格式和题目格式有什么区别？"),
-      h("div",{},"UTF-8 JSON 可以是一条对象或一组对象，JSONL 每行一个对象。Excel、CSV、Parquet 和压缩包需先转换。数据集名称只用于显示。"),
-      h("div",{},"标准格式每条一题。字段映射告诉系统去哪找数据，例如 $.question 表示用原记录的 question 字段作为评测问题。$ 表示整条记录。"),
-      code(example), template(),
-      h("strong",{},"差旅文件怎么选？"),
-      h("div",{},"选择 FH 目录里的 arcs.jsonl，别选 manifest.json 或 splits 下的索引。先用 dev 调试，train 用于开发，test 留作检验。每道有答案的探针生成一题，对话只取用户和助手正文。"),
-      h("div",{},"优先使用 expected_answer，否则合并 expected_reply_contains 作为参考文本。关键词仅供近似问答评分。无探针、无参考答案的记录会列出跳过数。这里不评删除、拒绝或工具执行是否正确。"),
-      h("strong",{},"其他数据集怎么选？"),
-      h("div",{},"已转好的 FH 和 LongMemEval 使用相同的五个字段。LoCoMo 和 BEAM 要先整理成每条一个问题、唯一题号、对话数组。展开映射可核对原字段名。"),
-      h("div",{},"保存后在详情页选「发起对比」。大文件可引用路径，再到「切片管理」建切片。导入本身不会调用模型或开始评测。")),
-    footer:close=>[button("知道了", close, true)],
-  }), false, {class:"btn ds-help", title:"导入指南", "aria-label":"查看数据集导入指南"});
+  return button(
+    "?",
+    () =>
+      openDialog({
+        title: "数据集导入指南",
+        body: h(
+          "div",
+          { class: "stack ds-guide" },
+          h("strong", {}, "1. 选择来源"),
+          "单个文件和文件夹都支持 UTF-8 JSON 或 JSONL。每次选择一个主文件。文件夹可选配 manifest.json、字段规范、分组索引和质量报告，没有清单也能导入。辅助文件只在浏览器核对，请保留原件。",
+          "引用路径适合已整理成一条一题的大文件。填写控制台允许目录里的路径，保留原文件，然后在详情页创建切片。",
+          h("strong", {}, "2. 核对记录结构"),
+          "一条一题的记录自带问题和答案。一条多题的记录包含一段共享对话和一个问题列表，系统会拆成独立题目。分组来自文件里的实际值。字段名不同时可展开字段映射。",
+          "例如 $.messages 表示从当前记录读取 messages。多题模式的问题、答案、子题编号和关键词相对于每个子题填写。题号由记录编号和子题编号组成，未提供子题编号时使用顺序号。",
+          code(example),
+          template(),
+          h("strong", {}, "3. 检查并确认"),
+          "示例模式只在本标签页处理。切换到真实导入后，校验会发送所选分组的题目到当前控制台。核对参考答案、跳过数和分组，再点「导入」保存并创建固定切片。",
+          "关键词只能作为近似参考文本。没有答案的行为题不能用问答分数评价。请先脱敏。导入不会自动发起评测。",
+        ),
+        footer: (close) => [button("知道了", close, true)],
+      }),
+    false,
+    { class: "btn ds-help", title: "导入指南", "aria-label": "查看数据集导入指南" },
+  );
 }
 
-function summary(result) {
-  const travel = result.format === "fh";
-  return h("div",{class:"stack"},
-    h("div",{class:"ds-ok"}, icon("check",{size:16}),
-      result.total_cases ? "校验通过 · 可导入 " + result.total_cases + " 题" : "前 " + result.items.length + " 题预览通过"),
-    travel ? h("div",{class:"ds-note"},
-      "共 " + result.records + " 条旅程，其他分组 " + result.other_split + " 条，无探针 " + result.no_probe +
-      " 条。跳过 " + result.no_answer + " 道无答案题。" + result.keyword_cases + " 道使用关键词作近似参考。") : null,
-    result.items.map((row,i)=>h("details", {class:"ds-sample", open:i===0},
-      h("summary",{},row.case_id + " · " + row.query),
-      h("div",{}, "参考答案　", typeof row.ground_truth === "string" ? row.ground_truth : JSON.stringify(row.ground_truth)),
-      hint("类别　" + row.category),
-      h("details",{},h("summary",{},"查看标准字段与对话"),code(row)))) );
+function summary(result, demo, allowed) {
+  const n = result.total_cases;
+  return h(
+    "div",
+    { class: "stack" },
+    h(
+      "div",
+      { class: "ds-ok" },
+      icon("check", { size: 16 }),
+      demo ? "本机预览通过 · 未导入" : allowed ? "校验通过 · 等待确认" : "校验通过 · 只读，尚未导入",
+    ),
+    n != null
+      ? h(
+          "div",
+          { class: "ds-note" },
+          h("strong", {}, "所选范围共 " + (n + result.no_answer) + " 道题，其中 " + n + " 道可做问答对比。"),
+          result.no_answer ? h("div", {}, "跳过 " + result.no_answer + " 道无参考答案的题。") : null,
+          result.keyword_cases ? h("div", {}, result.keyword_cases + " 道用关键词近似评分。") : null,
+          hint(
+            "共 " +
+              result.records +
+              " 条记录，其他分组 " +
+              result.other_split +
+              " 条，所选范围无题记录 " +
+              result.no_probe +
+              " 条。",
+          ),
+        )
+      : "已检查前 " + result.items.length + " 题。",
+    result.bundle
+      ? h(
+          "div",
+          { class: "ds-bundle" },
+          h("strong", {}, result.bundle.verified ? "文件夹核对通过" : "文件夹信息"),
+          result.bundle.lines.map((line) => h("div", {}, line)),
+        )
+      : null,
+    hint(
+      demo
+        ? "这里只展示前 " + result.items.length + " 题。要长期保存，请点「切换到真实导入」。"
+        : "下面展示前 " + result.items.length + " 题。",
+    ),
+    result.items.map((row, i) =>
+      h(
+        "details",
+        { class: "ds-sample", open: i === 0 },
+        h("summary", {}, row.case_id + " · " + row.query),
+        h(
+          "div",
+          {},
+          "参考答案　",
+          typeof row.ground_truth === "string" ? row.ground_truth : JSON.stringify(row.ground_truth),
+        ),
+        hint("类别　" + row.category),
+        h("details", {}, h("summary", {}, "查看标准字段与对话"), code(row)),
+      ),
+    ),
+  );
 }
 
-function localPreview(data) {
-  const rows = data.filename.toLowerCase().endsWith(".jsonl")
-    ? data.content.split(/\r?\n/).filter(s=>s.trim()).slice(0,3).map(s=>JSON.parse(s)) : JSON.parse(data.content);
-  const items = (Array.isArray(rows) ? rows : [rows]).slice(0,3).map(row =>
-    Object.fromEntries(keys.map(k=>[k,extract(row,data.field_mapping[k])])));
-  if (!items.length || items.some(x=>!Array.isArray(x.sessions) || keys.some(k=>x[k]==null)))
-    throw Error("请检查映射。FH 原始文件请退出交互预览后导入。");
-  return {items};
-}
-
-export function register(ctx,c,path="") {
-  const demo = isPreviewMode(ctx), allowed = demo || canWrite();
-  let reference = !!path, checked = null, busy = false, autoName = "";
-  const name = input("",{placeholder:"例如 差旅偏好 · 开发集",required:true});
-  const source = input(path,{placeholder:"例如 datasets/travel/questions.jsonl",oninput:reset});
-  const picker = input("",{type:"file",accept:".json,.jsonl",class:"ds-file","aria-label":"选择数据文件"});
-  const fileLabel = h("strong",{},"选择 JSON 或 JSONL 文件");
-  const fileBox = h("label",{class:"ds-pick"},picker,icon("upload",{size:23}),fileLabel,
-    hint("UTF-8 · 最大 32 MiB · " + (demo?"只在本标签页处理":"点击校验后发送到当前控制台")));
-  const preset = h("select",{class:"select",onchange:applyFormat},option(fh,fh),Object.keys(presets).map(x=>option(x,x)));
-  preset.value = "标准格式";
-  const part = h("select",{class:"select",onchange:reset},
-    option("dev","dev · 开发验证"), option("train","train · 开发训练"),option("test","test · 测试"),
-    option("all","全部分组 · 含未分组记录"));
-  const fields = keys.map(k=>input("$."+k,{class:"input mono",oninput:reset}));
-  const mapping = h("details",{class:"ds-map"},
-    h("summary",{},"查看或调整字段映射 · 5 项"),
-    hint("例如 $.question 表示读取每道题的 question 字段。"),
-    h("div",{class:"form-grid"},fields.map((f,i)=>field(labels[i]+" · "+keys[i],f))));
-  const subset = field("差旅分组",part,"只导入当前分组中有参考答案的探针。未分组的文件选「全部分组」。");
-  const formatHint = h("div",{class:"muted"});
-  const modes = h("div",{class:"ds-modes"});
-  const where = h("div"), pane = h("div",{"aria-live":"polite"}), notice = h("div",{class:"ds-notice",role:"alert"});
-  const check = button("校验并预览",inspect);
-  const save = button("",submit,true);
-  const form = h("fieldset",{class:"ds-form stack"},
-    demo ? null : modes, where,
-    h("div",{class:"ds-line"},field("数据集名称",name),field("题目格式",preset)),
-    formatHint,subset,mapping,
-    h("div",{class:"ds-bar"},h("strong",{},"样本预览 · 前 3 题"),check),pane);
+// 从示例切换时只在本页短暂保留选择，不将文件写入 URL 或浏览器缓存。
+let pending;
+export function register(ctx, c, path = "") {
+  const demo = isPreviewMode(ctx),
+    allowed = demo || canWrite();
+  const resume = !demo && ctx.query?.import === "1" && !path ? pending : null;
+  if (resume) pending = null;
+  let mode = "",
+    folder = null,
+    selected = null,
+    rows = [],
+    checked = null,
+    busy = false,
+    autoName = "";
+  const name = input("", { placeholder: "例如 阅读偏好 · 验证集", required: true });
+  const source = input(path, { placeholder: "例如 datasets/questions.jsonl", oninput: reset });
+  const modes = h("div", { class: "ds-modes" }),
+    where = h("div"),
+    notice = h("div", { class: "ds-notice", role: "alert" });
+  const pane = h("div", { "aria-live": "polite" });
+  const picker = input("", {
+    type: "file",
+    accept: ".json,.jsonl",
+    class: "ds-file",
+    "aria-label": "选择数据文件",
+  });
+  const folderPicker = input("", {
+    type: "file",
+    webkitdirectory: true,
+    multiple: true,
+    class: "ds-file",
+    "aria-label": "选择数据集文件夹",
+  });
+  const fileLabel = h("strong");
+  const main = h("select", { class: "select", onchange: () => selectMain(main.value) });
+  const mainField = field("主数据文件", main, "每次导入一个文件。清单和校验材料只在浏览器核对。");
+  const shape = h(
+    "select",
+    {
+      class: "select",
+      onchange: () => {
+        drawFields();
+        reset();
+      },
+    },
+    option("flat", "一条记录一道题"),
+    option("nested", "一条记录多道题"),
+  );
+  const shapeField = field("记录结构", shape);
+  const part = h("select", {
+    class: "select",
+    onchange: () => {
+      suggestName();
+      reset();
+    },
+  });
+  const subset = field("数据分组", part, "分组来自所选文件。只会导入当前范围内有参考答案的题目。");
+  const mapping = h("details", { class: "ds-map" });
+  const fields = Object.fromEntries(
+    Object.keys(labels).map((k) => [k, input("", { class: "input mono", oninput: reset })]),
+  );
+  const paths = () => Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.value.trim()]));
+  const save = button("", submit, !demo),
+    check = button("校验并预览", inspect);
+  const switchMode = button(
+    "切换到真实导入",
+    () => {
+      if (busy) return;
+      const next = {
+        mode,
+        selected,
+        folder,
+        main: main.value,
+        name: name.value,
+        part: part.value,
+        shape: shape.value,
+        paths: paths(),
+      };
+      pending = next;
+      setTimeout(() => {
+        if (pending === next) pending = null;
+      }, 30000);
+      ctx.navigate("/datasets?import=1");
+    },
+    true,
+  );
+  const form = h(
+    "fieldset",
+    { class: "ds-form stack" },
+    modes,
+    where,
+    mainField,
+    h("div", { class: "ds-line" }, field("数据集名称", name), shapeField),
+    subset,
+    mapping,
+    h("div", { class: "ds-bar" }, h("strong", {}, "校验结果"), check),
+    pane,
+  );
+  function lock(value) {
+    busy = form.disabled = value;
+    switchMode.disabled = value;
+    save.disabled = value || !checked || !allowed;
+  }
   function reset() {
     checked = null;
     save.disabled = true;
-    save.textContent = demo ? "保存预览" : reference ? "注册引用" : "确认导入";
+    save.textContent = demo ? "仅保存到示例" : mode === "path" ? "注册引用" : "确认导入";
     replace(notice);
-    replace(pane,hint(reference?"只校验前 3 题。创建切片时会读取原文件。":"先校验文件，再核对题目和参考答案。"));
-  }
-  function applyFormat() {
-    const raw = preset.value === fh;
-    mapping.hidden = raw;
-    subset.hidden = !raw;
-    if (!raw) fields.forEach((f,i)=>f.value="$."+presets[preset.value][i]);
-    replace(formatHint,raw?"选主文件 arcs.jsonl。无答案的行为题会跳过，关键词只用于近似问答评分。":
-      preset.value.includes("按题展开")?"需预先展开为每条一题，对话为数组，题号不能重复。":
-      preset.value === "标准格式"?"每条一题，包含题号、历史对话、问题、参考答案和类别。":
-      "读取 question_id、haystack_sessions、question、answer 和 question_type。");
-    reset();
-  }
-  function choose(ref) {
-    reference = ref;
-    preset.options[0].hidden = preset.options[0].disabled = ref || demo;
-    if ((ref || demo) && preset.value===fh) preset.value="标准格式";
-    replace(modes,...["导入副本","引用路径"].map((label,i)=>button(
-      [icon(i?"folder":"upload",{size:16}),label],()=>choose(!!i),false,{"aria-pressed":String(ref===!!i)})));
-    replace(where,ref ? field("本地文件路径",source,"填控制台项目内的相对路径，或允许目录内的绝对路径。原文件需保留。"):
-      h("div",{class:"stack"},fileBox,h("div",{class:"ds-bar"},hint(demo?"只预览前三题。":"本机保存标准化题目，自动创建全量切片。请先脱敏。"),template())));
-    applyFormat();
-  }
-  picker.onchange = async () => {
-    reset();
-    const file = picker.files[0];
-    fileLabel.textContent = file ? file.name+" · "+(file.size/1048576).toFixed(2)+" MiB" : "选择 JSON 或 JSONL 文件";
-    if (!file) return;
-    if (!name.value || name.value===autoName) name.value = autoName = file.name.replace(/\.jsonl?$/i,"");
-    const prefix = (await file.slice(0,65536).text()).trimStart();
-    if (file !== picker.files[0] || reference) return;
-    preset.value = !demo && (file.name.toLowerCase()==="arcs.jsonl" || (prefix.includes('"turns"') && prefix.includes('"probes"'))) ? fh :
-      prefix.includes('"haystack_sessions"') ? "LongMemEval" : prefix.includes('"sample_id"') ? "LoCoMo（按题展开）" :
-      prefix.includes('"history"') && !prefix.includes('"case_id"') ? "BEAM（按题展开）" : "标准格式";
-    if (preset.value===fh) part.value = prefix.includes('"split"') ? "dev" : "all";
-    applyFormat();
-  };
-  function lock(value) {
-    busy = form.disabled = value;
-    save.disabled = value || !checked || !allowed;
+    replace(
+      pane,
+      hint(
+        mode === "path"
+          ? "路径引用只预览前 3 题。"
+          : selected
+            ? "已读取 " + rows.length + " 条记录，请点击「校验并预览」。"
+            : folder
+              ? "请选择主数据文件。"
+              : "等待选择文件或文件夹。",
+      ),
+    );
   }
   function showError(e) {
-    const msg = (!e.status || e.status===400) && /[\u4e00-\u9fff]/.test(e.message) ? e.message :
-      e.status===404?"控制台接口尚未更新，请重启控制台。":null;
-    replace(notice,msg?h("div",{class:"alert alert-bad"},msg):failure(e));
+    replace(notice);
+    const msg = /dataset root/.test(e.message)
+      ? "请检查允许目录和路径，或直接选择文件。"
+      : e.status === 404
+        ? "后端未提供当前接口，请检查控制台版本。"
+        : (!e.status || e.status === 400) && /[\u4e00-\u9fff]/.test(e.message)
+          ? e.message
+          : null;
+    replace(
+      pane,
+      h(
+        "div",
+        { class: "ds-fail", role: "alert" },
+        h("strong", {}, checked ? "保存失败" : "校验未通过 · 没有导入任何数据"),
+        msg || failure(e),
+      ),
+    );
+    pane.scrollIntoView?.({ block: "nearest" });
   }
+  function suggestName() {
+    if (!selected || (name.value && name.value !== autoName)) return;
+    const base = folder ? selected.webkitRelativePath.split("/")[0] : selected.name.replace(/\.jsonl?$/i, "");
+    name.value = autoName = base + (part.value ? " · " + part.value : "");
+  }
+  function drawGroups(preferred) {
+    const values = groups(rows, fields.split.value.trim());
+    replace(
+      part,
+      option("", "全部记录"),
+      values.map((x) => option(x, x)),
+    );
+    subset.hidden = !values.length;
+    part.value = values.includes(preferred)
+      ? preferred
+      : values.find((x) => /^(dev|validation|valid)$/i.test(x)) || "";
+    if (preferred === "") part.value = "";
+    suggestName();
+  }
+  fields.split.addEventListener("change", () => {
+    try {
+      drawGroups();
+      reset();
+    } catch (e) {
+      showError(e);
+    }
+  });
+  function drawFields() {
+    const multi = shape.value === "nested";
+    shapeField.hidden = mode === "path";
+    mapping.hidden = !selected && mode !== "path";
+    const top = multi
+      ? ["case_id", "sessions", "category", "questions", "split"]
+      : mode === "path"
+        ? keys
+        : [...keys, "split"];
+    const grid = (ks) =>
+      h(
+        "div",
+        { class: "form-grid" },
+        ks.map((k) => field(labels[k] + " · " + k, fields[k])),
+      );
+    replace(
+      mapping,
+      h("summary", {}, "查看或调整字段映射"),
+      hint("例如 $.messages 表示读取记录中的 messages。"),
+      grid(top),
+      multi
+        ? [h("strong", {}, "每道子题的字段"), grid(["query", "ground_truth", "question_id", "keywords"])]
+        : null,
+    );
+  }
+  function choose(next) {
+    if (next === mode) return;
+    mode = next;
+    folder = null;
+    selected = null;
+    rows = [];
+    if (name.value === autoName) name.value = autoName = "";
+    picker.value = folderPicker.value = "";
+    mainField.hidden = subset.hidden = true;
+    shape.value = "flat";
+    mapping.open = false;
+    for (const [k, f] of Object.entries(fields)) f.value = standard[k] || "";
+    const options = [
+      ["file", "单个文件", "file"],
+      ["folder", "文件夹", "folder"],
+    ];
+    if (!demo) options.push(["path", "引用路径", "folder"]);
+    replace(
+      modes,
+      ...options.map(([id, label, glyph]) =>
+        button([icon(glyph, { size: 16 }), label], () => choose(id), false, {
+          "aria-pressed": String(id === mode),
+        }),
+      ),
+    );
+    fileLabel.textContent = mode === "folder" ? "选择包含数据文件的文件夹" : "选择 JSON 或 JSONL 文件";
+    replace(
+      where,
+      mode === "path"
+        ? field("本地文件路径", source, "适用于一条一题。填写控制台允许目录内的路径，原文件需保留。")
+        : h(
+            "div",
+            { class: "stack" },
+            h(
+              "label",
+              { class: "ds-pick" },
+              mode === "folder" ? folderPicker : picker,
+              icon("upload", { size: 23 }),
+              fileLabel,
+              hint(demo ? "只在本机浏览器中处理。" : "点击校验后，只向当前控制台发送所选范围的题目。"),
+            ),
+            h("div", { class: "ds-bar" }, hint("UTF-8 · JSON 或 JSONL · 单文件最大 32 MiB"), template()),
+          ),
+    );
+    drawFields();
+    reset();
+  }
+  async function selectMain(key, restore) {
+    selected = null;
+    rows = [];
+    subset.hidden = true;
+    drawFields();
+    reset();
+    const file = folder ? folder.paths.get(key) : restore?.selected || picker.files[0];
+    if (!file) return;
+    lock(true);
+    try {
+      if (!/\.jsonl?$/i.test(file.name)) throw Error("请选择 JSON 或 JSONL 文件。");
+      rows = records(await readText(file), file.name);
+      const first = rows[0];
+      if (first && ((first.counts && first.schema_version && !first.query) ||
+          (first.split && Object.keys(first).every(k => /_id$|^id$|^split$|_groups$/.test(k)))))
+        throw Error("这是清单或分组索引，缺少完整题目。请选择包含对话和问题的主文件。");
+      const detected = infer(rows);
+      const autoPaths = restore?.paths || detected.paths;
+      for (const [k, f] of Object.entries(fields)) f.value = autoPaths[k] || "";
+      shape.value = restore?.shape || (detected.nested ? "nested" : "flat");
+      selected = file;
+      fileLabel.textContent =
+        (folder ? file.webkitRelativePath.split("/")[0] : file.name) +
+        " · " +
+        (file.size / 1048576).toFixed(2) +
+        " MiB";
+      drawGroups(restore?.part);
+      if (restore?.name) name.value = restore.name;
+      drawFields();
+      reset();
+    } catch (e) {
+      fileLabel.textContent = "点击重新选择";
+      selected = null;
+      showError(e);
+    } finally {
+      lock(false);
+    }
+  }
+  function selectDirectory(files, restore) {
+    folder = null;
+    selected = null;
+    rows = [];
+    mainField.hidden = subset.hidden = true;
+    drawFields();
+    reset();
+    try {
+      folder = directory(files);
+      fileLabel.textContent = "已选择文件夹 · " + folder.candidates.length + " 个候选文件";
+      replace(
+        main,
+        option("", "请选择含题目的文件"),
+        folder.candidates.map((p) => option(p, p)),
+      );
+      main.value = restore?.main || folder.initial;
+      mainField.hidden = false;
+      selectMain(main.value, restore);
+    } catch (e) {
+      fileLabel.textContent = "点击重新选择";
+      showError(e);
+    }
+  }
+  folderPicker.onchange = () => selectDirectory(folderPicker.files);
+  picker.onchange = () => selectMain("");
   async function inspect() {
     if (busy) return;
-    reset(); lock(true);
-    check.textContent="校验中…";
+    if (mode !== "path" && !selected && pane.querySelector(".ds-fail")) {
+      pane.scrollIntoView?.({ block: "nearest" });
+      return;
+    }
+    reset();
+    lock(true);
+    check.textContent = "校验中…";
+    replace(pane, "正在检查数据…");
     try {
-      const data = preset.value===fh ? {format:"fh",part:part.value} :
-        {field_mapping:Object.fromEntries(keys.map((k,i)=>[k,fields[i].value.trim()]))};
-      if (reference) {
-        if (!source.value.trim()) throw Error("请填写路径。");
-        data.source_path=source.value.trim();
+      let data, result;
+      const config = { nested: shape.value === "nested", paths: paths(), part: part.value };
+      if (mode === "path") {
+        if (!source.value.trim() || keys.some((k) => !config.paths[k])) throw Error("请填写路径和字段映射。");
+        data = {
+          source_path: source.value.trim(),
+          field_mapping: Object.fromEntries(keys.map((k) => [k, config.paths[k]])),
+        };
+        result = await c.checkDataset(data);
       } else {
-        const file=picker.files[0];
-        if (!file || !/\.jsonl?$/i.test(file.name)) throw Error("请选择 JSON 或 JSONL 文件。");
-        if (file.size>32*1048576) throw Error("文件超过 32 MiB，请拆分或引用路径。");
-        data.filename=file.name;
-        try { data.content=new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer()); }
-        catch { throw Error("文件无法读取，请检查 UTF-8 编码。"); }
+        if (!selected) throw Error("请先选择包含题目的主文件。");
+        const bundle = folder ? await verifyFolder(folder, main.value, rows, config) : null;
+        const prepared = prepare(rows, config, selected.name);
+        data = prepared.data;
+        result = { ...prepared.summary, bundle };
+        if (!demo) {
+          const response = await c.checkDataset(data);
+          if (response.total_cases !== result.total_cases)
+            throw Error("本机和控制台题数不一致，请核对字段。");
+          result.items = response.items;
+        }
       }
-      const result=demo?localPreview(data):await c.checkDataset(data);
-      replace(pane,summary(result));
-      checked={data,result};
-      if (!reference && !demo) save.textContent="导入 "+result.total_cases+" 题";
-      pane.scrollIntoView?.({block:"nearest"});
-    } catch(e) { showError(e); }
-    finally {check.textContent="校验并预览";lock(false);}
+      replace(pane, summary(result, demo, allowed));
+      checked = { data, result };
+      if (mode !== "path" && !demo) save.textContent = "导入 " + result.total_cases + " 题";
+      pane.querySelector(".ds-ok")?.scrollIntoView?.({ block: "nearest" });
+    } catch (e) {
+      showError(e);
+    } finally {
+      check.textContent = "校验并预览";
+      lock(false);
+    }
   }
   async function submit() {
     if (!checked || !allowed || busy || !name.reportValidity()) return;
     if (!name.value.trim()) return showError(Error("请填写名称。"));
     lock(true);
-    replace(notice,"正在保存…");
+    replace(notice, "正在保存…");
     try {
-      const {data,result}=checked;
-      data.name=name.value.trim();
+      const { data, result } = checked;
+      data.name = name.value.trim();
       let saved;
       if (demo) {
-        saved={id:"local-"+Date.now(),name:data.name,source_path:data.filename,field_mapping:data.field_mapping,
-          total_cases:result.items.length,splits:[],samples:result.items};
-        const state=readDemoState();
+        saved = {
+          id: "local-" + Date.now(),
+          name: data.name,
+          source_path: data.filename,
+          field_mapping: data.field_mapping,
+          total_cases: result.items.length,
+          splits: [],
+          samples: result.items,
+        };
+        const state = readDemoState();
         state.datasets.unshift(saved);
         writeDemoState(state);
-      } else saved=reference?await c.register(data):await c.importDataset(data);
+      } else saved = mode === "path" ? await c.register(data) : await c.importDataset(data);
       closeDrawer();
-      ctx.navigate(target(ctx,"/datasets/"+encodeURIComponent(saved.id)));
-    } catch(e) { showError(e);lock(false); }
+      ctx.navigate(target(ctx, "/datasets/" + encodeURIComponent(saved.id)));
+    } catch (e) {
+      showError(e);
+      lock(false);
+    }
   }
-  choose(reference);
-  openDrawer({width:680,title:h("div",{class:"row-tight"},demo?"预览数据集":"导入数据集",helpButton()),
-    subtitle:demo?"交互预览仅保存前三条。退出预览后可真实导入。":allowed?"选择数据来源，核对题目后保存。":"当前只读，可校验。保存需启动时启用 --allow-writes。",
-    body:form,footer:close=>[notice,button("取消",close),save]});
+  choose(path ? "path" : resume?.mode || "file");
+  openDrawer({
+    width: 680,
+    title: h("div", { class: "row-tight" }, demo ? "预览数据集" : "导入数据集", helpButton()),
+    subtitle: demo
+      ? "示例模式 · 只在浏览器查看，可带着文件切换到真实导入。"
+      : allowed
+        ? "按内容识别题目结构，核对后保存。"
+        : "只读模式 · 可校验，保存需启用 --allow-writes。",
+    body: form,
+    footer: (close) => [notice, button("取消", close), save, demo ? switchMode : null],
+  });
+  if (resume?.folder) selectDirectory([...resume.folder.paths.values()], resume);
+  else if (resume?.selected) selectMain("", resume);
 }

@@ -989,7 +989,7 @@ const experimentFixture = {
   id: "experiment-1", name: "Travel Smoke", dataset_id: datasetFixture.id, split_name: "smoke",
   status: "completed", runs: [runFixture], created_at: "2026-01-01T00:00:00Z",
 };
-const sampleFixture = { case_id: "FH-001", category: "酒店", sessions: [], query: "住在哪里？", ground_truth: "上海" };
+const sampleFixture = { case_id: "CASE-001", category: "酒店", sessions: [], query: "住在哪里？", ground_truth: "上海" };
 const PAYLOADS = [
   ["/api/systems", () => ({ items: [systemFixture] })],
   ["/api/experiments/", (path) => {
@@ -1003,7 +1003,8 @@ const PAYLOADS = [
     return experimentFixture;
   }],
   ["/api/experiments", () => ({ items: [experimentFixture] })],
-  ["/api/datasets/ds-1/preview", () => ({ items: [sampleFixture] })],
+  ["/api/datasets/ds-1/samples", () => ({ items: [{ ...sampleFixture, position: 0 }], total: 1, matched: 1 })],
+  ["/api/datasets/ds-1/samples/0", () => sampleFixture],
   ["/api/datasets/ds-1", () => datasetFixture],
   ["/api/health", () => ({ status: "ok", database: "/tmp/memory.sqlite", capabilities: { writes: false, jobs: false, models: false, token_required: false } })],
   ["/api/overview", () => ({
@@ -1439,7 +1440,7 @@ const CONTEXTS = [
 
 const comparisonViews = new Map([
   ["datasets.js", "数据集中心"],
-  ["dataset-detail.js", "FH-001"],
+  ["dataset-detail.js", "CASE-001"],
   ["systems.js", "已接入项目"],
   ["runs.js", "实验记录"],
   ["run-detail.js", "实时日志"],
@@ -1487,11 +1488,11 @@ async function runModule(entry, root) {
     children = Math.max(children, result.childNodes.length);
     const evaluationContent = {
       "datasets.js": "本地清单",
-      "dataset-detail.js": "FH-001",
+      "dataset-detail.js": "CASE-001",
       "systems.js": "Local",
       "runs.js": "Travel Smoke",
       "run-detail.js": "实时日志",
-      "run-compare.js": "FH-001",
+      "run-compare.js": "CASE-001",
       "leaderboards.js": "项目排名",
     }[path.basename(entry.file)];
     // 报告和榜单在渲染外框后异步填充表格，等当前桩请求的微任务执行完。
@@ -1517,7 +1518,7 @@ async function runModule(entry, root) {
   if (isView && expected) {
     const before = requests.length;
     const ctx = buildContext({
-      params: { datasetId: "demo-fh-travel", experimentId: "preview-travel-01" },
+      params: { datasetId: "demo-memory", experimentId: "preview-travel-01" },
       query: { preview: "1" },
     });
     try {

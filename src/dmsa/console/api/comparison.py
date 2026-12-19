@@ -7,14 +7,25 @@ import json
 from collections.abc import AsyncIterator
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Path, Query, Request
 from fastapi.responses import StreamingResponse
 
+from dmsa.console.api.system_checks import attach_checks
 from dmsa.console.app_state import AppState
-from dmsa.console.comparison import config, dataset_import, datasets, experiments, reports
+from dmsa.console.comparison import (
+    config,
+    dataset_import,
+    dataset_pages,
+    datasets,
+    experiments,
+    health,
+    reports,
+)
+from dmsa.console.comparison.profiles import project_profile
 from dmsa.console.comparison.store import Json, encode, one, uid
 from dmsa.console.serializers import with_official_badge as badge
-from dmsa.errors import ConsoleError
+from dmsa.errors import ConfigError, ConsoleError
+from dmsa.local_config import project_params
 
 
 async def _body(request: Request) -> Json:
@@ -76,6 +87,21 @@ def build_router(state: AppState) -> APIRouter:
         with store.open() as db:
             return datasets.describe(db, settings, key)
 
+    @router.get("/datasets/{key}/samples")
+    def samples(
+        key: str,
+        offset: Annotated[int, Query(ge=0, le=2**63 - 1)] = 0,
+        limit: Annotated[int, Query(ge=1, le=500)] = 500,
+        q: Annotated[str, Query(max_length=512)] = "",
+    ) -> Json:
+        """按原顺序浏览或搜索全量标准化样本。"""
+        return dataset_pages.page(store, settings, key, offset, limit, q)
+
+    @router.get("/datasets/{key}/samples/{position}")
+    def sample(key: str, position: Annotated[int, Path(ge=0, le=2**63 - 1)]) -> Json:
+        """读取一条完整样本及其对话。"""
+        return dataset_pages.detail(store, settings, key, position)
+
     @router.get("/datasets/{key}/splits")
     def splits(key: str) -> Json:
         """列出冻结切片。"""
@@ -88,13 +114,32 @@ def build_router(state: AppState) -> APIRouter:
 
     @router.get("/systems")
     def systems() -> Json:
-        """列出项目。"""
+        """仅返回校验过的开关，不暴露其他 TOML 段，文件出错时旧项目仍可读。"""
+        settings_data: Json = {}
+        try:
+            settings_data = {
+                "retrieval_defaults": project_profile({}),
+                "parameter_defaults": project_params(),
+            }
+        except (ConfigError, ConsoleError) as exc:
+            settings_data["retrieval_error"] = exc.message
         with store.open() as db:
             return {
+                **settings_data,
+                "retrieval_trials": True,
+                "condition_trials": True,
+                "field_search_trials": True,
+                "field_revision_trials": True,
+                "semantic_revision_trials": True,
+                "compiled_revision_trials": True,
+                "domain_layer_trials": True,
+                "answer_verification": True,
+                "direct_evidence": True,
                 "items": [
-                    config.public(json.loads(row[0]))
+                    config.public(s) | {"health": health.summary(db, s)}
                     for row in db.execute("SELECT config FROM systems ORDER BY rowid DESC")
-                ]
+                    for s in [json.loads(row[0])]
+                ],
             }
 
     @router.post("/systems", dependencies=write)
@@ -105,6 +150,8 @@ def build_router(state: AppState) -> APIRouter:
         with store.open(True) as db:
             db.execute("INSERT INTO systems VALUES(?,?)", (key, encode(data)))
         return config.public(data)
+
+    attach_checks(router, state)
 
     @router.get("/systems/{key}")
     def system(key: str) -> Json:
@@ -146,7 +193,7 @@ def build_router(state: AppState) -> APIRouter:
         with store.open() as db:
             snapshot = experiments.read_system(db, key)
         config.check_service(snapshot, settings.allow_models)
-        return badge(runner.probe(snapshot))
+        return badge(runner.checks.full(snapshot, runner.probe).result())
 
     @router.get("/experiments")
     def history() -> Json:

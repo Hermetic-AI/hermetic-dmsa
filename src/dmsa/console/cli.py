@@ -2,7 +2,7 @@
 
 默认只读、只监听本机；写操作、后台任务与模型调用需要显式开关。
 令牌优先从环境变量读取（避免出现在进程列表里）；环境变量为空且没有显式
-``--no-auth`` 时，生成一个随机令牌并持久化到数据库同目录的 ``console-token``，
+``--no-auth`` 且未开启个人回环免登录时，生成令牌并保存到数据库同目录的 ``console-token``，
 日志只提示令牌文件位置。
 """
 
@@ -17,6 +17,7 @@ from pathlib import Path
 
 from dmsa.console.settings import DEFAULT_HOST, DEFAULT_PORT, ConsoleSettings
 from dmsa.errors import ConsoleError
+from dmsa.local_config import memory_defaults
 from dmsa.observability import add_logging_args, apply_cli_logging, get_logger
 
 _logger = get_logger("dmsa.console.cli")
@@ -31,7 +32,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="dmsa-console",
         description="DMSA console — memory management, evaluation and dataset workbench",
     )
-    parser.add_argument("--database", default="~/.dmsa/coding-memory.sqlite")
+    parser.add_argument("--database", default=str(memory_defaults().path))
     parser.add_argument("--repo-root", default=".", help="repository root for benchmarks/datasets")
     parser.add_argument(
         "--dataset-root",
@@ -110,7 +111,11 @@ def settings_from_args(args: argparse.Namespace) -> ConsoleSettings:
         repo_root=args.repo_root,
         dataset_roots=tuple(args.dataset_root),
     )
-    if not settings.token and not args.no_auth:
+    local_opt_out = (
+        settings.host in {"127.0.0.1", "::1"}
+        and (Path.home() / ".dmsa" / "console-loopback-no-auth").is_file()
+    )
+    if not settings.token and not args.no_auth and not local_opt_out:
         return with_default_token(settings)
     return settings
 

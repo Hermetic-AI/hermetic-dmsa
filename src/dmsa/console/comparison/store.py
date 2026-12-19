@@ -86,6 +86,9 @@ class Store:
                 db.executescript(SCHEMA)
             elif version != 1:
                 raise ConsoleError("unsupported comparison schema")
+            db.execute("""CREATE TABLE IF NOT EXISTS system_checks(
+                system_id TEXT REFERENCES systems(id) ON DELETE CASCADE,
+                fingerprint TEXT, body TEXT, PRIMARY KEY(system_id,fingerprint))""")
             db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
             yield db
 

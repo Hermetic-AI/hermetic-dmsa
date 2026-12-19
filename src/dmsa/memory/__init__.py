@@ -62,15 +62,31 @@ from dmsa.memory.coding import (
     scope_key,
     team_scope,
 )
+from dmsa.memory.coding.adaptive import AdaptiveSchema
+from dmsa.memory.coding.adaptive_ollama import local_extractor
 from dmsa.memory.coding.dispatch_branches import read_dispatch_branches
 from dmsa.memory.coding.dispatch_read import read_dispatch
 from dmsa.memory.coding.source_read import SourceRead, SourceReader
+from dmsa.memory.coding.trials import retrieval_trial
+from dmsa.memory.conditional.ledger import DomainMemory
+from dmsa.memory.conditional.local import local_condition_writer
+from dmsa.memory.conditional.types import (
+    Answer,
+    Change,
+    DomainField,
+    Fact,
+    Grant,
+    Interval,
+    Plan,
+    Probe,
+)
 from dmsa.memory.kernel.features import (
     FeatureFlags,
     load_features,
     load_policy,
     with_features,
 )
+from dmsa.memory.kernel.search_trace import capture as capture_search
 from dmsa.memory.kernel.support_nodes import Node as SupportNode
 from dmsa.memory.kernel.support_nodes import SupportError
 from dmsa.memory.kernel.support_state import (
@@ -90,7 +106,10 @@ from dmsa.memory.serialization import from_dict, to_dict
 __all__ = [
     "DEGRADED_EMBEDDING",
     "DEGRADED_VECTOR_INDEX",
+    "AdaptiveSchema",
+    "Answer",
     "AsOf",
+    "Change",
     "CodingMemory",
     "CodingMemoryConflictError",
     "CodingMemoryError",
@@ -100,16 +119,23 @@ __all__ = [
     "ConsolidationReport",
     "CorpusState",
     "DenseScopeTooLargeError",
+    "DomainField",
+    "DomainMemory",
+    "Fact",
     "FeatureFlags",
     "Generalization",
+    "Grant",
     "HybridItem",
     "HybridPolicy",
     "HybridResult",
     "ImagePart",
+    "Interval",
     "InvariantBaseline",
     "LineageDirection",
     "LineageQuery",
     "MemoryLayer",
+    "Plan",
+    "Probe",
     "Procedure",
     "ProcedureMatch",
     "PromptContext",
@@ -135,6 +161,7 @@ __all__ = [
     "VectorIndex",
     "WriteConflict",
     "apply_verdict",
+    "capture_search",
     "create_prompt_context",
     "decode_image",
     "dispatch_receipts",
@@ -147,9 +174,12 @@ __all__ = [
     "invariant_witness",
     "load_features",
     "load_policy",
+    "local_condition_writer",
+    "local_extractor",
     "read_dispatch",
     "read_dispatch_branches",
     "resolve_support",
+    "retrieval_trial",
     "scope_key",
     "snapshot_witnesses",
     "team_scope",

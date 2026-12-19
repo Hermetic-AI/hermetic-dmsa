@@ -33,42 +33,63 @@ def _records(text: str, lines: bool) -> Iterator[tuple[int, Any]]:
         raise ConsoleError(f"第 {line_no} 行第 {exc.colno} 列 JSON 格式错误。") from exc
 
 
-def _fh(arc: Json, part: str, info: Json) -> Iterator[Json]:
-    """将可答探针展开为独立题。历史只取消息正文，关键词按同时满足处理。"""
-    if not isinstance(arc.get("turns"), list) or not isinstance(arc.get("probes"), list):
-        raise ConsoleError("FH 需要含 turns 和 probes 数组的 arcs.jsonl。")
-    if part != "all" and arc.get("split") != part:
+def _value(row: Json, *names: str) -> Any:
+    """选择首个存在的字段，保留空数组和数字零。"""
+    return next((row[key] for key in names if key in row), None)
+
+
+def _nested(record: Json, part: str, info: Json) -> Iterator[Json]:
+    """共享历史的记录按问题展开，不把答案、标注和来源写入历史。"""
+    messages = _value(
+        record, "sessions", "messages", "history", "conversation", "turns", "haystack_sessions"
+    )
+    questions = _value(record, "questions", "qa", "probes", "queries")
+    if not isinstance(messages, list) or not isinstance(questions, list):
+        raise ConsoleError("一条多题需要历史对话数组和问题数组。")
+    if part != "all" and str(_value(record, "split", "partition", "subset")) != part:
         info["other_split"] += 1
         return
-    if not arc["probes"]:
+    if not questions:
         info["no_probe"] += 1
         return
-    history = []
-    for turn in arc["turns"]:
-        if not isinstance(turn, dict):
-            raise ConsoleError("turns 中每一轮都需要是对象。")
-        for role in ("user", "assistant"):
-            if value := turn.get(role):
-                history.append({"role": role, "content": datasets.required(value)})
-    for index, probe in enumerate(arc["probes"], 1):
-        if not isinstance(probe, dict):
-            raise ConsoleError("probes 中每道题都需要是对象。")
-        answer = probe.get("expected_answer")
+    identifier = _value(record, "case_id", "id", "record_id", "question_id", "sample_id", "arc_id")
+    if type(identifier) not in (str, int) or not str(identifier).strip():
+        raise ConsoleError("缺少有效的记录编号。")
+    history: list[Any] = []
+    paired = False
+    for turn in messages:
+        if isinstance(turn, dict) and ("user" in turn or "assistant" in turn):
+            paired = True
+            for role in ("user", "assistant"):
+                if value := turn.get(role):
+                    history.append({"role": role, "content": datasets.required(value)})
+        else:
+            history.append(turn)
+    for index, question in enumerate(questions, 1):
+        if not isinstance(question, dict):
+            raise ConsoleError("问题列表的每一项都需要是对象。")
+        answer = _value(
+            question, "ground_truth", "answer", "expected_answer", "reference", "target"
+        )
         if answer in (None, "", []):
-            words = probe.get("expected_reply_contains")
+            words = _value(question, "answer_keywords", "expected_reply_contains")
             if not words:
                 info["no_answer"] += 1
                 continue
             if not isinstance(words, list):
-                raise ConsoleError("expected_reply_contains 需要关键词数组。")
+                raise ConsoleError("参考关键词应为数组。")
             answer = "、".join(datasets.required(w) for w in words)
             info["keyword_cases"] += 1
+        sub_id = _value(question, "question_id", "id", "probe_id")
+        category = _value(record, "category", "scenario", "question_type", "type", "topic")
         yield {
-            "case_id": f"{datasets.required(arc.get('arc_id'))}/{probe.get('probe_id', index)}",
-            "sessions": [history] if history else [],
-            "query": probe.get("query"),
+            "case_id": f"{str(identifier).strip()}/{index if sub_id is None else sub_id}",
+            "sessions": [history] if paired and history else history,
+            "query": _value(question, "query", "question", "prompt", "text"),
             "ground_truth": answer,
-            "category": arc.get("scenario") or probe.get("question_type") or "general",
+            "category": category
+            if category is not None
+            else question.get("category") or question.get("question_type") or "general",
         }
 
 
@@ -95,11 +116,13 @@ def _convert(body: Json, mapping: Json, info: Json) -> Iterator[Json]:
     text = body.get("content")
     if not isinstance(text, str):
         raise ConsoleError("请提供 UTF-8 文件内容。")
+    if not text.strip():
+        raise ConsoleError("文件为空，请重新选择。")
     if len(text.encode("utf-8")) > MAX_FILE:
         raise ConsoleError("文件超过 32 MiB，请拆分或使用路径引用。")
     ids: set[str] = set()
     size = 0
-    fh = info["format"] == "fh"
+    nested = info["format"] == "nested"
     for n, obj in _records(
         text.removeprefix("\ufeff"), info["filename"].lower().endswith(".jsonl")
     ):
@@ -107,7 +130,7 @@ def _convert(body: Json, mapping: Json, info: Json) -> Iterator[Json]:
         try:
             if not isinstance(obj, dict):
                 raise ConsoleError("每条记录应是 JSON 对象。")
-            rows = _fh(obj, info["part"], info) if fh else iter([obj])
+            rows = _nested(obj, info["part"], info) if nested else iter([obj])
             for item in rows:
                 row = datasets.normalize(item, mapping)
                 _validate(row)
@@ -129,21 +152,25 @@ def _convert(body: Json, mapping: Json, info: Json) -> Iterator[Json]:
 def _process(store: Store, settings: ConsoleSettings, body: Json, save: bool) -> Json:
     """先验证再提交，预检只返回前三条及全量统计。"""
     if "source_path" in body:
-        if save or "content" in body or body.get("format") == "fh":
-            raise ConsoleError("路径引用仅支持标准映射。FH 原始文件请用导入副本。")
+        if save or "content" in body or body.get("format", "mapped") != "mapped":
+            raise ConsoleError("路径引用支持一条一题，多题记录请选择文件或文件夹。")
         path = datasets.locate(settings, datasets.required(body["source_path"]))
         sample = list(islice(datasets.cases(path, datasets.field_mapping(body)), 3))
         if not sample:
             raise ConsoleError("文件为空。")
+        for row in sample:
+            _validate(row)
         return {"items": sample}
     filename = datasets.required(body.get("filename"))
     if not filename.lower().endswith((".json", ".jsonl")) or any(c in filename for c in "/\\:\0"):
         raise ConsoleError("请选择 JSON 或 JSONL 文件。")
     fmt = body.get("format", "mapped")
     part = body.get("part", "all")
-    if fmt not in ("mapped", "fh") or part not in ("all", "train", "dev", "test"):
+    if fmt == "fh":  # 兼容旧客户端，统一使用多题解析器
+        fmt = "nested"
+    if fmt not in ("mapped", "nested") or not isinstance(part, str) or not part.strip():
         raise ConsoleError("格式或分组无效。")
-    mapping = STANDARD if fmt == "fh" else datasets.field_mapping(body)
+    mapping = STANDARD if fmt == "nested" else datasets.field_mapping(body)
     info: Json = {
         "filename": filename,
         "format": fmt,

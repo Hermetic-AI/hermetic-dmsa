@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import TextIO
 
 from dmsa.gradient.integrated import IntegratedRSI
+from dmsa.local_config import memory_defaults
 from dmsa.mcp_server.coding_memory import CodingMemoryMCPServer
 from dmsa.mcp_server.protocol import (
     JsonRpcErrorCode,
@@ -64,9 +65,9 @@ def run_server() -> int:
         sys.stdin.reconfigure(encoding="utf-8")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    raw_path = os.environ.get("DMSA_CODING_MEMORY_PATH", "~/.dmsa/coding-memory.sqlite")
-    path = Path(raw_path).expanduser()
-    scope = os.environ.get("DMSA_CODING_MEMORY_SCOPE", Path.cwd().name)
+    defaults = memory_defaults()
+    path = defaults.path
+    scope = os.environ.get("DMSA_CODING_MEMORY_SCOPE", defaults.scope or Path.cwd().name)
     from dmsa.mcp_server.remote_memory import configured_remote
 
     remote = configured_remote(scope)
@@ -90,7 +91,7 @@ def run_server() -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
     memory = CodingMemory(path)
     rsi = None
-    if str(path) != ":memory:":
+    if str(path) != ":memory:" and defaults.feedback:
         try:
             rsi = IntegratedRSI(memory)
         except Exception as exc:

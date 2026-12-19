@@ -1,0 +1,59 @@
+# DMSA 统一配置 · 日常看前两组，做横评再看第三组。密钥请留在环境变量中。
+# 普通服务重启后读取。评测改完刷新页面，双击 sync-switches.cmd 更新「DMSA 通用配置」。
+# 同步会覆盖该项目的检索与运行参数，其他项目和历史成绩保留。
+
+[memory]  # 普通记忆库
+database = "~/.dmsa/coding-memory.sqlite"  # 本地 MCP、控制台和浏览器共用的记忆库
+scope = ""             # MCP 项目名，留空按当前文件夹隔离记忆
+top_k = 5              # MCP、HTTP 和新评测默认返回几条记忆，范围 1 到 20
+rsi = true             # 允许本地 MCP 和 HTTP 用反馈评估策略，回放通过才切换
+
+[features]  # 0 关闭，1 开启，2 为部分算法预留的实验档。普通记忆库和横评共享
+scope_revision = 0     # 局部更新，只替换条件相同的旧信息
+support_state = 0      # 失效传播，证据撤回后检查依赖它的结论
+recheck = 0            # 主动补查，发现线索后再查一次
+evidence_sets = 0      # 多证据组合，尽量把相关证据一起返回
+source_span = 0        # 原文定位，从长记录中截取相关片段
+cjk_bigrams = false    # 中文检索在三字词之外补搜双字词
+
+[comparison]  # 仅用于横评。删掉下方 features 和 lexical 两行即可沿用全部普通开关
+features = { scope_revision = 1, support_state = 1 }  # 横评单独开启局部更新和失效传播
+lexical = "cjk23"      # 中文分词，legacy 原始，cjk23 双字加三字，cjk23-protect 加编号保护，cjk23-joint 再加词面分组与时间排序
+embedding = "off"      # 向量检索，off 关闭，qwen3-onnx 用本机模型，qwen3-06b 或 nomic 用 Ollama
+                       # nomic-prefix 区分问题和文档，用于对比实验
+fusion = "off"         # 混合检索，开向量后选 weighted_rrf 合并关键词和向量结果
+reranker = "off"       # off 关闭，qwen3-8b 交付后重排，qwen3-8b-pre 装包前重排，qwen3-8b-check 核验原文，qwen3-8b-direct 同义检索与原句直答
+extraction = "raw"     # 记忆抽取，raw 原文，rules 规则，llm 模型，cascade 规则优先
+                       # 对照组 none 不用记忆，oracle 用人工证据，两者都需关闭检索并选 legacy
+rsi = "off"            # 评测反馈，shadow 仅记录，保持正式策略不变
+
+[evaluation]  # 本机评测控制台和同步脚本
+port = 8776            # 评测页面端口，启动与同步共用
+workspace = "~/.dmsa/retrieval-console"  # 保存评测项目和结果，改位置会切换工作区
+concurrency = 1        # 同时运行的题数，范围 1 到 32
+timeout_sec = 180      # 单次模型请求超时秒数，范围 1 到 300
+ollama_port = 11434    # 本机回答、裁判和检索模型使用的 Ollama 端口
+onnx_dir = "~/.dmsa/models/qwen3-06b"  # 本机 Qwen3 向量模型目录
+
+[http]  # 独立 HTTP 记忆服务，使用本地 MCP 时可忽略
+port = 8000            # 记忆接口端口
+database = "./dmsa-coding.sqlite3"  # HTTP 原有独立库，留空则共用 memory.database
+profile = "sparse-dev" # sparse-dev 本地检索，competition 使用独立比赛策略和外部向量服务
+embedding_model = ""   # 比赛模式的向量模型名，留空需设置 DMSA_EMBEDDING_MODEL
+dimension = 1024       # 比赛模式的向量维度，需与模型一致
+rsi_models = false     # 允许 HTTP 的策略评估调用模型，需要单独提供模型凭据
+
+[search]  # 普通记忆库的检索预算，默认无需修改
+chunk_size = 1800      # 长文本每段最多多少字符
+chunk_overlap = 160    # 相邻两段保留多少重复字符，须小于每段长度
+candidate_limit = 240  # 排序前最多考虑多少条候选记忆
+max_tokens = 32000     # 返回证据的总 token 预算
+
+# 可选 · 通用 MCP（dmsa-mcp-server）使用独立设置。需要时同时取消组名和对应项的注释。
+# [storage]
+# path = ":memory:"    # 独立存储，内存模式退出即清空，改为文件路径可持久保存
+# [embedder]
+# backend = "hash"     # hash 本机计算，openai 调用外部向量服务
+# dim = 64             # 哈希向量维度，已有数据需保持原维度
+# [gradient]
+# fusion_backend = "static"  # static 固定融合，llm 让模型辅助合并反馈

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if page and page.parent and page.parent.title == "01 条件化局部更新" %}
+    <nav class="scope-series" aria-label="条件化局部更新系列">
+      {% for item in page.parent.children %}
+        <a href="{{ item.url | url }}"{% if item == page %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+      {% for item in nav.pages if item.file.src_uri == "evaluation/paper-mapping.md" %}
+        <a href="{{ item.url | url }}#scope-studies">论文依据</a>
+      {% endfor %}
+    </nav>
+    {{ page.content }}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

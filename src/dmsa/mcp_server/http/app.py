@@ -15,6 +15,7 @@ from pydantic import ValidationError
 from dmsa.errors import DMSAError, InvalidConfigValueError
 from dmsa.gradient.integrated import IntegratedRSI
 from dmsa.gradient.policy import OfflineRSIError
+from dmsa.local_config import memory_defaults
 from dmsa.mcp_server.coding_governance import status_payload
 from dmsa.mcp_server.http.contracts import (
     AddContract,
@@ -43,6 +44,7 @@ def create_app(memory: CodingMemory, api_key: str, rsi: IntegratedRSI | None = N
         raise InvalidConfigValueError("api_key must be nonempty")
     app = FastAPI(title="DMSA Coding Memory", docs_url=None, redoc_url=None)
     app.state.started_at = time.monotonic()
+    default_top_k = memory_defaults().top_k
     install_request_logging(app)
 
     @app.exception_handler(sqlite3.Error)
@@ -180,7 +182,7 @@ def create_app(memory: CodingMemory, api_key: str, rsi: IntegratedRSI | None = N
     def search(payload: dict[str, Any]) -> dict[str, Any]:
         """返回限定 user scope 的检索结果。"""
         try:
-            request = SearchContract.model_validate(payload)
+            request = SearchContract.model_validate({"top_k": default_top_k, **payload})
             query, parts = parse_parts(request.query)
             if not query.strip():
                 raise CodingMemoryValidationError("empty query")

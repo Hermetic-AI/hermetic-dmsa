@@ -13,18 +13,41 @@ from __future__ import annotations
 
 import os
 import uuid
+from pathlib import Path
 from typing import Any
 
 import requests
 
 from benchmarks.vertical.external_backends import (
     DEFAULT_TIMEOUT,
+    DEFAULT_URLS,
     ExternalBackendError,
     ExternalHit,
 )
 
 #: 鉴权令牌环境变量；缺失时该臂记 ``skipped``，不写 0。
 TOKEN_ENV = "MEMOBASE_API_KEY"
+
+
+def _local_token() -> str:
+    """仅为固定本机端点读取部署令牌，不将其导入共享进程环境。"""
+    pointer = Path.home() / ".dmsa" / "memobase-env-path"
+    if not pointer.is_file():
+        return ""
+    try:
+        source = Path(pointer.read_text(encoding="utf-8-sig").strip())
+        if not source.is_absolute():
+            raise ExternalBackendError("Memobase 部署配置需要绝对路径")
+        with source.open(encoding="utf-8-sig") as stream:
+            for line in stream:
+                key, sep, value = line.partition("=")
+                if sep and key.strip() == "MEMOBASE_ACCESS_TOKEN":
+                    return value.strip().strip("'").strip('"')
+    except (OSError, UnicodeError) as exc:
+        raise ExternalBackendError("Memobase 本机部署配置不可读") from exc
+    return ""
+
+
 API_PREFIX = "/api/v1"
 _PROFILE_MAX_TOKENS = 100_000
 _EVENT_SIMILARITY = 0.2
@@ -48,6 +71,9 @@ class MemobaseBackend:
         if not base_url:
             raise ExternalBackendError("Memobase 缺少 base_url")
         token = os.environ.get(token_env)
+        local = base_url.rstrip("/") == DEFAULT_URLS["memobase"]
+        if not token and token_env == TOKEN_ENV and local:
+            token = _local_token()
         if not token:
             raise ExternalBackendError(f"Memobase 缺少环境变量 {token_env}")
         self.base_url = base_url.rstrip("/") + API_PREFIX

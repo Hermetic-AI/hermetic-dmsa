@@ -75,6 +75,7 @@ def on_page_markdown(markdown: str, page: Any, config: Any, **kwargs: Any) -> st
         markdown = markdown.replace("<!-- reference -->", _reference())
     if path == "blog/index.md":
         groups = {
+            "datasets": "数据集与评测",
             "architecture": "系统全景",
             "innovations": "六项创新",
             "experiments": "实验与复验",
@@ -85,20 +86,29 @@ def on_page_markdown(markdown: str, page: Any, config: Any, **kwargs: Any) -> st
         for folder, heading in groups.items():
             items = []
             for file in config["_pages_for_search"]:
-                if not file.src_uri.startswith(f"blog/{folder}/"):
+                if not file.src_uri.startswith(f"blog/{folder}/") or file.name == "index":
                     continue
                 body, info = meta.get_data(file.content_string)
                 title = body.strip().splitlines()[0].lstrip("# ")
                 link = file.src_uri.removeprefix("blog/")
-                items.append(
-                    (
-                        str(info["published"]),
-                        title,
-                        f"### [{title}]({link})\n\n{info['summary']}　·　{info['published']}",
-                    )
-                )
+                entry = f"[{title}]({link})"
+                if folder == "datasets":
+                    entry = f"    - {entry}"
+                else:
+                    entry = f"### {entry}\n\n{info['summary']}　·　{info['published']}"
+                items.append((str(info["published"]), title, entry))
             if items:
                 items.sort(key=lambda row: row[1])
+                if folder == "datasets":
+                    posts.extend(
+                        [
+                            f"## {heading}",
+                            f"[专栏导读与分阶段目录](datasets/index.md) · 共 {len(items)} 篇",
+                            '??? note "按编号浏览全部文章"',
+                            "\n".join(row[2] for row in items),
+                        ]
+                    )
+                    continue
                 items.sort(key=lambda row: row[0], reverse=True)
                 posts.extend([f"## {heading}", *(row[2] for row in items)])
         markdown = markdown.replace("<!-- posts -->", "\n\n".join(posts))
@@ -188,7 +198,11 @@ def on_post_build(config: Any, **kwargs: Any) -> None:
     for file in config["_pages_for_search"]:
         page = file.page
         group = page.parent.title if page.parent else "Docs"
-        if file.src_uri.startswith("blog/"):
+        if file.src_uri.startswith("memory/"):
+            group = "Agent Memory 技术与研究"
+        elif file.src_uri.startswith("blog/datasets/"):
+            group = "数据集与评测"
+        elif file.src_uri.startswith("blog/"):
             group = "技术博客"
         entries.extend(_index(page.title, file.dest_uri, page.content, group))
 

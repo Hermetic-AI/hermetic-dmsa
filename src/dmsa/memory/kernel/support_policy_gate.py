@@ -120,9 +120,7 @@ def visible_fact_hits(
     """
     listed = [
         *hits,
-        *claim_candidates(
-            db, scope, hits, valid_at=valid_at, known_rev=known_rev, query=query
-        ),
+        *claim_candidates(db, scope, hits, valid_at=valid_at, known_rev=known_rev, query=query),
     ]
     parsed = segments(listed)
     context = SupportContext(scope, valid_at, known_rev)
@@ -205,9 +203,7 @@ def current_fact_hits(
         if claims:
             listed = [
                 *listed,
-                *claim_candidates(
-                    db, scope, listed, valid_at=day, known_rev=revision, query=query
-                ),
+                *claim_candidates(db, scope, listed, valid_at=day, known_rev=revision, query=query),
             ]
         return gate_fact_hits(
             db, scope, listed, valid_at=day, known_rev=revision, claims=claims, query=query
@@ -232,6 +228,14 @@ def policy_gate(
     known_rev: int | None = None,
 ) -> GateResult:
     """按策略开关核对一批切片 (通用检索的候选阶段与装包前共用)."""
+    from dmsa.memory.kernel.search_trace import mark
+
+    if policy.support_state or policy.scope_revision:
+        chunk_ids = tuple(chunk_ids)
+        if policy.support_state:
+            mark("support_state", chunk_ids)
+        if policy.scope_revision:
+            mark("scope_revision", chunk_ids)
     if policy.support_state:
         return gate_chunks(
             db,
@@ -243,9 +247,7 @@ def policy_gate(
             query=query,
         )
     if policy.scope_revision:
-        return scope_gate(
-            db, scope, chunk_ids, valid_at=valid_at, known_rev=known_rev, query=query
-        )
+        return scope_gate(db, scope, chunk_ids, valid_at=valid_at, known_rev=known_rev, query=query)
     return GateResult()
 
 

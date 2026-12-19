@@ -54,4 +54,6 @@ def mark(stage: str, ids: Iterable[str], reason: str = "") -> None:
             # 会让诊断器把同批没有被拒的证据也归因到这个原因。
             events.append(Event(stage, tuple(sorted(set(ids))), reason))
             return
-        events.append(Event(stage, tuple(sorted(ids)), reason))
+        events.append(
+            Event(stage, tuple(ids) if stage.startswith("rank.") else tuple(sorted(ids)), reason)
+        )

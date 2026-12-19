@@ -12,6 +12,8 @@
 
 接入真实数据前，先核对[访问权限和数据去向](security-and-data.md)。做[评测](../evaluation/evaluation-runbook.md)时，项目自建的模拟题只用于验证功能。
 
+仓库的 Compose 配置把 `dmsa.toml` 只读挂载到记忆服务和 MCP 容器。普通模式可共用五个开关、检索预算和默认返回条数。容器内的端口、数据卷、服务地址、凭据、模型权限和部署指定的策略仍按 Compose 与环境设置。修改文件后重启受影响的服务，首次使用新增挂载需重新创建对应容器。
+
 ## 无付费凭据启动
 
 先按[快速开始](quickstart.md)配置本机 `.env` 中的服务密钥、`sparse-dev` 和 `DMSA_RSI_MODELS=false`。

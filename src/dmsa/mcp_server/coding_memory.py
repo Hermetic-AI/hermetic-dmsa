@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
 from typing import Any, TextIO
 
 from dmsa.gradient.feedback import RetrievalFeedbackStore
 from dmsa.gradient.integrated import IntegratedRSI
+from dmsa.local_config import memory_defaults
 from dmsa.mcp_server.coding_consolidation import (
     ConsolidateArgs,
     TransferArgs,
@@ -30,7 +32,7 @@ from dmsa.mcp_server.coding_governance import (
 )
 from dmsa.mcp_server.coding_hybrid import HybridArgs, hybrid_payload, parse_hybrid
 from dmsa.mcp_server.coding_temporal import TemporalArgs, parse_temporal, temporal_payload
-from dmsa.mcp_server.coding_tool_schemas import TOOLS
+from dmsa.mcp_server.coding_tool_schemas import SEARCH_TOOLS, TOOLS
 from dmsa.mcp_server.coding_tools import (
     ConflictArgs,
     FeedbackArgs,
@@ -73,6 +75,7 @@ class CodingMemoryMCPServer:
         """保存已打开的记忆库、只读连接信息与可选 RSI 协调器。"""
         self.memory = memory
         self.scope = scope
+        self.top_k = memory_defaults().top_k
         self.path = path
         self.rsi = rsi
 
@@ -92,7 +95,11 @@ class CodingMemoryMCPServer:
         if request.method == "ping":
             return make_response({}, request.id)
         if request.method == "tools/list":
-            return make_response({"tools": TOOLS}, request.id)
+            tools = deepcopy(TOOLS)
+            for tool in tools:
+                if tool["name"] in SEARCH_TOOLS:
+                    tool["inputSchema"]["properties"]["top_k"]["default"] = self.top_k
+            return make_response({"tools": tools}, request.id)
         if request.method == "tools/call":
             return self._call(request)
         return make_error_response(
@@ -133,6 +140,8 @@ class CodingMemoryMCPServer:
         """按工具名分派到对应实现。"""
         if name == "dmsa_coding_memory_status":
             return self._status()
+        if isinstance(name, str) and name in SEARCH_TOOLS:
+            arguments = {"top_k": self.top_k, **arguments}
         if name == "dmsa_coding_memory_search":
             return self._search(parse_search(arguments))
         if name == "dmsa_coding_memory_record":

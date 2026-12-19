@@ -84,3 +84,23 @@ html.read-wide .md-content__inner {margin-inline:clamp(16px,2vw,40px)}
 html:fullscreen {overflow:auto;background:var(--md-default-bg-color)}
 @media(max-width:1080px){#wide-view span {display:none}}
 @media(max-width:370px){.brand img {display:none}.md-header__inner {gap:2px}}
+
+.md-typeset [data-retrieval-lesson] {
+  padding:1em; border:1px solid var(--line); border-radius:12px; background:var(--wash);
+}
+.md-typeset [data-retrieval-lesson] input {
+  display:block; width:100%; margin:.8em 0; accent-color:var(--link); cursor:pointer;
+}
+.md-typeset [data-retrieval-lesson] ul {
+  display:grid; gap:.4em; grid-template-columns:repeat(auto-fit,minmax(min(7em,100%),1fr));
+  list-style:none; margin:.9em 0; padding:0;
+}
+.md-typeset [data-retrieval-lesson] li {
+  margin:0; padding:.5em; border:1px solid var(--line); border-top:4px solid var(--line);
+  border-radius:6px; color:var(--muted); font-size:.9em;
+}
+.md-typeset [data-retrieval-lesson] li.picked {
+  background:var(--paper); color:var(--ink); border-top-color:var(--link);
+}
+.md-typeset [data-retrieval-lesson] span {display:block; font-weight:700}
+.md-typeset [data-retrieval-lesson] output {color:var(--link); font-weight:700}

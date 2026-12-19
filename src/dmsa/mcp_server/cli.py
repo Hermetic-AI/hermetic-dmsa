@@ -13,7 +13,7 @@ import argparse
 import asyncio
 import sys
 
-from dmsa.config import load_config
+from dmsa.config import mcp_defaults
 from dmsa.errors import DMSAError
 from dmsa.mcp_server.server import MCPServer
 from dmsa.memory import MemoryLayer
@@ -38,8 +38,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--embedder-dim",
         type=int,
-        default=64,
-        help="Hash embedder dimension (default 64)",
+        default=None,
+        help="Override hash dimension from dmsa.toml (default 64)",
     )
     parser.add_argument(
         "--verbose",
@@ -65,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     # 配置
     try:
-        config = load_config()
+        config = mcp_defaults()
         if args.storage:
             config = replace(config, storage=type(config.storage)(path=args.storage))
     except DMSAError as exc:
@@ -79,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
 
     embedder_cfg = (
         replace(config.embedder, dim=args.embedder_dim)
-        if config.embedder.backend == "hash"
+        if config.embedder.backend == "hash" and args.embedder_dim is not None
         else config.embedder
     )
     try:

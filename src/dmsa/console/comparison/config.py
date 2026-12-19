@@ -8,8 +8,10 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from dmsa.console.comparison.datasets import expression, required
+from dmsa.console.comparison.profiles import needs_models, project_profile
 from dmsa.console.comparison.store import Json, encode
-from dmsa.errors import ConsoleError, ConsoleForbiddenError
+from dmsa.errors import ConfigError, ConsoleError, ConsoleForbiddenError
+from dmsa.local_config import project_params
 
 ENV = re.compile(r"(?:Bearer )?env:([A-Za-z_][A-Za-z_0-9]*)")
 SENSITIVE = re.compile(r"auth(?:orization)?$|key$|secret|password|cookie|token$|credential", re.I)
@@ -158,7 +160,7 @@ def check_service(config: Json, models: bool) -> None:
     """本地服务写入时会调用模型，沿用控制台的模型开关。"""
     if (
         config["adapter_type"] == "local_python"
-        and config["connection"]["arm"] in SERVICE_ARMS
+        and (config["connection"]["arm"] in SERVICE_ARMS or needs_models(config["connection"]))
         and not models
     ):
         raise ConsoleForbiddenError("model capability required")
@@ -181,16 +183,27 @@ def system(body: Json, key: str) -> Json:
         arm = required(cfg.get("arm", body.get("name"))).lower()
         if arm not in ("dmsa", "sparse", "no_memory", *SERVICE_ARMS):
             raise ConsoleError("invalid local arm")
-        cfg = {"arm": arm}
+        if "retrieval" in cfg:
+            if arm != "dmsa" or set(cfg) != {"arm", "retrieval"}:
+                raise ConsoleError("retrieval requires a local DMSA project")
+            cfg = {"arm": arm, "retrieval": project_profile(cfg["retrieval"])}
+        else:
+            cfg = {"arm": arm}
     else:
         raise ConsoleError("invalid adapter_type")
+    limits = params(body.get("default_params", {}))
+    if kind == "local_python" and "retrieval" in cfg and "default_params" not in body:
+        try:
+            limits = project_params()
+        except ConfigError as exc:
+            raise ConsoleError(exc.message) from exc
     data = {
         "id": key,
         "name": required(body.get("name")),
         "version": required(body.get("version", "local")),
         "adapter_type": kind,
         "payload_mapping": mapping,
-        "default_params": params(body.get("default_params", {})),
+        "default_params": limits,
     }
     safe(data)
     return dict(data, connection=cfg)

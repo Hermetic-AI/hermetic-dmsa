@@ -234,7 +234,10 @@ def delete_scope(db: sqlite3.Connection, user_id: str) -> None:
     # 必须随作用域一起清掉: 同一请求重新写入会得到同样的消息 ID, 留下的旧事件会套到新事实上。
     for table in (
         "scope_claims",
+        "adaptive_events",
         "scope_overrides",
+        "domain_fields",
+        "domain_events",
         "fact_support",
         "observation_status_events",
         "rule_verification",

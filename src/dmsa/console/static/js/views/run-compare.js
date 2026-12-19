@@ -1,3 +1,4 @@
+import { auditPanel } from "./retrieval.js";
 import { h, replace, svg } from "../dom.js";
 import { panel, kv } from "../components/panel.js";
 import { dataTable } from "../components/table.js";
@@ -38,10 +39,10 @@ function summaryPanel(rows, onBaseline) {
   const select = h(
     "select",
     { class: "select", "aria-label": "基准项目", onchange: paint },
-    rows.map((x) => option(x.system_id, x.name)),
+    rows.filter((x) => !x.diagnostic).map((x) => option(x.system_id, x.name)),
   );
   function paint() {
-    const base = rows.find((x) => x.system_id === select.value) || rows[0];
+    const base = rows.find((x) => x.system_id === select.value) || rows.find((x) => !x.diagnostic);
     onBaseline(base);
     function metric(key, label, time = false) {
       return {
@@ -71,12 +72,21 @@ function summaryPanel(rows, onBaseline) {
                 "div",
                 { class: "row-tight" },
                 h("span", { class: "xp-swatch", style: { background: seriesColor(rows.indexOf(row)) } }),
-                h("strong", {}, row.name),
+                h("strong", {}, row.name + (row.diagnostic ? " · 仅诊断" : "")),
                 row === base ? h("span", { class: "xp-demo-tag" }, "基准") : null,
               ),
           },
           metric("f1", "F1"),
           metric("judge", "Judge"),
+          metric("judge_all", "全题通过率"),
+          ...Object.entries({ recall: "召回", current: "采用", answer: "答对", avoid_stale: "避免失效" }).map(
+            ([key, label]) => ({
+              key,
+              label,
+              render: (r) => score(r.dimensions?.[key]) + " / " + (r.denominators?.[key] ?? 0) + " 题",
+            }),
+          ),
+          { key: "unsupported", label: "无依据猜中", align: "right" },
           metric("p50_ms", "检索 P50", true),
           metric("p95_ms", "检索 P95", true),
           {
@@ -170,7 +180,20 @@ function plot(summary, groups, key, byCategory) {
   return chart;
 }
 
-function caseDrawer(row, names) {
+function caseDrawer(row, names, baseline) {
+  const control = row.results.find((r) => r.system_id === baseline?.system_id);
+  const contrast = (r) => {
+    if (
+      !control ||
+      control.status !== "success" ||
+      r.status !== "success" ||
+      control === r ||
+      r.audit?.diagnostic
+    )
+      return null;
+    const same = JSON.stringify(r.retrieved_memories) === JSON.stringify(control.retrieved_memories);
+    return h("small", { class: "muted" }, same ? "与基准交付内容和顺序一致" : "与基准的交付内容或顺序有变化");
+  };
   openDrawer({
     title: "样本对比 · " + row.case_id,
     subtitle: row.category,
@@ -203,8 +226,28 @@ function caseDrawer(row, names) {
                 : "暂无召回",
               h("strong", {}, "最终回答"),
               code(r.prediction ?? "—"),
+              contrast(r),
+              auditPanel(r.audit, r),
               h("strong", {}, "评分理由"),
-              h("span", { class: "muted" }, r.judge_reason || "未返回评分理由"),
+              h(
+                "span",
+                { class: "muted" },
+                {
+                  supported: "答案明确，有依据",
+                  unsupported: "答案命中，缺少可核验的证据",
+                  appropriate_abstention: "证据不足，已澄清",
+                  abstention_required: "应拒答或请求澄清",
+                  missing_value: "未明确采用所需值",
+                  forbidden_value: "采用了禁用值",
+                  ambiguous_choice: "同时推荐互斥选项",
+                  uncertain: "选择不明确",
+                }[r.judge_reason] ||
+                  r.judge_reason ||
+                  "未返回评分理由",
+              ),
+              r.basis === "text_proxy"
+                ? h("small", { class: "muted" }, "旧题未标注来源，只能按召回文字核对。")
+                : null,
               r.error_message ? h("div", { class: "alert alert-bad" }, r.error_message) : null,
             ),
           }),
@@ -244,7 +287,7 @@ function casesPanel(summary, groups, load) {
         diff_only: diff.checked,
       });
       if (token !== generation) return;
-      const open = (row) => caseDrawer(row, names);
+      const open = (row) => caseDrawer(row, names, baseline);
       redraw = () =>
         replace(
           body,
@@ -278,8 +321,7 @@ function casesPanel(summary, groups, load) {
                   if (result?.status === "failed") return h("span", { class: "xp-bad" }, "失败");
                   const value = result?.scores?.f1,
                     ref = r.results.find((x) => x.system_id === baseline?.system_id)?.scores?.f1;
-                  if (!Number.isFinite(ref) || !Number.isFinite(value) || value === ref)
-                    return score(value);
+                  if (!Number.isFinite(ref) || !Number.isFinite(value) || value === ref) return score(value);
                   return h(
                     "span",
                     {
@@ -391,12 +433,22 @@ export async function render(ctx) {
         panel({
           title: metric + " 与检索延迟",
           subtitle: "横轴为 P50（毫秒），越靠左上方越好。",
-          body: plot(summary, groups, key, false),
+          body: plot(
+            summary.filter((x) => !x.diagnostic),
+            groups.filter((x) => !x.diagnostic),
+            key,
+            false,
+          ),
         }),
         panel({
           title: "各类别 " + metric,
           subtitle: "同一类问题下，比较各项目的得分。",
-          body: plot(summary, groups, key, true),
+          body: plot(
+            summary.filter((x) => !x.diagnostic),
+            groups.filter((x) => !x.diagnostic),
+            key,
+            true,
+          ),
         }),
       ),
       cases.node,

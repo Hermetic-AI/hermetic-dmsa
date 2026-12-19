@@ -1,0 +1,18 @@
+{
+  "model": "dmsa-eval-qwen3:8b-ctx16k",
+  "digest": "7ef4ca800d20a0ceaca9c42647f7626e6174aa47a5b32cbbc70276561557eaa5",
+  "files": {
+    "benchmarks/comparison/semantic_revision.py": "61914699a2a690de53123f99ba8ce4cfd81d70915a22eca6a5a7badc7f00ec5b",
+    "benchmarks/comparison/domain_extract.py": "fa6b9fc7bd9a53e6470ba787339d9935f2149c302ad18045d52bb188a941a346",
+    "benchmarks/comparison/condition_program.py": "376623a430398107c881b1a29311baaab7d98510f5e7fe0d0f2343dff6a8b29f",
+    "benchmarks/comparison/field_revision.py": "f3437059933bed7ce3c99a894cd22d04d58cb0419023410015184cee2bad34aa",
+    "benchmarks/comparison/domain_program.py": "f4941ff02ad3e69651c01b1a71a430937a3c99920c75033834aee5324b7293de",
+    "benchmarks/comparison/layered_graph.py": "15f4f11fe6d4f9bdc5caa0c6188ea9329ce9af5e2a84c923ff22f3a6fa00d2a5",
+    "benchmarks/comparison/revision_graph.py": "ca2f5e7f21923177dff32dd310ead48efdf943b4a48a59d24afcb96152dd1e55",
+    "benchmarks/comparison/embedding.py": "18ce66d45b72737c8d0d2c5bb7e1bf75142221ff789916246344ef7788d6e6fe",
+    "benchmarks/p6/run.py": "de356c200c8c40c2df79a652d138f7b78627e30be5fe06e699bcc645620a74fb",
+    "F:/Jensen/code/agent-memory/hermetic-dmsa/benchmarks/p61/stories.txt": "42769228642546578444ac729e6f6a95cc2cdc2e7e0d6284400d99e32c43e896",
+    "F:/Jensen/code/agent-memory/hermetic-dmsa/benchmarks/p61/run.py": "082e32f7a47b12959efd684dde0454fc6b9487bf38925bb64391fed0b2949f6c",
+    "F:/Jensen/code/agent-memory/hermetic-dmsa/benchmarks/p61/data.py": "8bb4ef417712f035bc28ddc2282433abb66edcd282b3313c340246811bc5cc13"
+  }
+}

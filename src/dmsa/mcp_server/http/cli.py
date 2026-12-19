@@ -5,13 +5,16 @@ from __future__ import annotations
 import argparse
 import logging
 import os
+from pathlib import Path
 from typing import Any, NoReturn
 
+from dmsa.config import local_data
 from dmsa.errors import ConfigError
 from dmsa.gradient.feedback import RetrievalFeedbackStore
 from dmsa.gradient.integrated import IntegratedRSI
 from dmsa.gradient.policy import RetrievalPolicy
 from dmsa.gradient.release import load_frozen
+from dmsa.local_config import http_defaults, memory_defaults
 from dmsa.mcp_server.http.app import create_app
 from dmsa.mcp_server.http.runtime import QWEN_MODELS, load_settings
 from dmsa.memory import CodingMemory
@@ -23,16 +26,32 @@ _logger = get_logger("dmsa.mcp_server.http.cli")
 
 def build_parser() -> argparse.ArgumentParser:
     """建立 CLI 参数。"""
+    data = local_data()
+    defaults = http_defaults(data)
+    memory = memory_defaults(data)
     parser = argparse.ArgumentParser(prog="dmsa-memory-http")
-    parser.add_argument("--profile", choices=("sparse-dev", "competition"), default="sparse-dev")
-    parser.add_argument("--storage", default="./dmsa-coding.sqlite3")
+    parser.set_defaults(
+        rsi_enabled=str(memory.feedback).lower(),
+        rsi_models=os.getenv("DMSA_RSI_MODELS", str(defaults.rsi_models)).lower(),
+    )
+    parser.add_argument(
+        "--profile",
+        choices=("sparse-dev", "competition"),
+        default=os.getenv("DMSA_PROFILE", defaults.profile),
+    )
+    parser.add_argument(
+        "--storage",
+        default=str(Path(defaults.database).expanduser() if defaults.database else memory.path),
+    )
     parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, default=defaults.port)
     parser.add_argument("--candidate-chain", action="store_true", help="在本地验收历史证据链候选")
     parser.add_argument("--api-key-env", default="DMSA_MEMORY_API_KEY")
     parser.add_argument("--endpoint-env", default="DMSA_EMBEDDING_BASE_URL")
     parser.add_argument(
-        "--dimension", type=int, default=os.environ.get("DMSA_EMBEDDING_DIMENSION", "1024")
+        "--dimension",
+        type=int,
+        default=os.environ.get("DMSA_EMBEDDING_DIMENSION", str(defaults.dimension)),
     )
     add_logging_args(parser)
     return parser
@@ -46,7 +65,10 @@ def _fatal(message: str) -> NoReturn:
 
 def main(argv: list[str] | None = None) -> int:
     """校验 profile 后启动 uvicorn，且关闭自有 memory。"""
-    args = build_parser().parse_args(argv)
+    try:
+        args = build_parser().parse_args(argv)
+    except ConfigError as exc:
+        _fatal(exc.message)
     level = apply_cli_logging(args)
     try:
         settings = load_settings(args.profile, args.api_key_env, args.endpoint_env, args.dimension)
@@ -119,8 +141,8 @@ def main(argv: list[str] | None = None) -> int:
                 "system",
                 "runtime_started",
                 {
-                    "rsi_enabled": os.environ.get("DMSA_RSI_ENABLED", "true"),
-                    "rsi_models": os.environ.get("DMSA_RSI_MODELS", "false"),
+                    "rsi_enabled": args.rsi_enabled,
+                    "rsi_models": args.rsi_models,
                     "retrieval_profile": args.profile,
                     "embedding_model": settings.embedding_model if embedder else "disabled",
                 },
@@ -135,9 +157,9 @@ def main(argv: list[str] | None = None) -> int:
                 IntegratedRSI(
                     memory,
                     frozen=frozen,
-                    models=os.environ.get("DMSA_RSI_MODELS", "false").lower() == "true",
+                    models=args.rsi_models == "true",
                 )
-                if os.environ.get("DMSA_RSI_ENABLED", "true").lower() == "true"
+                if args.rsi_enabled == "true"
                 else None,
             ),
             host=args.host,
@@ -174,8 +196,8 @@ def _log_startup(
         dimension=settings.dimension,
         embedding_model=settings.embedding_model if embedder is not None else "disabled",
         vector_index="qdrant" if vector_index is not None else "sqlite",
-        rsi_enabled=os.environ.get("DMSA_RSI_ENABLED", "true"),
-        rsi_models=os.environ.get("DMSA_RSI_MODELS", "false"),
+        rsi_enabled=args.rsi_enabled,
+        rsi_models=args.rsi_models,
         log_level=logging.getLevelName(level),
         log_format=os.environ.get("DMSA_LOG_FORMAT", "text"),
     )

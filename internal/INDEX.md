@@ -4,7 +4,15 @@
 
 ## 2026 年 12 月记忆研究
 
-差旅横评见 [12 月 18 日开关与检索核查](development/2026-12-18-retrieval/report.md)和[检索与评测优化提案](development/2026-12-18-retrieval/plan.md)。仅为开发诊断与实施设计，未切换产品默认策略。
+[Agent Memory 专栏文献来源与章节映射](research/literature/agent-memory-sources.md)按文献标识汇总精读笔记与公开研究。
+
+[用户提出的三项研究构想：条件化局部更新](research/proposals/2026-12-18-conditional-memory.md)记录语义条件提取、通用与领域自适应字段、跨场景记忆变更。提出人、方案推演和验证依据分列。
+
+[记忆项目连接检查设计](development/2026-12-18-system-health/design.md)（核心功能已实现）说明跨页复用、后台完整测试、自动轻量检查和评测向导的共用规则。
+
+[DMSA 检索优化方案](development/2026-12-18-retrieval/next-retrieval.md)记录 18 问临时库诊断和下一轮分词、时间排序、无依据处理的验证方案，尚未修改默认策略。
+
+差旅横评见 [12 月 18 日开关与检索核查](development/2026-12-18-retrieval/report.md)和[检索与评测优化提案](development/2026-12-18-retrieval/plan.md)。[横评实施与本机验收](development/2026-12-18-retrieval/acceptance.md)记录新项目配置、三题回归、抽取对照及性能结果，产品默认策略保持不变。
 
 当前见 [F2 联合验收](development/2026-12-14-memory/repair-1216f2/README.md)、[H 轮设计](development/2026-12-16-memory-followup/design.md)、[H 轮回归记录](development/2026-12-16-memory-followup/README.md)、[新题验收草案](development/2026-12-16-memory-followup/acceptance.md)和[后续修复安排](ROADMAP.md)。
 

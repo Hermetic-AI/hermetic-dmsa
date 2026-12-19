@@ -9,6 +9,56 @@
 
 接入步骤与 Python 最小实验见 [Agent 接入](../guides/connect.md)。
 
+## 跨场景条件修订（Python 可选实验） { #domain-revisions }
+
+用 `memory.conditions(user_id, domain, repo="")` 打开独立领域视图。复用原有 SQLite 连接、用户与仓库隔离、写锁和分区版本。字段提名、核准和修订会推进分区版本。领域事实只在此视图查询，不自动混入普通检索或 HTTP 结果。下例使用临时库，不调用模型。
+
+```python
+from dmsa.memory import Change, CodingMemory, DomainField, Grant, Interval, Probe
+
+memory = CodingMemory(":memory:")
+d = memory.conditions("alice", "差旅", repo="公司甲")
+for name, kind in [("地区", "enum"), ("岗位", "enum"), ("日期", "date")]:
+    d.propose(DomainField(name, kind, name), source="字段说明")
+    d.approve(name, evidence="已核对定义")
+
+east = {"地区": "华东"}
+unit = "元/人晚"
+a = Change("制度甲", "住宿上限", "500", "原件A", east, unit=unit)
+allow_a = Grant("制度甲", "住宿上限", "add", east, "审批A", unit=unit)
+plan = d.preview("A", a, allow_a)
+base = d.add("A", a, allow_a, expected_revision=plan.before)
+
+where = {"日期": Interval("2026-04-01", "2026-05-01"), "岗位": "现场工程师"}
+b = Change("制度甲", "住宿上限", "650", "通知B", where, "replace", unit=unit)
+allow_b = Grant("制度甲", "住宿上限", "replace", east, "审批B", unit=unit)
+q = {**east, "日期": "2026-04-10", "岗位": "现场工程师"}
+admin = {**q, "岗位": "行政"}
+checks = (Probe(q, ("650",)), Probe(admin), Probe({**q, "地区": "华北"}, ()))
+plan = d.preview("B", b, allow_b, probes=checks)
+assert plan.target == "A" and plan.action == "except"
+d.add("B", b, allow_b, expected_revision=plan.before, probes=checks)
+assert d.search("制度甲", "住宿上限", q, unit=unit).values == ("650",)
+assert d.search("制度甲", "住宿上限", admin, unit=unit).values == ("500",)
+assert d.search("制度甲", "住宿上限", q, unit=unit, known_rev=base.revision).values == ("500",)
+memory.close()
+```
+
+**两种接入方式**
+
+- 已有审核记录时，调用 `d.bind(Change("T1", "测试", "通过", "r1", {}))`。以相同的用户、仓库、领域打开视图，`r1` 为原始 Add 请求编号。它从 AdaptiveSchema 中取同一主体的已审核等值条件，返回带版本的提案。查询键使用 `"@" + field_id`。跨消息、混合证据角色、未决、非等值或停用字段会拒绝绑定。审核版本变化后须重新绑定。已提交的事实保留原编号。
+- 直接输入文本时，可从 `dmsa.memory` 导入 `local_condition_writer`，调用 `d.extract(text, source="原件编号", complete=local_condition_writer("qwen3:8b"))`。本机需已运行 Ollama 并安装模型。此函数依次扫描条件、绑定事实、编译单项提案，最多接收 1,200 字符。也可注入接收任务说明和正文、返回 JSON 字符串的函数，函数将收到所选材料及本领域核准的字段定义。失败时不写事实。提案中的主体、属性、动作和日期仍要核对。指代“本次”时，应用要补足稳定的任务编号。
+
+| 操作 | 边界 |
+| --- | --- |
+| `propose`、`fields(pending=True)`、`approve` | 管理本视图的具名字段。相同名称不允许原地改义。核准别名用 `alias_of` 指定正式字段，要求含义、用途、类型、单位一致。用 `fields(known_rev=...)` 回看已核准定义 |
+| `Change.where`、`Grant.where` | 字符串表示一个值，元组表示多选，`Interval` 左闭右开。支持枚举、十进制数、点分版本号、ISO 日期。各维度同时满足。`{}` 明确不限，`None` 表示缺证并拒绝写入。授权由可信应用独立核实后传入，程序不验证外部签字或签发身份 |
+| `preview`、`add` | 请求编号在分区和领域内唯一。预演只读，返回动作、目标、交集、版本与检查数。提交时传相同检查及预演版本，事务内重算。幂等重试返回原回执。并发版本过期、范围冲突或检查失败抛出 `CodingMemoryConflictError`，无效输入抛出 `CodingMemoryValidationError` |
+| `Probe(context, expected)` | 省略预期表示保护原结果与来源，空元组要求无记录，其余元组要求确定的值集合。自动抽样的边界只来自已知字段，独立检查负责发现漏提限制 |
+| `search` | `status` 为 certain、conditional、absent 或 conflict。`facts` 含原件编号、批准依据、条件与目标，`missing` 给出缺失维度。conditional 的值只代表可能分支。查询日期通过已注册的日期维度传入，历史版本另传 `known_rev` |
+| 新增与更正 | `intent="add"` 新增。多值属性每个成员各写一条并固定 `multiple=True`。`replace` 只接受唯一目标或指定 `target`，窄范围自动生成例外。重叠修订无法安全消解时拒绝，需拆分范围 |
+| 撤回与删除 | `retract` 或 `delete` 要求空值、精确目标请求编号和相同目标的独立授权。撤回保留历史。删除仅允许全范围且没有后继引用的领域事实，清除该事实的值与来源，保留防重放记录及必要的撤回标记。不会清理普通 Add 的原件、外部附件或备份。显式删除整个记忆分区时连同领域表数据一起清理 |
+
 ## 项目状态实验 { #task-state }
 
 普通请求不变。在 HTTP `POST /search` 的 `options` 中只填 `"task_state"`，可按字段取回当前状态。这个纯文本视图独立于 01–05 的实验默认值，沿用已启用的证据检查。它不调用生成模型、不写新记忆、不生成 RSI 反馈轨迹。
@@ -178,6 +228,51 @@ schema migration，旧数据库可直接打开，分词器为 `unicode61` 的历
 验证结论），只有存在补丁且其后有显式验证时才生成；原始消息切片保持不变。
 持久向量按 float32 字节存放（1024 维约 4KB），并带一列正文摘要用于内容寻址复用：同一段正文
 在同一模型下只计算一次向量，重复正文直接复用，检索结果不变。
+
+### 领域自适应条件表示（Python 可选实验） { #adaptive-schema }
+
+使用已安装模型的本机 Ollama，或传入接受提示词、返回 JSON 数组字符串的函数。仅在显式调用 `discover` 时将所选用户消息和领域交给该函数。下面的两段代码在同一个 Python 会话中运行。
+
+```python
+from dmsa.memory import AdaptiveSchema, CodingMemory, SourceMessage, local_extractor
+
+m = CodingMemory(":memory:")  # 持久化时换成数据库路径
+text = "测试 T1 使用 Python 3.12，在 Windows 11 下通过。"
+m.add("r1", "alice", "s1", [SourceMessage("user", text, 1797500000)])
+a = AdaptiveSchema(m, "alice", "软件测试")
+rows = a.discover("r1", local_extractor("qwen3:8b"), ordinal=0)
+for row in rows:
+    print(a.preview(row["id"]))
+```
+
+先核对每条候选的原句、对象、用途、单位和类型。以下仅针对空注册表和上面的固定材料，演示核对后分别建字段。模型可能漏提或给出不同的名称，未确认时不要发布。
+
+```python
+expected = {"3.12": "version", "Windows 11": "enum"}
+if len(rows) == 2 and {r["value"]: r["kind"] for r in rows} == expected:
+    context = {}
+    for r in rows:
+        plan = a.preview(r["id"])
+        if input(f"核对 {plan}，输入 yes 新建字段：") != "yes":
+            break
+        event = a.publish(r["id"], version=plan["version"], reason="已核对 T1 原文")
+        context[event["field"]] = r["value"]
+    else:
+        print(a.evaluate(rows[0]["id"], context))
+m.close()
+```
+
+| 操作 | 约定 |
+| --- | --- |
+| `AdaptiveSchema(m, user_id, domain, repo="")` | 用户和仓库须与 Add 一致。领域内独立审核，事件保存在同一 SQLite 库，删除整个记忆分区时一同清理 |
+| `discover(request_id, generate, ordinal=0)` | 序号从零开始。输出每项含字符串 subject、name、meaning、role、kind、unit、op、state、value、quote。角色 observed 或 declared，类型 enum、number、version、date。限定值必须出现在逐字引文里。其他状态填空值。校验失败整批拒绝 |
+| `catalog(as_of=None)`、`preview(candidate, embedder=None)` | 查看版本、定义、别名、未决项与冲突。可选嵌入器接收字段名称和定义。相似度只排序，不自动核准 |
+| `publish(candidate, version=…, reason=…, target=…, witness=…)` | 不传目标则新建，传入已有编号则复用或增加别名。传入一对经核实可独立变化的同类型值作为反例。返回 blocked 时只记拒绝依据。重新绑定只移动该候选。每次操作后重读版本 |
+| `reject(candidate, version=…, reason=…)`、`retire(field, version=…, reason=…)` | 排除错误提名或停用整个字段。用 history() 查事件，用 as_of 回看旧版本。版本属于字段事件，不能代替原消息版本 |
+| `search(field, actual=…, subject=…, as_of=…)` | 返回该字段每条记录及 match。按定义单位传入字符串，不自动转换单位。eq、ge、gt、le、lt 分别比较相等、不小于、大于、不大于、小于。枚举只支持相等 |
+| `evaluate(candidate, context, as_of=…)` | context 将核准的字段编号映射到字符串值。只合取同消息、同对象、同角色的条件。bound 按值判断，any 明确不限，na 跳过，unknown 未知。冲突返回 False，证据不足返回 None。True 仅说明条件匹配 |
+
+本接口不改变普通 Add、Search 或 HTTP 行为。模型不会自动获准修改记忆。版本字符串仅支持点分非负整数，日期为 YYYY-MM-DD。每次按分区回放事件，尚未验证大库性能。
 
 ## CodingMemory 扩展能力
 
@@ -465,6 +560,23 @@ conflict_detected=False)` 是 §4.2 的可关闭规则版：纯规则引擎，�
 `InvalidConfigValueError`）；显式传入的 `SearchPolicy` 不受环境变量影响。HTTP `/status` 的
 `features` 字段给出实例实测到的档位。关闭任一开关即恢复原路径；没有新增 HTTP 参数或
 MCP 工具，既有 `score` 不变。
+
+**请求内检索实验**可用 `with dmsa.memory.retrieval_trial(protect=True, grouped=True, temporal=True):` 包围一次普通检索。这三个布尔参数依次启用标识符保护、词面组内最高分和时间排序。`segment=True` 在本机已安装 jieba 时增加完整词实验通道。另有 `incremental=True` 试读已安装的 SQLite 双字索引，未就绪自动走旧路径。默认均关闭，退出上下文恢复外层设置。非布尔参数抛出 `InvalidConfigValueError`。用 `capture_search()` 核对排序前、时态调整后、装包后和最终交付的原件次序。实验不会更改已保存项目。
+
+**本地默认配置**集中在 `dmsa.toml`。用 `dmsa.config.config_path()` 查看实际读取的位置。依次查找 `DMSA_CONFIG_FILE`、兼容变量 `DMSA_SWITCHES_FILE`、工作目录的 `dmsa.toml`、源码根目录的 `dmsa.toml`，使用第一份。未指定路径且找不到文件时使用内置默认值。显式路径无效或文件语法错误会抛出 `ConfigError`。`dmsa.config.load_switches()` 只返回两个开关表。
+
+| 配置组 | 生效范围 |
+| --- | --- |
+| `[memory]` | 本地 MCP、控制台与只读浏览器共用 `database`。MCP 读取 `scope`，本地 MCP 与 HTTP 共用 `rsi`。普通检索和新建 DMSA 横评项目的 `top_k` 为 1 到 20，单次请求显式指定的数量优先。程序性记忆有独立上限。 |
+| `[features]` | 五个创新档位和中文双字召回。 |
+| `[comparison]` | 横评的向量、混合、精排、抽取和影子实验设置。 |
+| `[evaluation]` | 独立评测控制台的工作区、端口、并发、超时和本地模型位置。 |
+| `[http]` | 源码启动的 HTTP 服务端口、独立库、策略模式、向量模型和维度。数据库留空时沿用本地库。 |
+| `[search]` | 普通记忆库的切片和检索预算。已发布的策略与横评快照单独管理。 |
+
+旧版通用 MCP 的 `[storage]`、`[embedder]`、`[gradient]` 和 `[mcp_server]` 可写在同一份文件中。`load_config()` 为这些配置组保留旧版用户级与系统级默认值。通用 MCP 未设置哈希维度时仍为 64，显式的 `--embedder-dim` 优先。密钥、外部服务地址、权限和容器端口映射留在部署环境。
+
+`[features]` 中五项使用整数 0、1、2，`cjk_bigrams` 使用布尔值。普通记忆库在初始化时读取，`DMSA_FEATURE_*` 可逐项覆盖五个档位。修改后新建实例或重启相应服务。向 `CodingMemory` 直接传入 `policy` 时以该策略为准。
 
 按作用域清理（`CodingMemory.delete_scope`）时一并删除证据状态层的表
 （`dmsa.memory.kernel.support_schema.SUPPORT_SCOPE_TABLES`，13 张：`support_groups` /
@@ -956,14 +1068,16 @@ FastAPI 不可用的精简环境可用零依赖只读备胎 `dmsa-memory-browser
 ```
 
 外部数据集目录在仓库外时，用 `--dataset-root`（可重复）显式放行，例如
-`--dataset-root F:/Jensen/code/agent-memory/fh-travel-memory-eval/private/datasets`；
+`--dataset-root /path/to/datasets`；
 该目录不存在时启动直接报错，不会静默忽略。
 
 能力开关（缺一即 403）：`--allow-writes` / `--allow-jobs` / `--allow-models`。
 令牌优先从 `--token-env`（默认 `DMSA_CONSOLE_TOKEN`）读取，接受 `Authorization: Bearer`、
-`Token` 或 `X-Api-Key`。环境变量为空且没有显式 `--no-auth` 时，启动会生成一个随机令牌并
+`Token` 或 `X-Api-Key`。环境变量为空、未指定 `--no-auth` 且未启用个人回环免登录时，启动会生成一个随机令牌并
 持久化到数据库同目录的 `console-token`。启动日志只提示文件位置。首次使用时在控制台的「设置访问令牌」中填入文件内容。已存在的令牌文件会被复用，所以浏览器里保存的令牌在控制台重启后继续
 有效。`--no-auth` 保留"无令牌"旧行为。写请求会校验 `Origin`，跨站请求返回 403。
+
+本机用户可创建空文件 `~/.dmsa/console-loopback-no-auth`。当监听地址为 `127.0.0.1` 或 `::1` 且未提供环境令牌时，控制台跳过令牌认证，与端口无关。此时本机其他进程也能使用已开启的能力。删除该文件并重启可恢复默认认证。
 
 所有接口的 `scope` 参数都接受 `/api/facets` 给出的 `user#repo` 分区键，后端用
 `dmsa.console.services.scope_utils.split_scope_key` 拆成 `user_id` 与 `repo` 再交给记忆层
@@ -1015,14 +1129,26 @@ FastAPI 不可用的精简环境可用零依赖只读备胎 `dmsa-memory-browser
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | POST/GET | `/api/datasets` | 注册 JSON/JSONL 的 `source_path` 与 `field_mapping`，返回 `registered` 数据集 |
-| GET | `/api/datasets/{id}/preview` | 只读取标准化前 10 条样本 |
+| POST | `/api/datasets/check` | 只读预检。文件副本检查全部题，路径引用读取前 3 题。返回 `items` 样本预览 |
+| POST | `/api/datasets/import` | 需写权限。重新校验文件，原子保存标准化题目及「导入全量」切片 |
+| GET | `/api/datasets/{id}/preview` | 快速预览，最多读取前 10 条 |
+| GET | `/api/datasets/{id}/samples` | 按原顺序浏览全量样本。先用 `q` 在 ID、类别、问题、参考答案和历史对话中做不区分大小写的子串搜索，再按 `offset`（默认 0）和 `limit`（1 至 500，默认 500）取页。返回总数 `total`、命中数 `matched` 和摘要 `items` |
+| GET | `/api/datasets/{id}/samples/{position}` | 按摘要中的 `position` 读取含完整对话的标准化样本。位置从 0 开始，搜索后仍表示在原数据集中的位置 |
 | POST | `/api/datasets/{id}/splits` | 用固定 `seed` 按条数抽样，`count: null` 冻结全量切片 |
 | GET/POST/PATCH/DELETE | `/api/systems`、`/api/systems/{id}` | 管理 `http_custom` 和 `local_python`，凭据只接受 `env:NAME` |
+| GET | `/api/systems/health` | 读取持久化状态，`top_k` 可传项目 ID 到整数的 JSON 映射 |
+| POST | `/api/systems/checks` | `ids` 为项目列表，`kind` 选 `light` 或 `full`，返回 202。可传 `top_k` 映射，轻检 `interval` 可选 0、30、60、300 秒，0 表示手动刷新 |
 | POST | `/api/systems/{id}/dry-run` | 独立命名空间执行 `ingest → search → reset` 并返回耗时 |
 | POST/GET | `/api/experiments` | 冻结系统快照并异步执行同一切片的横向实验 |
 | GET | `/api/experiments/{id}/stream` | SSE 进度与结构化日志，支持 `Last-Event-ID` 补发 |
 | POST | `/api/experiments/{id}/retry-failed` | 只重跑失败样本，成功检查点保持不变 |
 | GET | `/api/experiments/{id}/compare`、`/cases` | 汇总 F1、Judge、P50/P95、Token，或按题号查看分歧 |
+
+文件副本用 JSON 请求传入 `filename` 和 UTF-8 文本 `content`，保存时再提供显示名 `name`。单文件最大 32 MiB，含转义的请求和展开后的题目各限 64 MiB 加 64 KiB。默认 `format=mapped`，支持与路径注册相同的 `field_mapping`。每题需要唯一 `case_id`、对话数组 `sessions`、问题 `query`、参考答案 `ground_truth` 和类别 `category`。校验失败不会发布部分题目。导入后 `storage=import`，详情与新切片使用已保存的数据，原文件可以移动。路径引用使用 `storage=reference`，每次取样都需要原文件。
+
+一条记录包含多个问题时，接口支持 `format=nested`。例如 `{"id":"r1","messages":["我喜欢科幻。"],"questions":[{"question":"喜欢什么类型？","answer":"科幻"}]}`。可用 `part` 指定分组值，默认 `all`。系统把共享对话和每道问题组合成独立题目。结果含总记录数 `records`、分组外记录数 `other_split`、无题记录数 `no_probe`、无答案跳过题数 `no_answer`、关键词题数 `keyword_cases` 及可导入题数 `total_cases`。关键词仅作近似问答参考，无法判断工具执行或其他行为。
+
+网页导入的文件名与业务场景无关。网页按数据结构建议字段路径，用户可修改。浏览器核对可选的辅助文件、展开多题和筛选分组后，向接口提交标准化的题目。网页显示的跳过数按原文件计算，服务端重新校验收到的题目。路径引用只适用于一条一题的文件。控制台切片固定题目内容，不代表原始数据集已完成人工复核。
 
 实验和试跑响应都带 `official_score: null` 和本地代理指标徽章。未配置模型时，答案取首条
 记忆并计算确定性 token-F1。模型相关配置需显式开启 `--allow-models`，评测快照和日志会
@@ -1034,7 +1160,7 @@ FastAPI 不可用的精简环境可用零依赖只读备胎 `dmsa-memory-browser
     {"case_id":"$.question_id","sessions":"$.haystack_sessions","query":"$.question","ground_truth":"$.answer","category":"$.question_type"}
     ```
 
-2. 注册本地臂时用 `{"name":"DMSA","version":"local","adapter_type":"local_python","connection":{"arm":"dmsa"}}`，另有 `sparse` 和 `no_memory`。本机 Docker 服务可选 `mem0` 或 `memobase`，使用差旅评测适配器的固定回环地址。两者的试跑和正式运行均需开启任务与模型权限。Memobase 从控制台进程读取 `MEMOBASE_API_KEY`，启用认证的 Mem0 读取 `MEM0_API_KEY`。每题按独立用户写入合并后的历史、检索并清理。自定义 HTTP 的三个操作都必须携带命名空间。端点可以是路径或包含 `path`、`method` 的对象。整值模板保留数据类型。认证头使用环境变量引用，编辑同一地址时回传掩码可保留原值。先用合成题试跑，确认服务端按命名空间清理。
+2. 注册本地臂时用 `{"name":"DMSA","version":"local","adapter_type":"local_python","connection":{"arm":"dmsa"}}`，另有 `sparse` 和 `no_memory`。本机 Docker 服务可选 `mem0` 或 `memobase`，使用差旅评测适配器的固定回环地址。两者的试跑和正式运行均需开启任务与模型权限。Memobase 优先读取 `MEMOBASE_API_KEY`。未设置时，仅默认本机端点可从 `~/.dmsa/memobase-env-path` 所指的部署文件中读取 `MEMOBASE_ACCESS_TOKEN`。路径文件只填部署文件的绝对路径，不填令牌。切换配置后重新试跑即可，启用认证的 Mem0 读取 `MEM0_API_KEY`。每题按独立用户写入合并后的历史、检索并清理。自定义 HTTP 的三个操作都必须携带命名空间。端点可以是路径或包含 `path`、`method` 的对象。整值模板保留数据类型。认证头使用环境变量引用，编辑同一地址时回传掩码可保留原值。先用合成题试跑，确认服务端按命名空间清理。
 
     ```json
     {
@@ -1063,7 +1189,67 @@ FastAPI 不可用的精简环境可用零依赖只读备胎 `dmsa-memory-browser
     ```
 
 4. `GET /api/experiments/{id}` 返回各运行的 `progress`。其中 `completed` 只计成功，另列 `failed`。队列和运行中的实验在进程中断后会保留成功检查点，重新启用任务时将未完成题标为失败。SSE 默认消息含 `type`、`run_id`、`status`、`progress` 和 `message`，终态断流。需要认证时用带认证头的流式 fetch。
-5. `compare?group_by=category` 按类别汇总成功题，P50/P95 取检索毫秒数的最近秩。Judge 默认空，可选 `exact_match` 或指定 `judge_model`。指定 `answer_model` 会统一生成答案。两个模型使用部署方的 `OPENAI_BASE_URL` 和 `OPENAI_API_KEY`。Token 为答题与裁判返回的总量，不含外部记忆系统内部开销。无模型调用为 0，用量缺失为 null。`cases?diff_only=true&limit=50&offset=0` 只展示至少两组成功结果在 F1 或 Judge 上不同的题。两种查询均支持 `category` 筛选。
+5. `compare?group_by=category` 按类别汇总成功题，P50/P95 取检索毫秒数的最近秩。开放题的 Judge 默认空，可选 `exact_match` 或指定 `judge_model`。指定 `answer_model` 会统一生成答案。两个模型使用部署方的 `OPENAI_BASE_URL` 和 `OPENAI_API_KEY`。Token 包含回答、裁判以及实验配置中的本机抽取和精排用量，不含外部记忆系统内部开销。无模型调用为 0，用量缺失为 null。`cases?diff_only=true&limit=50&offset=0` 只展示至少两组成功结果在 F1 或 Judge 上不同的题。两种查询均支持 `category` 筛选。
+
+### 本地 DMSA 横评配置
+
+进入「评测 → 记忆项目」，点顶部「DMSA 功能开关」打开通用项目，或点任一 DMSA 项目右侧的「功能开关」。旧项目如显示「沿用旧项目配置」，在「DMSA 实验预设」选择具体预设才会展开各项。选「接入新项目」时使用本地适配器和 `dmsa`。原始基线、核心创新、全部创新、向量增强、混合检索、完整候选都可以单独命名保存，也可以复制后改一项。
+
+**横评默认值**来自 `dmsa.toml`。文件中的 `[comparison.features]` 逐项覆盖 `[features]`，`[comparison].lexical` 覆盖 `cjk_bigrams`。随项目提供的文件为横评开启条件化局部更新、失效传播和中文双字加三字检索。向量、混合检索和精排默认关闭。横评使用单独的模型权限。运行环境的 `DMSA_FEATURE_*` 只影响沿用默认策略的实例。
+
+每个项目的 `health` 分开保存轻检和完整测试摘要。列表和向导在可见时默认每 60 秒轻检，可关闭。完整测试需要手动发起，换页后继续，重启中断时需要重试。零召回仍可评测。向导提交 `check_ids` 映射，后台核对每个项目实际配置与最近通过的 `last.id`。旧客户端可省略该字段。
+
+「记忆项目 → DMSA 功能开关 → DMSA 实验预设」中的「DMSA 检索优化实验」采用 `cjk23-joint`、本机 ONNX 与加权 RRF，保留原文并关闭精排。仅支持返回 `retrieval_trials: true` 的新版横评服务。已有进程如未加载新版，需要先正常重启。新增实验仍需原有模型权限。本机 `dmsa-eval-qwen3:` 回答别名只允许使用配置的 Ollama 回环地址，不向它传递公共服务密钥。
+
+服务返回 `direct_evidence: true` 时可选「DMSA 原句直答实验」（`reranker = "qwen3-8b-direct"`）。该横评模式只接受原始对话，关闭 RSI 和多证据组合。首轮展开同义检索键，向量仍编码原问题。核验只调用一次本机 8B，缺少候选或明确编号完全未命中时跳过。有效引文完整覆盖一条不超过 96 字符的简单记录且回答模型为本机同一 8B 时，直接返回原件文本。多原件或复杂问题继续调用配置的回答模型。原句保留原始人称。审计字段 `verification.reused` 只在实际复用时为真，`calls` 和 `answer_calls` 分别计核验及另行答题次数。此模式不会改变普通 HTTP 和 MCP 检索。
+
+两个核验预设在需要生成答案时，按交付顺序同时发送原件和已核验引文。审计字段 `verification.spans` 按原件记录引文起点（从零计）和字符数。横评值判定规则 2.2 排除数字内部的部分命中，并接受常见带单位整数的等价写法，例如“二十五分钟”和“25分钟”。不折算无单位编号，不覆盖所有中文数字或单位换算。旧批次保留原评分。
+
+新版服务返回 `answer_verification: true` 时可选择「DMSA 证据核验实验」。它使用 `reranker = "qwen3-8b-check"`，仅用于横评原文组，关闭 RSI 和多证据组合。核验与精排二选一。需要本机模型权限，保留原有回答器和评分规则。审计字段 `verification` 记录候选编号、判定、补查情况与调用成本。模型输出无效时该题执行失败，不计作正确拒答。
+
+`GET /api/systems` 返回 `items`、校验后的 `retrieval_defaults` 和 `parameter_defaults`。后者只含 `top_k`、`concurrency`、`timeout_sec`。新 DMSA 项目提交检索配置且省略 `default_params` 时自动采用这三个值。文件错误时返回 `retrieval_error`，已保存的项目仍可查看。提交 `connection.retrieval: {}` 按文件展开，逐项传入的值优先。省略整个 `retrieval` 则保留旧项目加载方式。保存后，完整配置固定在项目内。改文件后刷新项目列表，选择「通用配置文件 · dmsa.toml」再保存可更新指定项目。网页保存只改项目，历史实验保留原快照。
+
+在源码目录运行 `python scripts/dmsa_switches.py` 可只读核对默认值。加 `--sync` 或在 Windows 双击 `sync-switches.cmd`，可将文件设置同步到本机控制台的「DMSA 通用配置」项目。首次同步会创建该项目，再次同步会覆盖该项目的检索设置、返回条数、并发和超时。控制台需允许写入。
+
+`POST /api/systems` 的最小实验请求为 `{"name":"我的配置","adapter_type":"local_python","connection":{"arm":"dmsa","retrieval":{}}}`。省略整个 `retrieval` 对象才是旧版。示例中的可选字段均已展开。
+
+```json
+{
+  "version": 2,
+  "features": {"scope_revision":1,"support_state":1,"recheck":0,"evidence_sets":0,"source_span":0},
+  "lexical":"cjk23", "embedding":"off", "fusion":"off",
+  "reranker":"off", "extraction":"raw", "rsi":"off"
+}
+```
+
+| 字段 | 运行行为 |
+|---|---|
+| features | 依次表示局部更新、失效传播、主动补查、多证据组合、原文定位。每项接受整数 0、1、2，含义由对应算法决定 |
+| lexical | `legacy` 保留原词法，`cjk23` 给双字片段独立的候选通道。`cjk23-protect` 另保护写入和查询中的编号。`cjk23-joint` 再启用词面分组、时间排序。这两个实验不能配合纯向量模式 |
+| embedding | `off`、`nomic`、`nomic-prefix`、`qwen3-06b` 或 `qwen3-onnx`。前两种 Nomic 分别使用原文和查询、文档前缀。Qwen3 两种后端分别使用 Ollama 与本机 ONNX |
+| fusion | 选中向量且设为 `off` 时只用向量生成候选。设为 `weighted_rrf` 时按排名融合，必须选择向量 |
+| reranker | `qwen3-8b` 仅重排交付预算内前 20 条，`off` 保留原顺序。`qwen3-8b-pre` 在分差小且通过可见性检查后，按来源消息最多取 12 组，重读确认后再装包。超时或非法排列回到原顺序。与多证据组合或 RSI 互斥 |
+| extraction | A 到 F 为 `none`、`raw`、`rules`、`llm`、`cascade`、`oracle`。A 和 F 要求检索关闭且词法为 legacy。F 还要求指定回答模型及逐题确认的来源 |
+| rsi | `shadow` 在独立临时库运行 IntegratedRSI，记录轨迹和版本，结束后清理，不发布策略。默认 `off` |
+
+本机向量、模型抽取与精排都要显式启用模型权限。Ollama 的地址固定为回环地址，模型名称为 `nomic-embed-text:latest`、`qwen3-embedding:0.6b`、`dmsa-eval-qwen3:8b-ctx16k`。在源码工作区安装 `.[console,comparison-onnx]` 后可运行 `python -m benchmarks.prepare_qwen`，下载并核对固定版 ONNX 权重和分词器。运行横评本身不会下载模型。缺失权重、向量数不足、维度错、非有限值及无效重排均会产生失败记录。HTTP 嵌入适配器单独校验 Qwen3.7 Flash 的维度上限 1024。
+
+`context` 和 `rubric` 是标准题目可选的顶层字段。前者可指定 `owner`、`business`、`occasion` 和日期 `as_of`。消息以同名范围字段及 `at`、`until` 限制适用区间，日期用 YYYY-MM-DD。先过滤越界消息，再送给适配器。只有评分端和声明为 F 的上界实验可以使用标注。按原始消息顺序从 1 编号，排除的消息仍占原编号。
+
+```json
+{
+  "case_id":"sample","category":"更正","query":"我以后怎么选座？","ground_truth":"过道",
+  "sessions":[["我选靠窗。"],["以后选过道。"]],
+  "rubric":{"case_id":"sample","required":[["过道","走道"]],"forbidden":["靠窗"],
+    "evidence":[2],"stale":[1],"abstain":false,"reviewed":false}
+}
+```
+
+每个必需字段给出一组可接受的别名。所有字段和全部必需证据都要命中。拒答题用空字段列表和 `abstain: true`。同一实验不可混用标注题和无标注题。`reviewed` 表示资料提供方已人工核准，系统无法自行证明标注质量。未核准数据和上界组不进榜单。
+
+标注题和明确的过道、靠窗题优先使用规则。旧题没有证据编号时，`text_proxy` 表示只能核对返回文字。每题的 `dimensions` 分别报告正确来源召回、现行值采用、回答正确、避免误用禁值。采用只根据交付证据和回答中的明确选择推断。无法判断返回 null，汇总提供每项分母。无依据猜中单列，最终判分不通过。全题通过率用所有题作分母，Judge 只统计成功且有判分的题。
+
+在运行详情点击「查看本题执行记录」，或从对比报告打开题号。检查 `audit.requested`、`effective`、`stages`、`origins`、`vectors` 和 `query_vectors`。通道快照给出总数并最多保存前 40 个编号。调用次数与改进幅度要分开看。旧快照缺失的字段保持未知。独立回放可用 `python -m benchmarks.comparison.replay EXPERIMENT_ID --output review.json`，自定义评测库另传 `--database`，输出不会覆盖历史。
 
 ### 旧版模板评测：任务与产物
 
@@ -1224,3 +1410,23 @@ node tools/frontend_smoke.mjs   # DOM 桩 + fetch 桩：每个视图 render 必�
   把真实检索命中还原成候选（读回来源头的 message / chars / rev / date）。
 - `dmsa.memory.kernel.evidence_integration.build_evidence_block(candidates, *, specs=(), budget=DEFAULT_BUDGET, registered_groups=None, valid_at=None, prefer_revision=None, repair=True) -> EvidenceBlock`
   05 的接线入口：选出证据组合、渲染并复核，返回 `plan` / `text` / `report`。
+
+## 模型网关：连接、测试与发布
+
+控制台「运维 → 模型网关」管理文本模型与向量测试。当前可以分配反馈融合、策略解释、横评回答和横评裁判。横评在对应模型栏填 `@gateway`，创建实验时锁定配置版本与服务地址，重试复用。此锁定不保证远端同名权重不变，网关评测总 Token 数暂记未知。其余任务的推荐只用于选型。业务仍需启用原有功能，分配不会自动开启静态融合之外的流程。策略选择保留原决策服务。
+
+1. 在控制台与业务进程启动环境中设置相同的 `DMSA_GATEWAY_DB` 绝对路径。默认共用当前用户的 `~/.dmsa/model-gateway.sqlite`，不同信任范围务必使用不同文件。只允许可信用户修改配置库。
+2. 每个进程配置相同的 `DMSA_GATEWAY_LAB_URL`，其中 LAB 可替换为大写字母开头的连接名。本机 Ollama 填服务根地址，OpenAI 兼容接口填含版本前缀的地址。远程地址要求 HTTPS。
+3. 有认证时通过 `DMSA_GATEWAY_LAB_KEY` 提供密钥。也可不设该变量，改设 `DMSA_GATEWAY_LAB_KEYRING=1` 并用控制台保存到本机系统凭据库。仅支持 keyring 的 Windows、macOS、SecretService 原生后端。进程必须能访问同一凭据服务。不要在共享或不可信的会话输入密钥。
+4. 安装 console 扩展，使用既有控制台的 `--allow-writes --allow-models` 选项。先发现模型或手填 ID，再进行真实测试，确认费用与数据去向后发布。发布后的下次业务调用读取新版本。选择「沿用原配置」恢复旧路径。测试和业务请求可能计费。
+
+| 控制台路径 | 方法 | 用途 |
+| --- | --- | --- |
+| `/api/gateway` | GET | 已登记模型、历史版本、最近业务调用回执 |
+| `/api/gateway/discover` | POST | 用 connection 和 protocol 查询服务模型列表，需要模型权限 |
+| `/api/gateway/credential` | POST | 将 connection 和 secret 绑定至系统凭据，需要写和模型权限 |
+| `/api/gateway/register` | POST | 写入连接名、协议、模型 ID、类型、超时、输出上限与维度，需要写权限 |
+| `/api/gateway/test/{mid}` | POST | 发送 messages 或 input 数组并验证响应，需要写和模型权限 |
+| `/api/gateway/publish` | POST | 提交 feature、model 与基础版本 base，需要写和模型权限。模型编号 0 恢复旧配置 |
+
+文本支持 openai、responses、anthropic、gemini 和 ollama，向量测试支持 openai 和 ollama。发现只取首次列表响应。向量测试不会修改记忆索引。不同进程需自行保证连接别名指向相同服务。最近回执只代表一个已完成的调用，不代表所有实例已同步。

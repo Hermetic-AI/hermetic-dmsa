@@ -1,7 +1,6 @@
 """CodingMemory 稳定公开门面。.
 
-门面只保留公开 API 与参数转交, 具体实现放在同层的服务模块里, 这样每个
-文件都留在项目规范的长度内. 各服务的语义与拆分前一致.
+门面只保留公开 API 与参数转交, 具体实现放在同层的服务模块里.
 """
 
 from __future__ import annotations
@@ -48,11 +47,12 @@ from dmsa.memory.coding.temporal_api import TemporalApi
 from dmsa.memory.coding.temporal_service import TemporalService
 from dmsa.memory.coding.vector_index import VectorIndex
 from dmsa.memory.coding.write_service import WriteService
+from dmsa.memory.conditional.ledger import ConditionApi
 from dmsa.memory.kernel.features import load_policy
 from dmsa.memory.kernel.views import EvidenceViews
 
 
-class CodingMemory(ConsolidationApi, DagApi, HybridApi, TemporalApi, SupportApi):
+class CodingMemory(ConsolidationApi, DagApi, HybridApi, TemporalApi, SupportApi, ConditionApi):
     """提供 scope 隔离、耐久写入与来源可追溯检索。."""
 
     def __init__(

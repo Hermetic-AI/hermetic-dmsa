@@ -101,7 +101,11 @@ export async function render(ctx) {
             ? registryColumns()
             : [
                 { key: "name", label: "数据集名称", render: (x) => h("strong", {}, x.name) },
-                { key: "storage", label: "来源", render: (x) => demo ? "示例" : x.storage === "import" ? "导入副本" : "路径引用" },
+                {
+                  key: "storage",
+                  label: "来源",
+                  render: (x) => (demo ? "示例" : x.storage === "import" ? "导入副本" : "路径引用"),
+                },
                 { key: "source_path", label: "文件", render: (x) => x.source_path?.split(/[\\/]/).pop() },
                 { key: "total_cases", label: "样本数", render: (x) => x.total_cases ?? "—" },
                 { key: "splits", label: "切片数", render: (x) => x.splits.length },
@@ -149,15 +153,10 @@ export async function render(ctx) {
           const prefix = item.source === "vertical" ? "data/vertical-eval/" : "datasets/";
           const folder = item.path.replaceAll("\\", "/");
           const base =
-            (folder.startsWith(prefix) || /^(?:[a-z]:)?\//i.test(folder) ? "" : prefix) +
-            folder +
-            "/" +
-            path;
+            (folder.startsWith(prefix) || /^(?:[a-z]:)?\//i.test(folder) ? "" : prefix) + folder + "/" + path;
           replace(
             sample,
-            /\.jsonl?$/i.test(path)
-              ? button("引用这个文件", () => register(ctx, c, base), true)
-              : null,
+            /\.jsonl?$/i.test(path) ? button("引用这个文件", () => register(ctx, c, base), true) : null,
             previewBody(data, (row) => openDrawer({ title: "样本详情", body: code(row) })),
           );
         } catch (e) {
@@ -187,10 +186,20 @@ export async function render(ctx) {
         });
       else replace(browser, "该目录在本机不可用。");
     }
-    replace(body, stats, panel({ title: tabsBox, actions: search, body: table }));
+    const legacy = !demo && !Array.isArray(catalog.registered);
+    replace(
+      body,
+      legacy
+        ? h("div", { class: "alert alert-warn", role: "status" },
+            "当前后端只提供旧版清单。请启动新版控制台并启用 --allow-writes，再刷新本页导入数据。")
+        : null,
+      stats,
+      panel({ title: tabsBox, actions: search, body: table }),
+    );
     draw();
     const initial = items.find((x) => x.key === ctx.query.key);
     if (initial) browse(initial);
+    else if (!demo && ctx.query.import === "1") register(ctx, c);
   } catch (e) {
     replace(body, failure(e), button("重新加载", ctx.refresh));
   }

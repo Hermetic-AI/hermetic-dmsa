@@ -7,6 +7,7 @@ from collections import abc
 from contextlib import contextmanager
 from dataclasses import replace
 
+from dmsa.memory.coding.calendar_trial import coordinates
 from dmsa.memory.coding.models import CodingMemoryError, SearchHit, SearchPolicy
 from dmsa.memory.coding.preference_sources import _preference_sources
 from dmsa.memory.coding.read_frame import ReadFrame
@@ -54,6 +55,7 @@ def run_search(
     """执行一次检索，并记录端到端延迟与交付条数。"""
     with timed("dmsa.search.latency"), search(), request_scope(query):
         hits = _run_search(store, retriever, policy, query, scope, top_k, as_of, valid_at)
+        mark("rank.delivery", (hit.id for hit in hits))
         mark("delivery", (hit.id for hit in hits))
     # 交付条数直接对应平台写死的 top_k 契约，比排序质量更致命，必须可见。
     observe_count("dmsa.search.returned", len(hits))
@@ -86,6 +88,7 @@ def _gated_candidates(
         sources = _preference_sources(
             store.db, scope, query, valid_at, as_of, policy.candidate_limit
         )
+        mark("rank.preference", sources)
         if sources:
             channels["preference"] = ChannelRecall("preference", policy.sparse_weight, sources)
     seen = {item for channel in channels.values() for item in channel.ids}
@@ -140,6 +143,12 @@ def _candidates(
     frame: ReadFrame | None,
 ) -> CandidateSet:
     """候选阶段: 按开关过闸门, 再按开关做一次库内补查 (02)."""
+    if policy.dense_only:
+        from dmsa.memory.coding.ranking import query_features
+
+        if policy.support_state >= 2:
+            sync_support(store.db, scope)
+        return CandidateSet({}, query_features(query))
     if policy.support_state or policy.scope_revision:
         return _gated_candidates(
             store, retriever, policy, query, scope, top_k, as_of, valid_at, frame
@@ -205,6 +214,7 @@ def _run_search(
     """检索主流程本体: 库内召回 → 外部向量化 → 稠密通道 → 调分装包."""
     with operation(store):
         epoch = store.revision(scope)
+        as_of, valid_at = coordinates(store, scope, query, as_of, valid_at)
         if (
             as_of is not None
             and as_of.revision is not None
@@ -220,14 +230,24 @@ def _run_search(
         candidates = _candidates(
             store, retriever, policy, query, scope, top_k, as_of, valid_at, frame
         )
-        mark("recheck" if policy.recheck else "candidates", candidates.ranks)
+        mark(
+            "recheck" if policy.recheck and not policy.dense_only else "candidates",
+            candidates.ranks,
+        )
+        if candidates.report:
+            report = candidates.report
+            mark(
+                "lookup" if report.outcome.attempted else "lookup_skipped",
+                report.merge.added_ids,
+                report.stop_reason,
+            )
         if frame:
             frame.narrow(candidates)
             mark("visibility", candidates.ranks)
             apply_focus(frame, candidates, active, day)
             if frame.focus is not None:
                 mark("focus", candidates.ranks)
-    vector = retriever.query_vector(query)
+    vector = retriever.query_vector(query) if policy.dense_weight else None
     dense_rows: list[sqlite3.Row] = []
     if vector is not None and policy.dense_weight:
         if retriever.vector_index is not None:
@@ -240,6 +260,7 @@ def _run_search(
         else:
             with operation(store):
                 dense_rows = retriever.dense_scan_rows(scope, vector, policy, as_of)
+        mark("rank.dense", (str(r["id"]) for r in dense_rows))
     with operation(store):
         if store.revision(scope) != epoch:
             return []
@@ -262,6 +283,7 @@ def _run_search(
             valid_at=valid_at,
             frame=frame,
         )
+        mark("rank.assembled", (hit.id for hit in hits))
         mark("assembled", (hit.id for hit in hits))
         if frame:
             merged = merge_fact_hits(

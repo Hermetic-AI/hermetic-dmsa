@@ -5,6 +5,9 @@ from __future__ import annotations
 import re
 from itertools import pairwise
 
+from dmsa.memory.coding.alias_trial import expand
+from dmsa.memory.coding.trials import active_trial, protected_terms, width_alias
+
 GRAM = 3
 MAX_QUERY_TERMS = 64
 _CJK_RANGES = "㐀-䶿一-鿿぀-ヿ가-힯"
@@ -58,6 +61,12 @@ def query_terms(text: str, gram: int = GRAM) -> tuple[str, ...]:
                 for term in _ASCII_RE.findall(run):
                     terms.append(term)
                     terms.extend(_identifier_parts(term))
+    terms.extend(expand(text))
+    if active_trial.get().protect:
+        alias = width_alias(text)
+        if alias != text:
+            terms.extend(_ASCII_RE.findall(alias))
+        return protected_terms(alias, terms, MAX_QUERY_TERMS)
     unique: list[str] = []
     for term in terms:
         if term not in unique:

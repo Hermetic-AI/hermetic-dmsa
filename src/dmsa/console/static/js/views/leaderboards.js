@@ -30,7 +30,7 @@ export async function render(ctx) {
     { class: "stack" },
     head(
       "指标榜单",
-      "用每个项目在同一切片上最近一次完整实验的 F1 排名。",
+      "按同一次实验的有效判分排名。未启用统一判分时按 F1 排名。",
       demo ? null : previewBanner(ctx, "/leaderboards"),
       link("发起对比评测", target(ctx, "/runs?new=1")),
     ),
@@ -61,11 +61,26 @@ export async function render(ctx) {
         option(id, names.get(id) || id, id === ctx.query.dataset),
       ),
     );
-    const split = h("select", { class: "select", onchange: load });
+    const split = h("select", { class: "select", onchange: chooseExperiment });
+    const evaluation = h("select", { class: "select", onchange: load });
+    function chooseExperiment() {
+      const entries = experiments.filter((x) => x.dataset_id === ds.value && x.split_name === split.value);
+      replace(
+        evaluation,
+        entries.map((x) => option(x.id, x.name + " · " + dateText(x.created_at))),
+      );
+      load();
+    }
     const board = h("div");
     replace(
       content,
-      h("div", { class: "xp-controls" }, field("数据集", ds), field("固定切片", split)),
+      h(
+        "div",
+        { class: "xp-controls" },
+        field("数据集", ds),
+        field("固定切片", split),
+        field("冻结实验", evaluation),
+      ),
       board,
     );
     let generation = 0;
@@ -76,12 +91,12 @@ export async function render(ctx) {
           (name) => option(name, name, ds.value === ctx.query.dataset && name === ctx.query.split),
         ),
       );
-      load();
+      chooseExperiment();
     }
     async function load() {
       const token = ++generation,
         latest = new Map();
-      const entries = experiments.filter((x) => x.dataset_id === ds.value && x.split_name === split.value);
+      const entries = experiments.filter((x) => x.id === evaluation.value);
       replace(board, skeleton({ rows: 4 }));
       try {
         for (const exp of entries) {
@@ -90,6 +105,8 @@ export async function render(ctx) {
           const rows = demo ? demoResults(exp).summary : (await api.compare(exp.id)).items;
           for (const row of rows)
             if (
+              !row.diagnostic &&
+              row.evaluation?.reviewed !== false &&
               !latest.has(row.system_id) &&
               row.total > 0 &&
               row.completed === row.total &&
@@ -99,19 +116,21 @@ export async function render(ctx) {
             }
         }
         if (token !== generation) return;
-        const rows = [...latest.values()].sort((a, b) => b.f1 - a.f1);
+        const key = [...latest.values()].every((x) => Number.isFinite(x.judge)) ? "judge" : "f1";
+        const rows = [...latest.values()].sort((a, b) => b[key] - a[key]);
         replace(
           board,
           panel({
             title: "项目排名",
-            subtitle: entries.length + " 次完整实验 · 仅展示同一数据集与切片",
+            subtitle:
+              "限同一次完整实验 · 不含人工上界和待审题 · 按 " + (key === "judge" ? "Judge" : "F1") + " 排序",
             body: dataTable({
               rows,
               columns: [
-                { key: "rank", label: "排名", render: (x) => rows.findIndex((r) => r.f1 === x.f1) + 1 },
+                { key: "rank", label: "排名", render: (x) => rows.findIndex((r) => r[key] === x[key]) + 1 },
                 { key: "name", label: "记忆项目", render: (x) => h("strong", {}, x.name) },
                 { key: "total", label: "样本数", align: "right" },
-                { key: "f1", label: "F1 ↓", align: "right", render: (x) => score(x.f1) },
+                { key: "f1", label: "F1", align: "right", render: (x) => score(x.f1) },
                 { key: "judge", label: "Judge", align: "right", render: (x) => score(x.judge) },
                 ...["p50_ms", "p95_ms"].map((key) => ({
                   key,
@@ -119,7 +138,7 @@ export async function render(ctx) {
                   align: "right",
                   render: (x) => (Number.isFinite(x[key]) ? x[key].toFixed(1) + " ms" : "—"),
                 })),
-                { key: "time", label: "最近实验", render: (x) => dateText(x.exp.created_at) },
+                { key: "time", label: "实验时间", render: (x) => dateText(x.exp.created_at) },
                 {
                   key: "report",
                   label: "操作",

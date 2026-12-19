@@ -23,6 +23,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from dmsa.memory.coding.noise import cross_script_duplicate, is_transient_noise
+from dmsa.memory.coding.trials import active_trial, distinct_claim, width_alias
 from dmsa.observability.metrics import get_registry
 
 _ASCII_RE = re.compile(r"[A-Za-z0-9_./\\-]+")
@@ -102,6 +103,8 @@ def observe(decision: AdmissionDecision) -> None:
 
 def tokenize(text: str) -> frozenset[str]:
     """把文本切成可比较的词项: 英文按词, 中文按二元字组."""
+    if active_trial.get().protect:
+        text = width_alias(text)
     tokens = {item.lower() for item in _ASCII_RE.findall(text)}
     for run in _CJK_RE.findall(text):
         tokens.update(run[index : index + 2] for index in range(len(run) - 1))
@@ -162,6 +165,8 @@ def evaluate(
     cross: tuple[str, str] | None = None
     joined = " ".join(texts)
     for chunk, text, rival_author in recent_texts(db, user_id, sample_limit):
+        if distinct_claim(joined, text):
+            continue
         score = jaccard(combined, tokenize(text))
         if score > best:
             best = score

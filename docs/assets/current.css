@@ -1,4 +1,9 @@
 .links a[aria-current=page]{border-color:var(--ember);color:var(--ember);font-weight:650}
+.scope-series {display:flex;flex-wrap:wrap;gap:4px 8px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.md-typeset .scope-series a {font-size:14px;line-height:1.55;padding:4px 8px;border-radius:5px;color:var(--muted)}
+.md-typeset .scope-series a:is(:hover,:focus-visible,[aria-current]) {color:var(--link);background:var(--wash)}
+.md-typeset .scope-series a[aria-current] {font-weight:650}
+.scope-series ~ :is(h1,h2,h3) .headerlink {display:none}
 .edition,.edition>div,.jump-links {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .edition {justify-content:space-between;font-size:13px;color:var(--muted);margin:0 0 16px}
 .edition-label {font:700 13px var(--md-code-font);letter-spacing:.12em;color:var(--link)}
